@@ -1,0 +1,90 @@
+# CLAUDE.md — Cogwild (Godot 4 Solo-Projekt)
+
+## Projekt-Identität
+**Cogwild** ist ein kompakter 3D-Collectathon-Platformer im Stil klassischer N64-Rare-Spiele (Banjo-Kazooie-Feeling): handgemachte, dichte Welten, Charakter mit Kulleraugen an wichtigen Objekten, präzise Bewegung als Hauptbelohnung.
+Vollständige Design-Referenz: `docs/COGWILD_SPEC_V2.md`.
+
+## Technische Leitplanken (NICHT verhandelbar)
+- **Engine:** Godot 4 (exakte Version aus `project.godot` beachten — keine APIs aus fremden Versionen raten).
+- **Renderer:** `gl_compatibility` (WebGL 2 / Browser-fähig für Playtests & Itch.io-Demo, später PC/Steam-Build).
+- **Sprache:** Strikt typisiertes GDScript (`var x: float = 0.0`, `func foo() -> void:`). Keine GDExtensions, kein C#, keine externen Plugins mit nativem Code.
+- **Performance-Budget (Browser):** Max. 60.000 Dreiecke, max. 120 Draw Calls pro Frame, 1 DirectionalLight, Vertex-Colors + 128px-Texturen, farbiger Distanznebel.
+- **Audio (Web-Export):** Keine riskanten Multi-Track-Sync-Hacks ohne Browser-Test. Zonen-Musik nutzt sauberes Crossfading (`AudioStreamPlayer` A/B-Deck) oder im Browser verifiziertes `AudioStreamSynchronized`.
+
+## Goldene Regeln für Claude (Anti-Chaos-Protokoll)
+1. **Level-Szenen schützen:** Schreibe oder editiere NIEMALS große handgebaute Level-`.tscn`-Dateien (`kurbelhain.tscn`, `klapperklippen.tscn`) direkt, außer ich fordere es explizit an. Du baust `.gd`-Skripte, `.gdshader`, `.tres`-Ressourcen und kleine, isolierte Prefab-Szenen (Baukasten-Module).
+2. **Kleine, fokussierte Skripte:** Jede Datei hat genau eine Verantwortung und bleibt möglichst unter **150 Zeilen**. Keine monolithischen `player.gd`-Dateien — der Spieler nutzt eine node-basierte `StateMachine`.
+3. **Daten statt Magic Numbers:** Alle Bewegungs-, Kamera- und Kampfwerte liegen in eigenen `Resource`-Klassen (`MovementConfig`, `CameraConfig`), im Inspector über `@export` live justierbar.
+4. **Texte extern halten:** Alle Dialoge liegen in `res://data/dialogues.csv` (geladen über String-IDs), niemals hart im Code.
+5. **Kommunikation:** Signal-Up, Call-Down. Globale Events (Sammelobjekte, Musik-Zonen, UI, Dialoge) laufen über `res://src/core/event_bus.gd` (Autoload `EventBus`).
+6. **Bestehenden Prototyp respektieren:** Vor dem Überschreiben oder Löschen alter Prototyp-Dateien immer kurz melden, was migriert oder archiviert wird.
+7. **Phasen-Disziplin:** Arbeite strikt an der aktuellen Phase. Implementiere keine Features aus späteren Phasen vorab.
+
+## Ziel-Ordnerstruktur
+res://
+├── data/                   # dialogues.csv, world_data.json
+├── resources/              # .tres Dateien (movement_config.tres, camera_config.tres)
+├── assets/
+│   ├── models/             # .glb (Blender-Exporte: chars, terrain, props)
+│   ├── textures/           # 128x128 handgemalt / Pinselstruktur
+│   ├── shaders/            # vertex_toon.gdshader, water.gdshader, fade_occluder.gdshader
+│   └── audio/              # music/, sfx/, voices/
+├── scenes/
+│   ├── player/             # player.tscn, googly_eyes.tscn, drop_shadow.tscn
+│   ├── camera/             # camera_rig.tscn, camera_zone.tscn
+│   ├── modular_kit/        # Baukasten-Prefabs (terrain/, buildings/, props/)
+│   ├── gameplay/           # collectibles/, puzzles/, enemies/, npcs/
+│   ├── ui/                 # hud.tscn, dialogue_box.tscn, debug_overlay.tscn
+│   └── levels/             # trainingsplatz.tscn, klapperklippen.tscn, kurbelhain.tscn
+└── src/
+    ├── core/               # event_bus.gd, game_state.gd, save_manager.gd
+    ├── player/             # player.gd, movement_config.gd, state_machine.gd + states/
+    ├── camera/             # camera_rig.gd, camera_config.gd, camera_zone.gd
+    ├── puzzles/            # triggerable.gd, logic_counter.gd, screw_path.gd (@tool)
+    └── gameplay/           # collectible.gd, enemy_base.gd, npc_base.gd
+
+## Exakte Bewegungs- & Physik-Kennwerte (Phase 1 Pflicht)
+Alle Werte als `@export` in `MovementConfig` (`Resource`):
+- **Laufen (analog):** Schleichen `2.5 m/s` bis Rennen `7.5 m/s`; Beschleunigung `0 -> max` in `0.18 s`, Abbremsen in `0.12 s`.
+- **Wende-Rutscher:** Richtungswechsel > `150°` bei > `5.5 m/s` löst kurzen Skid (`0.18 s`) + Staub-Partikel aus, danach sofortiger Antritt.
+- **Steile Hänge:** Ab `45°` Hangneigung rutscht Rusty kontrolliert ab (`floor_max_angle = deg_to_rad(45.0)`).
+- **Sprung-Physik (exakt abgeleitet aus 2.2 m Höhe & 0.36 s Gipfelzeit):**
+  - `jump_height = 2.2 m`, `time_to_apex = 0.36 s`
+  - `gravity_up = (2 * 2.2) / (0.36^2) ≈ 33.95 m/s²`
+  - `jump_velocity = (2 * 2.2) / 0.36 ≈ 12.22 m/s`
+  - `gravity_down = gravity_up * 1.6 ≈ 54.32 m/s²`
+  - **Variable Jump Cut:** Beim Loslassen vor Gipfel (`velocity.y > 0`): `velocity.y *= 0.45` (ergibt ca. `1.1 m` Kurzsprung).
+  - **Apex Hang:** Nahe Gipfel (`abs(velocity.y) < 1.5`) Schwerkraft leicht reduzieren (`0.75 * gravity_up`) für Rare-Sprunggefühl.
+- **Gnaden-Zeiten & Kantenhilfe:**
+  - Coyote Time: `0.10 s`
+  - Jump Buffer: `0.12 s`
+  - Kantenhilfe: Verpasst Rusty eine begehbare Kante um bis zu `0.40 m` vertikal, sanfter Step-Up auf die Kante (kein schwerfälliges Hängenbleiben).
+- **Moveset (Rusty & Pip):**
+  - **Flattern (Air + Jump halten):** `1.0 s` Dauer, steigt `0.6 m`, sinkt danach mit `1.5 m/s`, 1x pro Sprung (Reset bei Bodenkontakt).
+  - **Salto-Sprung (Ducken + Sprung):** `5.0 m` Höhe (`v_y ≈ 18.43 m/s`), `1.5 m` Vorwärtsimpuls.
+  - **Krallenhieb (Angriff am Boden):** `0.35 s`, Reichweite `1.6 m`, `0.04 s` Hitstop bei Treffer.
+  - **Rolle (Angriff beim Rennen):** `0.60 s` bei `11.0 m/s`, jederzeit durch Sprung abbrechbar (Schwung mitnehmen).
+  - **Picken (Angriff in der Luft):** `0.30 s` Luftstopp, Hitbox nach vorn & unten (verlängert Sprünge leicht).
+  - **Bohrer-Stampfer (Ducken in der Luft):** `0.30 s` Drehung in der Luft, dann `30.0 m/s` gerade nach unten, Druckwelle Radius `2.5 m` + Mini-Screenshake.
+  - **Unterwasser-Torpedo (Angriff/Ducken im Wasser):** Kurzer Vorwärtsstoß zum Öffnen von Unterwasser-Truhen & Besiegen von Wassergegnern.
+- **Drop Shadow:** Immer ein dunkler, klar sichtbarer Blob-Schatten per vertikalem RayCast direkt unter Rusty auf dem Boden (unabhängig vom Sonnenwinkel).
+
+## Exakte Kamera-Kennwerte (Phase 1 Pflicht)
+Alle Werte als `@export` in `CameraConfig` (`Resource`):
+- **Standard-Offset:** `9.0 m` Abstand, `2.2 m` über Rusty, `12°` Neigung nach unten, `1.5 m` Look-Ahead in Laufrichtung.
+- **Höhe halten (WICHTIGSTER FIX):** Während Rusty in der Luft ist (`!is_on_floor()`), bleibt `camera_target_y` eingefroren und zieht erst bei Landung weich nach. *Sicherheits-Clamp:* Weicht Rusty um mehr als `+4.0 m` nach oben (Salto) oder `-3.5 m` nach unten (Abgrund) ab, folgt die Kamera sanft mit.
+- **Steuerung:** Gamepad-Rechter-Stick & Maus (Pointer Lock) drehen frei; `Q`/`E` (bzw. Schultertasten) drehen in `45°`-Sprüngen; sanftes Auto-Follow beim Laufen mit max. `60°/s`.
+- **Hindernisse:** `SpringArm3D` verhindert Wand-Clipping; Objekte zwischen Kamera und Rusty werden per Shader/Alpha halbdurchsichtig.
+- **Kamerazonen:** `CameraZone` (`Area3D`) übersteuert Winkel/Abstand weich in engen Bereichen & Boss-Arenen.
+- **Ego-Blick:** Taste schaltet in Ich-Perspektive zum Umsehen & Zielen (Muttern-Spucker).
+
+## No-Code-Rätsel-System (Editor-Workflow)
+- Alle auslösbaren Objekte (`Switch`, `Target`, `EnemyGroup`, `DigSpot`) erben von `Triggerable` und senden das Signal `completed(source)`.
+- `LogicCounter` (Node) hat `@export var sources: Array[NodePath]`, `@export var required_count: int` und `@export var reward_target: NodePath` (z. B. Zahnrad spawnen, Tor öffnen).
+- `ScrewPath` (`@tool` auf `Path3D`): Verteilt im Editor automatisch `N` Schrauben gleichmäßig entlang einer gezeichneten Kurve.
+
+## Arbeitsweise pro Aufgabe
+1. Lies zuerst die betroffenen Dateien, bevor du Code schreibst.
+2. Schlage bei größeren Änderungen kurz den Datei-Plan (3–5 Stichpunkte) vor.
+3. Implementiere sauber, vollständig und ohne Platzhalter-TODOs in Kernmechaniken.
+4. Nenne am Ende jeder Änderung 2–3 konkrete Test-Checks, die ich im Godot-Editor / Browser direkt prüfen kann.

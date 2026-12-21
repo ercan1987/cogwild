@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/camera/camera_rig.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/camera_config.tres" id="2"]
+[ext_resource type="Script" path="res://src/camera/occluder_fader.gd" id="3"]
+
+[node name="CameraRig" type="Node3D"]
+script = ExtResource("1")
+config = ExtResource("2")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+spring_length = 9.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+current = true
+fov = 60.0
+far = 600.0
+
+[node name="OccluderFader" type="Node" parent="."]
+script = ExtResource("3")

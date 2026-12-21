@@ -1,0 +1,42 @@
+extends PlayerState
+## Bohrer-Stampfer: 0,3 s Drehung in der Luft, dann senkrecht mit 30 m/s nach unten,
+## Druckwelle beim Aufprall, kurze Erholung.
+
+enum Phase { SPIN, DROP, RECOVER }
+
+var _phase: Phase = Phase.SPIN
+var _land_time: float = 0.0
+
+
+func enter(_msg: Dictionary) -> void:
+	_phase = Phase.SPIN
+	player.velocity = Vector3.ZERO
+
+
+func physics_update(_delta: float) -> void:
+	var p: Player = player
+	var c: MovementConfig = cfg()
+	match _phase:
+		Phase.SPIN:
+			p.velocity = Vector3.ZERO
+			p.set_body_spin(0.0, time / c.pound_spin_time * TAU * 2.0)
+			if time >= c.pound_spin_time:
+				_phase = Phase.DROP
+				p.set_body_spin(0.0)
+				p.squash(Vector3(0.75, 1.3, 0.75))
+		Phase.DROP:
+			p.velocity = Vector3(0.0, -c.pound_speed, 0.0)
+			if p.is_on_floor():
+				_phase = Phase.RECOVER
+				_land_time = time
+				p.on_landed()
+				p.squash(Vector3(1.5, 0.55, 1.5))
+				p.combat.pound_shockwave()
+		Phase.RECOVER:
+			p.velocity = Vector3.ZERO
+			if time - _land_time >= c.pound_recover_time:
+				machine.transition_to(p.ground_state())
+
+
+func exit() -> void:
+	player.set_body_spin(0.0)

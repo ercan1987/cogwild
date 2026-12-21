@@ -1,0 +1,59 @@
+extends PlayerState
+## In der Luft: Sprung (mit variablem Jump-Cut), Fallen, Coyote-Sprung.
+## Von hier aus: Flattern, Picken, Bohrer-Stampfer, Landung.
+## msg: {"jump": true} startet einen Sprung, {"keep_takeoff": true} setzt die Messung fort.
+
+var _jumping: bool = false
+var _cut_done: bool = true
+var _flutter_requested: bool = false
+
+
+func enter(msg: Dictionary) -> void:
+	_flutter_requested = false
+	_jumping = msg.get("jump", false)
+	_cut_done = not _jumping
+	if _jumping:
+		player.start_jump(cfg().jump_velocity())
+	elif not msg.get("keep_takeoff", false):
+		player.begin_airtime()
+
+
+func physics_update(delta: float) -> void:
+	var p: Player = player
+	var c: MovementConfig = cfg()
+	# Coyote-Sprung kurz nach Verlassen einer Kante
+	if not _jumping and p.coyote_t > 0.0 and p.consume_jump():
+		enter({"jump": true})
+		return
+	# Variabler Sprung: Loslassen vor dem Gipfel kürzt ab (nach Mindest-Haltezeit)
+	if _jumping and not _cut_done and p.velocity.y > 0.0 and time >= c.min_jump_hold and not p.held(&"jump"):
+		p.velocity.y *= c.jump_cut_factor
+		_cut_done = true
+	if _jumping and p.velocity.y <= 0.0:
+		_cut_done = true
+	p.motor.apply_gravity(delta)
+	p.motor.air_move(delta)
+	if p.is_on_floor() and p.velocity.y <= 0.0:
+		land()
+		return
+	if p.pressed(&"crouch"):
+		machine.transition_to(&"GroundPound")
+		return
+	if p.pressed(&"attack") and not p.peck_used:
+		machine.transition_to(&"AirPeck")
+		return
+	_check_flutter()
+
+
+## Flattern: erneut Springen drücken und halten. Es beginnt, sobald der Aufstieg
+## langsamer ist als das Flatter-Steigen, damit es den Sprung nie abbremst.
+func _check_flutter() -> void:
+	var p: Player = player
+	if p.flutter_used:
+		return
+	if p.consume_jump():
+		_flutter_requested = true
+	if _flutter_requested and not p.held(&"jump"):
+		_flutter_requested = false
+	if _flutter_requested and p.velocity.y <= cfg().flutter_rise_speed():
+		machine.transition_to(&"Flutter")

@@ -1,0 +1,115 @@
+class_name MovementConfig
+extends Resource
+## Alle Bewegungswerte von Rusty & Pip. Abgeleitete Größen (Schwerkraft, Absprung,
+## Beschleunigung) werden aus Höhe und Zeit berechnet – im Inspector live justierbar.
+
+@export_group("Laufen")
+@export var sneak_speed: float = 2.5
+@export var run_speed: float = 7.5
+@export var accel_time: float = 0.18
+@export var decel_time: float = 0.12
+@export var turn_rate: float = 14.0
+@export_range(0.0, 1.0) var stick_deadzone: float = 0.15
+@export_range(0.0, 1.0) var air_control: float = 0.65
+## Abbremsen in der Luft ohne Eingabe (m/s²) – erhält Schwung, z. B. den Salto-Impuls.
+@export var air_drag: float = 1.0
+
+@export_group("Wende-Rutscher")
+@export var skid_angle_deg: float = 150.0
+@export var skid_min_speed: float = 5.5
+@export var skid_time: float = 0.18
+
+@export_group("Hänge")
+@export var max_floor_angle_deg: float = 45.0
+
+@export_group("Sprung")
+@export var jump_height: float = 2.2
+@export var time_to_apex: float = 0.36
+@export var fall_gravity_multiplier: float = 1.6
+@export var jump_cut_factor: float = 0.45
+@export var min_jump_hold: float = 0.075
+@export var apex_threshold: float = 1.5
+@export var apex_gravity_factor: float = 0.75
+@export var max_fall_speed: float = 40.0
+
+@export_group("Gnaden-Zeiten")
+@export var coyote_time: float = 0.10
+@export var jump_buffer: float = 0.12
+@export var ledge_assist_height: float = 0.40
+
+@export_group("Flattern")
+@export var flutter_duration: float = 1.0
+@export var flutter_rise_height: float = 0.6
+@export var flutter_rise_time: float = 0.25
+@export var flutter_sink_speed: float = 1.5
+
+@export_group("Salto")
+@export var salto_height: float = 5.0
+@export var salto_forward_distance: float = 1.5
+
+@export_group("Krallenhieb")
+@export var claw_duration: float = 0.35
+@export var claw_range: float = 1.6
+@export var hitstop_time: float = 0.04
+
+@export_group("Rolle")
+@export var roll_duration: float = 0.60
+@export var roll_speed: float = 11.0
+@export var roll_min_entry_speed: float = 5.5
+
+@export_group("Picken")
+@export var peck_duration: float = 0.30
+@export var peck_range: float = 1.4
+
+@export_group("Bohrer-Stampfer")
+@export var pound_spin_time: float = 0.30
+@export var pound_speed: float = 30.0
+@export var pound_radius: float = 2.5
+@export var pound_recover_time: float = 0.30
+
+
+## Schwerkraft beim Steigen: g = 2h / t²  (2,2 m, 0,36 s → ≈ 33,95 m/s²)
+func gravity_up() -> float:
+	return 2.0 * jump_height / (time_to_apex * time_to_apex)
+
+
+## Schwerkraft beim Fallen (≈ 54,32 m/s²)
+func gravity_down() -> float:
+	return gravity_up() * fall_gravity_multiplier
+
+
+## Absprunggeschwindigkeit: v = 2h / t  (≈ 12,22 m/s)
+func jump_velocity() -> float:
+	return 2.0 * jump_height / time_to_apex
+
+
+## Salto: v = √(2·g·h)  (5,0 m → ≈ 18,43 m/s)
+func salto_velocity() -> float:
+	return sqrt(2.0 * gravity_up() * salto_height)
+
+
+## Vorwärtsgeschwindigkeit, damit der Salto über seine Flugzeit 1,5 m zurücklegt.
+func salto_forward_speed() -> float:
+	var t_up: float = salto_velocity() / gravity_up()
+	var t_down: float = sqrt(2.0 * salto_height / gravity_down())
+	return salto_forward_distance / (t_up + t_down)
+
+
+func flutter_rise_speed() -> float:
+	return flutter_rise_height / flutter_rise_time
+
+
+func ground_accel() -> float:
+	return run_speed / accel_time
+
+
+func ground_decel() -> float:
+	return run_speed / decel_time
+
+
+## Zielgeschwindigkeit für einen analogen Stick-Ausschlag (0…1).
+func speed_for_input(amount: float) -> float:
+	if amount <= stick_deadzone:
+		return 0.0
+	var t: float = clampf((amount - stick_deadzone) / (1.0 - stick_deadzone), 0.0, 1.0)
+	return lerpf(sneak_speed, run_speed, t)

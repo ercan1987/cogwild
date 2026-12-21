@@ -1,0 +1,516 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/greybox_grid.gdshader" id="grid"]
+[ext_resource type="Script" path="res://src/gameplay/training_dummy.gd" id="dummy"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="cam"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_zone.tscn" id="zone"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="debug"]
+
+[sub_resource type="ShaderMaterial" id="m_ground"]
+shader = ExtResource("grid")
+shader_parameter/base_color = Color(0.45, 0.6, 0.42, 1)
+shader_parameter/line_color = Color(0.27, 0.36, 0.252, 1)
+
+[sub_resource type="ShaderMaterial" id="m_jump"]
+shader = ExtResource("grid")
+shader_parameter/base_color = Color(0.96, 0.76, 0.36, 1)
+shader_parameter/line_color = Color(0.576, 0.45599999999999996, 0.216, 1)
+
+[sub_resource type="ShaderMaterial" id="m_ledge"]
+shader = ExtResource("grid")
+shader_parameter/base_color = Color(0.55, 0.72, 0.96, 1)
+shader_parameter/line_color = Color(0.33, 0.432, 0.576, 1)
+
+[sub_resource type="ShaderMaterial" id="m_gap"]
+shader = ExtResource("grid")
+shader_parameter/base_color = Color(0.95, 0.62, 0.4, 1)
+shader_parameter/line_color = Color(0.57, 0.372, 0.24, 1)
+
+[sub_resource type="ShaderMaterial" id="m_ramp"]
+shader = ExtResource("grid")
+shader_parameter/base_color = Color(0.76, 0.66, 0.88, 1)
+shader_parameter/line_color = Color(0.45599999999999996, 0.396, 0.528, 1)
+
+[sub_resource type="ShaderMaterial" id="m_wall"]
+shader = ExtResource("grid")
+shader_parameter/base_color = Color(0.78, 0.78, 0.8, 1)
+shader_parameter/line_color = Color(0.46799999999999997, 0.46799999999999997, 0.48, 1)
+
+[sub_resource type="ShaderMaterial" id="m_pit"]
+shader = ExtResource("grid")
+shader_parameter/base_color = Color(0.85, 0.32, 0.28, 1)
+shader_parameter/line_color = Color(0.51, 0.192, 0.168, 1)
+
+[sub_resource type="ShaderMaterial" id="m_spawn"]
+shader = ExtResource("grid")
+shader_parameter/base_color = Color(1.0, 0.86, 0.4, 1)
+shader_parameter/line_color = Color(0.6, 0.516, 0.24, 1)
+
+[sub_resource type="ShaderMaterial" id="m_dummy"]
+shader = ExtResource("grid")
+shader_parameter/base_color = Color(0.9, 0.35, 0.3, 1)
+shader_parameter/line_color = Color(0.54, 0.21, 0.18, 1)
+
+[sub_resource type="ShaderMaterial" id="m_plate"]
+shader = ExtResource("grid")
+shader_parameter/base_color = Color(0.95, 0.85, 0.3, 1)
+shader_parameter/line_color = Color(0.57, 0.51, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="s_green"]
+shading_mode = 0
+albedo_color = Color(0.2, 0.9, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="s_yellow"]
+shading_mode = 0
+albedo_color = Color(1, 0.85, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="s_red"]
+shading_mode = 0
+albedo_color = Color(1, 0.25, 0.2, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="skymat"]
+sky_top_color = Color(0.25, 0.5, 0.95, 1)
+sky_horizon_color = Color(0.72, 0.86, 1, 1)
+ground_bottom_color = Color(0.35, 0.45, 0.35, 1)
+ground_horizon_color = Color(0.72, 0.86, 1, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("skymat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 0.8
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.72, 0.86, 1, 1)
+fog_density = 0.6
+fog_depth_begin = 60.0
+fog_depth_end = 260.0
+
+[node name="Trainingsplatz" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sonne" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8192, 0.4698, -0.329, 0, 0.5736, 0.8192, 0.5736, -0.671, 0.4698, 0, 20, 0)
+light_energy = 1.1
+
+[node name="Geometrie" type="Node3D" parent="."]
+
+[node name="Beschriftungen" type="Node3D" parent="."]
+
+[node name="Trainingsobjekte" type="Node3D" parent="."]
+
+[node name="Boden" type="CSGBox3D" parent="Geometrie"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+use_collision = true
+size = Vector3(140, 1, 140)
+material = SubResource("m_ground")
+
+[node name="Startplatz" type="CSGCylinder3D" parent="Geometrie"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 6)
+use_collision = true
+radius = 2.5
+height = 0.1
+sides = 24
+material = SubResource("m_spawn")
+
+[node name="Titel" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -1)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.3, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "KURBELS TRAININGSPLATZ"
+font_size = 96
+outline_size = 14
+
+[node name="Sprunghoehen" type="Node3D" parent="Geometrie"]
+
+[node name="Block1" type="CSGBox3D" parent="Geometrie/Sprunghoehen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.5, -12)
+use_collision = true
+size = Vector3(3, 1.0, 3)
+material = SubResource("m_jump")
+
+[node name="Block1Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 2, -12)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "1,0 m · kurz antippen"
+font_size = 40
+outline_size = 14
+
+[node name="Block2" type="CSGBox3D" parent="Geometrie/Sprunghoehen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1, -12)
+use_collision = true
+size = Vector3(3, 2.0, 3)
+material = SubResource("m_jump")
+
+[node name="Block2Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3, -12)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "2,0 m · voller Sprung"
+font_size = 40
+outline_size = 14
+
+[node name="Block3" type="CSGBox3D" parent="Geometrie/Sprunghoehen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.4, -12)
+use_collision = true
+size = Vector3(3, 4.8, 3)
+material = SubResource("m_jump")
+
+[node name="Block3Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 5.8, -12)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "4,8 m · Salto (Shift + Springen)"
+font_size = 40
+outline_size = 14
+
+[node name="Messwand" type="CSGBox3D" parent="Geometrie/Sprunghoehen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 3, -12)
+use_collision = true
+size = Vector3(0.4, 6, 8)
+material = SubResource("m_wall")
+
+[node name="Linie_green" type="CSGBox3D" parent="Geometrie/Sprunghoehen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.76, 1.1, -12)
+use_collision = false
+size = Vector3(0.08, 0.08, 8)
+material = SubResource("s_green")
+
+[node name="Linie_green_Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.5, 1.4, -16.6)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(0.4, 1, 0.5, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "1,1 m Kurzsprung"
+font_size = 32
+outline_size = 14
+
+[node name="Linie_yellow" type="CSGBox3D" parent="Geometrie/Sprunghoehen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.76, 2.2, -12)
+use_collision = false
+size = Vector3(0.08, 0.08, 8)
+material = SubResource("s_yellow")
+
+[node name="Linie_yellow_Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.5, 2.5, -16.6)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.9, 0.3, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "2,2 m Sprung"
+font_size = 32
+outline_size = 14
+
+[node name="Linie_red" type="CSGBox3D" parent="Geometrie/Sprunghoehen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.76, 5, -12)
+use_collision = false
+size = Vector3(0.08, 0.08, 8)
+material = SubResource("s_red")
+
+[node name="Linie_red_Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.5, 5.3, -16.6)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.45, 0.4, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "5,0 m Salto"
+font_size = 32
+outline_size = 14
+
+[node name="SprungTitel" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 7.5, -12)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.3, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "SPRUNGHÖHEN"
+font_size = 64
+outline_size = 14
+
+[node name="Kantenhilfe" type="Node3D" parent="Geometrie"]
+
+[node name="Kante_255" type="CSGBox3D" parent="Geometrie/Kantenhilfe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.275, -12)
+use_collision = true
+size = Vector3(4, 2.55, 4)
+material = SubResource("m_ledge")
+
+[node name="Kante_275" type="CSGBox3D" parent="Geometrie/Kantenhilfe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 1.375, -12)
+use_collision = true
+size = Vector3(4, 2.75, 4)
+material = SubResource("m_ledge")
+
+[node name="Kante_255_Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.7, -12)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "2,55 m · Kantenhilfe schiebt hoch"
+font_size = 36
+outline_size = 14
+
+[node name="Kante_275_Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.9, -12)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "2,75 m · zu hoch ohne Flattern"
+font_size = 36
+outline_size = 14
+
+[node name="KantenTitel" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 6, -12)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.3, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "KANTENHILFE"
+font_size = 64
+outline_size = 14
+
+[node name="FlatterLuecken" type="Node3D" parent="Geometrie"]
+
+[node name="Steg1" type="CSGBox3D" parent="Geometrie/FlatterLuecken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.5, 10)
+use_collision = true
+size = Vector3(10, 1, 4)
+material = SubResource("m_gap")
+
+[node name="Steg2" type="CSGBox3D" parent="Geometrie/FlatterLuecken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.5, 10)
+use_collision = true
+size = Vector3(4, 1, 4)
+material = SubResource("m_gap")
+
+[node name="Steg3" type="CSGBox3D" parent="Geometrie/FlatterLuecken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34, 0.5, 10)
+use_collision = true
+size = Vector3(4, 1, 4)
+material = SubResource("m_gap")
+
+[node name="Steg4" type="CSGBox3D" parent="Geometrie/FlatterLuecken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0.5, 10)
+use_collision = true
+size = Vector3(6, 1, 4)
+material = SubResource("m_gap")
+
+[node name="Graben1" type="CSGBox3D" parent="Geometrie/FlatterLuecken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.01, 10)
+use_collision = false
+size = Vector3(4, 0.02, 4)
+material = SubResource("m_pit")
+
+[node name="Graben1Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 3.2, 10)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "4 m · Sprung"
+font_size = 40
+outline_size = 14
+
+[node name="Graben2" type="CSGBox3D" parent="Geometrie/FlatterLuecken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.01, 10)
+use_collision = false
+size = Vector3(8, 0.02, 4)
+material = SubResource("m_pit")
+
+[node name="Graben2Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.2, 10)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "8 m · Flattern"
+font_size = 40
+outline_size = 14
+
+[node name="Graben3" type="CSGBox3D" parent="Geometrie/FlatterLuecken"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.5, 0.01, 10)
+use_collision = false
+size = Vector3(11, 0.02, 4)
+material = SubResource("m_pit")
+
+[node name="Graben3Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.5, 3.2, 10)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "11 m · Flattern am Limit"
+font_size = 40
+outline_size = 14
+
+[node name="FlatterTitel" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 4.5, 10)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.3, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "FLATTER-LÜCKEN"
+font_size = 64
+outline_size = 14
+
+[node name="Rampen" type="Node3D" parent="Geometrie"]
+
+[node name="Rampe40" type="CSGBox3D" parent="Geometrie/Rampen"]
+transform = Transform3D(0.766, -0.6428, 0, 0.6428, 0.766, 0, 0, 0, 1, -36.7751, 2.3796, 14)
+use_collision = true
+size = Vector3(8.0, 0.5, 4)
+material = SubResource("m_ramp")
+
+[node name="Rampe40Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 6.3423, 14)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "40° · begehbar"
+font_size = 40
+outline_size = 14
+
+[node name="Rampe45" type="CSGBox3D" parent="Geometrie/Rampen"]
+transform = Transform3D(0.7071, -0.7071, 0, 0.7071, 0.7071, 0, 0, 0, 1, -36.9948, 2.6517, 20)
+use_collision = true
+size = Vector3(8.0, 0.5, 4)
+material = SubResource("m_ramp")
+
+[node name="Rampe45Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 6.8569, 20)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "45° · Grenze"
+font_size = 40
+outline_size = 14
+
+[node name="Rampe50" type="CSGBox3D" parent="Geometrie/Rampen"]
+transform = Transform3D(0.6428, -0.766, 0, 0.766, 0.6428, 0, 0, 0, 1, -37.2373, 2.9035, 26)
+use_collision = true
+size = Vector3(8.0, 0.5, 4)
+material = SubResource("m_ramp")
+
+[node name="Rampe50Text" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 7.3284, 26)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "50° · rutscht ab"
+font_size = 40
+outline_size = 14
+
+[node name="RampenTitel" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 9, 20)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.3, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "RAMPEN"
+font_size = 64
+outline_size = 14
+
+[node name="Gang" type="Node3D" parent="Geometrie"]
+
+[node name="WandNord" type="CSGBox3D" parent="Geometrie/Gang"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2, 21.75)
+use_collision = true
+size = Vector3(16, 4, 0.5)
+material = SubResource("m_wall")
+
+[node name="WandSued" type="CSGBox3D" parent="Geometrie/Gang"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2, 26.25)
+use_collision = true
+size = Vector3(16, 4, 0.5)
+material = SubResource("m_wall")
+
+[node name="GangTitel" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 5.5, 24)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.3, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "KAMERAZONE"
+font_size = 64
+outline_size = 14
+
+[node name="KampfTitel" type="Label3D" parent="Beschriftungen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 4, 24)
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.3, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "STAMPFEN & HAUEN"
+font_size = 64
+outline_size = 14
+
+[node name="Stampfplatte" type="Node3D" parent="Trainingsobjekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 24)
+script = ExtResource("dummy")
+poundable = true
+
+[node name="Mesh" type="CSGCylinder3D" parent="Trainingsobjekte/Stampfplatte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+use_collision = true
+radius = 1.3
+height = 0.3
+sides = 24
+material = SubResource("m_plate")
+
+[node name="Dummy1" type="Node3D" parent="Trainingsobjekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.9, 24)
+script = ExtResource("dummy")
+
+[node name="Mesh" type="CSGCylinder3D" parent="Trainingsobjekte/Dummy1"]
+use_collision = true
+radius = 0.5
+height = 1.8
+sides = 16
+material = SubResource("m_dummy")
+
+[node name="Dummy2" type="Node3D" parent="Trainingsobjekte"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.9, 24)
+script = ExtResource("dummy")
+
+[node name="Mesh" type="CSGCylinder3D" parent="Trainingsobjekte/Dummy2"]
+use_collision = true
+radius = 0.5
+height = 1.8
+sides = 16
+material = SubResource("m_dummy")
+
+[node name="Kamerazone" parent="Trainingsobjekte" instance=ExtResource("zone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2, 24)
+size = Vector3(16, 4, 3.5)
+yaw_deg = -90.0
+pitch_deg = 55.0
+distance = 7.0
+
+[node name="Player" parent="." instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 6)
+
+[node name="CameraRig" parent="." instance=ExtResource("cam")]
+target_path = NodePath("../Player")
+
+[node name="DebugOverlay" parent="." instance=ExtResource("debug")]

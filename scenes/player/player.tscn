@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/player/player.gd" id="player"]
+[ext_resource type="Resource" path="res://resources/movement_config.tres" id="cfg"]
+[ext_resource type="Script" path="res://src/player/state_machine.gd" id="sm"]
+[ext_resource type="Script" path="res://src/player/ledge_assist.gd" id="ledge"]
+[ext_resource type="Script" path="res://src/player/player_motor.gd" id="motor"]
+[ext_resource type="Script" path="res://src/player/player_combat.gd" id="combat"]
+[ext_resource type="PackedScene" path="res://scenes/player/drop_shadow.tscn" id="shadow"]
+[ext_resource type="Script" path="res://src/player/states/idle.gd" id="st_idle"]
+[ext_resource type="Script" path="res://src/player/states/move.gd" id="st_move"]
+[ext_resource type="Script" path="res://src/player/states/air.gd" id="st_air"]
+[ext_resource type="Script" path="res://src/player/states/flutter.gd" id="st_flutter"]
+[ext_resource type="Script" path="res://src/player/states/salto.gd" id="st_salto"]
+[ext_resource type="Script" path="res://src/player/states/claw_attack.gd" id="st_claw_attack"]
+[ext_resource type="Script" path="res://src/player/states/roll.gd" id="st_roll"]
+[ext_resource type="Script" path="res://src/player/states/air_peck.gd" id="st_air_peck"]
+[ext_resource type="Script" path="res://src/player/states/ground_pound.gd" id="st_ground_pound"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.45
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="mat_body"]
+albedo_color = Color(0.62, 0.62, 0.66, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_nose"]
+albedo_color = Color(1, 0.55, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_pack"]
+albedo_color = Color(0.85, 0.22, 0.18, 1)
+
+[sub_resource type="CapsuleMesh" id="capsule"]
+material = SubResource("mat_body")
+radius = 0.45
+height = 1.6
+
+[sub_resource type="BoxMesh" id="nose"]
+material = SubResource("mat_nose")
+size = Vector3(0.3, 0.22, 0.4)
+
+[sub_resource type="BoxMesh" id="pack"]
+material = SubResource("mat_pack")
+size = Vector3(0.6, 0.45, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="mat_dust"]
+shading_mode = 0
+albedo_color = Color(0.85, 0.8, 0.7, 1)
+
+[sub_resource type="SphereMesh" id="dust_mesh"]
+material = SubResource("mat_dust")
+radius = 0.12
+height = 0.24
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Curve" id="dust_curve"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("player")
+movement = ExtResource("cfg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("shape")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Body" type="Node3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+
+[node name="Kapsel" type="MeshInstance3D" parent="Visual/Body"]
+mesh = SubResource("capsule")
+
+[node name="Nase" type="MeshInstance3D" parent="Visual/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.45)
+mesh = SubResource("nose")
+
+[node name="Werkzeugkasten" type="MeshInstance3D" parent="Visual/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.45)
+mesh = SubResource("pack")
+
+[node name="Dust" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+emitting = false
+amount = 16
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.9
+mesh = SubResource("dust_mesh")
+direction = Vector3(0, 1, 0)
+spread = 80.0
+gravity = Vector3(0, -2, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 3.0
+scale_amount_curve = SubResource("dust_curve")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("st_idle")
+
+[node name="Move" type="Node" parent="StateMachine"]
+script = ExtResource("st_move")
+
+[node name="Air" type="Node" parent="StateMachine"]
+script = ExtResource("st_air")
+
+[node name="Flutter" type="Node" parent="StateMachine"]
+script = ExtResource("st_flutter")
+
+[node name="Salto" type="Node" parent="StateMachine"]
+script = ExtResource("st_salto")
+
+[node name="ClawAttack" type="Node" parent="StateMachine"]
+script = ExtResource("st_claw_attack")
+
+[node name="Roll" type="Node" parent="StateMachine"]
+script = ExtResource("st_roll")
+
+[node name="AirPeck" type="Node" parent="StateMachine"]
+script = ExtResource("st_air_peck")
+
+[node name="GroundPound" type="Node" parent="StateMachine"]
+script = ExtResource("st_ground_pound")
+
+[node name="LedgeAssist" type="Node" parent="."]
+script = ExtResource("ledge")
+
+[node name="Motor" type="Node" parent="."]
+script = ExtResource("motor")
+
+[node name="Combat" type="Node" parent="."]
+script = ExtResource("combat")
+
+[node name="DropShadow" parent="." instance=ExtResource("shadow")]
