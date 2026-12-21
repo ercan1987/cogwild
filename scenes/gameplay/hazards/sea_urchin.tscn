@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/hazard.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/collectibles/sea_urchin.glb" id="model"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="apply"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="toon"]
+[ext_resource type="PackedScene" path="res://scenes/player/googly_eyes.tscn" id="eyes"]
+
+[sub_resource type="SphereShape3D" id="shape"]
+radius = 0.6
+
+[node name="SeaUrchin" type="Area3D"]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="ToonMaterial" type="Node" parent="Model"]
+script = ExtResource("apply")
+material = ExtResource("toon")
+
+[node name="Eyes" parent="." instance=ExtResource("eyes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -0.27)
+spacing = 0.2
+eye_radius = 0.08
+look_range = 8.0

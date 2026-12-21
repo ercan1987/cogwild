@@ -22,7 +22,7 @@ func _run() -> void:
 	var sr: Node3D = level.get_node("BaukastenShowroom")
 	await _wait(0.5)
 	var ap: AnimationPlayer = p.find_children("*", "AnimationPlayer", true, false)[0]
-	_ok("Animationen", ap.get_animation_list().size() == 10, str(ap.get_animation_list()))
+	_ok("Animationen", ap.get_animation_list().size() >= 10, str(ap.get_animation_list()))
 	Input.action_press("move_forward"); await _wait(0.4)
 	_ok("Lauf-Animation", ap.current_animation == "Run", "aktuell: %s, Tempo %.2f" % [ap.current_animation, ap.speed_scale])
 	Input.action_release("move_forward"); await _wait(0.4)

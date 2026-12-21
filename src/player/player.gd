@@ -14,6 +14,7 @@ extends CharacterBody3D
 @onready var motor: PlayerMotor = $Motor
 @onready var combat: PlayerCombat = $Combat
 @onready var anim: PlayerAnimator = $Animator
+@onready var damage: PlayerDamage = $Damage
 
 var facing: float = 0.0
 var move_input: Vector3 = Vector3.ZERO
@@ -26,6 +27,7 @@ var takeoff_y: float = 0.0
 var peak_y: float = 0.0
 var input_locked: bool = false
 var _spawn: Transform3D
+var _locks: Dictionary = {}
 
 
 func _ready() -> void:
@@ -35,10 +37,10 @@ func _ready() -> void:
 	_spawn = global_transform
 	facing = rotation.y
 	rotation = Vector3.ZERO
-	EventBus.first_person_toggled.connect(_on_first_person)
 	motor.player = self
 	combat.player = self
 	anim.setup(self)
+	damage.player = self
 	state_machine.setup(self)
 
 
@@ -55,7 +57,9 @@ func _physics_process(delta: float) -> void:
 		coyote_t -= delta
 	else:
 		coyote_t = movement.coyote_time
-	if global_position.y < kill_height or (Input.is_action_just_pressed("respawn") and not input_locked):
+	if global_position.y < kill_height:
+		damage.fell_out()
+	elif Input.is_action_just_pressed("respawn") and not input_locked:
 		respawn()
 
 
@@ -75,10 +79,9 @@ func _read_input(delta: float) -> void:
 
 
 func consume_jump() -> bool:
-	if jump_buffer_t > 0.0:
-		jump_buffer_t = 0.0
-		return true
-	return false
+	var had: bool = jump_buffer_t > 0.0
+	jump_buffer_t = 0.0
+	return had
 
 
 func held(action: StringName) -> bool:
@@ -125,14 +128,21 @@ func ground_state() -> StringName:
 	return &"Move" if move_input.length() > movement.stick_deadzone else &"Idle"
 
 
-# ------------------------------------------------------------------ Sonstiges
-
-func respawn() -> void:
-	global_transform = _spawn
+func respawn(at: Variant = null) -> void:
+	global_transform = _spawn if at == null else at as Transform3D
 	velocity = Vector3.ZERO
 	state_machine.transition_to(&"Idle")
 
 
-func _on_first_person(active: bool) -> void:
-	input_locked = active
-	visual.visible = not active
+## Neuer Rücksetzpunkt (Level-Start, Checkpoint).
+func set_checkpoint(xform: Transform3D) -> void:
+	_spawn = xform
+
+
+## Eingabe sperren/freigeben; mehrere Gründe (Ego-Blick, Dialog, Jubel) können gleichzeitig gelten.
+func set_locked(reason: StringName, on: bool) -> void:
+	if on:
+		_locks[reason] = true
+	else:
+		_locks.erase(reason)
+	input_locked = not _locks.is_empty()

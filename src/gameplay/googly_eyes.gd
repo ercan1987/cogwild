@@ -62,6 +62,8 @@ func _process(delta: float) -> void:
 
 
 func _update_look(delta: float) -> void:
+	if absf(global_basis.determinant()) < 1e-6:  # gerade auf Größe 0 geschrumpft (z. B. beim Einsammeln)
+		return
 	var goal: Vector2 = Vector2.ZERO
 	var vel: Vector3 = (global_position - _last_pos) / delta
 	_last_pos = global_position

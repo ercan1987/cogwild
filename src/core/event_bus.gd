@@ -14,3 +14,19 @@ signal camera_shake(strength: float)
 signal first_person_toggled(active: bool)
 ## Ein Sammelobjekt wurde aufgehoben (z. B. &"screw"). Zählen & Speichern folgen in späteren Phasen.
 signal collectible_picked(kind: StringName, where: Vector3)
+## Ein Zähler hat sich geändert (z. B. &"screw", 12 von 100).
+signal collectible_count_changed(kind: StringName, count: int, total: int)
+## Ein Goldenes Zahnrad wurde gefunden – Jubel-Moment (Kamera, Animation, Eingabe kurz gesperrt).
+signal gear_celebration_started(gear: Node3D)
+signal gear_celebration_finished
+## Lebensenergie (Segmente) hat sich geändert.
+signal health_changed(current: int, maximum: int)
+## Der Spieler wurde getroffen bzw. hat alle Segmente verloren.
+signal player_hurt(amount: int)
+signal player_defeated
+## Dialog: Anfrage mit Text-IDs aus data/dialogues.csv; source bekommt das Ende gemeldet.
+signal dialogue_requested(ids: PackedStringArray, source: Node)
+signal dialogue_started(source: Node)
+signal dialogue_finished(source: Node)
+## HUD komplett einblenden (Taste Tab).
+signal hud_show_all_requested

@@ -69,3 +69,12 @@ def build_actions(arm) -> None:
     pound = {"arm_r": (0, -160, 0), "arm_l": (0, 160, 0), "pip_body": ("loc", (0, 0, 0.1), (0, 0, 0)), "pip_head": (20, 0, 0),
              "pip_wing_r": (0, -50, 0), "pip_wing_l": (0, 50, 0)}
     make_action(arm, "Pound", {0: {"arm_r": (0, -60, 0), "arm_l": (0, 60, 0)}, 4: pound, 8: pound})
+    # Jubel beim Zahnrad: beide Arme hoch, Pip flattert über Rustys Kopf.
+    ch_a = {"arm_r": (0, -150, -20), "arm_l": (0, 150, 20), "head": (-15, 0, 0), "chest": (8, 0, 0),
+            "pip_body": ("loc", (0, 0, 0.45), (0, 0, 0)), "pip_wing_r": (0, -70, 0), "pip_wing_l": (0, 70, 0), "tail": (0, 0, 25)}
+    ch_b = dict(ch_a, arm_r=(0, -170, 10), arm_l=(0, 170, -10), pip_wing_r=(0, 40, 0), pip_wing_l=(0, -40, 0), tail=(0, 0, -25))
+    make_action(arm, "Cheer", {0: ch_a, 6: ch_b, 12: ch_a})
+    # Treffer: nach hinten geworfen, Arme vorn, Pip verdreht die Augen.
+    hurt = {"chest": (25, 0, 0), "head": (20, 0, 0), "arm_r": (-70, -30, 0), "arm_l": (-70, 30, 0),
+            "leg_r": (-30, 0, 0), "leg_l": (20, 0, 0), "pip_body": (30, 0, 0), "pip_head": (25, 0, 30)}
+    make_action(arm, "Hurt", {0: {}, 3: hurt, 12: hurt})

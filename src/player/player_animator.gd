@@ -4,10 +4,11 @@ extends Node
 ## dreht die Figur in Blickrichtung und kümmert sich um Squash & Stretch sowie
 ## code-gesteuerte Körperdrehungen (Salto, Rolle, Stampfer).
 
-const LOOPING: Array[StringName] = [&"Idle", &"Run", &"Fall", &"Flutter", &"Roll", &"Peck"]
+const LOOPING: Array[StringName] = [&"Idle", &"Run", &"Fall", &"Flutter", &"Roll", &"Peck", &"Cheer"]
 const STATE_ANIMS: Dictionary = {
 	&"Idle": &"Idle", &"Move": &"Run", &"Flutter": &"Flutter", &"Salto": &"Salto",
 	&"ClawAttack": &"Claw", &"Roll": &"Roll", &"AirPeck": &"Peck", &"GroundPound": &"Pound",
+	&"Hurt": &"Hurt",
 }
 
 @export var blend_time: float = 0.08
@@ -18,6 +19,7 @@ var player: Player
 var _anim: AnimationPlayer
 var _state: StringName = &"Idle"
 var _squash: Vector3 = Vector3.ONE
+var _override_t: float = 0.0
 
 
 func setup(p: Player) -> void:
@@ -49,8 +51,16 @@ func set_body_spin(pitch: float, yaw: float = 0.0) -> void:
 	player.body.rotation = Vector3(pitch, yaw, 0.0)
 
 
+## Spielt eine Sonder-Animation (z. B. "Cheer") für eine feste Zeit, Zustandswechsel warten solange.
+func play_override(anim_name: StringName, duration: float) -> void:
+	_override_t = duration
+	_play(anim_name, 0.1)
+
+
 func _on_state_changed(state_name: StringName) -> void:
 	_state = state_name
+	if _override_t > 0.0:
+		return
 	if STATE_ANIMS.has(state_name):
 		_play(STATE_ANIMS[state_name])
 	elif state_name == &"Air":
@@ -59,6 +69,11 @@ func _on_state_changed(state_name: StringName) -> void:
 
 func _update_air_and_speed() -> void:
 	if _anim == null:
+		return
+	if _override_t > 0.0:
+		_override_t -= get_process_delta_time()
+		if _override_t <= 0.0:
+			_on_state_changed(_state)  # Sonder-Animation vorbei: zurück zur Zustands-Animation
 		return
 	_anim.speed_scale = 1.0
 	if _state == &"Move":

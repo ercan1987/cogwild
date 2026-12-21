@@ -12,6 +12,10 @@
 [ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="toon"]
 [ext_resource type="PackedScene" path="res://scenes/player/googly_eyes.tscn" id="eyes"]
 [ext_resource type="Script" path="res://src/player/player_animator.gd" id="animator"]
+[ext_resource type="Script" path="res://src/player/states/hurt.gd" id="st_hurt"]
+[ext_resource type="Script" path="res://src/player/player_locks.gd" id="locks"]
+[ext_resource type="Script" path="res://src/player/player_damage.gd" id="damage"]
+[ext_resource type="Script" path="res://src/player/player_celebration.gd" id="celebration"]
 [ext_resource type="Script" path="res://src/player/states/idle.gd" id="st_idle"]
 [ext_resource type="Script" path="res://src/player/states/move.gd" id="st_move"]
 [ext_resource type="Script" path="res://src/player/states/air.gd" id="st_air"]
@@ -133,6 +137,9 @@ script = ExtResource("st_air_peck")
 [node name="GroundPound" type="Node" parent="StateMachine"]
 script = ExtResource("st_ground_pound")
 
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("st_hurt")
+
 [node name="LedgeAssist" type="Node" parent="."]
 script = ExtResource("ledge")
 
@@ -146,3 +153,12 @@ script = ExtResource("combat")
 
 [node name="Animator" type="Node" parent="."]
 script = ExtResource("animator")
+
+[node name="Locks" type="Node" parent="."]
+script = ExtResource("locks")
+
+[node name="Damage" type="Node" parent="."]
+script = ExtResource("damage")
+
+[node name="Celebration" type="Node" parent="."]
+script = ExtResource("celebration")

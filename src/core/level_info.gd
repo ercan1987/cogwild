@@ -1,0 +1,33 @@
+class_name LevelInfo
+extends Node
+## Gehört in jede Welt-Szene: meldet Welt-ID und Gesamtzahlen an den GameState und
+## prüft beim Start, ob die tatsächlich platzierten Sammelobjekte zu den Soll-Zahlen passen.
+
+@export var world_id: StringName = &"trainingsplatz"
+## Soll-Zahlen dieser Welt, z. B. {"gear": 10, "screw": 100}. Leer = automatisch zählen.
+@export var totals: Dictionary = {}
+## Zusätzlich zu den gezählten Objekten (z. B. Zahnräder, die erst als Belohnung erscheinen).
+@export var extra: Dictionary = {}
+
+
+func _ready() -> void:
+	_start.call_deferred()  # erst wenn alle ScrewPaths ihre Schrauben erzeugt haben
+
+
+func _start() -> void:
+	var found: Dictionary = count_placed()
+	for k: Variant in extra:
+		found[k] = int(found.get(k, 0)) + int(extra[k])
+	var use: Dictionary = totals if not totals.is_empty() else found
+	for k: Variant in totals:
+		if int(found.get(k, 0)) != int(totals[k]):
+			push_warning("%s: %s – platziert %d, Soll %d" % [world_id, k, int(found.get(k, 0)), int(totals[k])])
+	GameState.start_world(world_id, use)
+
+
+func count_placed() -> Dictionary:
+	var found: Dictionary = {}
+	for n: Node in get_tree().get_nodes_in_group("collectible"):
+		var kind: StringName = n.get(&"kind")
+		found[kind] = int(found.get(kind, 0)) + 1
+	return found
