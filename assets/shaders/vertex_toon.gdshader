@@ -13,11 +13,21 @@ uniform float rim_strength : hint_range(0.0, 1.0) = 0.18;
 uniform sampler2D detail_tex : source_color, filter_linear_mipmap, repeat_enable, hint_default_white;
 uniform float detail_scale = 0.5;
 uniform float detail_strength : hint_range(0.0, 1.0) = 0.0;
+// Wind: Pflanzen wiegen sich – je höher über dem Objekt-Ursprung, desto stärker.
+uniform float wind_strength = 0.0;
+uniform float wind_speed = 1.6;
 
 varying vec3 wpos;
 varying vec3 wnorm;
 
 void vertex() {
+	if (wind_strength > 0.0) {
+		vec3 origin = MODEL_MATRIX[3].xyz;
+		float k = max(VERTEX.y, 0.0) * wind_strength;
+		float ph = TIME * wind_speed + origin.x * 0.31 + origin.z * 0.17;
+		VERTEX.x += sin(ph) * k * 0.06;
+		VERTEX.z += cos(ph * 0.8) * k * 0.04;
+	}
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnorm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }

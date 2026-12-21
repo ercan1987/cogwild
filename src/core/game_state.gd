@@ -31,6 +31,9 @@ func start_world(id: StringName, world_totals: Dictionary) -> void:
 
 
 func add(kind: StringName, amount: int) -> void:
+	if kind == &"honey":  # Honigtopf füllt Lebensenergie auf, wird nicht gezählt
+		heal(amount)
+		return
 	counts[kind] = int(counts.get(kind, 0)) + amount
 	EventBus.collectible_count_changed.emit(kind, counts[kind], int(totals.get(kind, 0)))
 	if kind == &"oil_can" and counts[kind] % OIL_CANS_PER_SEGMENT == 0:

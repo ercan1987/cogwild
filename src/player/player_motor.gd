@@ -3,6 +3,25 @@ extends Node
 ## Physik-Helfer des Spielers: horizontale Bewegung, Schwerkraft, Luftsteuerung, Blickrichtung.
 
 var player: Player
+var control_lock_t: float = 0.0  ## > 0: keine Luftsteuerung (z. B. Flug aus der Fass-Kanone)
+var _lift: float = 0.0
+var _lift_frame: int = -10
+var _lift_v: float = 0.0
+
+
+## Aufwind meldet sich jeden Physik-Frame; Air/Flutter rufen danach apply_updraft() auf.
+func set_updraft(lift: float) -> void:
+	_lift = lift
+	_lift_frame = Engine.get_physics_frames()
+
+
+func apply_updraft(delta: float) -> void:
+	if Engine.get_physics_frames() - _lift_frame > 1:
+		_lift_v = minf(player.velocity.y, 0.0)
+		return
+	_lift_v = move_toward(maxf(_lift_v, player.velocity.y), _lift, 30.0 * delta)
+	player.velocity.y = maxf(player.velocity.y, _lift_v)
+	player.flutter_used = false
 
 
 func cfg() -> MovementConfig:

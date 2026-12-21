@@ -4,11 +4,11 @@ extends Node
 ## dreht die Figur in Blickrichtung und kümmert sich um Squash & Stretch sowie
 ## code-gesteuerte Körperdrehungen (Salto, Rolle, Stampfer).
 
-const LOOPING: Array[StringName] = [&"Idle", &"Run", &"Fall", &"Flutter", &"Roll", &"Peck", &"Cheer", &"Swim", &"Dive"]
+const LOOPING: Array[StringName] = [&"Idle", &"Run", &"Fall", &"Flutter", &"Roll", &"Peck", &"Cheer", &"Swim", &"Dive", &"Climb", &"Slide", &"Hang"]
 const STATE_ANIMS: Dictionary = {
 	&"Idle": &"Idle", &"Move": &"Run", &"Flutter": &"Flutter", &"Salto": &"Salto",
 	&"ClawAttack": &"Claw", &"Roll": &"Roll", &"AirPeck": &"Peck", &"GroundPound": &"Pound",
-	&"Hurt": &"Hurt", &"Swim": &"Swim", &"Dive": &"Dive", &"Torpedo": &"Dive", &"RamFist": &"Ram",
+	&"Hurt": &"Hurt", &"Climb": &"Climb", &"Slide": &"Slide", &"Zipline": &"Hang", &"Swim": &"Swim", &"Dive": &"Dive", &"Torpedo": &"Dive", &"RamFist": &"Ram",
 }
 
 @export var blend_time: float = 0.08
@@ -20,6 +20,7 @@ var _anim: AnimationPlayer
 var _state: StringName = &"Idle"
 var _squash: Vector3 = Vector3.ONE
 var _override_t: float = 0.0
+var _climb_speed: float = 0.0
 
 
 func setup(p: Player) -> void:
@@ -51,6 +52,11 @@ func set_body_spin(pitch: float, yaw: float = 0.0) -> void:
 	player.body.rotation = Vector3(pitch, yaw, 0.0)
 
 
+## Kletter-Animation läuft nur, solange Rusty sich bewegt.
+func set_climb_speed(v: float) -> void:
+	_climb_speed = clampf(v, 0.0, 1.5)
+
+
 ## Spielt eine Sonder-Animation (z. B. "Cheer") für eine feste Zeit, Zustandswechsel warten solange.
 func play_override(anim_name: StringName, duration: float) -> void:
 	_override_t = duration
@@ -76,7 +82,9 @@ func _update_air_and_speed() -> void:
 			_on_state_changed(_state)  # Sonder-Animation vorbei: zurück zur Zustands-Animation
 		return
 	_anim.speed_scale = 1.0
-	if _state == &"Move":
+	if _state == &"Climb":
+		_anim.speed_scale = _climb_speed
+	elif _state == &"Move":
 		var v: float = player.motor.horizontal_velocity().length()
 		_anim.speed_scale = clampf(v / run_anim_speed, 0.4, 1.8)
 	elif _state == &"Air" and player.velocity.y < -1.0 and _anim.current_animation == &"Jump":

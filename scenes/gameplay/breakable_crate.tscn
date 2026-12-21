@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/breakable.gd" id="e1"]
+[ext_resource type="PackedScene" path="res://assets/models/mechanics/crate_breakable.glb" id="e2"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="e3"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="e4"]
+
+[sub_resource type="BoxShape3D" id="box"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="deb_mat"]
+albedo_color = Color(0.85, 0.6, 0.32, 1)
+
+[sub_resource type="BoxMesh" id="deb_mesh"]
+material = SubResource("deb_mat")
+size = Vector3(0.25, 0.25, 0.25)
+
+[node name="BreakableCrate" type="Node3D"]
+script = ExtResource("e1")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("box")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Mesh" parent="Model" instance=ExtResource("e2")]
+
+[node name="ToonMaterial" type="Node" parent="Model/Mesh"]
+script = ExtResource("e3")
+material = ExtResource("e4")
+visibility_end = 60.0
+
+[node name="Debris" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+emitting = false
+amount = 14
+lifetime = 1.0
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("deb_mesh")
+emission_shape = 1
+emission_sphere_radius = 0.4
+direction = Vector3(0, 1, 0)
+spread = 70.0
+gravity = Vector3(0, -18, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 7.0
+angular_velocity_min = -400.0
+angular_velocity_max = 400.0

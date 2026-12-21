@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/platforms/moving_platform.gd" id="e1"]
+[ext_resource type="PackedScene" path="res://assets/models/mechanics/raft.glb" id="e2"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="e3"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="e4"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(3, 0.5, 3)
+
+[node name="MovingRaft" type="AnimatableBody3D"]
+script = ExtResource("e1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("shape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Mesh" parent="Model" instance=ExtResource("e2")]
+
+[node name="ToonMaterial" type="Node" parent="Model/Mesh"]
+script = ExtResource("e3")
+material = ExtResource("e4")

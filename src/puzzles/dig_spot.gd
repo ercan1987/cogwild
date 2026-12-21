@@ -13,6 +13,13 @@ extends Triggerable
 
 func _ready() -> void:
 	add_to_group(&"hittable")
+	if "pound" in accepts:  # Stampf-Stelle
+		add_to_group(&"poundable")
+
+
+func on_pound(_by: Node) -> void:
+	if "pound" in accepts:
+		complete()
 
 
 func on_hit(by: Node) -> void:
@@ -22,6 +29,7 @@ func on_hit(by: Node) -> void:
 
 func _on_completed() -> void:
 	remove_from_group(&"hittable")
+	remove_from_group(&"poundable")
 	_dirt.restart()
 	create_tween().tween_property(_mound, "scale", Vector3(1.3, 0.15, 1.3), 0.25)
 	var r: Node = get_node_or_null(reward)

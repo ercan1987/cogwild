@@ -1,0 +1,222 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/palm.tscn" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/climb_pole.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/terrace_block_tall.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/cliff_straight.tscn" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/vine_wall.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/platform_square.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/slide_chute.tscn" id="r7"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/bounce_mushroom.tscn" id="r8"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/zipline.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/barrel_cannon.tscn" id="r10"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/platform_round.tscn" id="r11"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/gear.tscn" id="r12"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/bounce_clam.tscn" id="r13"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/platforms/moving_raft.tscn" id="r14"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/platforms/crumble_slab.tscn" id="r15"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/geyser.tscn" id="r16"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/updraft.tscn" id="r17"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/breakable_crate.tscn" id="r18"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/clay_pot.tscn" id="r19"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/honey_pot.tscn" id="r20"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/pound_spot.tscn" id="r21"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/cracked_wall.tscn" id="r22"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/clock_key.tscn" id="r23"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/life/beach_crab.tscn" id="r24"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/life/gull.tscn" id="r25"]
+
+[node name="MechanikEcke" type="Node3D"]
+
+[node name="Palme" parent="." instance=ExtResource("r1")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -8, 0, 0)
+
+[node name="Stange" parent="." instance=ExtResource("r2")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -3, 0, 0)
+
+[node name="StangenTerrasse" parent="." instance=ExtResource("r3")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -3, 3.8, -3.6)
+
+[node name="RankenFels" parent="." instance=ExtResource("r4")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 3, 0, -6)
+
+[node name="Ranken" parent="." instance=ExtResource("r5")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, -1.0000, 3, 0, -4.95)
+height = 4.0
+
+[node name="L_klettern" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2, 4, 3)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(0.7, 1, 0.7, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Klettern: Palme, Stange, Ranken"
+font_size = 38
+outline_size = 12
+
+[node name="RutschenStart" parent="." instance=ExtResource("r6")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 12, 6.2, 8.3)
+
+[node name="Rutsche" parent="." instance=ExtResource("r7")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 12, 0, 0)
+
+[node name="Sprungpilz" parent="." instance=ExtResource("r8")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 16, 0, 10)
+
+[node name="Seilrutsche" parent="." instance=ExtResource("r9")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 12, 8.4, 10.6)
+end_point = Vector3(14, -6, 0)
+
+[node name="L_rutsche" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 14, 3, 12)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(0.7, 1, 0.7, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Sprungpilz -> Rutsche / Seilrutsche"
+font_size = 38
+outline_size = 12
+
+[node name="Kanone1" parent="." instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -14, 0, 10)
+target = NodePath("../Kanone2")
+
+[node name="Kanone2" parent="." instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -14, 8, -4)
+target = NodePath("../KanonenZiel")
+auto_fire = true
+
+[node name="KanonenZiel" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -14, 12.6, -18)
+
+[node name="KanonenPlattform" parent="." instance=ExtResource("r11")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -14, 12, -18)
+
+[node name="KanonenZahnrad" parent="." instance=ExtResource("r12")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -14, 13.3, -19)
+
+[node name="L_kanone" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -14, 3, 13)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(0.7, 1, 0.7, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Fass-Kanonen (reinspringen, dann Springen)"
+font_size = 38
+outline_size = 12
+
+[node name="Sprungmuschel" parent="." instance=ExtResource("r13")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -6, 0, 10)
+
+[node name="SockelA" parent="." instance=ExtResource("r3")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 24, 0, -4)
+
+[node name="SockelB" parent="." instance=ExtResource("r3")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 24, 0, -24)
+
+[node name="Floss" parent="." instance=ExtResource("r14")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 24, 2.3, -8)
+points = PackedVector3Array(0, 0, -12)
+
+[node name="Broeckel0" parent="." instance=ExtResource("r15")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 30, 2.2, -6.0)
+
+[node name="Broeckel1" parent="." instance=ExtResource("r15")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 30, 2.8000000000000003, -10.2)
+
+[node name="Broeckel2" parent="." instance=ExtResource("r15")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 30, 3.4000000000000004, -14.4)
+
+[node name="Broeckel3" parent="." instance=ExtResource("r15")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 30, 4.0, -18.6)
+
+[node name="L_plattform" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 26, 5, -2)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(0.7, 1, 0.7, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Floß und Bröckel-Platten"
+font_size = 38
+outline_size = 12
+
+[node name="Geysir" parent="." instance=ExtResource("r16")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 36, 0, 8)
+height = 10.0
+
+[node name="GeysirPlattform" parent="." instance=ExtResource("r11")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 36, 10, 4)
+
+[node name="Aufwind" parent="." instance=ExtResource("r17")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 40, 0, -12)
+size = Vector3(4, 16, 4)
+
+[node name="AufwindPlattform" parent="." instance=ExtResource("r6")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 40, 14, -16.5)
+
+[node name="L_luft" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 38, 4, 12)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(0.7, 1, 0.7, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Geysir und Aufwind (flattern!)"
+font_size = 38
+outline_size = 12
+
+[node name="Kiste0" parent="." instance=ExtResource("r18")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -4.0, 0, 16)
+
+[node name="Kiste1" parent="." instance=ExtResource("r18")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.7, 0, 16)
+
+[node name="Kiste2" parent="." instance=ExtResource("r18")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -1.4, 0, 16)
+
+[node name="Krug0" parent="." instance=ExtResource("r19")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 1.0, 0, 16)
+
+[node name="Krug1" parent="." instance=ExtResource("r19")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.3, 0, 16)
+
+[node name="StampfHonig" parent="." instance=ExtResource("r20")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -10, 1.0, 18)
+start_hidden = true
+
+[node name="StampfStelle" parent="." instance=ExtResource("r21")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -10, 0.02, 18)
+reward = NodePath("../StampfHonig")
+
+[node name="RissWand" parent="." instance=ExtResource("r22")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, -20, 0, 2)
+
+[node name="WandSchluessel" parent="." instance=ExtResource("r23")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -22, 1.0, 2)
+
+[node name="L_kaputt" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -6, 3, 20)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(0.7, 1, 0.7, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Kisten, Krüge, Stampf-Stelle, rissige Wand"
+font_size = 38
+outline_size = 12
+
+[node name="Krabbe0" parent="." instance=ExtResource("r24")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 6, 0, 14)
+
+[node name="Krabbe1" parent="." instance=ExtResource("r24")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 8, 0, 18)
+
+[node name="Krabbe2" parent="." instance=ExtResource("r24")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -1, 0, 22)
+
+[node name="Moewe" parent="." instance=ExtResource("r25")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 10, 14, 0)

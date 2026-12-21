@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/traversal/barrel_cannon.gd" id="e1"]
+[ext_resource type="PackedScene" path="res://assets/models/mechanics/barrel_cannon.glb" id="e2"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="e3"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="e4"]
+[ext_resource type="PackedScene" path="res://scenes/player/googly_eyes.tscn" id="e5"]
+
+[sub_resource type="SphereShape3D" id="catch"]
+radius = 1.2
+
+[node name="BarrelCannon" type="Node3D"]
+script = ExtResource("e1")
+
+[node name="Catch" type="Area3D" parent="."]
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Catch"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("catch")
+
+[node name="Barrel" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Model" parent="Barrel" instance=ExtResource("e2")]
+
+[node name="ToonMaterial" type="Node" parent="Barrel/Model"]
+script = ExtResource("e3")
+material = ExtResource("e4")
+
+[node name="Eyes" parent="Barrel" instance=ExtResource("e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, -0.97)
+spacing = 0.5
+eye_radius = 0.17

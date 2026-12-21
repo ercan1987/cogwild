@@ -23,6 +23,10 @@
 [ext_resource type="Script" path="res://src/player/player_swim.gd" id="swim"]
 [ext_resource type="Script" path="res://src/player/nut_spitter.gd" id="spitter"]
 [ext_resource type="FontFile" path="res://assets/fonts/LilitaOne-Regular.ttf" id="font"]
+[ext_resource type="Script" path="res://src/player/states/climb.gd" id="st_climb"]
+[ext_resource type="Script" path="res://src/player/states/slide.gd" id="st_slide"]
+[ext_resource type="Script" path="res://src/player/states/zipline.gd" id="st_zipline"]
+[ext_resource type="Script" path="res://src/player/states/cannon.gd" id="st_cannon"]
 [ext_resource type="Script" path="res://src/player/states/idle.gd" id="st_idle"]
 [ext_resource type="Script" path="res://src/player/states/move.gd" id="st_move"]
 [ext_resource type="Script" path="res://src/player/states/air.gd" id="st_air"]
@@ -158,6 +162,18 @@ script = ExtResource("st_torpedo")
 
 [node name="RamFist" type="Node" parent="StateMachine"]
 script = ExtResource("st_ram")
+
+[node name="Climb" type="Node" parent="StateMachine"]
+script = ExtResource("st_climb")
+
+[node name="Slide" type="Node" parent="StateMachine"]
+script = ExtResource("st_slide")
+
+[node name="Zipline" type="Node" parent="StateMachine"]
+script = ExtResource("st_zipline")
+
+[node name="Cannon" type="Node" parent="StateMachine"]
+script = ExtResource("st_cannon")
 
 [node name="LedgeAssist" type="Node" parent="."]
 script = ExtResource("ledge")

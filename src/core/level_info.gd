@@ -34,4 +34,7 @@ func count_placed() -> Dictionary:
 	for n: Node in get_tree().get_nodes_in_group("collectible"):
 		var kind: StringName = n.get(&"kind")
 		found[kind] = int(found.get(kind, 0)) + 1
+	for n: Node in get_tree().get_nodes_in_group("collectible_container"):  # Kisten mit Inhalt
+		var kind: StringName = n.get(&"kind")
+		found[kind] = int(found.get(kind, 0)) + int(n.get(&"amount"))
 	return found

@@ -92,3 +92,14 @@ def build_actions(arm) -> None:
         5: {"arm_r": (95, 0, 0), "arm_l": (95, 0, 0), "chest": (-25, 0, 0), "head": (-10, 0, 0), "leg_r": (30, 0, 0), "leg_l": (-20, 0, 0)},
         13: {"arm_r": (70, 0, 0), "arm_l": (70, 0, 0), "chest": (-10, 0, 0)},
     })
+    # Klettern: abwechselnd greifen, Beine schieben nach (Körper hängt am Stamm).
+    cl_a = {"arm_r": (0, -150, -20), "arm_l": (0, 100, 30), "leg_r": (60, 0, 0), "leg_l": (15, 0, 0), "head": (-15, 0, 0), "chest": (10, 0, 0)}
+    cl_b = dict(cl_a, arm_r=(0, -100, -30), arm_l=(0, 150, 20), leg_r=(15, 0, 0), leg_l=(60, 0, 0))
+    make_action(arm, "Climb", {0: cl_a, 10: cl_b, 20: cl_a})
+    # Rutschen: auf dem Hosenboden, Arme seitlich zum Balancieren, Pip jubelt.
+    sl = {"leg_r": (80, 0, 10), "leg_l": (80, 0, -10), "arm_r": (0, -80, 0), "arm_l": (0, 80, 0), "chest": (-20, 0, 0),
+          "head": (10, 0, 0), "pip_wing_r": (0, -60, 0), "pip_wing_l": (0, 60, 0), "pip_head": (-20, 0, 0)}
+    make_action(arm, "Slide", {0: sl, 8: dict(sl, arm_r=(0, -95, 0), arm_l=(0, 65, 0)), 16: sl})
+    # Hängen (Seilrutsche): beide Arme hoch, Beine baumeln.
+    hg = {"arm_r": (0, -170, 0), "arm_l": (0, 170, 0), "leg_r": (25, 0, 0), "leg_l": (-10, 0, 0), "head": (-10, 0, 0), "pip_head": (15, 0, 0)}
+    make_action(arm, "Hang", {0: hg, 12: dict(hg, leg_r=(-10, 0, 0), leg_l=(25, 0, 0)), 24: hg})

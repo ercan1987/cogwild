@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/traversal/zipline.gd" id="e1"]
+
+[sub_resource type="SphereShape3D" id="grab"]
+radius = 1.6
+
+[sub_resource type="StandardMaterial3D" id="cable_mat"]
+albedo_color = Color(0.3, 0.25, 0.2, 1)
+
+[sub_resource type="CylinderMesh" id="cable"]
+resource_local_to_scene = true
+material = SubResource("cable_mat")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 1.0
+radial_segments = 5
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="handle_mat"]
+albedo_color = Color(0.9, 0.25, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="handle"]
+material = SubResource("handle_mat")
+size = Vector3(0.9, 0.12, 0.12)
+
+[node name="Zipline" type="Node3D"]
+script = ExtResource("e1")
+
+[node name="Grab" type="Area3D" parent="."]
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grab"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
+shape = SubResource("grab")
+
+[node name="Cable" type="MeshInstance3D" parent="."]
+mesh = SubResource("cable")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+mesh = SubResource("handle")

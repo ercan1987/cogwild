@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/traversal/bounce_pad.gd" id="e1"]
+[ext_resource type="PackedScene" path="res://assets/models/mechanics/bounce_mushroom.glb" id="e2"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="e3"]
+[ext_resource type="Material" path="res://assets/shaders/toon_plant_material.tres" id="e4"]
+
+[sub_resource type="CylinderShape3D" id="top"]
+height = 0.6
+radius = 1.0
+
+[node name="BounceMushroom" type="Area3D"]
+script = ExtResource("e1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0)
+shape = SubResource("top")
+
+[node name="Model" parent="." instance=ExtResource("e2")]
+
+[node name="ToonMaterial" type="Node" parent="Model"]
+script = ExtResource("e3")
+material = ExtResource("e4")

@@ -79,6 +79,20 @@ extends Resource
 @export var air_time: float = 12.0           ## Luftvorrat unter Wasser in Sekunden
 @export var drown_interval: float = 2.0      ## ohne Luft: alle x Sekunden 1 Segment Abzug
 
+@export_group("Klettern, Rutschen, Seilrutsche, Sprungpolster")
+@export var climb_speed: float = 3.2              ## m/s hoch/runter
+@export var climb_turn_speed: float = 2.4         ## rad/s um den Stamm
+@export var climb_jump_off_speed: float = 6.0     ## Absprung weg vom Stamm (m/s)
+@export var climb_regrab_time: float = 0.45       ## so lange nach dem Absprung nicht wieder festhalten
+@export var slide_accel: float = 22.0
+@export var slide_max_speed: float = 17.0
+@export var slide_steer: float = 6.0
+@export var zipline_speed: float = 14.0
+@export var zipline_accel: float = 10.0
+@export var zipline_hang: float = 1.9             ## Abstand Seil -> Rustys Füße
+@export var bounce_height: float = 6.0            ## Sprungpolster ohne Taste
+@export var bounce_height_held: float = 9.5       ## Sprungpolster mit gehaltener Sprungtaste
+
 @export_group("Ramm-Faust (Bruno)")
 @export var ram_duration: float = 0.45
 @export var ram_hit_time: float = 0.18

@@ -2,6 +2,7 @@ extends PlayerState
 ## In der Luft: Sprung (mit variablem Jump-Cut), Fallen, Coyote-Sprung.
 ## Von hier aus: Flattern, Picken, Bohrer-Stampfer, Landung.
 ## msg: {"jump": true} startet einen Sprung, {"launch": v} einen Spring-Pad-Start mit v m/s,
+## {"launch_velocity": Vector3, "control_lock": s} einen freien Flug (Fass-Kanone, Seil-Absprung),
 ## {"keep_takeoff": true} setzt die Messung fort.
 
 var _jumping: bool = false
@@ -11,9 +12,13 @@ var _flutter_requested: bool = false
 
 func enter(msg: Dictionary) -> void:
 	_flutter_requested = false
-	_jumping = msg.get("jump", false) or msg.has("launch")
+	_jumping = msg.get("jump", false) or msg.has("launch") or msg.has("launch_velocity")
 	_cut_done = not msg.get("jump", false)  # Spring-Pad-Starts lassen sich nicht abkürzen
-	if msg.has("launch"):
+	if msg.has("launch_velocity"):
+		player.begin_airtime()
+		player.velocity = msg.launch_velocity
+		player.motor.control_lock_t = msg.get("control_lock", 0.0)
+	elif msg.has("launch"):
 		player.start_jump(msg.launch)
 	elif _jumping:
 		player.start_jump(cfg().jump_velocity())
@@ -34,8 +39,13 @@ func physics_update(delta: float) -> void:
 		_cut_done = true
 	if _jumping and p.velocity.y <= 0.0:
 		_cut_done = true
-	p.motor.apply_gravity(delta)
-	p.motor.air_move(delta)
+	if p.motor.control_lock_t > 0.0:  # freier Flug: gleichmäßige Schwerkraft, damit Bögen genau treffen
+		p.motor.control_lock_t -= delta
+		p.velocity.y -= c.gravity_up() * delta
+	else:
+		p.motor.apply_gravity(delta)
+		p.motor.air_move(delta)
+		p.motor.apply_updraft(delta)
 	if p.is_on_floor() and p.velocity.y <= 0.0:
 		land()
 		return

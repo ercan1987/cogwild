@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/mechanics/slide_chute.glb" id="e1"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="e2"]
+[ext_resource type="Material" path="res://assets/shaders/toon_kit_material.tres" id="e3"]
+[ext_resource type="Script" path="res://src/gameplay/traversal/slide_zone.gd" id="e4"]
+
+[sub_resource type="BoxShape3D" id="zone"]
+resource_local_to_scene = true
+size = Vector3(4, 2.5, 13.4)
+
+[node name="SlideChute" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("e1")]
+
+[node name="ToonMaterial" type="Node" parent="Model"]
+script = ExtResource("e2")
+material = ExtResource("e3")
+
+[node name="SlideZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8942, 0.4478, 0, -0.4478, 0.8942, 0, 3.6, 0)
+script = ExtResource("e4")
+size = Vector3(4, 2.5, 13.4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SlideZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, 0)
+shape = SubResource("zone")

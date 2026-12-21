@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/platforms/crumble_platform.gd" id="e1"]
+[ext_resource type="PackedScene" path="res://assets/models/mechanics/crumble_slab.glb" id="e2"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="e3"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="e4"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(3, 0.6, 3)
+
+[sub_resource type="BoxShape3D" id="det"]
+size = Vector3(2.8, 0.5, 2.8)
+
+[node name="CrumbleSlab" type="AnimatableBody3D"]
+script = ExtResource("e1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+shape = SubResource("shape")
+
+[node name="Detector" type="Area3D" parent="."]
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Detector"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("det")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Mesh" parent="Model" instance=ExtResource("e2")]
+
+[node name="ToonMaterial" type="Node" parent="Model/Mesh"]
+script = ExtResource("e3")
+material = ExtResource("e4")

@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/mechanics/vine_wall.glb" id="e1"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="e2"]
+[ext_resource type="Material" path="res://assets/shaders/toon_plant_material.tres" id="e3"]
+[ext_resource type="Script" path="res://src/gameplay/traversal/climbable.gd" id="e4"]
+
+[sub_resource type="BoxShape3D" id="climb_shape"]
+resource_local_to_scene = true
+
+[node name="VineWall" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("e1")]
+
+[node name="ToonMaterial" type="Node" parent="Model"]
+script = ExtResource("e2")
+material = ExtResource("e3")
+
+[node name="Climbable" type="Area3D" parent="."]
+script = ExtResource("e4")
+mode = 1
+height = 6.0
+radius = 0.2
+width = 3.0
+top_exit = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Climbable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, 0)
+shape = SubResource("climb_shape")
