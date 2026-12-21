@@ -35,33 +35,34 @@
 [ext_resource type="PackedScene" path="res://scenes/gameplay/lighthouse_step.tscn" id="r33"]
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_zone.tscn" id="r34"]
 [ext_resource type="PackedScene" path="res://scenes/landmarks/sandcastle.tscn" id="r35"]
-[ext_resource type="PackedScene" path="res://scenes/landmarks/windmill.tscn" id="r36"]
-[ext_resource type="PackedScene" path="res://scenes/gameplay/windmill_blades.tscn" id="r37"]
-[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/cliff_round.tscn" id="r38"]
-[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/platform_round.tscn" id="r39"]
-[ext_resource type="PackedScene" path="res://scenes/gameplay/enemies/gull_drone.tscn" id="r40"]
-[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/tree_pine.tscn" id="r41"]
-[ext_resource type="PackedScene" path="res://scenes/gameplay/wind_zone.tscn" id="r42"]
-[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/hit_target.tscn" id="r43"]
-[ext_resource type="PackedScene" path="res://scenes/gameplay/npcs/sign.tscn" id="r44"]
-[ext_resource type="PackedScene" path="res://scenes/landmarks/wreck.tscn" id="r45"]
-[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/treasure_chest.tscn" id="r46"]
-[ext_resource type="PackedScene" path="res://scenes/landmarks/kelp.tscn" id="r47"]
-[ext_resource type="PackedScene" path="res://scenes/gameplay/water/air_bubbles.tscn" id="r48"]
-[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/breakable_rock.tscn" id="r49"]
-[ext_resource type="PackedScene" path="res://scenes/gameplay/bruno_cage.tscn" id="r50"]
-[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/dig_spot.tscn" id="r51"]
-[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/mushroom_big.tscn" id="r52"]
-[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/flower_patch.tscn" id="r53"]
-[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/bush.tscn" id="r54"]
-[ext_resource type="PackedScene" path="res://scenes/gameplay/spring_pad.tscn" id="r55"]
-[ext_resource type="PackedScene" path="res://scenes/gameplay/cloud.tscn" id="r56"]
-[ext_resource type="PackedScene" path="res://scenes/landmarks/floating_island.tscn" id="r57"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="r58"]
-[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r59"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="r60"]
-[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="r61"]
-[ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="r62"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/enemies/boss_rostzange.tscn" id="r36"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/windmill.tscn" id="r37"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/windmill_blades.tscn" id="r38"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/cliff_round.tscn" id="r39"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/platform_round.tscn" id="r40"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/enemies/gull_drone.tscn" id="r41"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/tree_pine.tscn" id="r42"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/wind_zone.tscn" id="r43"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/hit_target.tscn" id="r44"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/npcs/sign.tscn" id="r45"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/wreck.tscn" id="r46"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/treasure_chest.tscn" id="r47"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/kelp.tscn" id="r48"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/water/air_bubbles.tscn" id="r49"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/breakable_rock.tscn" id="r50"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/bruno_cage.tscn" id="r51"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/dig_spot.tscn" id="r52"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/mushroom_big.tscn" id="r53"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/flower_patch.tscn" id="r54"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/bush.tscn" id="r55"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/spring_pad.tscn" id="r56"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/cloud.tscn" id="r57"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/floating_island.tscn" id="r58"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="r59"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r60"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="r61"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="r62"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="r63"]
 
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
 sky_top_color = Color(0.2, 0.48, 0.95, 1)
@@ -351,7 +352,7 @@ dialogue_ids = PackedStringArray("kk_muschel_1", "kk_muschel_2", "kk_muschel_3",
 repeat_ids = PackedStringArray("kk_muschel_wieder_1")
 
 [node name="Kaeferplage" type="Node3D" parent="Hafen"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 46.00, 2.00, 10.00)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 40.00, 2.00, 4.00)
 script = ExtResource("r20")
 
 [node name="Kaefer0" parent="Hafen/Kaeferplage" instance=ExtResource("r21")]
@@ -370,7 +371,7 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -2.59,
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.99, 0.10, -3.04)
 
 [node name="KaeferZahnrad" parent="Hafen" instance=ExtResource("r7")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 46.00, 3.30, 10.00)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 40.00, 3.30, 4.00)
 start_hidden = true
 
 [node name="KaeferZaehler" type="Node3D" parent="Hafen"]
@@ -380,19 +381,19 @@ sources = Array[NodePath]([NodePath("../Kaeferplage")])
 reward_target = NodePath("../KaeferZahnrad")
 
 [node name="Zaun0" parent="Hafen" instance=ExtResource("r22")]
-transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 40.00, 2.00, 5.00)
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 34.00, 2.00, -1.00)
 
 [node name="Zaun1" parent="Hafen" instance=ExtResource("r22")]
-transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 40.00, 2.00, 15.00)
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 34.00, 2.00, 9.00)
 
 [node name="Zaun2" parent="Hafen" instance=ExtResource("r22")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 44.00, 1.00, 18.00)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 38.00, 2.00, 11.00)
 
 [node name="Zaun3" parent="Hafen" instance=ExtResource("r22")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 52.00, 1.00, 18.00)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 44.00, 2.00, 11.00)
 
 [node name="Zaun4" parent="Hafen" instance=ExtResource("r22")]
-transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 54.00, 2.00, 4.00)
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 46.00, 2.00, -1.00)
 
 [node name="Kiste0" parent="Hafen" instance=ExtResource("r23")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 62.00, 2.00, 2.00)
@@ -516,6 +517,10 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 50.00,
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 50.00, 2.30, 26.00)
 start_hidden = true
 
+[node name="Rostzange" parent="Hafen" instance=ExtResource("r36")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 50.00, 1.00, 26.00)
+reward_target = NodePath("../BossZahnrad")
+
 [node name="ArenaKamera" parent="Hafen" instance=ExtResource("r34")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 50.00, 4.00, 26.00)
 size = Vector3(24, 10, 24)
@@ -525,41 +530,41 @@ distance = 13.0
 
 [node name="Muehle" type="Node3D" parent="."]
 
-[node name="Windmuehle" parent="Muehle" instance=ExtResource("r36")]
+[node name="Windmuehle" parent="Muehle" instance=ExtResource("r37")]
 transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, 48.00, 5.92, -46.00)
 
-[node name="Fluegel" parent="Muehle" instance=ExtResource("r37")]
+[node name="Fluegel" parent="Muehle" instance=ExtResource("r38")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 48.00, 16.92, -39.00)
 degrees_per_second = 16.0
 
-[node name="Terrasse0" parent="Muehle" instance=ExtResource("r38")]
+[node name="Terrasse0" parent="Muehle" instance=ExtResource("r39")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 55.39, 3.23, -47.30)
 
-[node name="Terrasse1" parent="Muehle" instance=ExtResource("r38")]
+[node name="Terrasse1" parent="Muehle" instance=ExtResource("r39")]
 transform = Transform3D(0.7660, 0, 0.6428, 0, 1.0, 0, -0.6428, 0, 0.7660, 54.14, 4.53, -50.30)
 
-[node name="Terrasse2" parent="Muehle" instance=ExtResource("r38")]
+[node name="Terrasse2" parent="Muehle" instance=ExtResource("r39")]
 transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, 0.1736, 51.75, 5.83, -52.50)
 
-[node name="Terrasse3" parent="Muehle" instance=ExtResource("r38")]
+[node name="Terrasse3" parent="Muehle" instance=ExtResource("r39")]
 transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, -0.5000, 48.65, 7.13, -53.47)
 
-[node name="Terrasse4" parent="Muehle" instance=ExtResource("r38")]
+[node name="Terrasse4" parent="Muehle" instance=ExtResource("r39")]
 transform = Transform3D(-0.9397, 0, 0.3420, 0, 1.0, 0, -0.3420, 0, -0.9397, 45.43, 8.43, -53.05)
 
-[node name="Terrasse5" parent="Muehle" instance=ExtResource("r38")]
+[node name="Terrasse5" parent="Muehle" instance=ExtResource("r39")]
 transform = Transform3D(-0.9397, 0, -0.3420, 0, 1.0, 0, 0.3420, 0, -0.9397, 42.70, 9.73, -51.30)
 
-[node name="Terrasse6" parent="Muehle" instance=ExtResource("r38")]
+[node name="Terrasse6" parent="Muehle" instance=ExtResource("r39")]
 transform = Transform3D(-0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, -0.5000, 40.95, 11.03, -48.57)
 
-[node name="Terrasse7" parent="Muehle" instance=ExtResource("r38")]
+[node name="Terrasse7" parent="Muehle" instance=ExtResource("r39")]
 transform = Transform3D(0.1736, 0, -0.9848, 0, 1.0, 0, 0.9848, 0, 0.1736, 40.53, 12.33, -45.35)
 
-[node name="Terrasse8" parent="Muehle" instance=ExtResource("r38")]
+[node name="Terrasse8" parent="Muehle" instance=ExtResource("r39")]
 transform = Transform3D(0.7660, 0, -0.6428, 0, 1.0, 0, 0.6428, 0, 0.7660, 41.50, 13.63, -42.25)
 
-[node name="Ausguck" parent="Muehle" instance=ExtResource("r39")]
+[node name="Ausguck" parent="Muehle" instance=ExtResource("r40")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 44.50, 20.22, -43.00)
 
 [node name="MuehlenZahnrad" parent="Muehle" instance=ExtResource("r7")]
@@ -568,11 +573,11 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 44.50,
 [node name="MuehlenSchluessel" parent="Muehle" instance=ExtResource("r11")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 40.95, 16.22, -48.57)
 
-[node name="Moewe1" parent="Muehle" instance=ExtResource("r40")]
+[node name="Moewe1" parent="Muehle" instance=ExtResource("r41")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 54.00, 5.25, -36.00)
 circle_height = 7.0
 
-[node name="Moewe2" parent="Muehle" instance=ExtResource("r40")]
+[node name="Moewe2" parent="Muehle" instance=ExtResource("r41")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 38.00, 5.81, -50.00)
 circle_height = 9.0
 
@@ -582,13 +587,13 @@ curve = SubResource("curve_SchraubenMuehle")
 count = 10
 height = 0.8
 
-[node name="Tanne0" parent="Muehle" instance=ExtResource("r41")]
+[node name="Tanne0" parent="Muehle" instance=ExtResource("r42")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 36.00, 2.50, -30.00)
 
-[node name="Tanne1" parent="Muehle" instance=ExtResource("r41")]
+[node name="Tanne1" parent="Muehle" instance=ExtResource("r42")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 60.00, 2.19, -34.00)
 
-[node name="Tanne2" parent="Muehle" instance=ExtResource("r41")]
+[node name="Tanne2" parent="Muehle" instance=ExtResource("r42")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 34.00, 10.51, -52.00)
 
 [node name="Klippe" type="Node3D" parent="."]
@@ -620,7 +625,7 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 14.00,
 [node name="Sims8" parent="Klippe" instance=ExtResource("r27")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 18.00, 22.70, -49.70)
 
-[node name="Wind" parent="Klippe" instance=ExtResource("r42")]
+[node name="Wind" parent="Klippe" instance=ExtResource("r43")]
 transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, 10.00, 19.00, -47.10)
 size = Vector3(20, 10, 6)
 push_speed = 3.0
@@ -633,24 +638,24 @@ transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, 2.80
 [node name="Oeldose1" parent="Klippe" instance=ExtResource("r29")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -6.00, 9.20, -43.80)
 
-[node name="Sockel0" parent="Klippe" instance=ExtResource("r39")]
+[node name="Sockel0" parent="Klippe" instance=ExtResource("r40")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -22.00, 11.00, -44.60)
 
-[node name="Scheibe0" parent="Klippe" instance=ExtResource("r43")]
+[node name="Scheibe0" parent="Klippe" instance=ExtResource("r44")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -22.00, 11.00, -44.60)
 accepts = PackedStringArray("nut")
 
-[node name="Sockel1" parent="Klippe" instance=ExtResource("r39")]
+[node name="Sockel1" parent="Klippe" instance=ExtResource("r40")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -2.00, 16.00, -46.50)
 
-[node name="Scheibe1" parent="Klippe" instance=ExtResource("r43")]
+[node name="Scheibe1" parent="Klippe" instance=ExtResource("r44")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -2.00, 16.00, -46.50)
 accepts = PackedStringArray("nut")
 
-[node name="Sockel2" parent="Klippe" instance=ExtResource("r39")]
+[node name="Sockel2" parent="Klippe" instance=ExtResource("r40")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 24.00, 13.00, -45.30)
 
-[node name="Scheibe2" parent="Klippe" instance=ExtResource("r43")]
+[node name="Scheibe2" parent="Klippe" instance=ExtResource("r44")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 24.00, 13.00, -45.30)
 accepts = PackedStringArray("nut")
 
@@ -667,7 +672,7 @@ reward_target = NodePath("../KlippenZahnrad")
 [node name="SpuckHuegel" parent="Klippe" instance=ExtResource("r9")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 2.00, -28.00)
 
-[node name="Schild" parent="Klippe" instance=ExtResource("r44")]
+[node name="Schild" parent="Klippe" instance=ExtResource("r45")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 3.50, 2.00, -28.00)
 dialogue_ids = PackedStringArray("kk_schild_klippe")
 repeat_ids = PackedStringArray("kk_schild_klippe")
@@ -675,13 +680,13 @@ repeat_ids = PackedStringArray("kk_schild_klippe")
 [node name="KlippenSchluessel" parent="Klippe" instance=ExtResource("r11")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 18.00, 25.00, -62.00)
 
-[node name="Tanne0" parent="Klippe" instance=ExtResource("r41")]
+[node name="Tanne0" parent="Klippe" instance=ExtResource("r42")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -16.00, 24.00, -64.00)
 
-[node name="Tanne1" parent="Klippe" instance=ExtResource("r41")]
+[node name="Tanne1" parent="Klippe" instance=ExtResource("r42")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 12.00, 23.59, -70.00)
 
-[node name="Tanne2" parent="Klippe" instance=ExtResource("r41")]
+[node name="Tanne2" parent="Klippe" instance=ExtResource("r42")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -4.00, 23.99, -72.00)
 
 [node name="SchraubenSimse" type="Path3D" parent="Klippe"]
@@ -698,69 +703,69 @@ height = 0.7
 
 [node name="See_Zone" type="Node3D" parent="."]
 
-[node name="Wrack" parent="See_Zone" instance=ExtResource("r45")]
+[node name="Wrack" parent="See_Zone" instance=ExtResource("r46")]
 transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, 0.8660, -56.00, -7.70, -2.00)
 
 [node name="WrackZahnrad" parent="See_Zone/Wrack" instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 2.00, 2.60)
 start_hidden = true
 
-[node name="Truhe" parent="See_Zone/Wrack" instance=ExtResource("r46")]
+[node name="Truhe" parent="See_Zone/Wrack" instance=ExtResource("r47")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.45, 2.60)
 reward = NodePath("../WrackZahnrad")
 
-[node name="Seegras0" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras0" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(0.9000, 0, 0.0000, 0, 0.9, 0, -0.0000, 0, 0.9000, -45.50, -6.96, -2.00)
 
-[node name="Seegras1" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras1" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(0.4979, 0, 0.5339, 0, 0.73, 0, -0.5339, 0, 0.4979, -46.54, -5.68, 2.56)
 
-[node name="Seegras3" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras3" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(-0.4041, 0, 0.3272, 0, 0.52, 0, -0.3272, 0, -0.4041, -53.66, -3.94, 8.24)
 
-[node name="Seegras4" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras4" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(-0.5149, 0, -0.0724, 0, 0.52, 0, 0.0724, 0, -0.5149, -58.34, -3.94, 8.24)
 
-[node name="Seegras5" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras5" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(-0.3441, 0, -0.4915, 0, 0.6, 0, 0.4915, 0, -0.3441, -62.55, -4.56, 6.21)
 
-[node name="Seegras6" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras6" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(0.1518, 0, -0.7140, 0, 0.73, 0, 0.7140, 0, 0.1518, -65.46, -5.68, 2.56)
 
-[node name="Seegras8" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras8" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(0.9613, 0, 0.2756, 0, 1.0, 0, -0.2756, 0, 0.9613, -65.46, -7.86, -6.56)
 
-[node name="Seegras9" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras9" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(0.4540, 0, 0.8910, 0, 1.0, 0, -0.8910, 0, 0.4540, -62.55, -8.00, -10.21)
 
-[node name="Seegras10" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras10" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(-0.3420, 0, 0.9397, 0, 1.0, 0, -0.9397, 0, -0.3420, -58.34, -8.00, -12.24)
 
-[node name="Seegras12" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras12" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(-0.9135, 0, -0.4067, 0, 1.0, 0, 0.4067, 0, -0.9135, -49.45, -8.00, -10.21)
 
-[node name="Seegras13" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras13" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(-0.3256, 0, -0.9455, 0, 1.0, 0, 0.9455, 0, -0.3256, -46.54, -7.86, -6.56)
 
-[node name="Seegras_innen0" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras_innen0" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -50.01, -7.98, 0.53)
 
-[node name="Seegras_innen2" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras_innen2" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(0.4554, 0, 0.8565, 0, 0.97, 0, -0.8565, 0, 0.4554, -58.53, -7.53, 3.99)
 
-[node name="Seegras_innen3" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras_innen3" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(-0.0523, 0, 0.9986, 0, 1.0, 0, -0.9986, 0, -0.0523, -62.02, -7.99, 0.44)
 
-[node name="Seegras_innen5" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras_innen5" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(-0.9063, 0, 0.4226, 0, 1.0, 0, -0.4226, 0, -0.9063, -58.44, -8.00, -8.02)
 
-[node name="Seegras_innen6" parent="See_Zone" instance=ExtResource("r47")]
+[node name="Seegras_innen6" parent="See_Zone" instance=ExtResource("r48")]
 transform = Transform3D(-0.9945, 0, -0.1045, 0, 1.0, 0, 0.1045, 0, -0.9945, -53.47, -8.00, -7.99)
 
-[node name="Luft1" parent="See_Zone" instance=ExtResource("r48")]
+[node name="Luft1" parent="See_Zone" instance=ExtResource("r49")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -47.00, -6.33, -14.00)
 
-[node name="Luft2" parent="See_Zone" instance=ExtResource("r48")]
+[node name="Luft2" parent="See_Zone" instance=ExtResource("r49")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -62.00, -5.02, 6.00)
 
 [node name="SchraubenSeeufer" type="Path3D" parent="See_Zone"]
@@ -777,10 +782,10 @@ height = 0.7
 
 [node name="Hoehle" type="Node3D" parent="."]
 
-[node name="FelsWest" parent="Hoehle" instance=ExtResource("r49")]
+[node name="FelsWest" parent="Hoehle" instance=ExtResource("r50")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -32.00, 0.20, -6.00)
 
-[node name="FelsOst" parent="Hoehle" instance=ExtResource("r49")]
+[node name="FelsOst" parent="Hoehle" instance=ExtResource("r50")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 18.00, 0.20, -6.00)
 
 [node name="HoehlenSchluessel" parent="Hoehle" instance=ExtResource("r11")]
@@ -813,30 +818,30 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -4.00,
 
 [node name="Wiese" type="Node3D" parent="."]
 
-[node name="BrunosKaefig" parent="Wiese" instance=ExtResource("r50")]
+[node name="BrunosKaefig" parent="Wiese" instance=ExtResource("r51")]
 transform = Transform3D(0.7071, 0, -0.7071, 0, 1.0, 0, 0.7071, 0, 0.7071, -44.00, 2.00, 40.00)
 
 [node name="SchatzZahnrad" parent="Wiese" instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -40.00, 2.67, 58.00)
 start_hidden = true
 
-[node name="Buddel0" parent="Wiese" instance=ExtResource("r51")]
+[node name="Buddel0" parent="Wiese" instance=ExtResource("r52")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -62.00, 0.61, 52.00)
 
-[node name="Buddel1" parent="Wiese" instance=ExtResource("r51")]
+[node name="Buddel1" parent="Wiese" instance=ExtResource("r52")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -55.00, -0.95, 60.00)
 
-[node name="Buddel2" parent="Wiese" instance=ExtResource("r51")]
+[node name="Buddel2" parent="Wiese" instance=ExtResource("r52")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -40.00, 1.39, 58.00)
 reward = NodePath("../SchatzZahnrad")
 
-[node name="Buddel3" parent="Wiese" instance=ExtResource("r51")]
+[node name="Buddel3" parent="Wiese" instance=ExtResource("r52")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -35.00, 2.02, 46.00)
 
-[node name="Buddel4" parent="Wiese" instance=ExtResource("r51")]
+[node name="Buddel4" parent="Wiese" instance=ExtResource("r52")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -58.00, 2.02, 36.00)
 
-[node name="RoterPilz" parent="Wiese" instance=ExtResource("r52")]
+[node name="RoterPilz" parent="Wiese" instance=ExtResource("r53")]
 transform = Transform3D(1.6000, 0, 0.0000, 0, 1.6, 0, -0.0000, 0, 1.6000, -37.00, 1.23, 61.00)
 
 [node name="Roboter3" parent="Wiese" instance=ExtResource("r13")]
@@ -854,49 +859,49 @@ transform = Transform3D(-0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, -0.1736, -30.
 [node name="Baum3" parent="Wiese" instance=ExtResource("r14")]
 transform = Transform3D(-0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, -0.8660, -48.00, 1.46, 52.00)
 
-[node name="Blumen0" parent="Wiese" instance=ExtResource("r53")]
+[node name="Blumen0" parent="Wiese" instance=ExtResource("r54")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -52.00, 2.00, 44.00)
 
-[node name="Blumen1" parent="Wiese" instance=ExtResource("r53")]
+[node name="Blumen1" parent="Wiese" instance=ExtResource("r54")]
 transform = Transform3D(0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, 0.5000, -46.00, 1.07, 56.00)
 
-[node name="Blumen2" parent="Wiese" instance=ExtResource("r53")]
+[node name="Blumen2" parent="Wiese" instance=ExtResource("r54")]
 transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, -0.5000, -60.00, -1.76, 58.00)
 
-[node name="Blumen3" parent="Wiese" instance=ExtResource("r53")]
+[node name="Blumen3" parent="Wiese" instance=ExtResource("r54")]
 transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, -38.00, 2.00, 40.00)
 
-[node name="Blumen4" parent="Wiese" instance=ExtResource("r53")]
+[node name="Blumen4" parent="Wiese" instance=ExtResource("r54")]
 transform = Transform3D(-0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, -0.5000, -56.00, 2.00, 30.00)
 
-[node name="Busch0" parent="Wiese" instance=ExtResource("r54")]
+[node name="Busch0" parent="Wiese" instance=ExtResource("r55")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -34.00, 2.00, 52.00)
 
-[node name="Busch1" parent="Wiese" instance=ExtResource("r54")]
+[node name="Busch1" parent="Wiese" instance=ExtResource("r55")]
 transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, -64.00, 0.60, 50.00)
 
-[node name="SpringPad" parent="Wiese" instance=ExtResource("r55")]
+[node name="SpringPad" parent="Wiese" instance=ExtResource("r56")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -28.00, 2.00, 58.00)
 
-[node name="Wolke0" parent="Wiese" instance=ExtResource("r56")]
+[node name="Wolke0" parent="Wiese" instance=ExtResource("r57")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -28.00, 10.50, 53.00)
 
-[node name="Wolke1" parent="Wiese" instance=ExtResource("r56")]
+[node name="Wolke1" parent="Wiese" instance=ExtResource("r57")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -24.00, 13.00, 48.50)
 
-[node name="Wolke2" parent="Wiese" instance=ExtResource("r56")]
+[node name="Wolke2" parent="Wiese" instance=ExtResource("r57")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -21.00, 15.50, 44.00)
 
-[node name="Wolke3" parent="Wiese" instance=ExtResource("r56")]
+[node name="Wolke3" parent="Wiese" instance=ExtResource("r57")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -24.00, 18.00, 39.50)
 
-[node name="Wolke4" parent="Wiese" instance=ExtResource("r56")]
+[node name="Wolke4" parent="Wiese" instance=ExtResource("r57")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -29.50, 20.50, 37.50)
 
-[node name="Wolke5" parent="Wiese" instance=ExtResource("r56")]
+[node name="Wolke5" parent="Wiese" instance=ExtResource("r57")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -35.50, 23.00, 39.50)
 
-[node name="Insel" parent="Wiese" instance=ExtResource("r57")]
+[node name="Insel" parent="Wiese" instance=ExtResource("r58")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -43.00, 25.00, 46.00)
 
 [node name="InselZahnrad" parent="Wiese" instance=ExtResource("r7")]
@@ -917,15 +922,15 @@ script = ExtResource("r12")
 sources = Array[NodePath]([NodePath("../Strand/Roboter1"), NodePath("../Hafen/Roboter2"), NodePath("../Wiese/Roboter3"), NodePath("../Klippe/Roboter4"), NodePath("../Hoehle/Roboter5")])
 reward_target = NodePath("../Strand/RoboterZahnrad")
 
-[node name="Player" parent="." instance=ExtResource("r58")]
+[node name="Player" parent="." instance=ExtResource("r59")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 1.39, 64.00)
 
-[node name="CameraRig" parent="." instance=ExtResource("r59")]
+[node name="CameraRig" parent="." instance=ExtResource("r60")]
 target_path = NodePath("../Player")
 
-[node name="Hud" parent="." instance=ExtResource("r60")]
+[node name="Hud" parent="." instance=ExtResource("r61")]
 
-[node name="DialogueBox" parent="." instance=ExtResource("r61")]
+[node name="DialogueBox" parent="." instance=ExtResource("r62")]
 
-[node name="DebugOverlay" parent="." instance=ExtResource("r62")]
+[node name="DebugOverlay" parent="." instance=ExtResource("r63")]
 visible = false

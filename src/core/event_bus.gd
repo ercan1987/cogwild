@@ -40,3 +40,5 @@ signal ability_unlocked(ability: StringName)
 signal minigame_timer(seconds_left: float, shown: bool)
 ## Kurze Einblendung mitten im Bild (Text-ID aus data/dialogues.csv).
 signal hud_message(text_id: String)
+## Boss-Lebensbalken: Name (Text-ID), verbleibende Treffer, Gesamt, sichtbar?
+signal boss_health(name_id: String, left: int, total: int, shown: bool)
