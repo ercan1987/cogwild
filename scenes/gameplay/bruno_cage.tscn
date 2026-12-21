@@ -22,6 +22,7 @@ dialogue_ids = PackedStringArray("bruno_frei_1", "bruno_frei_2", "bruno_frei_3",
 [node name="ToonMaterial" type="Node" parent="Model"]
 script = ExtResource("apply")
 material = ExtResource("toon")
+visibility_end = 70.0
 
 [node name="CageBody" type="StaticBody3D" parent="Model"]
 

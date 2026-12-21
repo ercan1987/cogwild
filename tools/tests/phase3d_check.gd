@@ -1,6 +1,6 @@
 extends Node
-## Phase-3d-Prüfung (nur lokal): Klapperklippen – Zahlen, Texte, Rätsel-Verdrahtung und echte Sprung-Ketten
-## (Simse, Mühlenterrassen, Wolkenpfad, Leuchtturm-Stufen) mit der echten Steuerung.
+## Phase-3d-Prüfung (nur lokal): Klapperklippen – Zahlen, Texte, Rätsel-Verdrahtung, Leuchtturm-Stufen und Wasser.
+## Die Wege der Etagen-Geographie (Klapperklippen 2.0) prüfen kk2a_check und kk2b_check.
 var results: Array[String] = []
 var fails: int = 0
 var p: Player
@@ -111,34 +111,10 @@ func _run() -> void:
 				if not n.get_node_or_null(s) is Triggerable: broken.append("%s -> %s" % [n.name, s])
 			if n.get_node_or_null((n as LogicCounter).reward_target) == null: broken.append("%s: Ziel fehlt" % n.name)
 	_ok("Rätsel-Verdrahtung", broken.is_empty(), str(broken))
-	# Simse der Steilklippe
+	# (Die Sprung-Ketten der alten Geographie sind durch tools/tests/kk2a_check + kk2b_check ersetzt.)
 	GameState.unlock(&"ram_fist", false)
 	for e: Node in get_tree().get_nodes_in_group(&"enemy"):
-		e.process_mode = Node.PROCESS_MODE_DISABLED  # Sprung-Ketten ohne Störenfriede prüfen
-	var ledges: Array = []
-	for k in 9: ledges.append(_top("Klippe/Sims%d" % k))
-	ledges.push_front(_ground(ledges[0].x - 2.0, ledges[0].z + 3.0))
-	await _chain("Simse bis aufs Plateau", ledges + [Vector3(20, 24.0, -57)])
-	# Mühlenterrassen + Ausguck
-	var ter: Array = []
-	for i in 9: ter.append(_top("Muehle/Terrasse%d" % i, 4.19))
-	ter.append(_top("Muehle/Ausguck"))
-	await _chain("Mühlenterrassen bis zum Ausguck", ter)
-	await _unlocked()
-	# Wolkenpfad zur schwebenden Insel
-	var pad: Vector3 = _top("Wiese/SpringPad", 0.7)
-	p.global_position = pad + Vector3.UP * 0.2; p.velocity = Vector3.ZERO
-	await _wait(0.4)
-	await _tap(&"jump")
-	var peak: float = 0.0
-	for i in 20:
-		await _wait(0.05); peak = maxf(peak, p.global_position.y)
-	_ok("Spring-Pad reicht bis zur ersten Wolke", peak > _top("Wiese/Wolke0").y + 0.5, "Gipfel %.1f, Wolke %.1f" % [peak, _top("Wiese/Wolke0").y])
-	var cl: Array = []
-	for i in 6: cl.append(_top("Wiese/Wolke%d" % i))
-	cl.append(_top("Wiese/Insel") + Vector3(2.0, 0, -1.0))
-	await _chain("Wolkenpfad zur Insel", cl)
-	await _unlocked()
+		e.process_mode = Node.PROCESS_MODE_DISABLED
 	# Leuchtturm: Kurbel aufziehen, Stufen hoch
 	var crank: Crank = lv.get_node("Hafen/LeuchtturmKurbel")
 	for i in 3:
@@ -148,7 +124,7 @@ func _run() -> void:
 		_act(&"crouch", true); await _wait(0.05); await _tap(&"attack"); await _wait(0.45); _act(&"crouch", false)
 	await _wait(1.0)
 	_ok("Kurbel fährt Stufen aus", crank.is_completed and (lv.get_node("Hafen/Stufen/Stufe0") as Node3D).visible, "")
-	var st: Array = [Vector3(crank.global_position.x, 4.5, crank.global_position.z)]
+	var st: Array = [crank.global_position]
 	for i in 14: st.append(_top("Hafen/Stufen/Stufe%d" % i))
 	st.append(_top("Hafen/LeuchtturmZahnrad", -1.1))
 	await _chain("Leuchtturm-Stufen bis zum Umgang", st)
@@ -164,4 +140,4 @@ func _run() -> void:
 	print("Fehlgeschlagen: %d" % fails)
 	get_tree().quit()
 
-const S_LAKE: Vector3 = Vector3(-56, 0.8, -6)
+const S_LAKE: Vector3 = Vector3(-42, 0.8, -24)

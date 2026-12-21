@@ -19,3 +19,5 @@ shape = SubResource("shape")
 [node name="ToonMaterial" type="Node" parent="Model"]
 script = ExtResource("apply")
 material = ExtResource("toon")
+visibility_end = 70.0
+

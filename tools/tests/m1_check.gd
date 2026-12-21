@@ -131,7 +131,7 @@ func _run() -> void:
 	await _wait(2.0)
 	# Kisten, Krug, Honig
 	var screws0: int = GameState.count(&"screw")
-	await _at(Vector3(-4, 0.2, 17.4), 180.0, 0.2); p.facing = 0.0
+	await _at(Vector3(-4, 0.2, 17.4), 180.0, 0.6); p.facing = 0.0; await _wait(0.1)
 	await _tap(&"attack"); await _wait(1.2)
 	_ok("Kiste zerbricht, 3 Schrauben", (N("Kiste0") as Triggerable).is_completed, "")
 	for c: Node in me.get_children():
@@ -140,7 +140,7 @@ func _run() -> void:
 	_ok("Schrauben aus der Kiste eingesammelt", GameState.count(&"screw") >= screws0 + 3, "+%d" % (GameState.count(&"screw") - screws0))
 	GameState.damage(2)
 	var hp: int = GameState.health
-	await _at(Vector3(1, 0.2, 17.4), 0.0, 0.2)
+	await _at(Vector3(1, 0.2, 17.4), 0.0, 0.6)
 	await _tap(&"attack"); await _wait(1.2)
 	for c: Node in me.get_children():
 		if c is Collectible and (c as Collectible).kind == &"honey":

@@ -24,8 +24,10 @@ accepts = PackedStringArray("pound")
 [node name="ToonMaterial" type="Node" parent="Model"]
 script = ExtResource("e3")
 material = ExtResource("e4")
+visibility_end = 70.0
 
 [node name="Dirt" type="CPUParticles3D" parent="."]
+visibility_range_end = 60.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 emitting = false
 amount = 20
@@ -38,3 +40,4 @@ spread = 60.0
 gravity = Vector3(0, -12, 0)
 initial_velocity_min = 4.0
 initial_velocity_max = 7.0
+

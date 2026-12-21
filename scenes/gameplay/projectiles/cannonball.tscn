@@ -32,6 +32,7 @@ script = ExtResource("1")
 mesh = SubResource("ball")
 
 [node name="Puff" type="CPUParticles3D" parent="."]
+visibility_range_end = 60.0
 emitting = false
 amount = 14
 lifetime = 0.6
@@ -43,3 +44,4 @@ spread = 90.0
 gravity = Vector3(0, 1, 0)
 initial_velocity_min = 2.0
 initial_velocity_max = 4.5
+

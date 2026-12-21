@@ -35,8 +35,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.2, 0)
 shape = SubResource("grab")
 
 [node name="Cable" type="MeshInstance3D" parent="."]
+visibility_range_end = 90.0
 mesh = SubResource("cable")
 
 [node name="Handle" type="MeshInstance3D" parent="."]
+visibility_range_end = 90.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
 mesh = SubResource("handle")
+

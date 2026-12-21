@@ -60,6 +60,7 @@ draw_distance = 60.0
 script = ExtResource("2")
 
 [node name="Sand" type="CPUParticles3D" parent="."]
+visibility_range_end = 60.0
 emitting = false
 amount = 30
 lifetime = 0.9
@@ -73,3 +74,4 @@ spread = 60.0
 gravity = Vector3(0, -15, 0)
 initial_velocity_min = 4.0
 initial_velocity_max = 8.0
+

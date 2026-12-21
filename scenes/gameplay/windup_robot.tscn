@@ -33,6 +33,7 @@ spacing = 0.2
 eye_radius = 0.08
 
 [node name="Sparkle" type="CPUParticles3D" parent="."]
+visibility_range_end = 60.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 emitting = false
 amount = 16

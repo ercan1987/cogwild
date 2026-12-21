@@ -22,6 +22,7 @@ script = ExtResource("1")
 shape = SubResource("box")
 
 [node name="Streaks" type="CPUParticles3D" parent="."]
+visibility_range_end = 60.0
 amount = 40
 lifetime = 0.7
 local_coords = true
@@ -34,3 +35,4 @@ spread = 4.0
 gravity = Vector3(0, 0, 0)
 initial_velocity_min = 12.0
 initial_velocity_max = 16.0
+

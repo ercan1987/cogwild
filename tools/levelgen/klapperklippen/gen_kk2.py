@@ -1,0 +1,27 @@
+"""Erzeugt scenes/levels/klapperklippen.tscn (Welt 1, Klapperklippen 2.0: Etagen-Geographie)."""
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from kk2_base import check_screws, nodes, write, script_node, paths  # noqa: E402
+import kk2_env  # noqa: E402
+
+root = '[node name="Klapperklippen" type="Node3D"]\n\n'
+ONLY_GEO = "--geo" in sys.argv
+kk2_env.environment()
+screws = 0
+if not ONLY_GEO:
+    import kk2_strand, kk2_turm, kk2_klippe, kk2_osten, kk2_wiese  # noqa: E401,E402
+    script_node("LevelInfo", "res://src/core/level_info.gd", ".", 'world_id = &"klapperklippen"\ntotals = {"clock_key": 5, "gear": 10, "oil_can": 2, "robot": 5, "screw": 100}\n', kind="Node")
+    parts = {"Strand": kk2_strand.build(), "Turm": kk2_turm.build(), "Klippe": kk2_klippe.build_klippe(), "See": kk2_klippe.build_see(),
+             "Hafen": kk2_osten.build_hafen(), "Muehle": kk2_osten.build_muehle(), "Wiese": kk2_wiese.build()}
+    screws = sum(parts.values())
+    print("Schrauben je Zone:", parts, "=", screws)
+    assert screws == 100, screws
+    script_node("RoboterZaehler", "res://src/puzzles/logic_counter.gd", ".",
+                f'sources = {paths("../Strand/Roboter1", "../Hafen/Roboter2", "../Wiese/Roboter3", "../Klippe/Roboter4", "../Hoehle/Roboter5")}\n'
+                'reward_target = NodePath("../Strand/RoboterZahnrad")\n')
+kk2_env.player_and_ui(0, 56)
+for b in check_screws():
+    print("SCHRAUBE?", b)
+write(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "scenes", "levels", "") + ("kk_geo.tscn" if ONLY_GEO else "klapperklippen.tscn"), root)
+print("ok, Knoten", len(nodes))

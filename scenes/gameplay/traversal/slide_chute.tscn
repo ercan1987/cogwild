@@ -16,6 +16,7 @@ size = Vector3(4, 2.5, 13.4)
 [node name="ToonMaterial" type="Node" parent="Model"]
 script = ExtResource("e2")
 material = ExtResource("e3")
+visibility_end = 70.0
 
 [node name="SlideZone" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.8942, 0.4478, 0, -0.4478, 0.8942, 0, 3.6, 0)

@@ -30,8 +30,10 @@ shape = SubResource("box")
 [node name="ToonMaterial" type="Node" parent="Model"]
 script = ExtResource("e3")
 material = ExtResource("e4")
+visibility_end = 70.0
 
 [node name="Leaves" type="CPUParticles3D" parent="."]
+visibility_range_end = 60.0
 amount = 24
 lifetime = 2.5
 mesh = SubResource("leaf")
@@ -44,3 +46,4 @@ initial_velocity_min = 4.0
 initial_velocity_max = 6.0
 angular_velocity_min = -200.0
 angular_velocity_max = 200.0
+

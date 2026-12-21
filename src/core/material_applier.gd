@@ -11,6 +11,8 @@ extends Node
 		_apply()
 ## > 0: Meshes werden ab dieser Entfernung (m) nicht mehr gezeichnet – spart Draw Calls bei Kleinkram.
 @export var visibility_end: float = 0.0
+## Große zusammenhängende Meshes (z. B. das Insel-Terrain) nie halbdurchsichtig machen, wenn sie vor der Kamera liegen.
+@export var no_fade: bool = false
 
 
 func _ready() -> void:
@@ -25,6 +27,8 @@ func _apply() -> void:
 		return
 	for mi: Node in root.find_children("*", "MeshInstance3D", true, false):
 		(mi as MeshInstance3D).material_override = material
+		if no_fade and not Engine.is_editor_hint():
+			mi.add_to_group(&"no_fade")
 		if visibility_end > 0.0 and not Engine.is_editor_hint():
 			(mi as MeshInstance3D).visibility_range_end = visibility_end
 			(mi as MeshInstance3D).visibility_range_end_margin = 5.0

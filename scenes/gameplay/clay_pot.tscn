@@ -38,6 +38,7 @@ material = ExtResource("e5")
 visibility_end = 60.0
 
 [node name="Debris" type="CPUParticles3D" parent="."]
+visibility_range_end = 60.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 emitting = false
 amount = 14
@@ -54,3 +55,4 @@ initial_velocity_min = 4.0
 initial_velocity_max = 7.0
 angular_velocity_min = -400.0
 angular_velocity_max = 400.0
+

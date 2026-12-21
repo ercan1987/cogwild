@@ -14,4 +14,4 @@ script = ExtResource("e1")
 [node name="ToonMaterial" type="Node" parent="Model"]
 script = ExtResource("e3")
 material = ExtResource("e4")
-visibility_end = 120.0
+visibility_end = 60.0

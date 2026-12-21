@@ -4,17 +4,20 @@
 [ext_resource type="Script" path="res://src/core/material_applier.gd" id="e2"]
 [ext_resource type="Material" path="res://assets/shaders/toon_plant_material.tres" id="e3"]
 [ext_resource type="Script" path="res://src/gameplay/traversal/climbable.gd" id="e4"]
+[ext_resource type="Script" path="res://src/gameplay/traversal/vine_wall.gd" id="e5"]
 
 [sub_resource type="BoxShape3D" id="climb_shape"]
 resource_local_to_scene = true
 
 [node name="VineWall" type="Node3D"]
+script = ExtResource("e5")
 
 [node name="Model" parent="." instance=ExtResource("e1")]
 
 [node name="ToonMaterial" type="Node" parent="Model"]
 script = ExtResource("e2")
 material = ExtResource("e3")
+visibility_end = 70.0
 
 [node name="Climbable" type="Area3D" parent="."]
 script = ExtResource("e4")

@@ -42,10 +42,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
 shape = SubResource("shape")
 
 [node name="Mesh" type="MeshInstance3D" parent="Base"]
+visibility_range_end = 70.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 mesh = SubResource("base_mesh")
 
 [node name="Button" type="MeshInstance3D" parent="."]
+visibility_range_end = 70.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 material_override = SubResource("button")
 mesh = SubResource("button_mesh")
+

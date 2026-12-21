@@ -27,6 +27,7 @@ material = ExtResource("toon")
 visibility_end = 65.0
 
 [node name="Dirt" type="CPUParticles3D" parent="."]
+visibility_range_end = 60.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 emitting = false
 amount = 20
@@ -39,3 +40,4 @@ spread = 50.0
 gravity = Vector3(0, -15, 0)
 initial_velocity_min = 4.0
 initial_velocity_max = 7.0
+

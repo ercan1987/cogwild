@@ -28,6 +28,7 @@ material = ExtResource("e4")
 visibility_end = 60.0
 
 [node name="Splash" type="CPUParticles3D" parent="."]
+visibility_range_end = 60.0
 emitting = false
 amount = 12
 lifetime = 0.6
@@ -39,3 +40,4 @@ spread = 40.0
 gravity = Vector3(0, -12, 0)
 initial_velocity_min = 3.0
 initial_velocity_max = 5.0
+
