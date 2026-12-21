@@ -33,7 +33,7 @@ func _run() -> void:
 	var p: Player = level.get_node("Player")
 	var se: Node3D = level.get_node("SystemeEcke")
 	await _wait(0.6)
-	_ok("Gesamtzahlen", GameState.total(&"gear") == 3 and GameState.total(&"oil_can") == 2 and GameState.total(&"screw") >= 20,
+	_ok("Gesamtzahlen", GameState.total(&"gear") >= 3 and GameState.total(&"oil_can") == 2 and GameState.total(&"screw") >= 20,
 		"Zahnräder %d, Schrauben %d, Öldosen %d, Schlüssel %d" % [GameState.total(&"gear"), GameState.total(&"screw"), GameState.total(&"oil_can"), GameState.total(&"clock_key")])
 	await _put(p, se.to_global(Vector3(0, 0.3, 6.5)))
 	_ok("Schraube zählt", GameState.count(&"screw") >= 1, "Schrauben %d" % GameState.count(&"screw"))

@@ -48,7 +48,24 @@ def muschel(b: Builder) -> None:
     b.cone((0, 0.47, 0.62), 0.09, 0.09, 0.03, GOLD, rot=(80, 0, 0), seg=8)
 
 
-NPCS = {"muschel": muschel}
+def bruno(b: Builder) -> None:
+    """Bruno: Rustys großer Bruder (ca. 2 m), breite Schultern, rote Boxhandschuhe, gelber Bauhelm."""
+    dark, cream, red = (0.34, 0.31, 0.38), (0.97, 0.93, 0.83), (0.9, 0.22, 0.16)
+    b.sphere((0, 0, 0.95), 0.65, lambda p: (0.45, 0.32, 0.2) if p.z < 0.75 else dark, scale=(1.15, 0.9, 1.05), seg=10, rings=7)
+    b.sphere((0, 0.05, 1.75), 0.42, lambda p: cream if (p.z > 1.85 or (p.y < -0.05 and p.z > 1.62)) else dark, seg=10, rings=7)
+    b.sphere((0, 0.38, 1.66), 0.2, (0.5, 0.45, 0.5), scale=(1, 1.2, 0.8), seg=8, rings=5)
+    b.sphere((0, 0.6, 1.72), 0.08, (0.05, 0.05, 0.06), seg=6, rings=4)
+    b.sphere((0, 0.05, 2.02), 0.36, (1.0, 0.8, 0.15), scale=(1.05, 1.05, 0.55), seg=10, rings=5)
+    b.box((0, 0.33, 2.0), (0.5, 0.2, 0.05), (1.0, 0.8, 0.15))
+    b.cone((0, 0.08, 1.38), 0.42, 0.1, 0.2, (1.0, 0.55, 0.15), rot=(180, 0, 0), seg=10)
+    for s in (-1, 1):
+        b.cone((0.72 * s, 0.05, 1.05), 0.16, 0.18, 0.6, dark, rot=(0, -20 * s, 0), seg=8)
+        b.sphere((0.82 * s, 0.25, 0.7), 0.3, red, seg=8, rings=6)
+        b.cone((0.3 * s, 0, 0.25), 0.2, 0.22, 0.5, dark, seg=8)
+        b.sphere((0.32 * s, 0.12, 0.06), 0.2, dark, scale=(1, 1.4, 0.6), seg=7, rings=5)
+
+
+NPCS = {"muschel": muschel, "bruno": bruno}
 
 
 def main() -> None:

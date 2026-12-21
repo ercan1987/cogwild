@@ -1,0 +1,243 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/puzzles/enemy_group.gd" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/enemies/rust_beetle.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/gear.tscn" id="r3"]
+[ext_resource type="Script" path="res://src/puzzles/logic_counter.gd" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/enemies/crab_cannon.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/enemies/gull_drone.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/spring_pad.tscn" id="r7"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/pillar_rock.tscn" id="r8"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/terrace_block.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/wind_zone.tscn" id="r10"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/windmill_blades.tscn" id="r11"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/windup_robot.tscn" id="r12"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/bonus_barrel.tscn" id="r13"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/bruno_cage.tscn" id="r14"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/clock_key.tscn" id="r15"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/dig_spot.tscn" id="r16"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/crank.tscn" id="r17"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/reward_gate.tscn" id="r18"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/cliff_straight.tscn" id="r19"]
+
+[node name="GameplayEcke" type="Node3D"]
+
+[node name="Kaeferplage" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -18, 0, 0)
+script = ExtResource("r1")
+
+[node name="Kaefer0" parent="Kaeferplage" instance=ExtResource("r2")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 3.0, 0.1, 0.0)
+
+[node name="Kaefer1" parent="Kaeferplage" instance=ExtResource("r2")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0.93, 0.1, 2.85)
+
+[node name="Kaefer2" parent="Kaeferplage" instance=ExtResource("r2")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.43, 0.1, 1.76)
+
+[node name="Kaefer3" parent="Kaeferplage" instance=ExtResource("r2")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.43, 0.1, -1.76)
+
+[node name="Kaefer4" parent="Kaeferplage" instance=ExtResource("r2")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0.93, 0.1, -2.85)
+
+[node name="KaeferZahnrad" parent="." instance=ExtResource("r3")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -18, 1.3, -6)
+start_hidden = true
+
+[node name="KaeferZaehler" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 0, 0)
+script = ExtResource("r4")
+sources = Array[NodePath]([NodePath("../Kaeferplage")])
+reward_target = NodePath("../KaeferZahnrad")
+
+[node name="L_kaefer" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -18, 3, 4)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.5, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Käferplage: 5 Rostkäfer"
+font_size = 40
+outline_size = 12
+
+[node name="Krabbe" parent="." instance=ExtResource("r5")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -8, 0.1, -10)
+
+[node name="Moewe" parent="." instance=ExtResource("r6")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 8, 0.5, -10)
+
+[node name="L_feinde" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 4, -8)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.5, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Krabben-Kanone  ·  Möwen-Drohne"
+font_size = 40
+outline_size = 12
+
+[node name="SpringPad" parent="." instance=ExtResource("r7")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 16, 0, 2)
+
+[node name="HoheSaeule" parent="." instance=ExtResource("r8")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 16, 2.2, -3)
+
+[node name="SaeulenZahnrad" parent="." instance=ExtResource("r3")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 16, 9.6, -3)
+
+[node name="L_pad" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 16, 3, 5)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.5, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Spring-Pad: draufstellen + springen"
+font_size = 40
+outline_size = 12
+
+[node name="Steg" parent="." instance=ExtResource("r9")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 26, 0, 0)
+
+[node name="Steg2" parent="." instance=ExtResource("r9")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 26, 0, -4)
+
+[node name="Wind" parent="." instance=ExtResource("r10")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, 26, 3, -2)
+size = Vector3(4, 4, 8)
+
+[node name="L_wind" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 26, 4.5, 3)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.5, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Windböen"
+font_size = 40
+outline_size = 12
+
+[node name="Fluegel" parent="." instance=ExtResource("r11")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 9, -22)
+
+[node name="FluegelZahnrad" parent="." instance=ExtResource("r3")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 18.2, -22)
+
+[node name="L_fluegel" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 3, -16)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.5, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Mühlenflügel (Plattform-Timing)"
+font_size = 40
+outline_size = 12
+
+[node name="Roboter0" parent="." instance=ExtResource("r12")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, -1.0000, -10.0, 0, 10)
+
+[node name="Roboter1" parent="." instance=ExtResource("r12")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, -1.0000, -7.5, 0, 10)
+
+[node name="Roboter2" parent="." instance=ExtResource("r12")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, -1.0000, -5.0, 0, 10)
+
+[node name="Roboter3" parent="." instance=ExtResource("r12")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, -1.0000, -2.5, 0, 10)
+
+[node name="Roboter4" parent="." instance=ExtResource("r12")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, -1.0000, 0.0, 0, 10)
+
+[node name="RoboterZahnrad" parent="." instance=ExtResource("r3")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 1.3, 14)
+start_hidden = true
+
+[node name="RoboterZaehler" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 0, 0)
+script = ExtResource("r4")
+sources = Array[NodePath]([NodePath("../Roboter0"), NodePath("../Roboter1"), NodePath("../Roboter2"), NodePath("../Roboter3"), NodePath("../Roboter4")])
+reward_target = NodePath("../RoboterZahnrad")
+
+[node name="L_robot" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 3, 8)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.5, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Aufzieh-Roboter: anhauen = retten"
+font_size = 40
+outline_size = 12
+
+[node name="BonusZahnrad" parent="." instance=ExtResource("r3")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 30, 1.3, 16)
+start_hidden = true
+
+[node name="BonusFass" parent="." instance=ExtResource("r13")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 30, 0, 12)
+reward_target = NodePath("../BonusZahnrad")
+ring_radius = 7.0
+
+[node name="BrunoKaefig" parent="." instance=ExtResource("r14")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, -1.0000, -30, 0, 12)
+
+[node name="BuddelSchluessel" parent="." instance=ExtResource("r15")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -26, 1.0, 20)
+start_hidden = true
+
+[node name="Buddel0" parent="." instance=ExtResource("r16")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -34, 0.02, 20)
+
+[node name="Buddel1" parent="." instance=ExtResource("r16")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -30, 0.02, 22)
+
+[node name="Buddel2" parent="." instance=ExtResource("r16")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -26, 0.02, 20)
+reward = NodePath("../BuddelSchluessel")
+
+[node name="L_bruno" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -30, 4.2, 9)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.5, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Brunos Käfig: Schloss vorn stampfen"
+font_size = 40
+outline_size = 12
+
+[node name="Kurbel" parent="." instance=ExtResource("r17")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 14, 0, 18)
+reward_target = NodePath("../KurbelTor")
+unwind_time = 8.0
+
+[node name="KurbelTor" parent="." instance=ExtResource("r18")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 20, 0, 22)
+offset = Vector3(0, 3.4, 0)
+
+[node name="KurbelZahnrad" parent="." instance=ExtResource("r3")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 20, 1.3, 25)
+
+[node name="TorWandL" parent="." instance=ExtResource("r19")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, 16.5, 0, 23)
+
+[node name="TorWandR" parent="." instance=ExtResource("r19")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, 23.5, 0, 23)
+
+[node name="TorRueck" parent="." instance=ExtResource("r19")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 20, 0, 27.2)
+
+[node name="L_kurbel" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 14, 3, 15)
+visibility_range_end = 40.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.5, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Kurbel: 3x Ramm-Faust, Tor 8 s offen"
+font_size = 40
+outline_size = 12

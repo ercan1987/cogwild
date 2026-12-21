@@ -31,7 +31,7 @@ func hit_targets(origin: Vector3, dir: Vector3, reach: float, already: Array[Nod
 func pound_shockwave() -> void:
 	var radius: float = player.movement.pound_radius
 	for n: Node in get_tree().get_nodes_in_group("poundable"):
-		if n is Node3D and (n as Node3D).global_position.distance_to(player.global_position) <= radius:
+		if n is Node3D and target_point(n).distance_to(player.global_position) <= radius:
 			n.call("on_pound", player)
 	hit_targets(player.global_position + Vector3.UP * 0.5, Vector3.ZERO, radius)
 	player.dust.restart()

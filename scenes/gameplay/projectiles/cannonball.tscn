@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/cannonball.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="iron"]
+albedo_color = Color(0.2, 0.2, 0.25, 1)
+roughness = 0.4
+rim_enabled = true
+
+[sub_resource type="SphereMesh" id="ball"]
+material = SubResource("iron")
+radius = 0.28
+height = 0.56
+radial_segments = 10
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="smoke"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.9, 0.8, 1)
+
+[sub_resource type="SphereMesh" id="puff"]
+material = SubResource("smoke")
+radius = 0.3
+height = 0.6
+radial_segments = 6
+rings = 3
+
+[node name="Cannonball" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("ball")
+
+[node name="Puff" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 14
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("puff")
+direction = Vector3(0, 1, 0)
+spread = 90.0
+gravity = Vector3(0, 1, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 4.5

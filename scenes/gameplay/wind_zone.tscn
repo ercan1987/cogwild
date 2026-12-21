@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/wind_zone.gd" id="1"]
+
+[sub_resource type="BoxShape3D" id="box"]
+resource_local_to_scene = true
+size = Vector3(8, 6, 8)
+
+[sub_resource type="StandardMaterial3D" id="streak_mat"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.55)
+
+[sub_resource type="BoxMesh" id="streak"]
+material = SubResource("streak_mat")
+size = Vector3(0.03, 1.4, 0.03)
+
+[node name="WindZone" type="Area3D"]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("box")
+
+[node name="Streaks" type="CPUParticles3D" parent="."]
+amount = 40
+lifetime = 0.7
+local_coords = true
+mesh = SubResource("streak")
+emission_shape = 3
+emission_box_extents = Vector3(4, 3, 4)
+particle_flag_align_y = true
+direction = Vector3(0, 0, -1)
+spread = 4.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 12.0
+initial_velocity_max = 16.0

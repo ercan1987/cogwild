@@ -36,3 +36,7 @@ signal air_changed(ratio: float, shown: bool)
 signal camera_underwater(active: bool)
 ## Neue Fähigkeit freigeschaltet (z. B. &"ram_fist" von Bruno).
 signal ability_unlocked(ability: StringName)
+## Minispiel-Uhr (Bonus-Fass): verbleibende Sekunden; shown = Anzeige sichtbar.
+signal minigame_timer(seconds_left: float, shown: bool)
+## Kurze Einblendung mitten im Bild (Text-ID aus data/dialogues.csv).
+signal hud_message(text_id: String)

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/collectible.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/collectibles/gear.glb" id="model"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="apply"]
+[ext_resource type="Material" path="res://assets/shaders/toon_metal_material.tres" id="metal"]
+
+[sub_resource type="SphereShape3D" id="shape"]
+radius = 0.9
+
+[sub_resource type="StandardMaterial3D" id="spark_mat"]
+shading_mode = 0
+albedo_color = Color(1, 0.95, 0.6, 1)
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="spark"]
+material = SubResource("spark_mat")
+size = Vector2(0.12, 0.12)
+
+[node name="Cog" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1")
+kind = &"cog"
+spin_speed = 1.6
+bob_height = 0.18
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("shape")
+
+[node name="Visual" type="Node3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Model" parent="Visual" instance=ExtResource("model")]
+
+[node name="ToonMaterial" type="Node" parent="Visual/Model"]
+script = ExtResource("apply")
+material = ExtResource("metal")
+
+[node name="Sparkle" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 12
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("spark")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -3, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 4.0

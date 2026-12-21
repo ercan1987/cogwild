@@ -1,7 +1,8 @@
 extends PlayerState
 ## In der Luft: Sprung (mit variablem Jump-Cut), Fallen, Coyote-Sprung.
 ## Von hier aus: Flattern, Picken, Bohrer-Stampfer, Landung.
-## msg: {"jump": true} startet einen Sprung, {"keep_takeoff": true} setzt die Messung fort.
+## msg: {"jump": true} startet einen Sprung, {"launch": v} einen Spring-Pad-Start mit v m/s,
+## {"keep_takeoff": true} setzt die Messung fort.
 
 var _jumping: bool = false
 var _cut_done: bool = true
@@ -10,9 +11,11 @@ var _flutter_requested: bool = false
 
 func enter(msg: Dictionary) -> void:
 	_flutter_requested = false
-	_jumping = msg.get("jump", false)
-	_cut_done = not _jumping
-	if _jumping:
+	_jumping = msg.get("jump", false) or msg.has("launch")
+	_cut_done = not msg.get("jump", false)  # Spring-Pad-Starts lassen sich nicht abkürzen
+	if msg.has("launch"):
+		player.start_jump(msg.launch)
+	elif _jumping:
 		player.start_jump(cfg().jump_velocity())
 	elif not msg.get("keep_takeoff", false):
 		player.begin_airtime()

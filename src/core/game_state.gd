@@ -58,11 +58,13 @@ func heal(amount: int) -> void:
 	EventBus.health_changed.emit(health, max_health)
 
 
-func unlock(ability: StringName) -> void:
+## announce = false schaltet still frei (z. B. in Test-Levels), ohne Einblendung.
+func unlock(ability: StringName, announce: bool = true) -> void:
 	if abilities.has(ability):
 		return
 	abilities[ability] = true
-	EventBus.ability_unlocked.emit(ability)
+	if announce:
+		EventBus.ability_unlocked.emit(ability)
 
 
 func has_ability(ability: StringName) -> bool:

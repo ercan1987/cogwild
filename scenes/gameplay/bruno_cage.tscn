@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/bruno_cage.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/gameplay/bruno_cage.glb" id="model"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/npcs/bruno.tscn" id="bruno"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="apply"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="toon"]
+[ext_resource type="PackedScene" path="res://scenes/player/googly_eyes.tscn" id="eyes"]
+
+[sub_resource type="BoxShape3D" id="wall"]
+size = Vector3(3, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="roof"]
+size = Vector3(3.2, 0.25, 3.2)
+
+[node name="BrunoCage" type="Node3D"]
+script = ExtResource("1")
+dialogue_ids = PackedStringArray("bruno_frei_1", "bruno_frei_2", "bruno_frei_3", "bruno_frei_4")
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="ToonMaterial" type="Node" parent="Model"]
+script = ExtResource("apply")
+material = ExtResource("toon")
+
+[node name="CageBody" type="StaticBody3D" parent="Model"]
+
+[node name="Front" type="CollisionShape3D" parent="Model/CageBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.4)
+shape = SubResource("wall")
+
+[node name="Back" type="CollisionShape3D" parent="Model/CageBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 1.4)
+shape = SubResource("wall")
+
+[node name="Left" type="CollisionShape3D" parent="Model/CageBody"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.4, 1.5, 0)
+shape = SubResource("wall")
+
+[node name="Right" type="CollisionShape3D" parent="Model/CageBody"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.4, 1.5, 0)
+shape = SubResource("wall")
+
+[node name="Roof" type="CollisionShape3D" parent="Model/CageBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
+shape = SubResource("roof")
+
+[node name="Bruno" parent="." instance=ExtResource("bruno")]

@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/npc_base.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/npcs/bruno.glb" id="model"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="apply"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="toon"]
+[ext_resource type="PackedScene" path="res://scenes/player/googly_eyes.tscn" id="eyes"]
+[ext_resource type="FontFile" path="res://assets/fonts/LilitaOne-Regular.ttf" id="font"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.75
+height = 2.0
+
+[node name="Bruno" type="Node3D"]
+script = ExtResource("1")
+dialogue_ids = PackedStringArray("bruno_wieder_1")
+repeat_ids = PackedStringArray("bruno_wieder_1")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("shape")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Model" parent="Visual" instance=ExtResource("model")]
+
+[node name="ToonMaterial" type="Node" parent="Visual/Model"]
+script = ExtResource("apply")
+material = ExtResource("toon")
+
+[node name="Eyes" parent="Visual" instance=ExtResource("eyes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, -0.38)
+spacing = 0.3
+eye_radius = 0.11
+
+[node name="Prompt" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+pixel_size = 0.008
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.9, 0.4, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "F  Reden"
+font = ExtResource("font")
+font_size = 40
+outline_size = 12

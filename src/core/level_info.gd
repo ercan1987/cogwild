@@ -26,7 +26,7 @@ func _start() -> void:
 			push_warning("%s: %s – platziert %d, Soll %d" % [world_id, k, int(found.get(k, 0)), int(totals[k])])
 	GameState.start_world(world_id, use)
 	for a: String in test_abilities:
-		GameState.unlock(StringName(a))
+		GameState.unlock(StringName(a), false)
 
 
 func count_placed() -> Dictionary:

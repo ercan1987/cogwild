@@ -17,6 +17,11 @@ func complete() -> void:
 	completed.emit(self)
 
 
+## Wieder scharf machen (z. B. Kurbel, die zurückdreht).
+func reset() -> void:
+	is_completed = false
+
+
 ## Für Unterklassen: optischer Effekt beim Auslösen.
 func _on_completed() -> void:
 	pass

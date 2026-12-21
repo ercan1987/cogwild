@@ -9,6 +9,7 @@ extends Triggerable
 @export var talk_radius: float = 3.2
 @export var turn_speed: float = 5.0
 @export var bob_height: float = 0.04
+@export var talk_enabled: bool = true
 
 @onready var _visual: Node3D = $Visual
 @onready var _prompt: Label3D = $Prompt
@@ -31,7 +32,7 @@ func _process(delta: float) -> void:
 		return
 	var to: Vector3 = p.global_position - global_position
 	var near: bool = Vector2(to.x, to.z).length() < talk_radius and absf(to.y) < 2.5
-	_prompt.visible = near and not _talking and not p.input_locked
+	_prompt.visible = near and talk_enabled and not _talking and not p.input_locked
 	if near or _talking:
 		var goal: float = atan2(-to.x, -to.z)
 		_visual.rotation.y = lerp_angle(_visual.rotation.y, goal - rotation.y, 1.0 - exp(-turn_speed * delta))
