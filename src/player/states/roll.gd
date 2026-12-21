@@ -24,7 +24,7 @@ func physics_update(delta: float) -> void:
 		p.velocity.y = 0.0
 	else:
 		p.motor.apply_gravity(delta)
-	p.set_body_spin(-time * 18.0)
+	p.anim.set_body_spin(-time * 18.0)
 	p.combat.hit_targets(p.global_position + Vector3.UP * 0.5, _dir, 1.2, _hit)
 	if p.consume_jump() and (p.is_on_floor() or p.coyote_t > 0.0):
 		machine.transition_to(&"Air", {"jump": true})
@@ -35,4 +35,4 @@ func physics_update(delta: float) -> void:
 
 
 func exit() -> void:
-	player.set_body_spin(0.0)
+	player.anim.set_body_spin(0.0)

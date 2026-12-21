@@ -12,3 +12,5 @@ signal camera_zone_exited(zone: Node)
 signal camera_shake(strength: float)
 ## Ego-Blick an/aus.
 signal first_person_toggled(active: bool)
+## Ein Sammelobjekt wurde aufgehoben (z. B. &"screw"). Zählen & Speichern folgen in späteren Phasen.
+signal collectible_picked(kind: StringName, where: Vector3)

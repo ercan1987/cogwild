@@ -16,7 +16,7 @@ func physics_update(delta: float) -> void:
 	var c: MovementConfig = cfg()
 	p.velocity.y = 0.0
 	p.motor.set_horizontal(p.motor.horizontal_velocity().move_toward(Vector3.ZERO, 8.0 * delta))
-	p.set_body_spin(0.5 + sin(time * 45.0) * 0.15)
+	p.anim.set_body_spin(0.5 + sin(time * 45.0) * 0.15)
 	var dir: Vector3 = (p.motor.forward() + Vector3.DOWN * 0.7).normalized()
 	p.combat.hit_targets(p.global_position + Vector3.UP * 0.6, dir, c.peck_range, _hit)
 	if p.is_on_floor():
@@ -26,4 +26,4 @@ func physics_update(delta: float) -> void:
 
 
 func exit() -> void:
-	player.set_body_spin(0.0)
+	player.anim.set_body_spin(0.0)

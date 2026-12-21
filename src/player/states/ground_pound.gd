@@ -19,18 +19,18 @@ func physics_update(_delta: float) -> void:
 	match _phase:
 		Phase.SPIN:
 			p.velocity = Vector3.ZERO
-			p.set_body_spin(0.0, time / c.pound_spin_time * TAU * 2.0)
+			p.anim.set_body_spin(0.0, time / c.pound_spin_time * TAU * 2.0)
 			if time >= c.pound_spin_time:
 				_phase = Phase.DROP
-				p.set_body_spin(0.0)
-				p.squash(Vector3(0.75, 1.3, 0.75))
+				p.anim.set_body_spin(0.0)
+				p.anim.squash(Vector3(0.75, 1.3, 0.75))
 		Phase.DROP:
 			p.velocity = Vector3(0.0, -c.pound_speed, 0.0)
 			if p.is_on_floor():
 				_phase = Phase.RECOVER
 				_land_time = time
 				p.on_landed()
-				p.squash(Vector3(1.5, 0.55, 1.5))
+				p.anim.squash(Vector3(1.5, 0.55, 1.5))
 				p.combat.pound_shockwave()
 		Phase.RECOVER:
 			p.velocity = Vector3.ZERO
@@ -39,4 +39,4 @@ func physics_update(_delta: float) -> void:
 
 
 func exit() -> void:
-	player.set_body_spin(0.0)
+	player.anim.set_body_spin(0.0)

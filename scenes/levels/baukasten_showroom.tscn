@@ -1,0 +1,563 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/cliff_straight.tscn" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/cliff_round.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/terrace_block.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/terrace_block_tall.tscn" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/terrace_round.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/ramp_grass.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/stairs_stone.tscn" id="r7"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/rock_arch.tscn" id="r8"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/cave_entrance.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/platform_round.tscn" id="r10"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/platform_square.tscn" id="r11"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/bridge_plank.tscn" id="r12"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/stepping_stone.tscn" id="r13"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/pillar_rock.tscn" id="r14"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/tree_round.tscn" id="r15"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/tree_pine.tscn" id="r16"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/mushroom_big.tscn" id="r17"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/bush.tscn" id="r18"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/fence.tscn" id="r19"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/sign_post.tscn" id="r20"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/rock_small.tscn" id="r21"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/rock_large.tscn" id="r22"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/crate.tscn" id="r23"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/barrel.tscn" id="r24"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/flower_patch.tscn" id="r25"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/lamp_post.tscn" id="r26"]
+[ext_resource type="Script" path="res://src/puzzles/screw_path.gd" id="r27"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/pound_switch.tscn" id="r28"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/hit_target.tscn" id="r29"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/reward_gate.tscn" id="r30"]
+[ext_resource type="Script" path="res://src/puzzles/logic_counter.gd" id="r31"]
+
+[sub_resource type="Curve3D" id="parcours_curve"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -40, 0.4, 1.5, 0, 0, 0, 0, 0, 0, -40, 2.4, -3, 0, 0, 0, 0, 0, 0, -40, 2.8, -9.5, 0, 0, 0, 0, 0, 0, -40, 3.6, -14.5, 0, 0, 0, 0, 0, 0, -40, 4.4, -19.5), "tilts": PackedFloat32Array(0, 0, 0, 0, 0)}
+point_count = 5
+
+[sub_resource type="Curve3D" id="reward_curve"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, -2, 36.5, 0, -11, -2.5, 0, 0, 2.5, 0, 0, 40, 0, -15, 0, 0, -2, 0, 0, 0, 43.5, 0, -11), "tilts": PackedFloat32Array(0, 0, 0)}
+point_count = 3
+
+[node name="BaukastenShowroom" type="Node3D"]
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="Requisiten" type="Node3D" parent="."]
+
+[node name="Parcours" type="Node3D" parent="."]
+
+[node name="Raetsel" type="Node3D" parent="."]
+
+[node name="Schilder" type="Node3D" parent="."]
+
+[node name="Titel" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 7.5, -4)
+visibility_range_end = 90.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.85, 0.3, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "BAUKASTEN-SHOWROOM"
+font_size = 80
+outline_size = 12
+
+[node name="CliffStraight" parent="Terrain" instance=ExtResource("r1")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -24, 0, 0)
+
+[node name="L_cliff_straight" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -24, 5.2, 2.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "cliff_straight"
+font_size = 36
+outline_size = 12
+
+[node name="CliffRound" parent="Terrain" instance=ExtResource("r2")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -16, 0, 0)
+
+[node name="L_cliff_round" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -16, 5.2, 2.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "cliff_round"
+font_size = 36
+outline_size = 12
+
+[node name="TerraceBlock" parent="Terrain" instance=ExtResource("r3")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -8, 0, 0)
+
+[node name="L_terrace_block" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -8, 3.4, 2.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "terrace_block"
+font_size = 36
+outline_size = 12
+
+[node name="TerraceBlockTall" parent="Terrain" instance=ExtResource("r4")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 0, 0)
+
+[node name="L_terrace_block_tall" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 3.4, 2.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "terrace_block_tall"
+font_size = 36
+outline_size = 12
+
+[node name="TerraceRound" parent="Terrain" instance=ExtResource("r5")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 8, 0, 0)
+
+[node name="L_terrace_round" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 8, 3.4, 2.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "terrace_round"
+font_size = 36
+outline_size = 12
+
+[node name="RampGrass" parent="Terrain" instance=ExtResource("r6")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 16, 0, 0)
+
+[node name="L_ramp_grass" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 16, 3.4, 2.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "ramp_grass"
+font_size = 36
+outline_size = 12
+
+[node name="StairsStone" parent="Terrain" instance=ExtResource("r7")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 24, 0, 0)
+
+[node name="L_stairs_stone" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 24, 3.4, 2.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "stairs_stone"
+font_size = 36
+outline_size = 12
+
+[node name="RockArch" parent="Terrain" instance=ExtResource("r8")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -24, 0, -12)
+
+[node name="L_rock_arch" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -24, 6.0, -9.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "rock_arch"
+font_size = 36
+outline_size = 12
+
+[node name="CaveEntrance" parent="Terrain" instance=ExtResource("r9")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -16, 0, -12)
+
+[node name="L_cave_entrance" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -16, 6.0, -9.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "cave_entrance"
+font_size = 36
+outline_size = 12
+
+[node name="PlatformRound" parent="Terrain" instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -8, 2.0, -12)
+
+[node name="L_platform_round" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -8, 3.6, -9.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "platform_round"
+font_size = 36
+outline_size = 12
+
+[node name="PlatformSquare" parent="Terrain" instance=ExtResource("r11")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 1.5, -12)
+
+[node name="L_platform_square" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 3.6, -9.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "platform_square"
+font_size = 36
+outline_size = 12
+
+[node name="BridgePlank" parent="Terrain" instance=ExtResource("r12")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, 8, 1.0, -12)
+
+[node name="L_bridge_plank" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 8, 3.6, -9.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "bridge_plank"
+font_size = 36
+outline_size = 12
+
+[node name="SteppingStone" parent="Terrain" instance=ExtResource("r13")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 16, 0, -12)
+
+[node name="L_stepping_stone" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 16, 3.6, -9.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "stepping_stone"
+font_size = 36
+outline_size = 12
+
+[node name="PillarRock" parent="Terrain" instance=ExtResource("r14")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 24, 0, -12)
+
+[node name="L_pillar_rock" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 24, 6.0, -9.6)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "pillar_rock"
+font_size = 36
+outline_size = 12
+
+[node name="TreeRound" parent="Requisiten" instance=ExtResource("r15")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -27.5, 0, -22)
+
+[node name="L_tree_round" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -27.5, 4.6, -20.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "tree_round"
+font_size = 36
+outline_size = 12
+
+[node name="TreePine" parent="Requisiten" instance=ExtResource("r16")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -22.5, 0, -22)
+
+[node name="L_tree_pine" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -22.5, 4.6, -20.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "tree_pine"
+font_size = 36
+outline_size = 12
+
+[node name="MushroomBig" parent="Requisiten" instance=ExtResource("r17")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -17.5, 0, -22)
+
+[node name="L_mushroom_big" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -17.5, 2.6, -20.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "mushroom_big"
+font_size = 36
+outline_size = 12
+
+[node name="Bush" parent="Requisiten" instance=ExtResource("r18")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -12.5, 0, -22)
+
+[node name="L_bush" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -12.5, 2.6, -20.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "bush"
+font_size = 36
+outline_size = 12
+
+[node name="Fence" parent="Requisiten" instance=ExtResource("r19")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -7.5, 0, -22)
+
+[node name="L_fence" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -7.5, 2.6, -20.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "fence"
+font_size = 36
+outline_size = 12
+
+[node name="SignPost" parent="Requisiten" instance=ExtResource("r20")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.5, 0, -22)
+
+[node name="L_sign_post" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.5, 2.6, -20.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "sign_post"
+font_size = 36
+outline_size = 12
+
+[node name="RockSmall" parent="Requisiten" instance=ExtResource("r21")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.5, 0, -22)
+
+[node name="L_rock_small" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.5, 2.6, -20.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "rock_small"
+font_size = 36
+outline_size = 12
+
+[node name="RockLarge" parent="Requisiten" instance=ExtResource("r22")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 7.5, 0, -22)
+
+[node name="L_rock_large" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 7.5, 2.6, -20.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "rock_large"
+font_size = 36
+outline_size = 12
+
+[node name="Crate" parent="Requisiten" instance=ExtResource("r23")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 12.5, 0, -22)
+
+[node name="L_crate" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 12.5, 2.6, -20.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "crate"
+font_size = 36
+outline_size = 12
+
+[node name="Barrel" parent="Requisiten" instance=ExtResource("r24")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 17.5, 0, -22)
+
+[node name="L_barrel" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 17.5, 2.6, -20.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "barrel"
+font_size = 36
+outline_size = 12
+
+[node name="FlowerPatch" parent="Requisiten" instance=ExtResource("r25")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 22.5, 0, -22)
+
+[node name="L_flower_patch" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 22.5, 2.6, -20.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "flower_patch"
+font_size = 36
+outline_size = 12
+
+[node name="LampPost" parent="Requisiten" instance=ExtResource("r26")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 27.5, 0, -22)
+
+[node name="L_lamp_post" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 27.5, 4.6, -20.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "lamp_post"
+font_size = 36
+outline_size = 12
+
+[node name="Rampe" parent="Parcours" instance=ExtResource("r6")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -40, 0, 0)
+
+[node name="Terrasse" parent="Parcours" instance=ExtResource("r4")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -40, 0, -4)
+
+[node name="Plattform1" parent="Parcours" instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -40, 2.6, -9.5)
+
+[node name="Plattform2" parent="Parcours" instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -40, 3.4, -14.5)
+
+[node name="Plattform3" parent="Parcours" instance=ExtResource("r11")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -40, 4.2, -19.5)
+
+[node name="Saeule" parent="Parcours" instance=ExtResource("r14")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -40, 0, -24.5)
+
+[node name="Baum" parent="Parcours" instance=ExtResource("r15")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -44.5, 0, -6)
+
+[node name="L_parcours" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -40, 3.2, 3.2)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(0.6, 1, 0.6, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Mini-Parcours"
+font_size = 44
+outline_size = 12
+
+[node name="Schrauben_Parcours" type="Path3D" parent="Parcours"]
+script = ExtResource("r27")
+curve = SubResource("parcours_curve")
+count = 10
+
+[node name="Schalter1" parent="Raetsel" instance=ExtResource("r28")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 36, 0, 2)
+
+[node name="Schalter2" parent="Raetsel" instance=ExtResource("r28")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 44, 0, 2)
+
+[node name="Zielscheibe" parent="Raetsel" instance=ExtResource("r29")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 40, 0, -2)
+
+[node name="Tor" parent="Raetsel" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 40, 0, -8)
+offset = Vector3(0, 3.4, 0)
+
+[node name="WandL" parent="Raetsel" instance=ExtResource("r1")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 36.5, 0, -8)
+
+[node name="WandR" parent="Raetsel" instance=ExtResource("r1")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 43.5, 0, -8)
+
+[node name="LogicCounter" type="Node3D" parent="Raetsel"]
+script = ExtResource("r31")
+sources = Array[NodePath]([NodePath("../Schalter1"), NodePath("../Schalter2"), NodePath("../Zielscheibe")])
+reward_target = NodePath("../Tor")
+
+[node name="Schrauben_Belohnung" type="Path3D" parent="Raetsel"]
+script = ExtResource("r27")
+curve = SubResource("reward_curve")
+count = 8
+
+[node name="L_raetsel" type="Label3D" parent="Schilder"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 40, 3.4, 4.5)
+visibility_range_end = 24.0
+visibility_range_end_margin = 4.0
+visibility_range_fade_mode = 1
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.75, 0.5, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Rätsel: 2x Stampfen + Zielscheibe treffen"
+font_size = 40
+outline_size = 12

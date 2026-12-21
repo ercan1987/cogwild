@@ -6,7 +6,7 @@ var _hit: Array[Node] = []
 
 func enter(_msg: Dictionary) -> void:
 	_hit.clear()
-	player.squash(Vector3(1.1, 0.9, 1.1))
+	player.anim.squash(Vector3(1.1, 0.9, 1.1))
 
 
 func physics_update(delta: float) -> void:
@@ -18,7 +18,7 @@ func physics_update(delta: float) -> void:
 	else:
 		p.velocity.y = 0.0
 	var k: float = clampf(time / c.claw_duration, 0.0, 1.0)
-	p.set_body_spin(0.0, sin(k * PI) * -0.9)
+	p.anim.set_body_spin(0.0, sin(k * PI) * -0.9)
 	if k > 0.15 and k < 0.75:
 		p.combat.hit_targets(p.global_position + Vector3.UP * 0.8, p.motor.forward(), c.claw_range, _hit)
 	if time >= c.claw_duration:
@@ -26,4 +26,4 @@ func physics_update(delta: float) -> void:
 
 
 func exit() -> void:
-	player.set_body_spin(0.0)
+	player.anim.set_body_spin(0.0)

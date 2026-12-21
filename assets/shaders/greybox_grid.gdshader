@@ -2,6 +2,8 @@ shader_type spatial;
 // Greybox-Raster: 1-m-Linien in Weltkoordinaten, damit Abstände und Höhen ablesbar sind.
 render_mode diffuse_lambert, specular_disabled;
 
+#include "res://assets/shaders/fade_occluder.gdshaderinc"
+
 uniform vec4 base_color : source_color = vec4(0.62, 0.62, 0.64, 1.0);
 uniform vec4 line_color : source_color = vec4(0.32, 0.32, 0.36, 1.0);
 uniform float cell = 1.0;
@@ -16,6 +18,7 @@ void vertex() {
 }
 
 void fragment() {
+	fade_occluder_discard(FRAGCOORD.xy);
 	vec3 n = abs(wnorm);
 	vec2 uv = n.y > 0.5 ? wpos.xz : (n.x > n.z ? wpos.zy : wpos.xy);
 	vec2 g = abs(fract(uv / cell - 0.5) - 0.5) * cell;

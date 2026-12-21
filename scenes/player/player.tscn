@@ -7,6 +7,11 @@
 [ext_resource type="Script" path="res://src/player/player_motor.gd" id="motor"]
 [ext_resource type="Script" path="res://src/player/player_combat.gd" id="combat"]
 [ext_resource type="PackedScene" path="res://scenes/player/drop_shadow.tscn" id="shadow"]
+[ext_resource type="PackedScene" path="res://assets/models/chars/rusty_pip.glb" id="model"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="mat_apply"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="toon"]
+[ext_resource type="PackedScene" path="res://scenes/player/googly_eyes.tscn" id="eyes"]
+[ext_resource type="Script" path="res://src/player/player_animator.gd" id="animator"]
 [ext_resource type="Script" path="res://src/player/states/idle.gd" id="st_idle"]
 [ext_resource type="Script" path="res://src/player/states/move.gd" id="st_move"]
 [ext_resource type="Script" path="res://src/player/states/air.gd" id="st_air"]
@@ -20,29 +25,6 @@
 [sub_resource type="CapsuleShape3D" id="shape"]
 radius = 0.45
 height = 1.6
-
-[sub_resource type="StandardMaterial3D" id="mat_body"]
-albedo_color = Color(0.62, 0.62, 0.66, 1)
-roughness = 0.8
-
-[sub_resource type="StandardMaterial3D" id="mat_nose"]
-albedo_color = Color(1, 0.55, 0.15, 1)
-
-[sub_resource type="StandardMaterial3D" id="mat_pack"]
-albedo_color = Color(0.85, 0.22, 0.18, 1)
-
-[sub_resource type="CapsuleMesh" id="capsule"]
-material = SubResource("mat_body")
-radius = 0.45
-height = 1.6
-
-[sub_resource type="BoxMesh" id="nose"]
-material = SubResource("mat_nose")
-size = Vector3(0.3, 0.22, 0.4)
-
-[sub_resource type="BoxMesh" id="pack"]
-material = SubResource("mat_pack")
-size = Vector3(0.6, 0.45, 0.3)
 
 [sub_resource type="StandardMaterial3D" id="mat_dust"]
 shading_mode = 0
@@ -74,16 +56,36 @@ shape = SubResource("shape")
 [node name="Body" type="Node3D" parent="Visual"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 
-[node name="Kapsel" type="MeshInstance3D" parent="Visual/Body"]
-mesh = SubResource("capsule")
+[node name="Model" parent="Visual/Body" instance=ExtResource("model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
 
-[node name="Nase" type="MeshInstance3D" parent="Visual/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.45)
-mesh = SubResource("nose")
+[node name="ToonMaterial" type="Node" parent="Visual/Body/Model"]
+script = ExtResource("mat_apply")
+material = ExtResource("toon")
 
-[node name="Werkzeugkasten" type="MeshInstance3D" parent="Visual/Body"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0.45)
-mesh = SubResource("pack")
+[node name="RustyEyesMount" type="BoneAttachment3D" parent="Visual/Body"]
+bone_name = "head"
+bone_idx = 5
+use_external_skeleton = true
+external_skeleton = NodePath("../Model/RustyRig/Skeleton3D")
+
+[node name="RustyEyes" parent="Visual/Body/RustyEyesMount" instance=ExtResource("eyes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.36)
+look_mode = 1
+spacing = 0.3
+eye_radius = 0.11
+
+[node name="PipEyesMount" type="BoneAttachment3D" parent="Visual/Body"]
+bone_name = "pip_head"
+bone_idx = 8
+use_external_skeleton = true
+external_skeleton = NodePath("../Model/RustyRig/Skeleton3D")
+
+[node name="PipEyes" parent="Visual/Body/PipEyesMount" instance=ExtResource("eyes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, -0.15)
+look_mode = 1
+spacing = 0.15
+eye_radius = 0.06
 
 [node name="Dust" type="CPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
@@ -141,3 +143,6 @@ script = ExtResource("motor")
 script = ExtResource("combat")
 
 [node name="DropShadow" parent="." instance=ExtResource("shadow")]
+
+[node name="Animator" type="Node" parent="."]
+script = ExtResource("animator")

@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/puzzles/reward_mover.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/shaders/vertex_toon.gdshader" id="toon"]
+
+[sub_resource type="ShaderMaterial" id="wood"]
+shader = ExtResource("toon")
+shader_parameter/tint = Color(0.66, 0.43, 0.24, 1)
+shader_parameter/rim_strength = 0.1
+
+[sub_resource type="ShaderMaterial" id="metal"]
+shader = ExtResource("toon")
+shader_parameter/tint = Color(0.6, 0.62, 0.68, 1)
+shader_parameter/rim_strength = 0.3
+
+[sub_resource type="BoxMesh" id="door"]
+material = SubResource("wood")
+size = Vector3(3, 3, 0.35)
+
+[sub_resource type="BoxMesh" id="band"]
+material = SubResource("metal")
+size = Vector3(3.08, 0.2, 0.4)
+
+[sub_resource type="CylinderMesh" id="gear"]
+material = SubResource("metal")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.45
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(3, 3, 0.4)
+
+[node name="RewardGate" type="AnimatableBody3D"]
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("shape")
+
+[node name="Door" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("door")
+
+[node name="BandTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+mesh = SubResource("band")
+
+[node name="BandBottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("band")
+
+[node name="Gear" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 1.5, -0.1)
+mesh = SubResource("gear")

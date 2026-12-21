@@ -12,7 +12,7 @@ func physics_update(delta: float) -> void:
 	p.velocity.y = 0.0
 	p.motor.accelerate_to(Vector3.ZERO, cfg().ground_decel(), delta)
 	if p.held(&"crouch"):
-		p.squash(Vector3(1.15, 0.75, 1.15))
+		p.anim.squash(Vector3(1.15, 0.75, 1.15))
 	if ground_actions():
 		return
 	if p.move_input.length() > cfg().stick_deadzone:

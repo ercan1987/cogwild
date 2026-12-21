@@ -13,6 +13,7 @@ extends CharacterBody3D
 @onready var ledge_assist: LedgeAssist = $LedgeAssist
 @onready var motor: PlayerMotor = $Motor
 @onready var combat: PlayerCombat = $Combat
+@onready var anim: PlayerAnimator = $Animator
 
 var facing: float = 0.0
 var move_input: Vector3 = Vector3.ZERO
@@ -25,7 +26,6 @@ var takeoff_y: float = 0.0
 var peak_y: float = 0.0
 var input_locked: bool = false
 var _spawn: Transform3D
-var _squash: Vector3 = Vector3.ONE
 
 
 func _ready() -> void:
@@ -38,6 +38,7 @@ func _ready() -> void:
 	EventBus.first_person_toggled.connect(_on_first_person)
 	motor.player = self
 	combat.player = self
+	anim.setup(self)
 	state_machine.setup(self)
 
 
@@ -56,12 +57,6 @@ func _physics_process(delta: float) -> void:
 		coyote_t = movement.coyote_time
 	if global_position.y < kill_height or (Input.is_action_just_pressed("respawn") and not input_locked):
 		respawn()
-
-
-func _process(delta: float) -> void:
-	_squash = _squash.lerp(Vector3.ONE, 1.0 - exp(-delta * 12.0))
-	visual.scale = _squash
-	visual.rotation.y = facing
 
 
 # ------------------------------------------------------------------ Eingabe
@@ -91,7 +86,13 @@ func held(action: StringName) -> bool:
 
 
 func pressed(action: StringName) -> bool:
-	return not input_locked and Input.is_action_just_pressed(action)
+	if input_locked or not Input.is_action_just_pressed(action):
+		return false
+	# Der Klick, der die Maus einfängt, ist kein Angriff.
+	if action == &"attack" and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED \
+			and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and not Input.is_physical_key_pressed(KEY_J):
+		return false
+	return true
 
 
 # ------------------------------------------------------------------ Sprünge & Landung
@@ -103,7 +104,7 @@ func start_jump(vy: float) -> void:
 	coyote_t = 0.0
 	takeoff_y = global_position.y
 	peak_y = takeoff_y
-	squash(Vector3(0.8, 1.25, 0.8))
+	anim.squash(Vector3(0.8, 1.25, 0.8))
 
 
 func begin_airtime() -> void:
@@ -114,7 +115,7 @@ func begin_airtime() -> void:
 func on_landed() -> void:
 	flutter_used = false
 	peck_used = false
-	squash(Vector3(1.25, 0.75, 1.25))
+	anim.squash(Vector3(1.25, 0.75, 1.25))
 	if peak_y - global_position.y > 1.5:
 		dust.restart()
 	EventBus.player_landed.emit(peak_y - takeoff_y)
@@ -124,16 +125,7 @@ func ground_state() -> StringName:
 	return &"Move" if move_input.length() > movement.stick_deadzone else &"Idle"
 
 
-# ------------------------------------------------------------------ Darstellung & Sonstiges
-
-func squash(s: Vector3) -> void:
-	_squash = s
-
-
-## Drehung des Körpers (Salto, Rolle, Stampfer), unabhängig von der Blickrichtung.
-func set_body_spin(pitch: float, yaw: float = 0.0) -> void:
-	body.rotation = Vector3(pitch, yaw, 0.0)
-
+# ------------------------------------------------------------------ Sonstiges
 
 func respawn() -> void:
 	global_transform = _spawn

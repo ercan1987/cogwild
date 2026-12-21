@@ -5,7 +5,7 @@ extends PlayerState
 
 func enter(_msg: Dictionary) -> void:
 	player.flutter_used = true
-	player.squash(Vector3(1.15, 0.9, 1.15))
+	player.anim.squash(Vector3(1.15, 0.9, 1.15))
 
 
 func physics_update(delta: float) -> void:
@@ -18,7 +18,7 @@ func physics_update(delta: float) -> void:
 			p.velocity.y = 0.0
 		p.velocity.y = move_toward(p.velocity.y, -c.flutter_sink_speed, c.gravity_up() * delta)
 	p.motor.air_move(delta)
-	p.set_body_spin(0.0, sin(time * 40.0) * 0.08)
+	p.anim.set_body_spin(0.0, sin(time * 40.0) * 0.08)
 	if p.is_on_floor() and p.velocity.y <= 0.0:
 		land()
 	elif p.pressed(&"crouch"):
@@ -28,4 +28,4 @@ func physics_update(delta: float) -> void:
 
 
 func exit() -> void:
-	player.set_body_spin(0.0)
+	player.anim.set_body_spin(0.0)
