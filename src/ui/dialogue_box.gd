@@ -20,6 +20,7 @@ var _ignore_until: int = 0
 func _ready() -> void:
 	_panel.visible = false
 	EventBus.dialogue_requested.connect(_on_requested)
+	print("Dialoge geladen: %d Zeilen" % DialogueDB.count())
 
 
 func is_open() -> bool:

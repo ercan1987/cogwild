@@ -15,6 +15,7 @@ extends CharacterBody3D
 @onready var combat: PlayerCombat = $Combat
 @onready var anim: PlayerAnimator = $Animator
 @onready var damage: PlayerDamage = $Damage
+@onready var swim: PlayerSwim = $Swim
 
 var facing: float = 0.0
 var move_input: Vector3 = Vector3.ZERO

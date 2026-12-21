@@ -67,6 +67,24 @@ extends Resource
 @export var pound_radius: float = 2.5
 @export var pound_recover_time: float = 0.30
 
+@export_group("Schwimmen & Tauchen")
+@export var swim_depth: float = 1.1          ## ab dieser Wassertiefe (Füße unter Oberfläche) wird geschwommen
+@export var swim_float_depth: float = 0.95   ## so tief liegt Rusty beim Oberflächen-Schwimmen
+@export var swim_speed: float = 4.0
+@export var dive_speed: float = 4.5
+@export var dive_vertical_speed: float = 3.5
+@export var swim_jump_out: float = 11.0      ## Absprung aus dem Wasser (m/s nach oben)
+@export var torpedo_duration: float = 0.45
+@export var torpedo_speed: float = 12.0
+@export var air_time: float = 12.0           ## Luftvorrat unter Wasser in Sekunden
+@export var drown_interval: float = 2.0      ## ohne Luft: alle x Sekunden 1 Segment Abzug
+
+@export_group("Ramm-Faust (Bruno)")
+@export var ram_duration: float = 0.45
+@export var ram_hit_time: float = 0.18
+@export var ram_range: float = 1.9
+@export var ram_lunge_speed: float = 6.0
+
 
 ## Schwerkraft beim Steigen: g = 2h / t²  (2,2 m, 0,36 s → ≈ 33,95 m/s²)
 func gravity_up() -> float:

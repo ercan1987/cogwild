@@ -54,6 +54,13 @@ func fell_out() -> void:
 	_invulnerable_t = invulnerable_time
 
 
+## Keine Luft mehr: 1 Segment Abzug ohne Rückstoß.
+func drown_tick() -> void:
+	EventBus.player_hurt.emit(1)
+	if GameState.damage(1):
+		_defeat()
+
+
 func _defeat() -> void:
 	EventBus.player_defeated.emit()
 	GameState.heal_full()

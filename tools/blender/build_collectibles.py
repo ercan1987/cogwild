@@ -72,7 +72,15 @@ def sea_urchin(b: Builder) -> None:
                lambda p: URCHIN_TIP if (p.z - 0.32) * d[2] > 0.5 * abs(d[2]) else URCHIN, rot=tilt, seg=4, smooth=False)
 
 
-ITEMS = {"screw": screw, "gear": gear, "oil_can": oil_can, "clock_key": clock_key, "sea_urchin": sea_urchin}
+def breakable_rock(b: Builder) -> None:
+    """Rissiger Felsen für die Ramm-Faust (ca. 2 m), helle Risse zeigen: der geht kaputt."""
+    rock = (0.66, 0.58, 0.55)
+    crack = (0.98, 0.85, 0.55)
+    b.sphere((0, 0, 0.9), 1.05, lambda p: crack if abs(p.x * 0.8 + p.z * 0.3 - 0.35) < 0.09 or abs(p.y + p.x * 0.5) < 0.07 else rock,
+             scale=(1.0, 0.9, 0.95), seg=9, rings=7, jitter=0.1, smooth=False)
+
+
+ITEMS = {"breakable_rock": breakable_rock, "screw": screw, "gear": gear, "oil_can": oil_can, "clock_key": clock_key, "sea_urchin": sea_urchin}
 
 
 def main() -> None:

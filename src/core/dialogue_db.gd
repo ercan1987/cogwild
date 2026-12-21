@@ -17,6 +17,12 @@ static func line(id: String) -> Dictionary:
 	return _lines[id]
 
 
+static func count() -> int:
+	if _lines.is_empty():
+		_load()
+	return _lines.size()
+
+
 static func has_line(id: String) -> bool:
 	if _lines.is_empty():
 		_load()

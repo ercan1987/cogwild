@@ -78,3 +78,17 @@ def build_actions(arm) -> None:
     hurt = {"chest": (25, 0, 0), "head": (20, 0, 0), "arm_r": (-70, -30, 0), "arm_l": (-70, 30, 0),
             "leg_r": (-30, 0, 0), "leg_l": (20, 0, 0), "pip_body": (30, 0, 0), "pip_head": (25, 0, 30)}
     make_action(arm, "Hurt", {0: {}, 3: hurt, 12: hurt})
+    # Oberflächen-Schwimmen: Hundepaddeln, Pip hält den Kopf hoch.
+    sw_a = {"arm_r": (60, -20, 0), "arm_l": (-20, 20, 0), "leg_r": (-30, 0, 0), "leg_l": (30, 0, 0), "head": (-15, 0, 0), "pip_head": (-15, 0, 0)}
+    sw_b = dict(sw_a, arm_r=(-20, -20, 0), arm_l=(60, 20, 0), leg_r=(30, 0, 0), leg_l=(-30, 0, 0))
+    make_action(arm, "Swim", {0: sw_a, 10: sw_b, 20: sw_a})
+    # Tauchen: Brustschwimm-Züge (der Körper wird im Spiel waagerecht gekippt).
+    dv_a = {"arm_r": (0, -150, 0), "arm_l": (0, 150, 0), "leg_r": (20, 0, 0), "leg_l": (20, 0, 0), "head": (-30, 0, 0), "pip_wing_r": (0, -30, 0), "pip_wing_l": (0, 30, 0)}
+    dv_b = dict(dv_a, arm_r=(0, -40, 0), arm_l=(0, 40, 0), leg_r=(-25, 0, 0), leg_l=(-25, 0, 0))
+    make_action(arm, "Dive", {0: dv_a, 12: dv_b, 24: dv_a})
+    # Ramm-Faust: ausholen, dann beide Fäuste nach vorn stoßen.
+    make_action(arm, "Ram", {
+        0: {"arm_r": (-80, -30, 0), "arm_l": (-80, 30, 0), "chest": (20, 0, 0), "head": (10, 0, 0)},
+        5: {"arm_r": (95, 0, 0), "arm_l": (95, 0, 0), "chest": (-25, 0, 0), "head": (-10, 0, 0), "leg_r": (30, 0, 0), "leg_l": (-20, 0, 0)},
+        13: {"arm_r": (70, 0, 0), "arm_l": (70, 0, 0), "chest": (-10, 0, 0)},
+    })

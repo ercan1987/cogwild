@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/nut_projectile.gd" id="1"]
+[ext_resource type="Shader" path="res://assets/shaders/vertex_toon.gdshader" id="toon"]
+
+[sub_resource type="ShaderMaterial" id="metal"]
+shader = ExtResource("toon")
+shader_parameter/tint = Color(0.8, 0.82, 0.88, 1)
+shader_parameter/rim_strength = 0.5
+
+[sub_resource type="CylinderMesh" id="nut"]
+material = SubResource("metal")
+top_radius = 0.16
+bottom_radius = 0.16
+height = 0.1
+radial_segments = 6
+rings = 1
+
+[node name="Nut" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("nut")

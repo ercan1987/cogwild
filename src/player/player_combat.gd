@@ -13,7 +13,7 @@ func hit_targets(origin: Vector3, dir: Vector3, reach: float, already: Array[Nod
 	for n: Node in get_tree().get_nodes_in_group("hittable"):
 		if n in already or not n is Node3D:
 			continue
-		var to: Vector3 = (n as Node3D).global_position - origin
+		var to: Vector3 = target_point(n) - origin
 		to.y *= 0.5
 		var r: float = n.get("hit_radius") if n.get("hit_radius") != null else 0.5
 		if to.length() - r > reach:
@@ -36,3 +36,23 @@ func pound_shockwave() -> void:
 	hit_targets(player.global_position + Vector3.UP * 0.5, Vector3.ZERO, radius)
 	player.dust.restart()
 	EventBus.camera_shake.emit(0.25)
+
+
+## Welche Art Angriff traf? "nut" (Muttern-Spucker), "ram" (Ramm-Faust), "torpedo",
+## "pound" (Bohrer-Stampfer) oder "melee" (Krallenhieb, Rolle, Picken).
+static func attack_kind(by: Node) -> StringName:
+	if by == null:
+		return &""
+	if by.is_in_group(&"nut"):
+		return &"nut"
+	if by is Player:
+		match (by as Player).state_machine.state_name():
+			&"RamFist": return &"ram"
+			&"Torpedo": return &"torpedo"
+			&"GroundPound": return &"pound"
+	return &"melee"
+
+
+## Trefferpunkt eines Ziels: Ziele mit eigener Mitte (z. B. Zielscheibe) liefern hit_position().
+static func target_point(n: Node) -> Vector3:
+	return n.call(&"hit_position") if n.has_method(&"hit_position") else (n as Node3D).global_position

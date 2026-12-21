@@ -30,3 +30,9 @@ signal dialogue_started(source: Node)
 signal dialogue_finished(source: Node)
 ## HUD komplett einblenden (Taste Tab).
 signal hud_show_all_requested
+## Luftvorrat unter Wasser (0…1); shown = Anzeige sichtbar (Rusty taucht).
+signal air_changed(ratio: float, shown: bool)
+## Kamera ist unter / über der Wasseroberfläche.
+signal camera_underwater(active: bool)
+## Neue Fähigkeit freigeschaltet (z. B. &"ram_fist" von Bruno).
+signal ability_unlocked(ability: StringName)

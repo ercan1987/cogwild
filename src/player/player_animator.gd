@@ -4,11 +4,11 @@ extends Node
 ## dreht die Figur in Blickrichtung und kümmert sich um Squash & Stretch sowie
 ## code-gesteuerte Körperdrehungen (Salto, Rolle, Stampfer).
 
-const LOOPING: Array[StringName] = [&"Idle", &"Run", &"Fall", &"Flutter", &"Roll", &"Peck", &"Cheer"]
+const LOOPING: Array[StringName] = [&"Idle", &"Run", &"Fall", &"Flutter", &"Roll", &"Peck", &"Cheer", &"Swim", &"Dive"]
 const STATE_ANIMS: Dictionary = {
 	&"Idle": &"Idle", &"Move": &"Run", &"Flutter": &"Flutter", &"Salto": &"Salto",
 	&"ClawAttack": &"Claw", &"Roll": &"Roll", &"AirPeck": &"Peck", &"GroundPound": &"Pound",
-	&"Hurt": &"Hurt",
+	&"Hurt": &"Hurt", &"Swim": &"Swim", &"Dive": &"Dive", &"Torpedo": &"Dive", &"RamFist": &"Ram",
 }
 
 @export var blend_time: float = 0.08

@@ -8,6 +8,14 @@
 [ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/oil_can.tscn" id="r6"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/clock_key.tscn" id="r7"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/screw.tscn" id="r8"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/cliff_straight.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/pillar_rock.tscn" id="r10"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/terrace_block_tall.tscn" id="r11"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/ramp_grass.tscn" id="r12"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/water/water_volume.tscn" id="r13"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/water/air_bubbles.tscn" id="r14"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/hit_target.tscn" id="r15"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/breakable_rock.tscn" id="r16"]
 
 [node name="SystemeEcke" type="Node3D"]
 
@@ -72,3 +80,140 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 1, 0.8, 
 
 [node name="Schraube4" parent="." instance=ExtResource("r8")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2, 0.8, 6.5)
+
+[node name="Becken" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 22, 0, 0)
+
+[node name="Wand0" parent="Becken" instance=ExtResource("r9")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2, 0, -5)
+
+[node name="Wand1" parent="Becken" instance=ExtResource("r9")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2, 0, -5)
+
+[node name="Wand2" parent="Becken" instance=ExtResource("r9")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2, 0, 5)
+
+[node name="Wand3" parent="Becken" instance=ExtResource("r9")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2, 0, 5)
+
+[node name="Wand4" parent="Becken" instance=ExtResource("r9")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, -5, 0, -2)
+
+[node name="Wand5" parent="Becken" instance=ExtResource("r9")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, -5, 0, 2)
+
+[node name="Wand6" parent="Becken" instance=ExtResource("r9")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, 5, 0, -2)
+
+[node name="Wand7" parent="Becken" instance=ExtResource("r9")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, 5, 0, 2)
+
+[node name="Ecke0" parent="Becken" instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -5, -1.95, -5)
+
+[node name="Ecke1" parent="Becken" instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 5, -1.95, -5)
+
+[node name="Ecke2" parent="Becken" instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -5, -1.95, 5)
+
+[node name="Ecke3" parent="Becken" instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 5, -1.95, 5)
+
+[node name="Podest" parent="Becken" instance=ExtResource("r11")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 0, 8)
+
+[node name="Rampe" parent="Becken" instance=ExtResource("r12")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, -1.0000, 0, 0, 12)
+
+[node name="Wasser" parent="Becken" instance=ExtResource("r13")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 3.6, 0)
+size = Vector3(8, 3.6, 8)
+
+[node name="Luftblasen" parent="Becken" instance=ExtResource("r14")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -3, 0, -3)
+
+[node name="Tauchziel" parent="Becken" instance=ExtResource("r15")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.5, 0, -2.5)
+accepts = PackedStringArray("torpedo")
+
+[node name="Tauchschraube0" parent="Becken" instance=ExtResource("r8")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.0, 0.8, 1.5)
+
+[node name="Tauchschraube1" parent="Becken" instance=ExtResource("r8")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -0.7, 0.8, 1.5)
+
+[node name="Tauchschraube2" parent="Becken" instance=ExtResource("r8")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0.6000000000000001, 0.8, 1.5)
+
+[node name="Tauchschraube3" parent="Becken" instance=ExtResource("r8")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 1.9000000000000004, 0.8, 1.5)
+
+[node name="Beckenschild" type="Label3D" parent="Becken"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0, 6.5, 0)
+visibility_range_end = 45.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(0.6, 0.9, 1, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Tauchbecken: Shift = abtauchen, Leertaste = hoch, J = Torpedo"
+font_size = 44
+outline_size = 12
+
+[node name="Felsen" parent="." instance=ExtResource("r16")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -14, 0, 3)
+
+[node name="FelsSchraube" parent="." instance=ExtResource("r8")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -14, 0.9, 3)
+
+[node name="Felsschild" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -14, 3.2, 3)
+visibility_range_end = 30.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.8, 0.5, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Ramm-Faust: Shift + J"
+font_size = 40
+outline_size = 12
+
+[node name="Saeule0" parent="." instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -20, 0, -10)
+
+[node name="Scheibe0" parent="." instance=ExtResource("r15")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -20, 6.14, -10)
+accepts = PackedStringArray("nut")
+
+[node name="Saeule1" parent="." instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -16, 0, -10)
+
+[node name="Scheibe1" parent="." instance=ExtResource("r15")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -16, 6.14, -10)
+accepts = PackedStringArray("nut")
+
+[node name="Saeule2" parent="." instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -12, 0, -10)
+
+[node name="Scheibe2" parent="." instance=ExtResource("r15")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -12, 6.14, -10)
+accepts = PackedStringArray("nut")
+
+[node name="SpuckZahnrad" parent="." instance=ExtResource("r2")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -16, 1.4, -6)
+start_hidden = true
+
+[node name="SpuckZaehler" type="Node3D" parent="."]
+script = ExtResource("r3")
+sources = Array[NodePath]([NodePath("../Scheibe0"), NodePath("../Scheibe1"), NodePath("../Scheibe2")])
+reward_target = NodePath("../SpuckZahnrad")
+
+[node name="Spuckschild" type="Label3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -16, 3.0, -5)
+visibility_range_end = 35.0
+pixel_size = 0.008
+billboard = 1
+modulate = Color(1, 0.9, 0.4, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "Muttern-Spucker: V = Ego-Blick, dann J"
+font_size = 40
+outline_size = 12

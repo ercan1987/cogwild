@@ -2,12 +2,33 @@
 
 [ext_resource type="Script" path="res://src/ui/hud.gd" id="1"]
 [ext_resource type="Script" path="res://src/ui/hud_health.gd" id="2"]
+[ext_resource type="Script" path="res://src/ui/hud_air.gd" id="3"]
+[ext_resource type="Script" path="res://src/ui/underwater_tint.gd" id="4"]
 [ext_resource type="FontFile" path="res://assets/fonts/LilitaOne-Regular.ttf" id="font"]
 
 [node name="Hud" type="CanvasLayer"]
 layer = 10
 script = ExtResource("1")
 font = ExtResource("font")
+
+[node name="UnderwaterTint" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1, 0.45, 0.6, 0)
+script = ExtResource("4")
+
+[node name="Air" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 76.0
+offset_right = 330.0
+offset_bottom = 112.0
+script = ExtResource("3")
 
 [node name="Health" type="Control" parent="."]
 layout_mode = 3

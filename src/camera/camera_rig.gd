@@ -91,7 +91,7 @@ func _physics_process(delta: float) -> void:
 ## Höhe halten: in der Luft eingefroren, mit Sicherheits-Clamp nach oben/unten.
 func _update_anchor(delta: float) -> void:
 	var ty: float = target.global_position.y
-	if target.is_on_floor():
+	if target.is_on_floor() or target.swim.in_water_state():  # im Wasser folgt die Höhe immer
 		anchor_y = lerpf(anchor_y, ty, 1.0 - exp(-delta * config.land_follow_speed))
 	elif ty > anchor_y + config.freeze_up_limit:
 		anchor_y = lerpf(anchor_y, ty - config.freeze_up_limit, 1.0 - exp(-delta * config.clamp_follow_speed))

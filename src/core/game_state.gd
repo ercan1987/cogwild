@@ -11,6 +11,7 @@ var counts: Dictionary = {}
 var totals: Dictionary = {}
 var max_health: int = START_HEALTH
 var health: int = START_HEALTH
+var abilities: Dictionary = {}
 
 
 func _ready() -> void:
@@ -55,6 +56,17 @@ func damage(amount: int) -> bool:
 func heal(amount: int) -> void:
 	health = mini(max_health, health + amount)
 	EventBus.health_changed.emit(health, max_health)
+
+
+func unlock(ability: StringName) -> void:
+	if abilities.has(ability):
+		return
+	abilities[ability] = true
+	EventBus.ability_unlocked.emit(ability)
+
+
+func has_ability(ability: StringName) -> bool:
+	return abilities.has(ability)
 
 
 func heal_full() -> void:

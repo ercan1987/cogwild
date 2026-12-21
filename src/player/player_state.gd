@@ -37,7 +37,10 @@ func ground_actions() -> bool:
 		return true
 	if p.pressed(&"attack"):
 		var fast: bool = p.motor.horizontal_velocity().length() >= cfg().roll_min_entry_speed
-		machine.transition_to(&"Roll" if fast and not p.held(&"crouch") else &"ClawAttack")
+		if p.held(&"crouch") and GameState.has_ability(&"ram_fist"):
+			machine.transition_to(&"RamFist")
+		else:
+			machine.transition_to(&"Roll" if fast and not p.held(&"crouch") else &"ClawAttack")
 		return true
 	return false
 
