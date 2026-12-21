@@ -105,7 +105,28 @@ def windmill_blades(p: dict) -> None:
               rot=(0, -a, 0))
 
 
-ITEMS = {
+def chest(p: dict) -> None:
+    """Schatztruhe (1.6 m breit); der Deckel ist ein eigenes Objekt und klappt nach hinten auf."""
+    p["box"].box((0, 0, 0.45), (1.6, 1.0, 0.9), WOOD, bevel=0.05)
+    p["box"].box((0, 0.51, 0.55), (0.3, 0.05, 0.35), BRASS)
+    lid = p["lid"]
+    lid.cone((0, 0, 0.9), 0.52, 0.52, 1.6, lambda q: BRASS if abs(q.x) > 0.7 else WOOD_DARK, rot=(0, 90, 0), seg=8, scale=(1, 1, 1))
+
+
+def lighthouse_step(p: dict) -> None:
+    """Ausklappbare Stufe am Leuchtturm (2.4 × 1.6 m)."""
+    p["step"].box((0, 0, -0.15), (2.4, 1.6, 0.3), WOOD, bevel=0.04)
+    p["step"].box((0, -0.7, -0.5), (0.3, 0.2, 0.7), IRON)
+
+
+def cloud(p: dict) -> None:
+    """Wolken-Plattform (Ø ca. 4 m), Oberkante 0."""
+    for (x, y, r) in ((0, 0, 1.6), (1.3, 0.4, 1.1), (-1.2, -0.3, 1.2), (0.2, 1.2, 1.0), (-0.3, -1.2, 1.0)):
+        p["cloud"].sphere((x, y, -0.5), r, (1.0, 1.0, 1.0), scale=(1, 1, 0.5), seg=8, rings=5)
+
+
+ITEMS = {"chest": (chest, ["box", "lid"]), "lighthouse_step": (lighthouse_step, ["step"]), "cloud": (cloud, ["cloud"]),
+         
     "windup_robot": (windup_robot, ["body", "key"]), "spring_pad": (spring_pad, ["base", "top"]),
     "bonus_barrel": (bonus_barrel, ["body"]), "bruno_cage": (bruno_cage, ["cage", "padlock"]),
     "crank": (crank, ["base", "handle"]), "dig_spot": (dig_spot, ["mound"]),

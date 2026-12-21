@@ -9,3 +9,4 @@
 [node name="ToonMaterial" type="Node" parent="."]
 script = ExtResource("2")
 material = ExtResource("3")
+visibility_end = 70.0

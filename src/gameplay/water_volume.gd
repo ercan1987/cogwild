@@ -42,13 +42,12 @@ func _apply_size() -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body is Player:
 		_player = body as Player
-		_player.swim.water = self
+		_player.swim.enter_water(self)
 
 
 func _on_body_exited(body: Node3D) -> void:
 	if body == _player:
-		if _player.swim.water == self:
-			_player.swim.water = null
+		_player.swim.exit_water(self)
 		_player = null
 
 

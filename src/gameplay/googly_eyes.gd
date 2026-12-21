@@ -25,6 +25,8 @@ enum LookMode { PLAYER, WANDER }
 @export var blink_min: float = 2.0
 @export var blink_max: float = 5.0
 @export var wobble: float = 0.6
+## Ab dieser Entfernung werden die Augen nicht mehr gezeichnet (spart Draw Calls; Wahrzeichen: größer).
+@export var draw_distance: float = 30.0
 
 @onready var _eyes: Array[Node3D] = [$EyeL as Node3D, $EyeR as Node3D]
 
@@ -38,6 +40,10 @@ var _last_vel: Vector3 = Vector3.ZERO
 
 func _ready() -> void:
 	_layout()
+	if not Engine.is_editor_hint():
+		for eye: Node3D in _eyes:
+			for gi: Node in [eye, eye.get_node("Pupil")]:
+				(gi as GeometryInstance3D).visibility_range_end = draw_distance
 	_blink_t = randf_range(blink_min, blink_max)
 	_last_pos = global_position
 

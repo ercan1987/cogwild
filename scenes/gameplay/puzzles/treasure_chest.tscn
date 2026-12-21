@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/puzzles/treasure_chest.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/gameplay/chest.glb" id="model"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="apply"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="toon"]
+
+[node name="TreasureChest" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="ToonMaterial" type="Node" parent="Model"]
+script = ExtResource("apply")
+material = ExtResource("toon")
+visibility_end = 65.0

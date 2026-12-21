@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/landmarks/clock_boat.glb" id="1"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="2"]
+[ext_resource type="Material" path="res://assets/shaders/toon_kit_material.tres" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/player/googly_eyes.tscn" id="eyes"]
+
+[node name="ClockBoat" instance=ExtResource("1")]
+
+[node name="ToonMaterial" type="Node" parent="."]
+script = ExtResource("2")
+material = ExtResource("3")
+
+[node name="Eyes" parent="." instance=ExtResource("eyes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0.9)
+spacing = 1.0
+eye_radius = 0.3
+look_range = 40.0
+draw_distance = 140.0

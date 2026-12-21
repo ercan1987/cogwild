@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/gameplay/cloud.glb" id="model"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="apply"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="toon"]
+
+[sub_resource type="CylinderShape3D" id="shape"]
+height = 0.6
+radius = 1.9
+
+[node name="Cloud" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="ToonMaterial" type="Node" parent="Model"]
+script = ExtResource("apply")
+material = ExtResource("toon")

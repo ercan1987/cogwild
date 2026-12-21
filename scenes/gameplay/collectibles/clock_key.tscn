@@ -35,6 +35,7 @@ shape = SubResource("shape")
 [node name="ToonMaterial" type="Node" parent="Visual/Model"]
 script = ExtResource("apply")
 material = ExtResource("metal")
+visibility_end = 65.0
 
 [node name="Sparkle" type="CPUParticles3D" parent="."]
 emitting = false

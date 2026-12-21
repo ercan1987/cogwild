@@ -4,6 +4,8 @@ extends ColorRect
 
 @export var strength: float = 0.32
 
+var _count: int = 0  ## mehrere Wasserflächen können gleichzeitig "unter Wasser" melden
+
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -12,4 +14,5 @@ func _ready() -> void:
 
 
 func _on_underwater(active: bool) -> void:
-	create_tween().tween_property(self, "color:a", strength if active else 0.0, 0.25)
+	_count = maxi(0, _count + (1 if active else -1))
+	create_tween().tween_property(self, "color:a", strength if _count > 0 else 0.0, 0.25)

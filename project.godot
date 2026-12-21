@@ -8,7 +8,7 @@ config_version=5
 
 config/name="Cogwild"
 config/description="3D-Collectathon-Plattformer im Stil der N64-Klassiker – Godot 4.8, GL Compatibility"
-run/main_scene="res://scenes/levels/trainingsplatz.tscn"
+run/main_scene="res://scenes/boot.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.33, 0.62, 0.95, 1)
 boot_splash/show_image=false

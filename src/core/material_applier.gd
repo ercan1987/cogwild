@@ -9,6 +9,8 @@ extends Node
 	set(value):
 		material = value
 		_apply()
+## > 0: Meshes werden ab dieser Entfernung (m) nicht mehr gezeichnet – spart Draw Calls bei Kleinkram.
+@export var visibility_end: float = 0.0
 
 
 func _ready() -> void:
@@ -23,3 +25,7 @@ func _apply() -> void:
 		return
 	for mi: Node in root.find_children("*", "MeshInstance3D", true, false):
 		(mi as MeshInstance3D).material_override = material
+		if visibility_end > 0.0 and not Engine.is_editor_hint():
+			(mi as MeshInstance3D).visibility_range_end = visibility_end
+			(mi as MeshInstance3D).visibility_range_end_margin = 5.0
+			(mi as MeshInstance3D).visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF

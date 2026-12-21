@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/npc_base.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/sign_post.tscn" id="2"]
+[ext_resource type="FontFile" path="res://assets/fonts/LilitaOne-Regular.ttf" id="font"]
+
+[node name="Sign" type="Node3D"]
+script = ExtResource("1")
+talk_radius = 2.6
+turn_speed = 0.0
+bob_height = 0.0
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="SignPost" parent="Visual" instance=ExtResource("2")]
+
+[node name="Prompt" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+pixel_size = 0.008
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.9, 0.4, 1)
+outline_modulate = Color(0.08, 0.05, 0.1, 1)
+text = "F  Lesen"
+font = ExtResource("font")
+font_size = 40
+outline_size = 12

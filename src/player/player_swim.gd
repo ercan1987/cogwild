@@ -8,7 +8,8 @@ const WATER_STATES: Array[StringName] = [&"Swim", &"Dive", &"Torpedo"]
 
 @onready var player: Player = owner as Player
 
-var water: WaterVolume
+var water: WaterVolume  ## das Wasser mit der höchsten Oberfläche, in dem Rusty gerade steckt
+var _waters: Array[WaterVolume] = []
 var air: float = 0.0
 var _drown_t: float = 0.0
 var _was_shown: bool = false
@@ -21,6 +22,25 @@ func _ready() -> void:
 ## Wie tief stehen Rustys Füße unter der Oberfläche? (negativ = über Wasser)
 func depth() -> float:
 	return water.surface_y() - player.global_position.y if water else -999.0
+
+
+## WaterVolumes melden sich hier an/ab; überlappen sich zwei (Meer + See), zählt das höhere.
+func enter_water(w: WaterVolume) -> void:
+	if not w in _waters:
+		_waters.append(w)
+	_pick_water()
+
+
+func exit_water(w: WaterVolume) -> void:
+	_waters.erase(w)
+	_pick_water()
+
+
+func _pick_water() -> void:
+	water = null
+	for w: WaterVolume in _waters:
+		if water == null or w.surface_y() > water.surface_y():
+			water = w
 
 
 func in_water_state() -> bool:
