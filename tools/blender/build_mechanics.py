@@ -21,12 +21,12 @@ CRAB, FISH, FISH_B, GULL, GULL_G, BEAK = (0.95, 0.45, 0.3), (0.3, 0.6, 0.95), (0
 
 def palm(p, c):
     for i in range(7):  # Stamm aus Ringen, leicht verdickt
-        p["trunk"].cone((0, 0, 0.5 + i), 0.34 - i * 0.015, 0.3 - i * 0.015, 1.0, BARK if i % 2 else BARK_D, seg=7)
+        p["palm"].cone((0, 0, 0.5 + i), 0.34 - i * 0.015, 0.3 - i * 0.015, 1.0, BARK if i % 2 else BARK_D, seg=7)
     for i in range(7):
         a = i * math.tau / 7
-        p["crown"].box((1.4 * math.cos(a), 1.4 * math.sin(a), 7.0), (2.8, 0.7, 0.08), PALM if i % 2 else PALM_L, rot=(0, -22, math.degrees(a)))
+        p["palm"].box((1.4 * math.cos(a), 1.4 * math.sin(a), 7.0), (2.8, 0.7, 0.08), PALM if i % 2 else PALM_L, rot=(0, -22, math.degrees(a)))
     for i in range(3):
-        p["crown"].sphere((0.28 * math.cos(i * 2.1), 0.28 * math.sin(i * 2.1), 6.7), 0.22, (0.45, 0.3, 0.15), seg=6, rings=4)
+        p["palm"].sphere((0.28 * math.cos(i * 2.1), 0.28 * math.sin(i * 2.1), 6.7), 0.22, (0.45, 0.3, 0.15), seg=6, rings=4)
     c.cone((0, 0, 3.5), 0.34, 0.34, 7.0, None, seg=6)
 
 
@@ -173,20 +173,42 @@ def gull(p, c):
         p[n].box((0.55 * s, 0, 0.05), (0.85, 0.35, 0.05), lambda q: GULL_G if abs(q.x) > 0.75 else GULL)
 
 
+FROG, FROG_L, WING_A, WING_B = (0.35, 0.72, 0.3), (0.85, 0.9, 0.55), (1.0, 0.6, 0.15), (0.3, 0.55, 1.0)
+
+
+def frog(p, c):
+    p["body"].sphere((0, 0, 0.2), 0.24, FROG, scale=(1.0, 1.15, 0.72), seg=8, rings=5)
+    p["body"].sphere((0, 0.08, 0.14), 0.18, FROG_L, scale=(0.9, 1.0, 0.5), seg=6, rings=4)
+    for s in (-1, 1):
+        p["body"].sphere((0.22 * s, -0.1, 0.1), 0.1, FROG, scale=(1.0, 1.8, 0.7), seg=6, rings=3)
+        p["body"].sphere((0.15 * s, 0.2, 0.06), 0.06, FROG, seg=5, rings=3)
+
+
+def butterfly(p, c):
+    p["body"].cone((0, 0, 0), 0.03, 0.02, 0.3, (0.2, 0.15, 0.12), rot=(-90, 0, 0), seg=4)
+    for s, n in ((1, "wing_r"), (-1, "wing_l")):
+        p[n].box((0.2 * s, 0.05, 0), (0.36, 0.22, 0.02), WING_A)
+        p[n].box((0.16 * s, -0.12, 0), (0.24, 0.16, 0.02), WING_B)
+
+
 ITEMS = {
-    "palm": (palm, ["trunk", "crown"]), "climb_pole": (climb_pole, ["pole"]), "vine_wall": (vine_wall, ["vines"]),
+    "palm": (palm, ["palm"]), "climb_pole": (climb_pole, ["pole"]), "vine_wall": (vine_wall, ["vines"]),
     "barrel_cannon": (barrel_cannon, ["barrel"]), "bounce_clam": (bounce_clam, ["base", "top"]),
     "bounce_mushroom": (bounce_mushroom, ["base", "top"]), "raft": (raft, ["raft"]), "crumble_slab": (crumble_slab, ["slab"]),
     "lily_pad": (lily_pad, ["pad"]), "geyser_vent": (geyser_vent, ["vent"]), "updraft_vent": (updraft_vent, ["vent"]),
     "crate_breakable": (crate_breakable, ["box"]), "clay_pot": (clay_pot, ["pot"]), "honey_pot": (honey_pot, ["pot"]),
     "cracked_wall": (cracked_wall, ["wall"]), "pound_spot": (pound_spot, ["mound"]), "slide_chute": (slide_chute, ["chute"]),
     "beach_crab": (beach_crab, ["body"]), "fish": (fish, ["body"]), "gull": (gull, ["body", "wing_l", "wing_r"]),
+    "frog": (frog, ["body"]), "butterfly": (butterfly, ["body", "wing_l", "wing_r"]),
 }
 
 
 def main() -> None:
     os.makedirs(os.path.join(ROOT, "assets", "models", "mechanics"), exist_ok=True)
+    only = sys.argv[1:]
     for name, (fn, names) in ITEMS.items():
+        if only and name not in only:
+            continue
         reset_scene()
         parts = {n: Builder(seed=len(n) + len(name)) for n in names}
         col = Builder()

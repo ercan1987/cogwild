@@ -31,5 +31,6 @@ visibility_end = 70.0
 
 [node name="Eyes" parent="Barrel" instance=ExtResource("e5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0.0, -0.97)
+draw_distance = 22.0
 spacing = 0.5
 eye_radius = 0.17

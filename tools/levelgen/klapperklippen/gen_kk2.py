@@ -10,10 +10,10 @@ ONLY_GEO = "--geo" in sys.argv
 kk2_env.environment()
 screws = 0
 if not ONLY_GEO:
-    import kk2_strand, kk2_turm, kk2_klippe, kk2_osten, kk2_wiese  # noqa: E401,E402
+    import kk2_strand, kk2_turm, kk2_klippe, kk2_osten, kk2_wiese, kk2_mitte  # noqa: E401,E402
     script_node("LevelInfo", "res://src/core/level_info.gd", ".", 'world_id = &"klapperklippen"\ntotals = {"clock_key": 5, "gear": 10, "oil_can": 2, "robot": 5, "screw": 100}\n', kind="Node")
     parts = {"Strand": kk2_strand.build(), "Turm": kk2_turm.build(), "Klippe": kk2_klippe.build_klippe(), "See": kk2_klippe.build_see(),
-             "Hafen": kk2_osten.build_hafen(), "Muehle": kk2_osten.build_muehle(), "Wiese": kk2_wiese.build()}
+             "Hafen": kk2_osten.build_hafen(), "Muehle": kk2_osten.build_muehle(), "Wiese": kk2_wiese.build(), "Mitte": kk2_mitte.build()}
     screws = sum(parts.values())
     print("Schrauben je Zone:", parts, "=", screws)
     assert screws == 100, screws

@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/life/flyer.gd" id="e1"]
+[ext_resource type="PackedScene" path="res://assets/models/mechanics/butterfly.glb" id="e2"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="e3"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="e4"]
+
+[node name="Butterfly" type="Node3D"]
+script = ExtResource("e1")
+radius = 2.2
+speed = 1.1
+flap_speed = 16.0
+bob = 0.6
+
+[node name="Model" parent="." instance=ExtResource("e2")]
+
+[node name="ToonMaterial" type="Node" parent="Model"]
+script = ExtResource("e3")
+material = ExtResource("e4")
+visibility_end = 28.0

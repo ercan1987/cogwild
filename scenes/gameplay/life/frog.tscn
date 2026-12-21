@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/life/critter.gd" id="e1"]
+[ext_resource type="PackedScene" path="res://assets/models/mechanics/frog.glb" id="e2"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="e3"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="e4"]
+[ext_resource type="PackedScene" path="res://scenes/player/googly_eyes.tscn" id="e5"]
+
+[node name="Frog" type="Node3D"]
+script = ExtResource("e1")
+wander_radius = 2.5
+speed = 1.6
+flee_speed = 6.0
+shy_distance = 3.0
+
+[node name="Model" parent="." instance=ExtResource("e2")]
+
+[node name="ToonMaterial" type="Node" parent="Model"]
+script = ExtResource("e3")
+material = ExtResource("e4")
+visibility_end = 40.0
+
+[node name="Eyes" parent="." instance=ExtResource("e5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, -0.12)
+draw_distance = 14.0
+spacing = 0.16
+eye_radius = 0.07

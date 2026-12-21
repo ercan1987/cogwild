@@ -16,4 +16,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24.3, -1.95)
 spacing = 1.2
 eye_radius = 0.42
 look_range = 40.0
-draw_distance = 140.0
+draw_distance = 70.0

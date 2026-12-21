@@ -24,7 +24,7 @@ accepts = PackedStringArray("pound")
 [node name="ToonMaterial" type="Node" parent="Model"]
 script = ExtResource("e3")
 material = ExtResource("e4")
-visibility_end = 70.0
+visibility_end = 40.0
 
 [node name="Dirt" type="CPUParticles3D" parent="."]
 visibility_range_end = 60.0

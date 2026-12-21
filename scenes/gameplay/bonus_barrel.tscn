@@ -28,6 +28,7 @@ visibility_end = 65.0
 
 [node name="Eyes" parent="Model" instance=ExtResource("eyes")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.76)
+draw_distance = 25.0
 spacing = 0.34
 eye_radius = 0.12
 
