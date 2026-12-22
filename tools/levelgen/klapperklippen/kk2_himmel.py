@@ -54,4 +54,16 @@ def build() -> int:
     inst("GartenSeil", T + "zipline.tscn", "Himmel", sx2, gy + 3.0, sz2, 0, f"end_point = Vector3({ex2 - sx2:.1f}, {ptop + 1.9 - gy - 3.0:.1f}, {ez2 - sz2:.1f})\n")
     for i, (x, y, z) in enumerate([(-45, 52, 30), (-40, 74, 14)]):
         inst(f"MoeweH{i}", LF + "gull.tscn", "Himmel", x, y, z)
+    # Runde 5: vom Mühlen-Ausguck über Bröckelplatten zum Wetterfels (41.6), Kanone zur Krone
+    ax, ay, az = S.WINDMILL[0] - 6.6, S.WINDMILL[2] + 14.3, S.WINDMILL[1] + 2.4
+    wx2, wy2, wz2 = top("Wetterfels")
+    slabs = []
+    for i, t in enumerate((0.2, 0.4, 0.6)):
+        x, z, y = ax + (wx2 - ax) * t, az + (wz2 - az) * t, 36.0 + 1.8 * i
+        inst(f"WetterBroeckel{i}", PL + "crumble_slab.tscn", "Himmel", x, y, z)
+        slabs.append((x, y + 0.2, z))
+    n += screw_path("SchraubenWetter", "Himmel", slabs, 3, 0.7, air=True)
+    nodes.append(f'[node name="KanonenZielKrone" type="Marker3D" parent="Himmel"]\ntransform = {xf(px + 2.5, ptop + 0.4, pz + 1.5)}\n')
+    inst("WetterKanone", T + "barrel_cannon.tscn", "Himmel", wx2 - 1.0, wy2, wz2 + 1.0, 0, 'target = NodePath("../KanonenZielKrone")\nflight_time = 2.0\n')
+    inst("WetterHonig", HONEY, "Himmel", wx2 + 1.2, wy2 + 0.6, wz2 - 0.8)
     return n

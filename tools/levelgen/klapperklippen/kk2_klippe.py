@@ -94,7 +94,7 @@ def build_see() -> int:
         on_ground(f"Seegras{i}", "res://scenes/landmarks/kelp.tscn", "See_Zone", kx, kz, i * 47, scale=round(max(0.3, min(1.0, (S.LAKE_SURFACE - 0.6 - H(kx, kz)) / 8.0)), 2))
     on_ground("Luft1", G + "water/air_bubbles.tscn", "See_Zone", lx + 7, lz - 7)
     on_ground("Luft2", G + "water/air_bubbles.tscn", "See_Zone", lx - 6, lz + 6)
-    n += screw_path("SchraubenSeegrund", "See_Zone", [(lx + 10, -3.0, lz + 3), (lx + 6, -5.5, lz + 2), (wrx + 3.5, -6.5, wrz)], 3, air=True)
+    n += screw_path("SchraubenSeegrund", "See_Zone", [(lx + 10, -3.0, lz + 3), (wrx + 3.5, -6.5, wrz)], 2, air=True)
     n += screw_path("SchraubenSeeufer", "See_Zone", [(lx + 19 * math.cos(a), None, lz + 19 * math.sin(a)) for a in (1.2, 1.8, 2.4, 3.0)], 1)
     for i, (fx, fz) in enumerate([(lx - 4, lz - 6), (lx + 5, lz + 7)]):
         inst(f"Fisch{i}", LF + "fish_jumper.tscn", "See_Zone", fx, S.LAKE_SURFACE, fz, i * 120)

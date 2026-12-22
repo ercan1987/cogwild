@@ -71,5 +71,19 @@ func _run() -> void:
 		rode = rode or _state() == &"Zipline"
 		if rode and _state() != &"Zipline" and p.is_on_floor(): break
 	_ok("Seilrutsche Himmelsgarten -> Kronen-Plateau", rode and absf(p.global_position.y - 52.0) < 0.8, "bei %s" % p.global_position.snapped(Vector3.ONE * 0.1))
+	# Runde 5: Mühlen-Ausguck -> Bröckelplatten -> Wetterfels -> Kanone zur Krone
+	var wt: Array = [N("Muehle/Ausguck").global_position]
+	for i in 3: wt.append(N("Himmel/WetterBroeckel%d" % i).global_position)
+	wt.append(PTS["Wetterfels"] + Vector3(1.2, 0, 0.5))
+	await _chain("Bröckelplatten vom Mühlen-Ausguck zum Wetterfels (41.6 m)", wt)
+	var wk: Node3D = N("Himmel/WetterKanone")
+	await _put(wk.global_position + Vector3(1.8, 0.2, 0))
+	await _walk(wk.global_position, 1.2)
+	var caught: bool = _state() == &"Cannon"
+	await _tap(&"jump"); await _wait(2.0)
+	for i in 30:
+		if p.is_on_floor(): break
+		await _wait(0.1)
+	_ok("Wetter-Kanone schießt auf das Kronen-Plateau", caught and p.is_on_floor() and absf(p.global_position.y - 52.0) < 0.8, "bei %s" % p.global_position.snapped(Vector3.ONE * 0.1))
 	_report("KLAPPERKLIPPEN 2.0 C (Himmel)")
 	get_tree().quit()

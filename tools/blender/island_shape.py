@@ -249,6 +249,7 @@ def _archipelago():
 
 
 _archipelago()
+add_float("Wetterfels", 27, -60, 3.5, 41.6, 1.2, 6.0)   # über dem Windmühlenhügel, Kanone zur Krone
 FLOAT_DEPTH = {f[0]: f[7] for f in FLOATS}
 
 RAMPS = [

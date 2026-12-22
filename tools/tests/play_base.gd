@@ -47,6 +47,7 @@ func _aim(to: Vector3) -> float:
 ## Steht auf "from", springt Richtung "to", lenkt nach und flattert bei Bedarf. true = oben gelandet.
 func _hop(from: Vector3, to: Vector3, tol: float = 2.2) -> bool:
 	await _put(from)
+	await _unlock()
 	var ok: bool = false
 	var fluttered: bool = false
 	_aim(to); _stick(1.0)

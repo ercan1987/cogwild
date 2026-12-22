@@ -40,7 +40,7 @@ def build() -> int:
     script_node("GezeitenZaehler", "res://src/puzzles/logic_counter.gd", "Hoehle", f'sources = {paths("../../Turm/GezeitenSchalter")}\nreward_target = NodePath("../Gezeiten")\n')
     inst("HoehlenSchluessel", KEY, "Hoehle", -6, 0.9, cz - 1.2)
     inst("Roboter5", G + "windup_robot.tscn", "Hoehle", 8, 2.1, cz, 90)
-    n += screw_path("SchraubenHoehle", "Hoehle", [(-13, 0.3, cz), (-2, 0.3, cz + 1.2), (12, 0.3, cz)], 3)
+    n += screw_path("SchraubenHoehle", "Hoehle", [(-13, 0.3, cz), (12, 0.3, cz)], 2)
     for i, x in enumerate((S.CAVE[0], S.CAVE[1])):
         inst(f"Rahmen{i}", L + "mine_frame.tscn", "Hoehle", x, S.CAVE_FLOOR, cz, 90, "", 0.86)
     inst("HoehlenKamera", "res://scenes/camera/camera_zone.tscn", "Hoehle", 2, 2.5, cz, 0, f"size = Vector3({S.CAVE[1] - S.CAVE[0]:.1f}, 5, 5)\nuse_yaw = false\npitch_deg = 14.0\ndistance = 5.5\n")
