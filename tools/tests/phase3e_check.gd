@@ -71,7 +71,7 @@ func _run() -> void:
 		GameState.heal_full()
 	await _wait(0.8); await _grab(N("Hafen/KaeferZahnrad"))
 	# 2 Roboter-Rettung
-	for path: String in ["Strand/Roboter1", "Hafen/Roboter2", "Wiese/Roboter3", "Klippe/Roboter4", "Hoehle/Roboter5"]:
+	for path: String in ["Strand/Roboter1", "Hafen/Roboter2", "Wiese/Roboter3", "Unterwelt/Roboter4", "Hoehle/Roboter5"]:
 		await _hit_near(N(path))
 	await _wait(1.5); await _grab(N("Strand/RoboterZahnrad"))
 	# 3 Bonus-Fass
@@ -88,7 +88,7 @@ func _run() -> void:
 	# 5 Schatzkarte
 	await _hit_near(N("Wiese/Buddel2"), &"ram"); await _wait(0.6); await _grab(N("Wiese/SchatzZahnrad"))
 	# 6 Schwebende Insel
-	await _grab(N("Wiese/InselZahnrad"))
+	await _grab(N("Himmel/InselZahnrad"))
 	# 7 Zielscheiben (Muttern)
 	for i in 3:
 		var tgt: HitTarget = N("Klippe/Scheibe%d" % i) as HitTarget

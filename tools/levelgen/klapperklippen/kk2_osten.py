@@ -113,8 +113,7 @@ def build_muehle() -> int:
     on_ground("Moewe2", EN + "gull_drone.tscn", "Muehle", 45, -44, 0, "circle_height = 8.0\n", dy=0.5)
     for i, (x, z) in enumerate([(30, -36), (34, -44), (50, -30)]):
         on_ground(f"Tanne{i}", PR + "tree_pine.tscn", "Muehle", x, z)
-    on_ground("TerrassenKiste", G + "breakable_crate.tscn", "Muehle", 52, -38, 30, "amount = 2\n")
-    n += 2
+    on_ground("TerrassenKiste", G + "breakable_crate.tscn", "Muehle", 52, -38, 30, f'contents = ExtResource("{res(HONEY)}")\nkind = &"honey"\namount = 1\n')
     # Sandrutsche von der obersten Terrasse ins Meer
     ax, az, ay, bx, bz, by, w, _k = [r for r in S.ramp_list() if r[7] == "slide"][0]
     L_ = math.hypot(bx - ax, bz - az)

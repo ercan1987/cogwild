@@ -165,6 +165,8 @@ CUTS = [
     (-23.0, -17.0, -75.0, -50.0, 7.0, 11.8),                   # Klippenhöhle 1 (Bank -> Meeresbalkon)
     (3.5, 9.5, -80.0, -57.0, 17.0, 21.4),                      # Klippenhöhle 2 (Absatz -> Ausguck über dem Meer)
     (-34.0, -28.5, -75.0, -43.0, 1.2, 4.4),                    # Grotte hinter dem Wasserfall
+    (-27.0, -11.0, -80.0, -59.0, -3.0, 5.4),                   # Schmugglerhalle unter der Klippe (zum Meer offen)
+    (-21.6, -19.0, -64.0, -61.0, 5.0, 7.5),                    # Schacht: Loch im Boden von Klippenhöhle 1 -> Halle
 ]
 
 # Kleine Felssimse (Mitte x, z, Radius, Oberkante): Wendelpfad um den Klapperfels und Kletterhilfen.

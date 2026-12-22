@@ -33,8 +33,7 @@ def build_klippe() -> int:
     inst("Hoehle1Rahmen", L + "mine_frame.tscn", "Klippe", -20, 7.0, z1 + 0.2, 0)
     inst("Hoehle1Kamera", "res://scenes/camera/camera_zone.tscn", "Klippe", -20, 9.4, -63, 0, "size = Vector3(6, 4.8, 22)\nuse_yaw = false\npitch_deg = 12.0\ndistance = 6.0\n")
     n += screw_path("SchraubenBank", "Klippe", [(-24, 7.1, -47), (-10, 7.1, -47), (4, 7.1, -47), (12, 7.1, -48.5)], 4)
-    inst("BankKiste", G + "breakable_crate.tscn", "Klippe", -14, 7.0, -48, 20, "amount = 1\n")
-    n += 1
+    inst("BankKiste", G + "breakable_crate.tscn", "Klippe", -14, 7.0, -48, 20, f'contents = ExtResource("{_res(HONEY)}")\nkind = &"honey"\namount = 1\n')
     # Zielscheiben (Muttern-Spucker): über der Bank, in Höhle 1, neben dem Wasserfall
     targets = []
     for i, (x, y, z, yaw) in enumerate([(0, 13.5, -50.2, 0), (-20, 7.0, -71.0, 0), (-26, 21.5, -59.6, 0)]):
@@ -45,7 +44,6 @@ def build_klippe() -> int:
     on_ground("Schild", G + "npcs/sign.tscn", "Klippe", 21, -46, -60, 'dialogue_ids = PackedStringArray("kk_schild_klippe")\nrepeat_ids = PackedStringArray("kk_schild_klippe")\n')
     # Absatz (17): Wind, Felstritte zur Kante, Höhle 2, Roboter
     inst("Wind", G + "wind_zone.tscn", "Klippe", -9, 21, -55, 180, "size = Vector3(16, 10, 6)\npush_speed = 3.0\ngust_time = 1.5\ncalm_time = 3.0\n")
-    inst("Roboter4", G + "windup_robot.tscn", "Klippe", 12, 17.0, -55, 180)
     inst("Oeldose1", OIL, "Klippe", 6.5, 17.8, -74.5)
     z2 = face_z(6.5, 22.0, -50, -75)
     inst("Hoehle2Rahmen", L + "mine_frame.tscn", "Klippe", 6.5, 17.0, z2 + 0.2, 0)

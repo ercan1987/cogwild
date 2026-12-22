@@ -85,4 +85,16 @@ def build() -> int:
     inst("SeequerungHonig", HONEY, "Himmel", sq[5][0], sq[5][1] + 0.5, sq[5][2])
     for i, (x, z) in enumerate([(-31, -14), (-28, -27)]):
         inst(f"FischS{i}", LF + "fish_jumper.tscn", "Himmel", x, S.LAKE_SURFACE, z, i * 80)
+    # Runde 8: Unterwelt – Schmugglerhalle unter der Steilklippe (zum Meer offen), Schacht aus Klippenhöhle 1
+    group("Unterwelt")
+    hy = H(-19, -67, below=5.0)
+    inst("Roboter4", G + "windup_robot.tscn", "Unterwelt", -14.5, H(-14.5, -70, below=5.0), -70, 200)
+    for i, (x, z) in enumerate([(-24.5, -61.5), (-23.5, -64), (-13.5, -62)]):
+        inst(f"Schmuggelkiste{i}", G + "breakable_crate.tscn", "Unterwelt", x, H(x, z, below=5.0), z, i * 30, "amount = 1\n")
+    n += 3
+    inst("HallenHonig", HONEY, "Unterwelt", -16, H(-16, -64, below=5.0) + 0.6, -64)
+    inst("SchachtRanken", T + "vine_wall.tscn", "Unterwelt", -19.0, H(-19.6, -62.5, below=5.0), -62.5, 90, f"height = {7.0 - H(-19.6, -62.5, below=5.0):.2f}\nwidth = 2.4\nair_grab = false\n")
+    inst("HallenKamera", "res://scenes/camera/camera_zone.tscn", "Unterwelt", -19, 3.0, -68, 0, "size = Vector3(15, 5, 18)\nuse_yaw = false\npitch_deg = 16.0\ndistance = 7.0\n")
+    for i, (x, z) in enumerate([(-22, -74), (-16, -76)]):
+        inst(f"HallenKrabbe{i}", LF + "beach_crab.tscn", "Unterwelt", x, H(x, z, below=5.0), z, i * 90)
     return n

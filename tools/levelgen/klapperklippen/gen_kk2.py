@@ -18,7 +18,7 @@ if not ONLY_GEO:
     print("Schrauben je Zone:", parts, "=", screws)
     assert screws == 100, screws
     script_node("RoboterZaehler", "res://src/puzzles/logic_counter.gd", ".",
-                f'sources = {paths("../Strand/Roboter1", "../Hafen/Roboter2", "../Wiese/Roboter3", "../Klippe/Roboter4", "../Hoehle/Roboter5")}\n'
+                f'sources = {paths("../Strand/Roboter1", "../Hafen/Roboter2", "../Wiese/Roboter3", "../Unterwelt/Roboter4", "../Hoehle/Roboter5")}\n'
                 'reward_target = NodePath("../Strand/RoboterZahnrad")\n')
 kk2_env.player_and_ui(0, 56)
 # Punkte für die Weg-Tests (tools/tests/kk2*_check.gd): Name, x, Oberkante, z

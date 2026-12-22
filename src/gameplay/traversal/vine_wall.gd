@@ -10,6 +10,10 @@ extends Node3D
 	set(v):
 		width = v
 		_apply()
+@export var air_grab: bool = true:
+	set(v):
+		air_grab = v
+		_apply()
 
 
 func _ready() -> void:
@@ -24,3 +28,4 @@ func _apply() -> void:
 	if c:
 		c.height = height
 		c.width = width
+		c.air_grab = air_grab

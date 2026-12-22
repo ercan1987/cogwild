@@ -658,6 +658,8 @@ height = 0.7
 
 [node name="BankKiste" parent="Klippe" instance=ExtResource("r10")]
 transform = Transform3D(0.9397, 0, 0.3420, 0, 1.0, 0, -0.3420, 0, 0.9397, -14.00, 7.00, -48.00)
+contents = ExtResource("r11")
+kind = &"honey"
 amount = 1
 
 [node name="Scheibe0" parent="Klippe" instance=ExtResource("r36")]
@@ -693,9 +695,6 @@ size = Vector3(16, 10, 6)
 push_speed = 3.0
 gust_time = 1.5
 calm_time = 3.0
-
-[node name="Roboter4" parent="Klippe" instance=ExtResource("r17")]
-transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, 12.00, 17.00, -55.00)
 
 [node name="Oeldose1" parent="Klippe" instance=ExtResource("r38")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 6.50, 17.80, -74.50)
@@ -1212,7 +1211,9 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 50.00,
 
 [node name="TerrassenKiste" parent="Muehle" instance=ExtResource("r10")]
 transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, 0.8660, 52.00, 10.00, -38.00)
-amount = 2
+contents = ExtResource("r11")
+kind = &"honey"
+amount = 1
 
 [node name="Rutsche" parent="Muehle" instance=ExtResource("r71")]
 transform = Transform3D(0.0000, 0, -1.0000, 0, 1.0, 0, 1.0000, 0, 0.0000, 68.75, 9.50, -50.00)
@@ -1844,10 +1845,49 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -31.00
 [node name="FischS1" parent="Himmel" instance=ExtResource("r25")]
 transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, 0.1736, -28.00, 0.80, -27.00)
 
+[node name="Unterwelt" type="Node3D" parent="."]
+
+[node name="Roboter4" parent="Unterwelt" instance=ExtResource("r17")]
+transform = Transform3D(-0.9397, 0, -0.3420, 0, 1.0, 0, 0.3420, 0, -0.9397, -14.50, 0.51, -70.00)
+
+[node name="Schmuggelkiste0" parent="Unterwelt" instance=ExtResource("r10")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -24.50, 0.59, -61.50)
+amount = 1
+
+[node name="Schmuggelkiste1" parent="Unterwelt" instance=ExtResource("r10")]
+transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, 0.8660, -23.50, 0.51, -64.00)
+amount = 1
+
+[node name="Schmuggelkiste2" parent="Unterwelt" instance=ExtResource("r10")]
+transform = Transform3D(0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, 0.5000, -13.50, 1.77, -62.00)
+amount = 1
+
+[node name="HallenHonig" parent="Unterwelt" instance=ExtResource("r11")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -16.00, 1.78, -64.00)
+
+[node name="SchachtRanken" parent="Unterwelt" instance=ExtResource("r30")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, -19.00, 1.00, -62.50)
+height = 6.00
+width = 2.4
+air_grab = false
+
+[node name="HallenKamera" parent="Unterwelt" instance=ExtResource("r34")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -19.00, 3.00, -68.00)
+size = Vector3(15, 5, 18)
+use_yaw = false
+pitch_deg = 16.0
+distance = 7.0
+
+[node name="HallenKrabbe0" parent="Unterwelt" instance=ExtResource("r23")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -22.00, -3.94, -74.00)
+
+[node name="HallenKrabbe1" parent="Unterwelt" instance=ExtResource("r23")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, -16.00, -2.84, -76.00)
+
 [node name="RoboterZaehler" type="Node3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
 script = ExtResource("r15")
-sources = Array[NodePath]([NodePath("../Strand/Roboter1"), NodePath("../Hafen/Roboter2"), NodePath("../Wiese/Roboter3"), NodePath("../Klippe/Roboter4"), NodePath("../Hoehle/Roboter5")])
+sources = Array[NodePath]([NodePath("../Strand/Roboter1"), NodePath("../Hafen/Roboter2"), NodePath("../Wiese/Roboter3"), NodePath("../Unterwelt/Roboter4"), NodePath("../Hoehle/Roboter5")])
 reward_target = NodePath("../Strand/RoboterZahnrad")
 
 [node name="Player" parent="." instance=ExtResource("r85")]

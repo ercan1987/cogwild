@@ -21,6 +21,8 @@ enum Mode { POLE, WALL }
 		width = v
 		_apply_shape()
 @export var top_exit: bool = true
+## false: aus der Luft nur festhalten, wenn Rusty aktiv hindrückt (z. B. Ranken in einem Schacht, durch den man fallen soll)
+@export var air_grab: bool = true
 
 var _blocked_until: int = 0
 
@@ -50,7 +52,7 @@ func _physics_process(_delta: float) -> void:
 		var st: StringName = p.state_machine.state_name()
 		var to: Vector3 = (global_position - p.global_position) * Vector3(1, 0, 1)
 		var pushing: bool = p.move_input.dot(to.normalized()) > 0.5 if mode == Mode.POLE else p.move_input.dot(-global_basis.z) < -0.5
-		if st in [&"Air", &"Flutter"] or (st in [&"Idle", &"Move"] and pushing):
+		if (st in [&"Air", &"Flutter"] and (air_grab or pushing)) or (st in [&"Idle", &"Move"] and pushing):
 			p.state_machine.transition_to(&"Climb", {"climbable": self})
 
 
