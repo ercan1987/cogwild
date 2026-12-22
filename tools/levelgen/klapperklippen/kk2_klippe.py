@@ -50,12 +50,11 @@ def build_klippe() -> int:
     z2 = face_z(6.5, 22.0, -50, -75)
     inst("Hoehle2Rahmen", L + "mine_frame.tscn", "Klippe", 6.5, 17.0, z2 + 0.2, 0)
     inst("Hoehle2Kamera", "res://scenes/camera/camera_zone.tscn", "Klippe", 6.5, 19.2, -67, 0, "size = Vector3(6, 4.4, 18)\nuse_yaw = false\npitch_deg = 12.0\ndistance = 6.0\n")
-    n += screw_path("SchraubenAbsatz", "Klippe", [(-22, 17.1, -55.5), (-12, 17.1, -55), (0, 17.1, -55), (12, 17.1, -57)], 4)
+    n += screw_path("SchraubenAbsatz", "Klippe", [(-22, 17.1, -55.5), (12, 17.1, -57)], 2)
     n += screw_path("SchraubenTritte", "Klippe", [(x, t + 0.1, z) for (x, z, r, t) in S.LEDGES[S.SPIRAL + 3:S.SPIRAL + 6]], 3, air=True)
     # Kante (26): Kiefern, Schlüssel, Start der Seilrutsche zum Klapperfels
-    inst("KlippenSchluessel", KEY, "Klippe", -20, 27.0, -67)
     inst("Seilrutsche", T + "zipline.tscn", "Klippe", 2.0, 28.4, -61.0, 0, "end_point = Vector3(1, -3.4, 39.5)\n")
-    n += screw_path("SchraubenKante", "Klippe", [(-28, 26.1, -64), (-14, 26.1, -66), (0, 26.1, -65), (12, 26.1, -64)], 3)
+    inst("KantenHonig", HONEY, "Klippe", -2, 26.6, -65)
     for i, (x, z) in enumerate([(-24, -68), (-8, -69), (8, -68), (-30, -62)]):
         on_ground(f"Kiefer{i}", PR + "tree_pine.tscn", "Klippe", x, z, i * 40)
     for i, (x, y, z) in enumerate([(-10, 32, -50), (20, 24, -58)]):

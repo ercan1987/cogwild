@@ -152,6 +152,8 @@ MESAS = [
     ("BogenWest", 33, 60, 2.6, 2.6, -7, 8, "rock", 0.0, 15, 12),
     ("BogenOst", 41, 63, 2.6, 2.6, -7, 8, "rock", 0.0, 16, 12),
     ("Bogen", 37, 61.5, 6.5, 2.4, 6, 9, "grass", 0.1, 17, 14),
+    # Adlerhorst: Felsnadel auf der Klippenkante (26 -> 44)
+    ("Adlerhorst", -20, -66, 4.5, 4.0, -8, 44, "grass", 0.06, 30, 14),
 ]
 
 # Durchbrüche: Rechteck x0, x1, z0, z1 und Höhe von/bis, die aus allen Massiven darin herausgeschnitten wird.
@@ -183,6 +185,20 @@ def _spiral():
 
 
 _spiral()
+
+
+def _eyrie():
+    """Simse um den Adlerhorst: 5 Stück von der Kante (26) bis 33.2, danach Ranken bis oben."""
+    cx, cz, rx, rz, seed = -20.0, -66.0, 4.5, 4.0, 30
+    out = []
+    for i in range(5):
+        a = math.radians(90 - i * 50)
+        k = _blob_k(a, seed)
+        out.append((cx + (rx * k + 1.4) * math.cos(a), cz + (rz * k + 1.4) * math.sin(a), 1.7, 27.6 + i * 1.4))
+    return out
+
+
+EYRIE = _eyrie()
 LEDGES += [
     (0.0, -50.2, 1.8, 13.5),       # Sockel für Zielscheibe 1 (über der Klippenbank)
     (-26.0, -59.6, 1.8, 21.5),     # Sockel für Zielscheibe 3 (neben dem Wasserfall)
@@ -190,7 +206,7 @@ LEDGES += [
     (-9.0, -57.4, 1.7, 21.4),
     (-14.0, -57.6, 1.7, 23.6),
     (8.0, -14.0, 1.5, 2.1),        # Felsinsel in der Gezeitenhöhle (bleibt bei Flut trocken)
-]
+] + EYRIE
 
 # Rampen (x0, z0, x1, z1, Breite, Art): Höhen kommen automatisch vom Gelände an beiden Enden.
 # ----------------------------------------------------------------------------- Himmels-Etagen
