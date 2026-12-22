@@ -159,16 +159,8 @@ point_count = 2
 _data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -35.12, 1.49, -6.29, 0, 0, 0, 0, 0, 0, -38.85, 1.63, -6.03, 0, 0, 0, 0, 0, 0, -42.58, 1.81, -5.76, 0, 0, 0, 0, 0, 0, -46.32, 2.02, -5.5, 0, 0, 0, 0, 0, 0, -49.55, 2.18, -7.39, 0, 0, 0, 0, 0, 0, -52.78, 2.29, -9.28, 0, 0, 0, 0, 0, 0, -56.01, 1.86, -11.17, 0, 0, 0, 0, 0, 0, -57.61, 1.36, -14.55, 0, 0, 0, 0, 0, 0, -59.21, 0.9, -17.93, 0, 0, 0, 0, 0, 0, -60.81, 0.59, -21.32), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)}
 point_count = 10
 
-[sub_resource type="Curve3D" id="curve_SchraubenSteg"]
-_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 79, 2.2, 15, 0, 0, 0, 0, 0, 0, 79, 2.2, 6), "tilts": PackedFloat32Array(0, 0)}
-point_count = 2
-
 [sub_resource type="BoxShape3D" id="ladder_KranLeiter"]
 size = Vector3(1.2, 10.2, 1.6)
-
-[sub_resource type="Curve3D" id="curve_SchraubenKran"]
-_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 66, 12.8, 15, 0, 0, 0, 0, 0, 0, 66, 12.8, 9), "tilts": PackedFloat32Array(0, 0)}
-point_count = 2
 
 [sub_resource type="Curve3D" id="curve_SchraubenHafen"]
 _data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 26, 1.87, 4, 0, 0, 0, 0, 0, 0, 29.33, 1.69, 4.67, 0, 0, 0, 0, 0, 0, 32.67, 1.54, 5.33, 0, 0, 0, 0, 0, 0, 36, 1.45, 6, 0, 0, 0, 0, 0, 0, 39.33, 1.36, 4.67, 0, 0, 0, 0, 0, 0, 42.67, 1.33, 3.33, 0, 0, 0, 0, 0, 0, 46, -2.52, 2, 0, 0, 0, 0, 0, 0, 47.0, -2.98, -0.88, 0, 0, 0, 0, 0, 0, 48.0, -1.27, -3.75, 0, 0, 0, 0, 0, 0, 49.0, 1.54, -6.62, 0, 0, 0, 0, 0, 0, 50, 1.64, -9.5, 0, 0, 0, 0, 0, 0, 53.2, 1.76, -9.4, 0, 0, 0, 0, 0, 0, 56.4, 1.8, -9.3, 0, 0, 0, 0, 0, 0, 59.6, 1.51, -9.2, 0, 0, 0, 0, 0, 0, 62.8, 1.0, -9.1, 0, 0, 0, 0, 0, 0, 66, 0.56, -9), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)}
@@ -223,6 +215,14 @@ point_count = 2
 
 [sub_resource type="Curve3D" id="curve_SchraubenWetter"]
 _data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 39.32, 36.2, -50.08, 0, 0, 0, 0, 0, 0, 36.24, 38.0, -52.56, 0, 0, 0, 0, 0, 0, 33.16, 39.8, -55.04), "tilts": PackedFloat32Array(0, 0, 0)}
+point_count = 3
+
+[sub_resource type="Curve3D" id="curve_SchraubenBruecke"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 67.4, 12.4, 18.5, 0, 0, 0, 0, 0, 0, 81.2, 12.4, 7.6), "tilts": PackedFloat32Array(0, 0)}
+point_count = 2
+
+[sub_resource type="Curve3D" id="curve_SchraubenMoewe"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 83.0, 14.4, 0.2, 0, 0, 0, 0, 0, 0, 87.0, 16.4, -3.0, 0, 0, 0, 0, 0, 0, 83.5, 18.4, -6.2), "tilts": PackedFloat32Array(0, 0, 0)}
 point_count = 3
 
 [node name="Klapperklippen" type="Node3D"]
@@ -951,14 +951,8 @@ transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 79.00,
 [node name="Roboter2" parent="Hafen" instance=ExtResource("r17")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 79.50, 2.10, 9.00)
 
-[node name="Oeldose2" parent="Hafen" instance=ExtResource("r38")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 79.00, 3.10, 2.40)
-
-[node name="SchraubenSteg" type="Path3D" parent="Hafen"]
-script = ExtResource("r9")
-curve = SubResource("curve_SchraubenSteg")
-count = 2
-height = 0.7
+[node name="StegHonig" parent="Hafen" instance=ExtResource("r18")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 79.00, 2.70, 2.40)
 
 [node name="Floss" parent="Hafen" instance=ExtResource("r56")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 56.50, 0.05, 11.00)
@@ -966,11 +960,8 @@ points = PackedVector3Array(18, 0, 0)
 speed = 3.0
 wait = 1.2
 
-[node name="SchraubenDaecher" parent="Hafen" instance=ExtResource("r11")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 52.00, 6.30, 3.00)
-
-[node name="SchraubenDachNord" parent="Hafen" instance=ExtResource("r11")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 60.00, 6.30, 6.50)
+[node name="DachHonig" parent="Hafen" instance=ExtResource("r18")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 52.00, 6.10, 3.00)
 
 [node name="DachMuschel" parent="Hafen" instance=ExtResource("r16")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 49.00, 1.87, 16.50)
@@ -988,12 +979,6 @@ width = 1.2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Hafen/KranLeiter"]
 shape = SubResource("ladder_KranLeiter")
-
-[node name="SchraubenKran" type="Path3D" parent="Hafen"]
-script = ExtResource("r9")
-curve = SubResource("curve_SchraubenKran")
-count = 2
-height = 0.7
 
 [node name="KranHonig" parent="Hafen" instance=ExtResource("r18")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 66.00, 13.30, 8.20)
@@ -1807,6 +1792,31 @@ flight_time = 2.0
 
 [node name="WetterHonig" parent="Himmel" instance=ExtResource("r18")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 28.20, 42.20, -60.80)
+
+[node name="SchraubenBruecke" type="Path3D" parent="Himmel"]
+script = ExtResource("r9")
+curve = SubResource("curve_SchraubenBruecke")
+count = 3
+height = 0.7
+
+[node name="SchraubenMoewe" type="Path3D" parent="Himmel"]
+script = ExtResource("r9")
+curve = SubResource("curve_SchraubenMoewe")
+count = 3
+height = 0.7
+
+[node name="Oeldose2" parent="Himmel" instance=ExtResource("r38")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 86.00, 21.00, -13.00)
+
+[node name="MoeweM0" parent="Himmel" instance=ExtResource("r24")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 88.00, 27.00, -15.00)
+
+[node name="MoeweM1" parent="Himmel" instance=ExtResource("r24")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 82.00, 24.00, -8.00)
+
+[node name="LeuchtSeilMoewe" parent="Himmel" instance=ExtResource("r39")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 67.00, 33.20, -26.60)
+end_point = Vector3(18.0, -11.3, 15.1)
 
 [node name="RoboterZaehler" type="Node3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)

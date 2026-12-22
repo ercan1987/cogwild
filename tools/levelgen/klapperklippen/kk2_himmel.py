@@ -1,7 +1,7 @@
 """Himmels-Etagen über der Insel: Uhrwerk-Krone mit Glockenturm (Runde 1–2), weitere Runden folgen hier."""
 import math
 from kk2_base import S, H, nodes, group, inst, on_ground, script_node, paths, screw_path, xf
-from kk2_res import G, PR, L, T, PL, LF, PZ, GEAR, KEY, HONEY, HIDDEN, vines
+from kk2_res import G, PR, L, T, PL, LF, PZ, GEAR, KEY, OIL, HONEY, HIDDEN, vines
 from kk2_osten import ladder
 
 
@@ -66,4 +66,15 @@ def build() -> int:
     nodes.append(f'[node name="KanonenZielKrone" type="Marker3D" parent="Himmel"]\ntransform = {xf(px + 2.5, ptop + 0.4, pz + 1.5)}\n')
     inst("WetterKanone", T + "barrel_cannon.tscn", "Himmel", wx2 - 1.0, wy2, wz2 + 1.0, 0, 'target = NodePath("../KanonenZielKrone")\nflight_time = 2.0\n')
     inst("WetterHonig", HONEY, "Himmel", wx2 + 1.2, wy2 + 0.6, wz2 - 0.8)
+    # Runde 6: Hafen-Hochweg – Kran (12.3) -> Hängebrücke -> Molenturm -> Felstritte -> Möwenfels (20) mit Ölkanne;
+    # vom Leuchtturm-Umgang (30.4) eine Seilrutsche hinüber
+    br = [r for r in S.RAMPS if len(r) == 8 and r[7] == "bridge"][0]
+    n += screw_path("SchraubenBruecke", "Himmel", [(br[0], br[2] + 0.1, br[1]), (br[3], br[5] + 0.1, br[4])], 3, 0.7, air=True)
+    n += screw_path("SchraubenMoewe", "Himmel", [top(f"Moewentritt{i}", 0.1) for i in range(3)], 3, 0.7, air=True)
+    inst("Oeldose2", OIL, "Himmel", 86.0, 21.0, -13.0)
+    for i, (x, y, z) in enumerate([(88, 27, -15), (82, 24, -8)]):
+        inst(f"MoeweM{i}", LF + "gull.tscn", "Himmel", x, y, z)
+    lx, lz, ly = S.LIGHTHOUSE[0], S.LIGHTHOUSE[1], S.LIGHTHOUSE[2]
+    sx3, sz3 = lx + 3.0, lz + 0.4
+    inst("LeuchtSeilMoewe", T + "zipline.tscn", "Himmel", sx3, ly + 22.4 + 2.8, sz3, 0, f"end_point = Vector3({85.0 - sx3:.1f}, {20.0 + 1.9 - ly - 22.4 - 2.8:.1f}, {-11.5 - sz3:.1f})\n")
     return n

@@ -42,16 +42,13 @@ def build_hafen() -> int:
     inst("StegEnde", K + "platform_square.tscn", "Hafen", 79, DECK, 4.0)
     inst("Krabbe1", EN + "crab_cannon.tscn", "Hafen", 79, DECK + 0.1, 4.0, 90)
     inst("Roboter2", G + "windup_robot.tscn", "Hafen", 79.5, DECK, 9.0, 0)
-    inst("Oeldose2", OIL, "Hafen", 79, DECK + 1.0, 2.4)
-    n += screw_path("SchraubenSteg", "Hafen", [(79, DECK + 0.1, 15), (79, DECK + 0.1, 6)], 2, air=True)
+    inst("StegHonig", HONEY, "Hafen", 79, DECK + 0.6, 2.4)
     inst("Floss", PL + "moving_raft.tscn", "Hafen", 56.5, 0.05, 11, 0, "points = PackedVector3Array(18, 0, 0)\nspeed = 3.0\nwait = 1.2\n")
-    n += screw_path("SchraubenDaecher", "Hafen", [(52, DECK + 3.5, 3)], 1, air=True)
-    n += screw_path("SchraubenDachNord", "Hafen", [(60, DECK + 3.5, 6.5)], 1, air=True)
+    inst("DachHonig", HONEY, "Hafen", 52, DECK + 4.0, 3)
     on_ground("DachMuschel", T + "bounce_clam.tscn", "Hafen", 49.0, 16.5)
     # Hafenkran am Südkai: Leiter hoch, Ausleger übers Becken (Sprung ins Wasser)
     inst("Kran", L + "crane.tscn", "Hafen", 66, 2.0, 18, 0)
     ladder("KranLeiter", "Hafen", 66, 2.0, 16.95, 0, 10.2, 1.2)
-    n += screw_path("SchraubenKran", "Hafen", [(66, 12.8, 15), (66, 12.8, 9)], 2, air=True)
     inst("KranHonig", HONEY, "Hafen", 66, 13.3, 8.2)
     # Kai: Kisten, Krüge, Laternen, Krabben-Kanone
     for i, (x, z) in enumerate([(56, 18.5), (59, 19), (72, 19.5)]):

@@ -85,5 +85,25 @@ func _run() -> void:
 		if p.is_on_floor(): break
 		await _wait(0.1)
 	_ok("Wetter-Kanone schießt auf das Kronen-Plateau", caught and p.is_on_floor() and absf(p.global_position.y - 52.0) < 0.8, "bei %s" % p.global_position.snapped(Vector3.ONE * 0.1))
+	# Runde 6: Kran -> Hängebrücke -> Molenturm -> Felstritte -> Möwenfels; Seilrutsche vom Leuchtturm
+	await _put(Vector3(66, 2.0, 15.6))
+	_aim(Vector3(66, 2, 20))
+	_ok("Kran-Leiter (12 m)", await _climb(12.3, 5.0), "y %.1f" % p.global_position.y)
+	await _put(Vector3(66.8, 12.3, 18.5))
+	var at: Vector3 = await _walk(Vector3(83.0, 12.3, 6.5), 6.0)
+	_ok("Hängebrücke zum Molenturm", absf(at.y - 12.3) < 0.6 and Vector2(at.x - 84, at.z - 6).length() < 3.0, "bei %s" % at.snapped(Vector3.ONE * 0.1))
+	var mw: Array = [Vector3(84, 12.3, 4.5)]
+	for i in 3: mw.append(PTS["Moewentritt%d" % i])
+	mw.append(Vector3(86, 20, -12))
+	await _chain("Felstritte zum Möwenfels (20 m)", mw)
+	var lzl: Node3D = N("Himmel/LeuchtSeilMoewe")
+	await _put(lzl.global_position + Vector3(-0.3, -2.8, 0))
+	await _tap(&"jump")
+	rode = false
+	for i in 80:
+		await _wait(0.1)
+		rode = rode or _state() == &"Zipline"
+		if rode and _state() != &"Zipline" and p.is_on_floor(): break
+	_ok("Seilrutsche Leuchtturm-Umgang -> Möwenfels", rode and absf(p.global_position.y - 20.0) < 0.8, "bei %s" % p.global_position.snapped(Vector3.ONE * 0.1))
 	_report("KLAPPERKLIPPEN 2.0 C (Himmel)")
 	get_tree().quit()

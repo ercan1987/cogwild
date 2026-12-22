@@ -152,6 +152,9 @@ MESAS = [
     ("BogenWest", 33, 60, 2.6, 2.6, -7, 8, "rock", 0.0, 15, 12),
     ("BogenOst", 41, 63, 2.6, 2.6, -7, 8, "rock", 0.0, 16, 12),
     ("Bogen", 37, 61.5, 6.5, 2.4, 6, 9, "grass", 0.1, 17, 14),
+    # Hafen-Hochweg: Molenturm an der Hafeneinfahrt, Möwenfels draußen im Meer
+    ("Molenturm", 84, 6, 3.2, 3.2, -7, 12.3, "rock", 0.05, 32, 12),
+    ("Moewenfels", 86, -13, 4.5, 4.0, -7, 20, "grass", 0.12, 31, 14),
     # Adlerhorst: Felsnadel auf der Klippenkante (26 -> 44)
     ("Adlerhorst", -20, -66, 4.5, 4.0, -8, 44, "grass", 0.06, 30, 14),
 ]
@@ -250,9 +253,12 @@ def _archipelago():
 
 _archipelago()
 add_float("Wetterfels", 27, -60, 3.5, 41.6, 1.2, 6.0)   # über dem Windmühlenhügel, Kanone zur Krone
+for _i, (_x, _z) in enumerate(((83.0, 0.2), (87.0, -3.0), (83.5, -6.2))):   # Felstritte Molenturm (12.3) -> Möwenfels (20)
+    add_float(f"Moewentritt{_i}", _x, _z, 1.6, 14.3 + 2.0 * _i, 1.0, 3.0)
 FLOAT_DEPTH = {f[0]: f[7] for f in FLOATS}
 
 RAMPS = [
+    (67.4, 18.5, 12.3, 81.2, 7.6, 12.3, 3.0, "bridge"),   # Hängebrücke Kranplattform -> Molenturm (feste Höhen)
     (24.0, 7.0, 11.0, -7.0, 4.5, "path"),        # Hub -> Felssockel
     (33.0, -15.0, 38.5, -27.5, 4.5, "path"),     # Hafen -> Terrasse 1
     (31.0, -40.0, 16.0, -50.0, 4.0, "path"),     # Terrasse 1 -> Klippenbank

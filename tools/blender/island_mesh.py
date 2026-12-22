@@ -12,6 +12,7 @@ TOPS = {"grass": ((0.47, 0.8, 0.3), (0.38, 0.66, 0.25)), "sand": ((0.96, 0.86, 0
         "rock": ((0.82, 0.7, 0.52), (0.72, 0.58, 0.44))}
 PATTERN = [0.0, 0.22, 0.1, 0.3, 0.15, 0.05]
 PATH, SLIDE, WOOD = (0.86, 0.72, 0.5), (0.98, 0.88, 0.62), (0.56, 0.38, 0.24)
+PLANK, ROPE = (0.78, 0.6, 0.4), (0.85, 0.76, 0.55)
 
 
 def _noise(x: float, z: float, k: float) -> float:
@@ -167,20 +168,29 @@ class Mesher:
             y = ay + (by - ay) * t
             g = S.height(x, z, ramps=False)
             bot = g - 0.6 if y - g < 12.0 else y - 1.2
+            if kind == "bridge":
+                bot = y - 0.35
             if kind == "slide" and y < 0.5:
                 bot = min(bot, -2.0)
             secs.append((x, y, z, bot))
-        top = SLIDE if kind == "slide" else PATH
-        side = WOOD if kind == "slide" else STRATA[1]
+        top = {"slide": SLIDE, "bridge": PLANK}.get(kind, PATH)
+        side = WOOD if kind in ("slide", "bridge") else STRATA[1]
         h = w * 0.5
         for (x, y, z, bot), (x2, y2, z2, bot2) in zip(secs, secs[1:]):
             l1, r1 = (x + nx * h, y, z + nz * h), (x - nx * h, y, z - nz * h)
             l2, r2 = (x2 + nx * h, y2, z2 + nz * h), (x2 - nx * h, y2, z2 - nz * h)
-            self.face([l1, l2, r2, r1], top, (0, 1, 0))
+            self.face([l1, l2, r2, r1], top if (kind != "bridge" or int(x * 3 + z * 3) % 2) else WOOD, (0, 1, 0))
             self.face([l1, l2, (l2[0], bot2, l2[2]), (l1[0], bot, l1[2])], side, (nx, 0, nz))
             self.face([r1, r2, (r2[0], bot2, r2[2]), (r1[0], bot, r1[2])], side, (-nx, 0, -nz))
             if bot > y - 1.3 or bot2 > y2 - 1.3:  # freitragend: Unterseite
                 self.face([(l1[0], bot, l1[2]), (l2[0], bot2, l2[2]), (r2[0], bot2, r2[2]), (r1[0], bot, r1[2])], UNDER, (0, -1, 0))
+            if kind == "bridge":  # Seilgeländer auf 0.75–0.95 m
+                for sgn in (1, -1):
+                    o1 = (x + nx * h * sgn, y, z + nz * h * sgn)
+                    o2 = (x2 + nx * h * sgn, y2, z2 + nz * h * sgn)
+                    self.face([(o1[0], y + 0.75, o1[2]), (o2[0], y2 + 0.75, o2[2]), (o2[0], y2 + 0.95, o2[2]), (o1[0], y + 0.95, o1[2])], ROPE, (nx * sgn, 0, nz * sgn))
+                    self.face([(o1[0], y + 0.75, o1[2]), (o2[0], y2 + 0.75, o2[2]), (o2[0], y2 + 0.95, o2[2]), (o1[0], y + 0.95, o1[2])], ROPE, (-nx * sgn, 0, -nz * sgn))
+                    self.b.box((o1[0], -o1[2], y + 0.45), (0.14, 0.14, 0.9), WOOD if self.colored else (1, 1, 1))
             if kind == "slide":
                 for sgn in (1, -1):
                     o1 = (x + nx * h * sgn, y, z + nz * h * sgn)
