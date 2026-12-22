@@ -245,7 +245,7 @@ def build_moor():
     n_moor = len(B.SCREWS)
     berg_screws = 10
     node("LevelInfo", "Node", ".", f'world_id = &"moorprobe"\ntotals = {{"gear": 3, "screw": {n_moor + berg_screws}, "clock_key": 1}}\n'
-         f'test_abilities = {strs("ram_fist")}\n', script="res://src/core/level_info.gd")
+         f'extra = {{"screw": {berg_screws}, "clock_key": 1}}\ntest_abilities = {strs("ram_fist")}\n', script="res://src/core/level_info.gd")
     player_and_ui()
     B.write(os.path.join(ROOT, "scenes", "levels", "moorprobe.tscn"), '[node name="Moorprobe" type="Node3D"]\n')
     print("Moorprobe: Knoten", len(nodes), "Schrauben", n_moor, "+ Berg", berg_screws)

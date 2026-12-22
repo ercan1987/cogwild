@@ -646,6 +646,7 @@ shape = SubResource("wallz")
 script = ExtResource("r48")
 world_id = &"moorprobe"
 totals = {"gear": 3, "screw": 51, "clock_key": 1}
+extra = {"screw": 10, "clock_key": 1}
 test_abilities = PackedStringArray("ram_fist")
 
 [node name="Player" parent="." instance=ExtResource("r49")]
