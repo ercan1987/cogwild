@@ -267,7 +267,24 @@ for _i, _t in enumerate((3.4, 5.0, 6.2, 6.0, 6.8, 7.4, 6.9, 7.6, 8.2)):
     add_float(f"Seequerung{_i}", -28.5 + 2.0 * math.sin(_i * 1.3), 1.0 - 5.3 * _i, 1.8, _t, 1.0, 3.0)
 FLOAT_DEPTH = {f[0]: f[7] for f in FLOATS}
 
-RAMPS = [
+# Baumkronen-Dorf: Riesenbäume (x, z); Deck = Boden + 20.5, Hängebrücken zwischen den Decks
+TREES = [(-50.0, 16.0), (-58.0, 35.0), (-44.0, 47.0)]
+TREE_DECK = 20.5
+
+
+def _tree_bridges():
+    out = []
+    for (a, b) in ((0, 1), (1, 2)):
+        (ax, az), (bx, bz) = TREES[a], TREES[b]
+        ay = base(ax, az) if a != 1 else 7.0
+        by = base(bx, bz) if b != 1 else 7.0
+        d = math.hypot(bx - ax, bz - az)
+        ux, uz = (bx - ax) / d, (bz - az) / d
+        out.append((ax + ux * 3.0, az + uz * 3.0, ay + TREE_DECK, bx - ux * 3.0, bz - uz * 3.0, by + TREE_DECK, 2.6, "bridge"))
+    return out
+
+
+RAMPS = _tree_bridges() + [
     (67.4, 18.5, 12.3, 81.2, 7.6, 12.3, 3.0, "bridge"),   # Hängebrücke Kranplattform -> Molenturm (feste Höhen)
     (24.0, 7.0, 11.0, -7.0, 4.5, "path"),        # Hub -> Felssockel
     (33.0, -15.0, 38.5, -27.5, 4.5, "path"),     # Hafen -> Terrasse 1
@@ -352,6 +369,8 @@ def ramp_height(x, z, ignore_ramps=False):
         return None
     for r in ramp_list():
         (ax, az, ay, bx, bz, by, w, _kind) = r
+        if _kind == "bridge":  # Hängebrücken hoch oben zählen nicht als Boden für Bodenobjekte
+            continue
         dx, dz = bx - ax, bz - az
         L2 = dx * dx + dz * dz
         t = ((x - ax) * dx + (z - az) * dz) / L2

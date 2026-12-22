@@ -127,5 +127,20 @@ func _run() -> void:
 	_ok("Schacht-Ranken zurück in Klippenhöhle 1", await _climb(7.0, 6.0), "y %.1f" % p.global_position.y)
 	await _put(N("Unterwelt/Roboter4").global_position + Vector3(0, 0, 1.5))
 	_ok("Roboter in der Halle erreichbar", p.is_on_floor() and absf(p.global_position.y - N("Unterwelt/Roboter4").global_position.y) < 0.8, "y %.1f" % p.global_position.y)
+	# Runde 9: Baumkronen-Dorf – Brücken Baumhaus 1 -> 2 -> 3, Pilz-Simse am dritten Baum
+	var t1: Vector3 = N("Wiese/Riesenbaum").global_position + Vector3(0, 20.5, 0)
+	var t2: Vector3 = N("Himmel/Riesenbaum2").global_position + Vector3(0, 20.5, 0)
+	var t3: Vector3 = N("Himmel/Riesenbaum3").global_position + Vector3(0, 20.5, 0)
+	await _put(t1 + (t2 - t1).normalized() * 1.5)
+	var b2: Vector3 = await _walk(t2, 6.0)
+	_ok("Hängebrücke Baumhaus 1 -> 2", absf(b2.y - t2.y) < 0.6 and Vector2(b2.x - t2.x, b2.z - t2.z).length() < 2.5, "bei %s" % b2.snapped(Vector3.ONE * 0.1))
+	var b3: Vector3 = await _walk(t3, 8.0)
+	_ok("Hängebrücke Baumhaus 2 -> 3", absf(b3.y - t3.y) < 0.6 and Vector2(b3.x - t3.x, b3.z - t3.z).length() < 2.5, "bei %s" % b3.snapped(Vector3.ONE * 0.1))
+	var tb: Vector3 = N("Himmel/Riesenbaum3").global_position
+	var sh3: Array = [tb + Vector3(7.0, 0, 2.0)]
+	for s3: Vector2 in [Vector2(0, 2.2), Vector2(75, 4.6), Vector2(150, 7.0), Vector2(225, 9.4), Vector2(300, 11.8), Vector2(15, 14.2)]:
+		var a3: float = deg_to_rad(s3.x)
+		sh3.append(tb + Vector3(4.8 * cos(a3), s3.y, -4.8 * sin(a3)))
+	await _chain("Pilz-Simse am dritten Riesenbaum", sh3)
 	_report("KLAPPERKLIPPEN 2.0 C (Himmel)")
 	get_tree().quit()

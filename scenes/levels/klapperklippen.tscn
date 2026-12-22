@@ -218,7 +218,7 @@ _data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 39.32, 36.2, -50.08, 0, 
 point_count = 3
 
 [sub_resource type="Curve3D" id="curve_SchraubenBruecke"]
-_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 67.4, 12.4, 18.5, 0, 0, 0, 0, 0, 0, 81.2, 12.4, 7.6), "tilts": PackedFloat32Array(0, 0)}
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -51.16, 25.07, 18.76, 0, 0, 0, 0, 0, 0, -56.84, 27.6, 32.24), "tilts": PackedFloat32Array(0, 0)}
 point_count = 2
 
 [sub_resource type="Curve3D" id="curve_SchraubenMoewe"]
@@ -232,6 +232,14 @@ point_count = 4
 [sub_resource type="Curve3D" id="curve_SchraubenSeequerung"]
 _data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -26.57, 5.1, -4.3, 0, 0, 0, 0, 0, 0, -30.27, 6.9, -20.2, 0, 0, 0, 0, 0, 0, -27.86, 7.7, -36.1), "tilts": PackedFloat32Array(0, 0, 0)}
 point_count = 3
+
+[sub_resource type="Curve3D" id="curve_SchraubenBaum2"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -56.76, 11.7, 30.36, 0, 0, 0, 0, 0, 0, -62.16, 14.1, 32.6, 0, 0, 0, 0, 0, 0, -61.39, 16.5, 38.39, 0, 0, 0, 0, 0, 0, -55.6, 18.9, 39.16, 0, 0, 0, 0, 0, 0, -53.36, 21.3, 33.76), "tilts": PackedFloat32Array(0, 0, 0, 0, 0)}
+point_count = 5
+
+[sub_resource type="Curve3D" id="curve_SchraubenBaum3"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -42.76, 5.43, 42.36, 0, 0, 0, 0, 0, 0, -48.16, 7.83, 44.6, 0, 0, 0, 0, 0, 0, -47.39, 10.23, 50.39, 0, 0, 0, 0, 0, 0, -41.6, 12.63, 51.16, 0, 0, 0, 0, 0, 0, -39.36, 15.03, 45.76), "tilts": PackedFloat32Array(0, 0, 0, 0, 0)}
+point_count = 5
 
 [node name="Klapperklippen" type="Node3D"]
 
@@ -1663,7 +1671,7 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -16.00
 [node name="SchraubenKrone" type="Path3D" parent="Himmel"]
 script = ExtResource("r9")
 curve = SubResource("curve_SchraubenKrone")
-count = 9
+count = 7
 height = 0.7
 
 [node name="KronenHonig" parent="Himmel" instance=ExtResource("r11")]
@@ -1745,7 +1753,7 @@ size = Vector3(3.5, 15, 3.5)
 [node name="SchraubenTreppe" type="Path3D" parent="Himmel"]
 script = ExtResource("r9")
 curve = SubResource("curve_SchraubenTreppe")
-count = 4
+count = 3
 height = 0.7
 
 [node name="InselZahnrad" parent="Himmel" instance=ExtResource("r7")]
@@ -1785,7 +1793,7 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 33.16,
 [node name="SchraubenWetter" type="Path3D" parent="Himmel"]
 script = ExtResource("r9")
 curve = SubResource("curve_SchraubenWetter")
-count = 3
+count = 2
 height = 0.7
 
 [node name="KanonenZielKrone" type="Marker3D" parent="Himmel"]
@@ -1802,13 +1810,13 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 28.20,
 [node name="SchraubenBruecke" type="Path3D" parent="Himmel"]
 script = ExtResource("r9")
 curve = SubResource("curve_SchraubenBruecke")
-count = 3
+count = 2
 height = 0.7
 
 [node name="SchraubenMoewe" type="Path3D" parent="Himmel"]
 script = ExtResource("r9")
 curve = SubResource("curve_SchraubenMoewe")
-count = 3
+count = 2
 height = 0.7
 
 [node name="Oeldose2" parent="Himmel" instance=ExtResource("r38")]
@@ -1827,13 +1835,13 @@ end_point = Vector3(18.0, -11.3, 15.1)
 [node name="SchraubenHochweg" type="Path3D" parent="Himmel"]
 script = ExtResource("r9")
 curve = SubResource("curve_SchraubenHochweg")
-count = 2
+count = 1
 height = 0.7
 
 [node name="SchraubenSeequerung" type="Path3D" parent="Himmel"]
 script = ExtResource("r9")
 curve = SubResource("curve_SchraubenSeequerung")
-count = 4
+count = 3
 height = 0.7
 
 [node name="SeequerungHonig" parent="Himmel" instance=ExtResource("r11")]
@@ -1883,6 +1891,42 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -22.00
 
 [node name="HallenKrabbe1" parent="Unterwelt" instance=ExtResource("r23")]
 transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, -16.00, -2.84, -76.00)
+
+[node name="Riesenbaum2" parent="Himmel" instance=ExtResource("r76")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -58.00, 7.00, 35.00)
+
+[node name="SchraubenBaum2" type="Path3D" parent="Himmel"]
+script = ExtResource("r9")
+curve = SubResource("curve_SchraubenBaum2")
+count = 3
+height = 0.7
+
+[node name="BaumPilz2" parent="Himmel" instance=ExtResource("r75")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -58.00, 23.60, 30.20)
+
+[node name="DeckHonig2" parent="Himmel" instance=ExtResource("r11")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -57.00, 28.10, 35.00)
+
+[node name="Riesenbaum3" parent="Himmel" instance=ExtResource("r76")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -44.00, 0.73, 47.00)
+
+[node name="SchraubenBaum3" type="Path3D" parent="Himmel"]
+script = ExtResource("r9")
+curve = SubResource("curve_SchraubenBaum3")
+count = 3
+height = 0.7
+
+[node name="BaumPilz3" parent="Himmel" instance=ExtResource("r75")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -44.00, 17.33, 42.20)
+
+[node name="DeckHonig3" parent="Himmel" instance=ExtResource("r11")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -43.00, 21.83, 47.00)
+
+[node name="BrueckenSchraube0" parent="Himmel" instance=ExtResource("r18")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -54.00, 27.04, 25.50)
+
+[node name="BrueckenSchraube1" parent="Himmel" instance=ExtResource("r18")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -51.00, 25.17, 41.00)
 
 [node name="RoboterZaehler" type="Node3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)

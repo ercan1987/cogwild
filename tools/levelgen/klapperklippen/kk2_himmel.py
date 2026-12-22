@@ -14,7 +14,7 @@ def build() -> int:
     group("Himmel")
     # Uhrwerk-Krone: eine Schraube pro schwebendem Fels, Honig auf halber Höhe
     crown = [(f[1], f[5] + 0.1, f[2]) for f in S.FLOATS if f[0][5:].isdigit() and f[0].startswith("Krone")]
-    n += screw_path("SchraubenKrone", "Himmel", crown, len(crown), 0.7, air=True)
+    n += screw_path("SchraubenKrone", "Himmel", crown, 7, 0.7, air=True)
     inst("KronenHonig", HONEY, "Himmel", crown[4][0], crown[4][1] + 0.5, crown[4][2])
     # Kronen-Plateau (52) mit Glockenturm; Leiter an der Vorderseite, oben die Glockenstube (59.3)
     _, px, pz, prx, prz, ptop, *_ = _float("KronenPlateau")
@@ -41,7 +41,7 @@ def build() -> int:
         inst(f"WeidenBlumen{i}", PR + "flower_patch.tscn", "Himmel", x, 38.0, z, i * 70)
     inst("WeidenHonig", HONEY, "Himmel", -50.0, 38.6, 42.0)
     inst("PilzAufwind", T + "updraft.tscn", "Himmel", -55.5, 46.0, 30.5, 0, "size = Vector3(3.5, 15, 3.5)\n")
-    n += screw_path("SchraubenTreppe", "Himmel", [top(f"Himmelstreppe{i}", 0.1) for i in range(4)], 4, 0.7, air=True)
+    n += screw_path("SchraubenTreppe", "Himmel", [top(f"Himmelstreppe{i}", 0.1) for i in range(4)], 3, 0.7, air=True)
     gx, gy, gz = top("Himmelsgarten")
     inst("InselZahnrad", GEAR, "Himmel", gx + 1.5, gy + 1.3, gz - 1.0)
     n += screw_path("SchraubenGarten", "Himmel", [(gx - 3, gy + 0.1, gz + 2), (gx + 3, gy + 0.1, gz + 3)], 2, 0.7, air=True)
@@ -62,15 +62,15 @@ def build() -> int:
         x, z, y = ax + (wx2 - ax) * t, az + (wz2 - az) * t, 36.0 + 1.8 * i
         inst(f"WetterBroeckel{i}", PL + "crumble_slab.tscn", "Himmel", x, y, z)
         slabs.append((x, y + 0.2, z))
-    n += screw_path("SchraubenWetter", "Himmel", slabs, 3, 0.7, air=True)
+    n += screw_path("SchraubenWetter", "Himmel", slabs, 2, 0.7, air=True)
     nodes.append(f'[node name="KanonenZielKrone" type="Marker3D" parent="Himmel"]\ntransform = {xf(px + 2.5, ptop + 0.4, pz + 1.5)}\n')
     inst("WetterKanone", T + "barrel_cannon.tscn", "Himmel", wx2 - 1.0, wy2, wz2 + 1.0, 0, 'target = NodePath("../KanonenZielKrone")\nflight_time = 2.0\n')
     inst("WetterHonig", HONEY, "Himmel", wx2 + 1.2, wy2 + 0.6, wz2 - 0.8)
     # Runde 6: Hafen-Hochweg – Kran (12.3) -> Hängebrücke -> Molenturm -> Felstritte -> Möwenfels (20) mit Ölkanne;
     # vom Leuchtturm-Umgang (30.4) eine Seilrutsche hinüber
     br = [r for r in S.RAMPS if len(r) == 8 and r[7] == "bridge"][0]
-    n += screw_path("SchraubenBruecke", "Himmel", [(br[0], br[2] + 0.1, br[1]), (br[3], br[5] + 0.1, br[4])], 3, 0.7, air=True)
-    n += screw_path("SchraubenMoewe", "Himmel", [top(f"Moewentritt{i}", 0.1) for i in range(3)], 3, 0.7, air=True)
+    n += screw_path("SchraubenBruecke", "Himmel", [(br[0], br[2] + 0.1, br[1]), (br[3], br[5] + 0.1, br[4])], 2, 0.7, air=True)
+    n += screw_path("SchraubenMoewe", "Himmel", [top(f"Moewentritt{i}", 0.1) for i in range(3)], 2, 0.7, air=True)
     inst("Oeldose2", OIL, "Himmel", 86.0, 21.0, -13.0)
     for i, (x, y, z) in enumerate([(88, 27, -15), (82, 24, -8)]):
         inst(f"MoeweM{i}", LF + "gull.tscn", "Himmel", x, y, z)
@@ -79,9 +79,9 @@ def build() -> int:
     inst("LeuchtSeilMoewe", T + "zipline.tscn", "Himmel", sx3, ly + 22.4 + 2.8, sz3, 0, f"end_point = Vector3({85.0 - sx3:.1f}, {20.0 + 1.9 - ly - 22.4 - 2.8:.1f}, {-11.5 - sz3:.1f})\n")
     # Runde 7: mittlere Etage – Hochweg (Brückenfels -> Felssockel), Seequerung (über den See zur Klippenbank),
     # Klettersimse an der Klippe (Bank 7 -> Scheiben-Sims 13.5 -> Absatz 17)
-    n += screw_path("SchraubenHochweg", "Himmel", [top(f"Hochweg{i}", 0.1) for i in range(4)], 2, 0.7, air=True)
+    n += screw_path("SchraubenHochweg", "Himmel", [top(f"Hochweg{i}", 0.1) for i in range(4)], 1, 0.7, air=True)
     sq = [top(f"Seequerung{i}", 0.1) for i in range(9)]
-    n += screw_path("SchraubenSeequerung", "Himmel", [sq[1], sq[4], sq[7]], 4, 0.7, air=True)
+    n += screw_path("SchraubenSeequerung", "Himmel", [sq[1], sq[4], sq[7]], 3, 0.7, air=True)
     inst("SeequerungHonig", HONEY, "Himmel", sq[5][0], sq[5][1] + 0.5, sq[5][2])
     for i, (x, z) in enumerate([(-31, -14), (-28, -27)]):
         inst(f"FischS{i}", LF + "fish_jumper.tscn", "Himmel", x, S.LAKE_SURFACE, z, i * 80)
@@ -97,4 +97,20 @@ def build() -> int:
     inst("HallenKamera", "res://scenes/camera/camera_zone.tscn", "Unterwelt", -19, 3.0, -68, 0, "size = Vector3(15, 5, 18)\nuse_yaw = false\npitch_deg = 16.0\ndistance = 7.0\n")
     for i, (x, z) in enumerate([(-22, -74), (-16, -76)]):
         inst(f"HallenKrabbe{i}", LF + "beach_crab.tscn", "Unterwelt", x, H(x, z, below=5.0), z, i * 90)
+    # Runde 9: Baumkronen-Dorf – zwei weitere Riesenbäume, Hängebrücken zwischen den Baumhäusern
+    shelves = [(0, 2.2), (75, 4.6), (150, 7.0), (225, 9.4), (300, 11.8), (15, 14.2), (90, 16.6)]
+    for k, (tx, tz) in enumerate(S.TREES[1:], start=2):
+        ty = H(tx, tz, ramps=False)
+        inst(f"Riesenbaum{k}", L + "giant_tree.tscn", "Himmel", tx, ty, tz, 0)
+        pts = []
+        for (deg, h) in shelves:
+            a = math.radians(deg)
+            pts.append((tx + 4.8 * math.cos(a), ty + h + 0.1, tz - 4.8 * math.sin(a)))
+        n += screw_path(f"SchraubenBaum{k}", "Himmel", pts[1:6], 3, 0.7, air=True)
+        inst(f"BaumPilz{k}", T + "bounce_mushroom.tscn", "Himmel", pts[-1][0], pts[-1][1] - 0.1, pts[-1][2])
+        inst(f"DeckHonig{k}", HONEY, "Himmel", tx + 1.0, ty + S.TREE_DECK + 0.6, tz)
+    for i, r in enumerate([r for r in S.RAMPS if len(r) == 8 and r[7] == "bridge"][:2]):
+        mx, my, mz = (r[0] + r[3]) / 2, (r[2] + r[5]) / 2, (r[1] + r[4]) / 2
+        inst(f"BrueckenSchraube{i}", "res://scenes/gameplay/collectibles/screw.tscn", "Himmel", mx, my + 0.8, mz)
+    n += 2
     return n
