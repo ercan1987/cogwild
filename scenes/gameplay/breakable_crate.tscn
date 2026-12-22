@@ -31,7 +31,7 @@ shape = SubResource("box")
 [node name="ToonMaterial" type="Node" parent="Model/Mesh"]
 script = ExtResource("e3")
 material = ExtResource("e4")
-visibility_end = 60.0
+visibility_end = 50.0
 
 [node name="Debris" type="CPUParticles3D" parent="."]
 visibility_range_end = 60.0

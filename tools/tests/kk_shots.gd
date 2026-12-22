@@ -19,11 +19,9 @@ func _run() -> void:
 	await _wait(1.5)
 	print("TOTALS gear %d screw %d robot %d oil %d key %d" % [GameState.total(&"gear"), GameState.total(&"screw"), GameState.total(&"robot"), GameState.total(&"oil_can"), GameState.total(&"clock_key")])
 	await _shot("k01_start")
-	var spots: Array = [["k02_hub", Vector3(4, 2, 24), 0.0], ["k03_wendel", Vector3(12, 11.7, -10), 40.0], ["k04_gipfel", Vector3(2, 37, -17), 150.0],
-		["k05_hafen", Vector3(48, 2, -8), -110.0], ["k06_kran", Vector3(66, 12.3, 16), 0.0], ["k07_muehle", Vector3(36, 5, -30), -40.0],
-		["k08_bank", Vector3(-4, 7, -46), 0.0], ["k09_wasserfall", Vector3(-26, 2, -36), 40.0], ["k10_kante", Vector3(-12, 26, -63), 150.0],
-		["k11_wiese", Vector3(-38, 3.5, 34), 60.0], ["k12_baumhaus", Vector3(-50, 24.5, 16), 140.0], ["k13_hoehle", Vector3(-10, 0.3, -14), 90.0],
-		["k14_strand", Vector3(20, 1, 56), -30.0], ["k15_arena", Vector3(28, 1.2, 38), -90.0]]
+	var spots: Array = [["h01_krone", Vector3(8, 41.4, -24), 160.0], ["h02_glocke", Vector3(16, 59.3, -9.5), 120.0], ["h03_adlerhorst", Vector3(-20, 44, -66), 150.0],
+		["h04_weide", Vector3(-50, 38, 44), 200.0], ["h05_garten", Vector3(-38, 68, 18), 60.0], ["h06_moewenfels", Vector3(86, 20, -13), 100.0],
+		["h07_baumdorf", Vector3(-56, 26.5, 31), 160.0], ["h08_halle", Vector3(-19, 0.8, -66), 0.0]]
 	for s: Array in spots:
 		var pos: Vector3 = s[1]
 		p.global_position = pos; p.velocity = Vector3.ZERO

@@ -64,10 +64,12 @@ func _run() -> void:
 	GameState.heal_full(); await _wait(1.6)
 	# Krabbe
 	var crab: CrabCannon = ge.get_node("Krabbe")
-	await _put(crab.global_position + Vector3(0, 0.2, 9), 0.0, 3.0)
+	await _put(crab.global_position + Vector3(0, 0.2, 9), 0.0, 0.1)
 	var balls: int = 0
-	for n: Node in level.get_children():
-		if n is Cannonball: balls += 1
+	for t in 40:  # 4 s lang beobachten (Schussabstand 2.6 s, Flugzeit 1.3 s)
+		await _wait(0.1)
+		for n: Node in level.get_children():
+			if n is Cannonball: balls = maxi(balls, 1)
 	_ok("Krabbe schießt", balls >= 1 or GameState.health < GameState.max_health, "%d Kugeln, Leben %d" % [balls, GameState.health])
 	for k in 3:
 		if not is_instance_valid(crab) or crab.is_defeated: break

@@ -1692,7 +1692,14 @@ width = 1.2
 shape = SubResource("ladder_TurmLeiter")
 
 [node name="GlockenSchluessel" parent="Himmel" instance=ExtResource("r14")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.13, 60.30, -8.89)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 17.33, 60.30, -8.49)
+
+[node name="GlockenKamera" parent="Himmel" instance=ExtResource("r34")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.13, 60.50, -9.49)
+size = Vector3(5, 3.2, 5)
+use_yaw = false
+pitch_deg = 30.0
+distance = 8.0
 
 [node name="Moewe0" parent="Himmel" instance=ExtResource("r24")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 20.13, 62.00, -13.49)
@@ -1891,6 +1898,10 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -22.00
 
 [node name="HallenKrabbe1" parent="Unterwelt" instance=ExtResource("r23")]
 transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, -16.00, -2.84, -76.00)
+
+[node name="HorstSeil" parent="Himmel" instance=ExtResource("r39")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -22.50, 46.40, -63.50)
+end_point = Vector3(-13.5, -41.9, 36.5)
 
 [node name="Riesenbaum2" parent="Himmel" instance=ExtResource("r76")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -58.00, 7.00, 35.00)

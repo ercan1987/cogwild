@@ -33,7 +33,7 @@ shape = SubResource("hurt")
 [node name="ToonMaterial" type="Node" parent="Visual/Model"]
 script = ExtResource("apply")
 material = ExtResource("toon")
-visibility_end = 65.0
+visibility_end = 50.0
 
 [node name="Eyes" parent="Visual" instance=ExtResource("eyes")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -0.58)

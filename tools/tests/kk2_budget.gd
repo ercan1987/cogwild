@@ -5,7 +5,9 @@ var spots: Array = [["Start", Vector3(0, 1, 56)], ["Hub", Vector3(4, 2, 22)], ["
 	["Gipfel", Vector3(2, 37, -17)], ["Hafen", Vector3(50, 2, -2)], ["Kai", Vector3(62, 2, 18)], ["Leuchtturm", Vector3(58, 8, -26)],
 	["Muehle", Vector3(48, 20, -46)], ["Terrasse1", Vector3(36, 5, -34)], ["Bank", Vector3(0, 7, -47)], ["Kante", Vector3(-10, 26, -64)],
 	["See", Vector3(-30, 2, -10)], ["Wiese", Vector3(-40, 3, 30)], ["Baumhaus", Vector3(-50, 24.5, 16)], ["Insel", Vector3(-33, 30, 33)],
-	["Arena", Vector3(30, 1.2, 38)], ["Hoehle", Vector3(0, 0.3, -14)]]
+	["Arena", Vector3(30, 1.2, 38)], ["Hoehle", Vector3(0, 0.3, -14)], ["Krone", Vector3(16, 52, -9.5)], ["Glocke", Vector3(16, 59.3, -9.5)],
+	["Adlerhorst", Vector3(-20, 44, -66)], ["Garten", Vector3(-38, 68, 18)], ["Weide", Vector3(-52, 38, 44)], ["Moewenfels", Vector3(86, 20, -13)],
+	["Baumdorf", Vector3(-58, 27.5, 35)], ["Halle", Vector3(-19, 0.8, -68)]]
 func _ready() -> void:
 	_run.call_deferred()
 func _run() -> void:

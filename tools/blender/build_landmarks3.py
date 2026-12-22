@@ -127,8 +127,8 @@ def bell_tower(v, c) -> None:
     v.cone((0, 0, 12.0), 4.0, 0.15, 3.0, ROOF, seg=4, rot=(0, 0, 45))
     v.cone((0, 0, 14.0), 0.08, 0.08, 1.4, IRON, seg=4)
     v.box((0.35, 0, 14.4), (0.6, 0.05, 0.4), RED)
-    v.cone((0, 0, 9.0), 1.1, 0.45, 1.5, BRASS, seg=10)
-    v.sphere((0, 0, 8.2), 0.25, BRASS, seg=6, rings=3)
+    v.cone((0, 0, 9.65), 0.95, 0.4, 1.2, BRASS, seg=10)   # Glocke hoch genug, dass Rusty darunter stehen kann
+    v.sphere((0, 0, 9.05), 0.2, BRASS, seg=6, rings=3)
     for i in range(7):  # Leitersprossen vorne
         v.box((0, 2.55, 0.5 + i), (1.0, 0.1, 0.1), WOOD_L)
     for s in (-1, 1):

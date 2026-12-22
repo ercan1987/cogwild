@@ -20,7 +20,8 @@ def build() -> int:
     _, px, pz, prx, prz, ptop, *_ = _float("KronenPlateau")
     inst("Glockenturm", L + "bell_tower.tscn", "Himmel", px, ptop, pz, 0)
     ladder("TurmLeiter", "Himmel", px, ptop, pz - 2.6, 0, 7.3, 1.2)
-    inst("GlockenSchluessel", KEY, "Himmel", px, ptop + 7.3 + 1.0, pz + 0.6)
+    inst("GlockenSchluessel", KEY, "Himmel", px + 1.2, ptop + 7.3 + 1.0, pz + 1.0)
+    inst("GlockenKamera", "res://scenes/camera/camera_zone.tscn", "Himmel", px, ptop + 8.5, pz, 0, "size = Vector3(5, 3.2, 5)\nuse_yaw = false\npitch_deg = 30.0\ndistance = 8.0\n")
     for i, (x, y, z) in enumerate([(px + 4, 62, pz - 4), (px - 8, 58, pz + 6)]):
         inst(f"Moewe{i}", LF + "gull.tscn", "Himmel", x, y, z)
     # Runde 3: Adlerhorst (Felsnadel 26 -> 44) – Simse im Wind, Ranken bis oben, Seilrutsche von der Krone
@@ -97,6 +98,8 @@ def build() -> int:
     inst("HallenKamera", "res://scenes/camera/camera_zone.tscn", "Unterwelt", -19, 3.0, -68, 0, "size = Vector3(15, 5, 18)\nuse_yaw = false\npitch_deg = 16.0\ndistance = 7.0\n")
     for i, (x, z) in enumerate([(-22, -74), (-16, -76)]):
         inst(f"HallenKrabbe{i}", LF + "beach_crab.tscn", "Unterwelt", x, H(x, z, below=5.0), z, i * 90)
+    # Runde 10: Abkürzung nach unten – Seilrutsche vom Adlerhorst über den See (Absprung ins Wasser)
+    inst("HorstSeil", T + "zipline.tscn", "Himmel", -22.5, 46.4, -63.5, 0, f"end_point = Vector3({-36.0 + 22.5:.1f}, {4.5 - 46.4:.1f}, {-27.0 + 63.5:.1f})\n")
     # Runde 9: Baumkronen-Dorf – zwei weitere Riesenbäume, Hängebrücken zwischen den Baumhäusern
     shelves = [(0, 2.2), (75, 4.6), (150, 7.0), (225, 9.4), (300, 11.8), (15, 14.2), (90, 16.6)]
     for k, (tx, tz) in enumerate(S.TREES[1:], start=2):
