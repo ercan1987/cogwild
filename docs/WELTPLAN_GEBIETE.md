@@ -24,8 +24,8 @@ Ziel: Jedes Gebiet ist so dicht wie ein Banjo-Level, aber **mehrfach gestapelt, 
 1. **Uhrzeiger-Kurbeln (Kern-Idee, passt zum Uhrwerk-Thema).** In jedem Gebiet steht eine Zeiger-Kurbel. Rusty stellt die Inseluhr auf
    *Morgen / Mittag / Abend / Nacht*. Das verändert das ganze Gebiet: Wasserstand (Ebbe ±6 m legt Grotten frei, Flut hebt Boote und Stege),
    Licht (nachts tragen Glühpilze und Seerosen, Irrlichter erscheinen), Maschinen (laufen oder stehen), Bewohner (Tag-/Nachtschicht).
-   So hat jedes Gebiet 2–4 Fassungen derselben Geometrie – mehr Inhalt ohne mehr Fläche. Morgen/Abend gibt es ab Kurbelhain,
-   *Nacht* erst nach der Reparatur des Inselherzens im Tiefenwerk.
+   So hat jedes Gebiet 2–4 Fassungen derselben Geometrie – mehr Inhalt ohne mehr Fläche. Alle vier Stellungen gibt es ab Kurbelhain;
+   die Reparatur des Inselherzens im Tiefenwerk schaltet eine fünfte frei: *Stillstand* – für 10 s stehen alle Maschinen, Pendel und Strömungen.
 2. **Pip-Ebene.** Ab Mira kann Pip allein los: durch Röhren in Wänden, Maschinen und Bäumen – eine Mikro-Ebene in jedem Gebiet mit
    eigenen Schrauben und Aufgaben. **Duo-Rätsel:** Pip öffnet von innen, Rusty hält draußen Platten oder Kurbeln.
 3. **Fahrten statt Fahrzeugbau.** Von Nuts & Bolts übernehmen wir nur den Spaß an Fahrzeugen, nicht den Baukasten: Floß, Lore, Schlitten,
@@ -109,7 +109,7 @@ Ebenen-Schreibweise: **U** = unter Boden, **W** = Wasser, **B** = Boden, **S** =
 - **Ebenen:** −5 alte Stollen · −15 Kristallhöhlen mit unterirdischem See · −25 **Inselherz** (das Antriebswerk der Inseluhr, Zahnräder mit 30 m Durchmesser).
 - **Verbindung:** Wichtel-Minenbahn zu Hub, Fabrik, Glimmerschlucht und Bimmelberg – eine verdiente Schnellreise, keine geschenkte.
 - **Dunkelheit:** Licht nur mit Glühkäfer-Laterne oder Glühkristallen.
-- **Aufgaben (8):** Kristall-Echo · Strömungs-See · Inselherz reparieren (schaltet die Nacht-Stellung frei) · Funken-Ratten-Nest · Weichen-Rätsel · verschüttete Wichtel · Pilzgarten · Gang ohne Licht.
+- **Aufgaben (8):** Kristall-Echo · Strömungs-See · Inselherz reparieren (schaltet die Stillstand-Stellung frei) · Funken-Ratten-Nest · Weichen-Rätsel · verschüttete Wichtel · Pilzgarten · Gang ohne Licht.
 
 ### 10. Wolkenreich – 200 bis 340 m
 Inselkette mit Luftströmen, Windmühlen-Inseln, Luftschiff-Hafen, Wolkenkissen, Wettermaschine der Baronin. 6 Aufgaben, u. a. Ring-Gleitflug, Wettermaschine abschalten, Luftschiff-Teile.
@@ -121,7 +121,7 @@ Außen Spiralaufstieg, innen 6 Stockwerke, jedes mischt die Mechaniken eines Geb
 
 1. Fabrik-Pumpen abschalten → Moor wird klar, Wasser steigt +3 m, neue Seerosen-Ebene.
 2. Riesenglocke läuten → Kristalle der Glimmerschlucht schwingen (neue Lichtbrücken), Eulen im Rostwald erwachen.
-3. Inselherz reparieren → Nacht-Stellung in allen Gebieten.
+3. Inselherz reparieren → Stillstand-Stellung in allen Gebieten (öffnet in jedem Gebiet eine Ausbaustufe).
 4. Damm der Glimmerschlucht öffnen → unterirdischer Fluss im Tiefenwerk mit Floßfahrt.
 5. Wichtel-Minenbahn reparieren → Schnellreise-Netz zwischen den Gebieten.
 6. Laterne vom Moor-Laternenmacher → Licht für das Tiefenwerk.
