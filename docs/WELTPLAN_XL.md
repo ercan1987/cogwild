@@ -33,9 +33,12 @@ Lehren aus den Vorbildern:
 
 ## 2. Tiefe in alle Richtungen (Regeln für jedes Gebiet)
 
+**Ausführliche Gebietsplanung mit Ebenen, Wegen, Uhrzeit-Zuständen, Pip-Ebene, Fahrten, Aufgaben und Ausbaustufen:
+`docs/WELTPLAN_GEBIETE.md`, Schnitte: `docs/weltplan_schnitte.png`.**
+
 Bisher war die Insel im Kern eine Fläche mit aufgesetzten Felszylindern. Künftig gilt in **jedem** Gebiet:
 
-- **Mindestens 6 Ebenen übereinander:** Wasser/Untergrund – Boden – Simse/Wände – Dächer/Baumkronen – Gipfel – Himmel. Jede Ebene ist begehbar und hat Aufgaben.
+- **Mindestens 8 Ebenen übereinander:** Wasser/Untergrund – Boden – Simse/Wände – Dächer/Baumkronen – Gipfel – Himmel. Jede Ebene ist begehbar und hat Aufgaben.
 - **Räume in Räumen:** Berge, Bäume, Türme und Wracks sind **hohl** und von innen erkundbar (Höhlen, Schächte, Wendeltreppen, Werkstätten). Hinter Wasserfällen, unter Brücken, in Wänden liegen Nischen.
 - **Echte 3D-Felsen:** statt gestapelter Zylinder ein neues Gelände-Verfahren mit Überhängen, Bögen, Grotten und Durchbrüchen (Felsform aus Volumen, daraus das Modell, auf das Budget reduziert).
 - **Wege führen, Schleifen belohnen:** jedes Gebiet hat einen klaren Hauptweg nach oben (Sichtachse zum Wahrzeichen) und 3–4 Schleifen/Abkürzungen zurück; Stürze landen meist eine Ebene tiefer, nicht am Start.
@@ -65,7 +68,7 @@ Jede Aufgabe endet mit einem Zahnrad, einer Fähigkeit, einem Familienmitglied o
 
 ## 4. Belohnungen und Sammelsachen
 
-- **Zahnräder:** ca. 60 (Spec: 44) – je Region 6–10, Hub 4. Tore zwischen Regionen kosten Zahnräder (Spec-Prinzip „~70 %-Regel“).
+- **Zahnräder:** ca. 86 (Spec: 44) – je Gebiet 6–10, Hub 4. Tore zwischen Regionen kosten Zahnräder (Spec-Prinzip „~70 %-Regel“).
 - **Neue Fähigkeiten:** über die Familie wie in der Spec (Enterhaken, Gleitkappe, Federschuhe, Taucherglocke) – jede öffnet neue Wege und Geheimgänge in schon besuchten Regionen.
 - **Familienmitglieder:** Oma Rosi, Mira, Tante Lotte (Bruno ist da); sie ziehen nach Kurbelhain, der Hub wächst sichtbar.
 - **Geheimgebiete & Bonus:** versteckte Räume hinter rissigen Wänden, Unterwasser-Grotten, Himmelsinseln; Bolzo tauscht Schlüssel gegen Upgrades und Kostüme.
@@ -85,7 +88,7 @@ Dörfer mit Figuren (Pfahldorf im Moor, Wichtel-Minenstadt im Berg, Baronin-Arbe
 
 ## 7. Meilensteine (jeder wird getestet und veröffentlicht)
 
-1. **M0 Technik-Probe:** Gebiets-Nachladen, Fernsicht, neues 3D-Felsverfahren (Überhänge, Höhlen, hohler Berg) – an einem Probe-Abschnitt gemessen.
+1. **M0 Technik-Probe:** Gebiets-Nachladen, Fernsicht, neues 3D-Felsverfahren (Überhänge, Höhlen, hohler Berg), Uhrzeiger-Zustände (Ebbe/Flut, Nacht), Pip-Röhre – an einem Probe-Abschnitt gemessen.
 2. **M1 Großform:** alle Gebiete und Verbindungswege als begehbare Rohform mit allen Ebenen, Wahrzeichen als Silhouetten.
 3. **M2 Kurbelhain** (Hub) + Anbindung Klapperklippen, Speichern/Laden.
 4. **M3 Tick-Tack-Moor** inkl. Oma Rosi.
@@ -103,5 +106,6 @@ Realistisch ist das ein Projekt über viele Arbeitssitzungen; nach jedem Meilens
 
 - Spec-Säule 2 „Dichte statt Weite“ bleibt erhalten: jedes Gebiet ist Banjo-groß (150–220 m) und dicht; nur die Gesamtwelt ist 1,4 km breit.
 - Getrennte Welten mit Toren werden Gebiete einer Insel; Tore bleiben als Zahnrad-Schranken auf den Verbindungswegen.
-- Zahnrad-Gesamtzahl steigt von 44 auf ca. 60; zwei neue Sammelsachen (Bauplan-Seiten, Glühkristalle).
+- Zahnrad-Gesamtzahl steigt von 44 auf ca. 86; zwei neue Sammelsachen (Bauplan-Seiten, Glühkristalle).
+- Neue Systeme über die Spec hinaus: Uhrzeiger-Kurbeln (Tageszeit/Gezeiten), Fahrten, Prüfungskammern, Auftragsketten.
 - Phasen-Disziplin: Hub und Speichern (Spec-Phase 4) kommen in M2, Familie und weitere Welten werden vorgezogen.
