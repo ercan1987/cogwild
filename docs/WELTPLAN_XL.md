@@ -1,40 +1,55 @@
 # Cogwild – Weltplan „Klapperklippen XL“ (Entwurf zur Freigabe)
 
-Ziel laut Auftrag: eine nahtlose Welt, **10× so breit** (ca. 1,4 × 1,1 km statt 140 m), **5× so hoch** (bis ca. 340 m statt 68 m),
+Ziel laut Auftrag (überarbeitet nach Feedback: Dichte bleibt, eigenständige Gebiete, viel mehr Tiefe): eine nahtlose Welt, **10× so breit** (ca. 1,4 × 1,1 km statt 140 m), **5× so hoch** (bis ca. 340 m statt 68 m),
 **3× so tiefer Untergrund** (bis ca. −25 m statt −8 m), stark asymmetrisch, mit echten Aufgaben, Gegnern, Geheimgängen und Leben –
 bei gleichem Leistungsbudget (60.000 Dreiecke, 120 Draw Calls pro Bild).
 
-## 1. Grundidee: die Spec-Welten werden Regionen einer großen Insel
+## 1. Grundidee: eigenständige, dichte Gebiete statt offener Fläche
 
-Die Spec v2 plant Hub + 4 Welten + Finale als getrennte Levels. Statt dessen werden sie **Regionen einer zusammenhängenden Insel**
-(Grobkarte: `docs/weltplan_karte.png`). Inhalte, Familie und Zahnrad-Ökonomie der Spec bleiben erhalten:
+**Dichte bleibt Pflicht.** Die 1,4 km werden nicht als offene Landschaft gebaut, sondern als **Kammern**: eigenständige Gebiete
+in Banjo-Größe (ca. 150–220 m), dazwischen massive Gebirgswände, Schluchten und Meer, die nicht frei begehbar sind.
+Verbunden werden die Gebiete über **geführte Wege**, die selbst kleine Level sind (Schluchtpfad, Wurzeltunnel, Stollen,
+Minenbahn, Seilbahn, Aufzug, Luftschiff). Grobkarte: `docs/weltplan_karte.png`.
 
-| Region | Lage / Charakter | Höhe | Familie / Fähigkeit |
+Lehren aus den Vorbildern:
+- **Banjo-Kazooie/Tooie:** geschichtete Level mit viel Vertikalität, versteckten Ecken und Rätseln; Tooie verbindet Welten untereinander (Abkürzungen, Rückwege).
+- **Yooka-Laylee:** Welten wachsen nachträglich (neue Abschnitte nach Fähigkeiten) – das übernehmen wir.
+  Was dort kritisiert wurde, vermeiden wir: zu große, leere Flächen und flache, durchschaubare „Pfade“.
+- **Nuts & Bolts:** eine lebendige Hub-Stadt mit Aufgaben-Gebern, Rennen und Herausforderungen als Belohnungsquelle.
+
+| Gebiet | Charakter | Höhe | Familie / Fähigkeit |
 |---|---|---|---|
-| **Kurbelhain (Hub)** | Mitte-Süd, Dorf mit Inseluhr (60 m), Bolzos Laden, Trainingsgarten | 0–60 m | – |
-| **Klapperklippen** | heutige Insel, als Halbinsel im Südosten angebunden | −8–68 m | Bruno: Ramm-Faust, Pip-Schleuder (vorhanden) |
-| **Tick-Tack-Moor** | flacher, nebliger Südwesten, Mangroven, Pfahldorf, Teile unter Meeresniveau | −6–90 m | Oma Rosi: Enterhaken, Pip-Gleitkappe |
-| **Rostwald** | Westen, Riesenbäume bis 90 m, Baumdörfer, Wurzelhöhlen | 0–90 m | (Geheimnisse, Minispiel) |
-| **Bimmelberg** | Nord-Mitte, mächtiges Gebirge, Gipfel 340 m mit Riesenglocke, Gletscher, Schnee ab 220 m | 20–340 m | Mira: Federschuhe (Wandsprung, Turbo) |
-| **Glockenwerk** | **im** Bimmelberg: hohler Berg, 4 Innen-Etagen, Wichtel-Minenstadt, Zahnrad-Aufzüge | 30–250 m | – |
-| **Fabrik der Baronin** | Nordost-Plateau (80 m), Schlote bis 150 m, Ölsee, Fließbänder | 0–150 m | Tante Lotte: Taucherglocke |
-| **Tiefenwerk** | Untergrund unter Hub, Berg und Fabrik: Kristallhöhlen, unterirdischer See, Minenbahn | −25–0 m | – |
-| **Wolkenreich** | Himmelsinseln zwischen den Gipfeln | 200–340 m | – |
-| **Rostturm (Finale)** | Insel weit im Nordwesten, Turm 300 m, erst spät erreichbar | 0–300 m | – |
+| **Kurbelhain (Hub)** | Dorf mit Inseluhr (60 m), Bolzos Laden, Aufgaben-Geber | 0–60 m | – |
+| **Klapperklippen** | heutige Insel, über den Strandweg angebunden | −8–68 m | Bruno (vorhanden) |
+| **Tick-Tack-Moor** | Pfahldorf, Mangroven, Teile unter Meeresniveau | −10–90 m | Oma Rosi: Enterhaken, Gleitkappe |
+| **Glimmerschlucht** | Canyon mit See, Wasserfällen, Höhlenwänden | −15–120 m | – |
+| **Rostwald** | Riesenbäume, Baumdörfer, Wurzelhöhlen | −8–100 m | – |
+| **Bimmelberg** | Gebirge außen, Gipfel 340 m mit Riesenglocke, Gletscher | 60–340 m | Mira: Federschuhe |
+| **Glockenwerk** | **im** Berg: 4 Innen-Etagen, Wichtel-Minenstadt | 30–250 m | – |
+| **Fabrik der Baronin** | Plateau, Schlote bis 150 m, Ölsee, Fließbänder | −10–150 m | Tante Lotte: Taucherglocke |
+| **Tiefenwerk** | Untergrund unter Hub und Fabrik, 3 Ebenen | −25–0 m | – |
+| **Wolkenreich** | Himmelsinseln über Glimmerschlucht und Bimmelberg | 200–340 m | – |
+| **Rostturm (Finale)** | eigene Insel im Nordwesten, Turm 300 m | 0–300 m | – |
 
-Asymmetrie: steile Ostküste mit Fabrik-Klippen, flacher Sumpf-Westen, Fjorde, ein Fluss vom Gletscher durch einen Canyon
-in den Glimmersee und weiter ins Moor. Jede Region hat ein eigenes Wahrzeichen, sichtbar über die ganze Insel
-(Inseluhr, Riesenglocke, Fabrik-Schlote, Rostturm, Mangroven-Riesenbaum).
+## 2. Tiefe in alle Richtungen (Regeln für jedes Gebiet)
 
-## 2. Technik: Nachladen und Leistung
+Bisher war die Insel im Kern eine Fläche mit aufgesetzten Felszylindern. Künftig gilt in **jedem** Gebiet:
 
-- **Regionen-Zellen** (ca. 160 × 160 m): Gelände + Inhalt pro Zelle als eigene Szene. Geladen werden die Zelle des Spielers und die Nachbarn,
-  entladen wird ab ca. 350 m. Unter Tage und in Innenräumen gelten eigene, kleine Zellen.
-- **Fernsicht:** ein stark vereinfachtes Modell der ganzen Insel (ca. 6.000 Dreiecke) ist immer sichtbar, damit Berge und Wahrzeichen am Horizont stehen.
-  Nebel ab ca. 150 m, Wahrzeichen-Silhouetten bis 600 m.
-- **Budget bleibt:** max. 60.000 Dreiecke / 120 Draw Calls pro Bild – geprüft an 60+ Messpunkten über die ganze Welt (Test `kk2_budget` wird erweitert).
-- **Download:** Die Web-Datei wächst voraussichtlich von heute einigen MB auf ca. 30–60 MB; Ladebildschirm am Start, danach Nachladen ohne Stopp.
-- Gegner und Tiere laufen nur in geladenen Zellen; weit entfernte Zellen schlafen.
+- **Mindestens 6 Ebenen übereinander:** Wasser/Untergrund – Boden – Simse/Wände – Dächer/Baumkronen – Gipfel – Himmel. Jede Ebene ist begehbar und hat Aufgaben.
+- **Räume in Räumen:** Berge, Bäume, Türme und Wracks sind **hohl** und von innen erkundbar (Höhlen, Schächte, Wendeltreppen, Werkstätten). Hinter Wasserfällen, unter Brücken, in Wänden liegen Nischen.
+- **Echte 3D-Felsen:** statt gestapelter Zylinder ein neues Gelände-Verfahren mit Überhängen, Bögen, Grotten und Durchbrüchen (Felsform aus Volumen, daraus das Modell, auf das Budget reduziert).
+- **Wege führen, Schleifen belohnen:** jedes Gebiet hat einen klaren Hauptweg nach oben (Sichtachse zum Wahrzeichen) und 3–4 Schleifen/Abkürzungen zurück; Stürze landen meist eine Ebene tiefer, nicht am Start.
+- **Wachsende Gebiete:** neue Fähigkeiten öffnen in alten Gebieten weitere Abschnitte (Yooka-Prinzip) – Geheimgänge, die vorher nur sichtbar waren.
+- **Dichte-Messung:** Aktion in < 8 m an ≥ 90 % aller Punkte, ≥ 3 Interessenpunkte pro Blickfeld, 8–12 echte Aufgaben je Gebiet.
+
+## 2b. Technik: Nachladen und Leistung
+
+- **Ein Gebiet = eine Zelle**, die geladen wird, wenn man sich ihr nähert; die Verbindungswege sind eigene kleine Zellen.
+  Weil Gebirge die Gebiete trennen, ist immer nur ein Gebiet plus Nachbarweg sichtbar – das hält das Budget.
+- **Fernsicht:** vereinfachtes Insel-Modell (ca. 6.000 Dreiecke) für Gipfel und Wahrzeichen am Horizont.
+- **Budget bleibt:** max. 60.000 Dreiecke / 120 Draw Calls pro Bild, gemessen an 60+ Punkten (Test `kk2_budget` wird erweitert).
+- **Download:** voraussichtlich ca. 30–60 MB; Ladebildschirm am Start, danach Nachladen ohne Stopp.
+- Gegner, Tiere und Maschinen laufen nur im geladenen Gebiet.
 
 ## 3. Echte Aufgaben (Beispiele, je Region 6–10)
 
@@ -70,8 +85,8 @@ Dörfer mit Figuren (Pfahldorf im Moor, Wichtel-Minenstadt im Berg, Baronin-Arbe
 
 ## 7. Meilensteine (jeder wird getestet und veröffentlicht)
 
-1. **M0 Technik-Probe:** Zellen-Nachladen, Fernsicht, Messung – mit der heutigen Insel + zwei leeren Regionen.
-2. **M1 Großform:** komplette Landmasse begehbar (Küsten, Fluss, Canyon, Grobform aller Berge und Höhlen), Wahrzeichen als Silhouetten.
+1. **M0 Technik-Probe:** Gebiets-Nachladen, Fernsicht, neues 3D-Felsverfahren (Überhänge, Höhlen, hohler Berg) – an einem Probe-Abschnitt gemessen.
+2. **M1 Großform:** alle Gebiete und Verbindungswege als begehbare Rohform mit allen Ebenen, Wahrzeichen als Silhouetten.
 3. **M2 Kurbelhain** (Hub) + Anbindung Klapperklippen, Speichern/Laden.
 4. **M3 Tick-Tack-Moor** inkl. Oma Rosi.
 5. **M4 Bimmelberg außen** bis 340 m inkl. Eisspitzen.
@@ -86,7 +101,7 @@ Realistisch ist das ein Projekt über viele Arbeitssitzungen; nach jedem Meilens
 
 ## 8. Abweichungen von CLAUDE.md / Spec v2 (brauchen deine Freigabe)
 
-- Spec-Säule 2 „Dichte statt Weite (140–160 m)“: wird ersetzt durch „dichte Regionen in einer großen Welt“ – die Dichte-Regel (Aktion in < 8 m) gilt weiter je Region.
-- Getrennte Welten mit Toren werden Regionen einer Insel; Tore bleiben als Zahnrad-Schranken zwischen Regionen.
+- Spec-Säule 2 „Dichte statt Weite“ bleibt erhalten: jedes Gebiet ist Banjo-groß (150–220 m) und dicht; nur die Gesamtwelt ist 1,4 km breit.
+- Getrennte Welten mit Toren werden Gebiete einer Insel; Tore bleiben als Zahnrad-Schranken auf den Verbindungswegen.
 - Zahnrad-Gesamtzahl steigt von 44 auf ca. 60; zwei neue Sammelsachen (Bauplan-Seiten, Glühkristalle).
 - Phasen-Disziplin: Hub und Speichern (Spec-Phase 4) kommen in M2, Familie und weitere Welten werden vorgezogen.
