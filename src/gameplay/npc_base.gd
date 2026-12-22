@@ -40,6 +40,11 @@ func _process(delta: float) -> void:
 		_talk()
 
 
+## Sichtbarer Hinweistext (für den Touch-Knopf), sonst leer.
+func prompt_text() -> String:
+	return _prompt.text if _prompt.visible else ""
+
+
 func _talk() -> void:
 	var ids: PackedStringArray = repeat_ids if is_completed and not repeat_ids.is_empty() else dialogue_ids
 	if ids.is_empty():

@@ -27,8 +27,7 @@ var peck_used: bool = false
 var takeoff_y: float = 0.0
 var peak_y: float = 0.0
 var input_locked: bool = false
-## Getragener Gegenstand (Carryable) oder null – solange gibt es keine Angriffe.
-var carrying: Node3D = null
+var carrying: Node3D = null  ## getragener Gegenstand (Carryable) – solange keine Angriffe
 var _spawn: Transform3D
 var _locks: Dictionary = {}
 
@@ -134,6 +133,7 @@ func ground_state() -> StringName:
 func respawn(at: Variant = null) -> void:
 	global_transform = _spawn if at == null else at as Transform3D
 	velocity = Vector3.ZERO
+	reset_physics_interpolation()
 	state_machine.transition_to(&"Idle")
 
 

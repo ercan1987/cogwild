@@ -48,11 +48,11 @@ func _ready() -> void:
 	EventBus.camera_zone_exited.connect(func(z: Node) -> void: _zones.erase(z as CameraZone))
 	EventBus.camera_shake.connect(func(s: float) -> void: _shake = maxf(_shake, s))
 	EventBus.camera_focus_changed.connect(func(n: Node3D) -> void: focus = n)
+	EventBus.camera_drag.connect(func(d: Vector2) -> void: _turn(d.x, d.y))
 
 
 func get_yaw() -> float:
 	return yaw
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:

@@ -48,3 +48,5 @@ signal world_time_changed(phase: int)
 signal camera_focus_changed(node: Node3D)
 ## Pip ist allein unterwegs (Röhren) bzw. wieder im Werkzeugkasten.
 signal pip_solo_changed(active: bool)
+## Touch-Kamera: Drehung in Grad (x = Gieren, y = Neigen), wie Mausbewegung.
+signal camera_drag(delta_deg: Vector2)

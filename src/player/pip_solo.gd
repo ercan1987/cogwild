@@ -20,6 +20,7 @@ func start(at: Transform3D, rusty: Player) -> void:
 	_rusty = rusty
 	global_transform = at
 	velocity = Vector3.ZERO
+	reset_physics_interpolation()
 	_set_active(true)
 	rusty.set_locked(&"pip_solo", true)
 	EventBus.camera_focus_changed.emit(self)

@@ -104,9 +104,10 @@ func _run() -> void:
 	# Gezeitenhöhle: Schalter stampfen -> Wasser läuft ab
 	var water: Node3D = N("Hoehle/GezeitenWasser")
 	var high: float = water.global_position.y
-	await _put(N("Turm/GezeitenSchalter").global_position + Vector3(0, 2.5, 0))
+	await _put(N("Turm/GezeitenSchalter").global_position + Vector3(0, 4.5, 0))  # hoch genug, dass Rusty beim Stampfen noch fällt
 	await _tap(&"crouch"); await _wait(4.5)
-	_ok("Gezeiten-Schalter senkt das Höhlenwasser", high > 1.0 and water.global_position.y < 0.0, "%.1f -> %.1f" % [high, water.global_position.y])
+	_ok("Gezeiten-Schalter senkt das Höhlenwasser", high > 1.0 and water.global_position.y < 0.0, "%.1f -> %.1f, Schalter %s, Rusty %s %s" % [high, water.global_position.y,
+		(N("Turm/GezeitenSchalter") as Triggerable).is_completed, p.global_position.snapped(Vector3.ONE * 0.1), _state()])
 	await _put(Vector3(-42, 3.0, -24), 1.5)
 	_ok("Schwimmen im See", _state() == &"Swim", "Zustand %s" % _state())
 	await _put(Vector3(0, 3.0, 90), 1.5)

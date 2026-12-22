@@ -5,7 +5,14 @@
 set -e
 GODOT="${GODOT:-godot}"
 BUILD_ID="$(date +%Y%m%d%H%M%S)"
-sed -i "s|^html/head_include=.*|html/head_include=\"<script>(function(){var v='${BUILD_ID}';var f=window.fetch;window.fetch=function(u,o){if(typeof u==='string'\&\&/\\\\.pck\$/.test(u)){u+='?v='+v;}return f.call(this,u,o);};})();</script>\"|" export_presets.cfg
+# head_include aus tools/web/head_include.html (Touch-Gesten aus, Vollbild-Knopf, Versionsnummer am .pck)
+python3 - "$BUILD_ID" <<'PY'
+import re, sys
+head = open("tools/web/head_include.html").read().replace("__BUILD__", sys.argv[1]).replace("\\", "\\\\").replace('"', '\\"').replace("\n", "")
+cfg = open("export_presets.cfg").read()
+cfg = re.sub(r'^html/head_include=.*$', lambda m: 'html/head_include="' + head + '"', cfg, flags=re.M)
+open("export_presets.cfg", "w").write(cfg)
+PY
 mkdir -p docs
 "$GODOT" --headless --path . --export-release "Web" docs/index.html
 sed -i 's|</title>|</title>\n<meta name="claude:search" content="Cogwild – Welt 1 Klapperklippen: 3D-Collectathon-Plattformer im Stil der N64-Klassiker. Rusty der Honigdachs und Pip der Spatz sammeln Goldene Zahnräder, tauchen zum Wrack und klettern auf den Leuchtturm.">|' docs/index.html

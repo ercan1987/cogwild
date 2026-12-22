@@ -130,6 +130,7 @@ func _run() -> void:
 		if boss.vulnerable:
 			await _put(boss.center + Vector3(0, 30, 0), 0.0, 0.05)  # erst raus aus der Trefferzone
 			p.global_position = boss.hit_position() + Vector3(0, 3.0, 0); p.velocity = Vector3.ZERO
+			p.state_machine.transition_to(&"Air")  # versetzt = in der Luft (sonst zählt Ducken noch als Boden-Ducken)
 			await _wait(0.03)
 			await _tap(&"crouch"); await _wait(0.5)
 			if p.is_on_floor() and p.global_position.y > boss.global_position.y + 2.0:

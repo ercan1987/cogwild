@@ -44,6 +44,11 @@ static func actor(tree: SceneTree) -> Node3D:
 	return pip if pip else tree.get_first_node_in_group(&"player") as Node3D
 
 
+## Sichtbarer Hinweistext (für den Touch-Knopf), sonst leer.
+func prompt_text() -> String:
+	return _prompt.text if _prompt and _prompt.visible else ""
+
+
 func is_near() -> bool:
 	if not active:
 		return false
