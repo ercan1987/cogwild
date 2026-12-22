@@ -51,7 +51,7 @@ def build() -> int:
         on_ground(f"Luecke{i}", G + "clay_pot.tscn", "Mitte", x, z, i * 40)
     for i, (x, z) in enumerate([(-34, 13), (41, -21), (55, 47)]):
         hidden_honey(f"LueckenStampf{i}", "Mitte", x, z)
-    on_ground("LueckenPalme", T + "palm.tscn", "Mitte", 13.5, 6.5, 200)
+    on_ground("LueckenPalme", T + "palm.tscn", "Mitte", 11.0, 11.0, 200)
     inst("FelsKrug", G + "clay_pot.tscn", "Mitte", 67, 8.0, -30.5)
     inst("BankKrug", G + "clay_pot.tscn", "Mitte", -40, 7.0, -48.5)
     for i, (x, z) in enumerate([(56, 28), (57, 40), (32, -55), (36, 22)]):

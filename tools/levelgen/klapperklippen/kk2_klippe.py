@@ -26,7 +26,7 @@ def build_klippe() -> int:
     n = 0
     group("Klippe")
     # Bank (7): zwei Aufwinde zum Absatz, Ranken als Alternative, Höhle 1 mit Rahmen
-    for i, x in enumerate((-6.0, 9.0)):
+    for i, x in enumerate((-6.0, 13.0)):
         inst(f"Aufwind{i}", T + "updraft.tscn", "Klippe", x, 7.0, -47.3, 0, "size = Vector3(3.5, 14, 3.5)\n")
     vines("BankRanken", "Klippe", 15.0, -60.0, 90.0, 7.0, 17.0, 3.0)
     z1 = face_z(-20, 12.4, -44, -70)

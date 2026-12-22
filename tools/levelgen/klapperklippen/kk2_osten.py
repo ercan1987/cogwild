@@ -98,7 +98,7 @@ def build_muehle() -> int:
         x, z = wx + r * math.cos(a), wz + r * math.sin(a)
         inst(f"MuehlenStufe{i}", G + "lighthouse_step.tscn", "Muehle", x, wy + h, z, -deg - 90)
         steps.append((x, wy + h, z))
-    n += screw_path("SchraubenMuehle", "Muehle", steps[1:8], 6, 0.8, air=True)
+    n += screw_path("SchraubenMuehle", "Muehle", steps[1:8], 5, 0.8, air=True)
     inst("MuehlenSchluessel", KEY, "Muehle", steps[6][0], steps[6][1] + 1.0, steps[6][2])
     px, py, pz = wx - 6.6, wy + 14.3, wz + 2.4
     inst("Ausguck", K + "platform_round.tscn", "Muehle", px, py, pz)

@@ -16,13 +16,12 @@ def build() -> int:
     n += 2
     # Brotkrumen-Schrauben vom Start zum Hub, Dünenfels als erster Hüpfer
     n += screw_path("SchraubenStrand", "Strand", [(0, None, 52), (1, None, 32)], 1)
-    n += screw_path("SchraubenDuene", "Strand", [(-7, 3.3, 46)], 1)
+    inst("DuenenHonig", HONEY, "Strand", -7, 3.8, 46)
     # Kurbelfels: Palme hoch, oben der Stampf-Schalter -> Schlüssel taucht im Meer auf
     on_ground("KurbelPalme", T + "palm.tscn", "Strand", 13.6, 41.5, 0)
     inst("Stampfschalter", PZ + "pound_switch.tscn", "Strand", 20, 4.5 + 0.69, 42)
     inst("MeerSchluessel", KEY, "Strand", 23, -3.2, 76, 0, HIDDEN)
     script_node("SchalterZaehler", "res://src/puzzles/logic_counter.gd", "Strand", f'sources = {paths("../Stampfschalter")}\nreward_target = NodePath("../MeerSchluessel")\n')
-    n += screw_path("SchraubenKurbelfels", "Strand", [(22.5, 4.6, 44)], 1)
     # Brandungsfels: Sprungmuschel -> Trittfels -> Palme -> oben Roboter und Honig
     on_ground("Sprungmuschel", T + "bounce_clam.tscn", "Strand", -14, 61.5)
     inst("FelsPalme", T + "palm.tscn", "Strand", -16.6, 4.5, 68.0)

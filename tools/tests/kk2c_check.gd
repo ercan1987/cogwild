@@ -105,5 +105,16 @@ func _run() -> void:
 		rode = rode or _state() == &"Zipline"
 		if rode and _state() != &"Zipline" and p.is_on_floor(): break
 	_ok("Seilrutsche Leuchtturm-Umgang -> Möwenfels", rode and absf(p.global_position.y - 20.0) < 0.8, "bei %s" % p.global_position.snapped(Vector3.ONE * 0.1))
+	# Runde 7: mittlere Etage
+	var hw: Array = [Vector3(22, 3.6, 21)]
+	for i in 4: hw.append(PTS["Hochweg%d" % i])
+	hw.append(Vector3(8, 9, -5.5))
+	await _chain("Hochweg vom Brückenfels zum Felssockel", hw)
+	var sqr: Array = [Vector3(-26.8, 1.3, 6.5)]
+	for i in 9: sqr.append(PTS["Seequerung%d" % i])
+	sqr.append(Vector3(-28.5, 7, -47.5))
+	await _chain("Seequerung zur Klippenbank", sqr)
+	var lc: int = _ledge_count()
+	await _chain("Klettersimse Bank -> Scheiben-Sims -> Absatz", [Vector3(6.5, 7, -46.6), PTS["Sims%d" % (lc - 9)], PTS["Sims%d" % (lc - 8)], Vector3(0.9, 13.5, -50.6), PTS["Sims%d" % (lc - 7)], Vector3(-3.5, 17, -55)])
 	_report("KLAPPERKLIPPEN 2.0 C (Himmel)")
 	get_tree().quit()

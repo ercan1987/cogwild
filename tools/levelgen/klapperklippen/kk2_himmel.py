@@ -77,4 +77,12 @@ def build() -> int:
     lx, lz, ly = S.LIGHTHOUSE[0], S.LIGHTHOUSE[1], S.LIGHTHOUSE[2]
     sx3, sz3 = lx + 3.0, lz + 0.4
     inst("LeuchtSeilMoewe", T + "zipline.tscn", "Himmel", sx3, ly + 22.4 + 2.8, sz3, 0, f"end_point = Vector3({85.0 - sx3:.1f}, {20.0 + 1.9 - ly - 22.4 - 2.8:.1f}, {-11.5 - sz3:.1f})\n")
+    # Runde 7: mittlere Etage – Hochweg (Brückenfels -> Felssockel), Seequerung (über den See zur Klippenbank),
+    # Klettersimse an der Klippe (Bank 7 -> Scheiben-Sims 13.5 -> Absatz 17)
+    n += screw_path("SchraubenHochweg", "Himmel", [top(f"Hochweg{i}", 0.1) for i in range(4)], 2, 0.7, air=True)
+    sq = [top(f"Seequerung{i}", 0.1) for i in range(9)]
+    n += screw_path("SchraubenSeequerung", "Himmel", [sq[1], sq[4], sq[7]], 4, 0.7, air=True)
+    inst("SeequerungHonig", HONEY, "Himmel", sq[5][0], sq[5][1] + 0.5, sq[5][2])
+    for i, (x, z) in enumerate([(-31, -14), (-28, -27)]):
+        inst(f"FischS{i}", LF + "fish_jumper.tscn", "Himmel", x, S.LAKE_SURFACE, z, i * 80)
     return n

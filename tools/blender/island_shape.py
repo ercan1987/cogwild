@@ -208,6 +208,9 @@ LEDGES += [
     (-4.0, -57.6, 1.7, 19.2),      # Felstritte vom Absatz zur Kante (im Wind)
     (-9.0, -57.4, 1.7, 21.4),
     (-14.0, -57.6, 1.7, 23.6),
+    (7.5, -49.7, 1.7, 9.2),        # Klettersimse Bank (7) -> Scheiben-Sims (13.5) -> Absatz (17)
+    (3.6, -49.6, 1.6, 11.4),
+    (-3.6, -50.5, 1.7, 15.6),
     (8.0, -14.0, 1.5, 2.1),        # Felsinsel in der Gezeitenhöhle (bleibt bei Flut trocken)
 ] + EYRIE
 
@@ -255,6 +258,11 @@ _archipelago()
 add_float("Wetterfels", 27, -60, 3.5, 41.6, 1.2, 6.0)   # über dem Windmühlenhügel, Kanone zur Krone
 for _i, (_x, _z) in enumerate(((83.0, 0.2), (87.0, -3.0), (83.5, -6.2))):   # Felstritte Molenturm (12.3) -> Möwenfels (20)
     add_float(f"Moewentritt{_i}", _x, _z, 1.6, 14.3 + 2.0 * _i, 1.0, 3.0)
+# Mittlere Etage: Hochweg Brückenfels -> Felssockel, Seequerung zur Klippenbank, Klettersimse an der Klippe
+for _i, (_x, _z, _t) in enumerate(((21.0, 16.0, 5.4), (18.0, 11.0, 6.8), (14.5, 6.0, 8.0), (10.5, 1.5, 9.2))):
+    add_float(f"Hochweg{_i}", _x, _z, 1.8, _t, 1.0, 3.0)
+for _i, _t in enumerate((3.4, 5.0, 6.2, 6.0, 6.8, 7.4, 6.9, 7.6, 8.2)):
+    add_float(f"Seequerung{_i}", -28.5 + 2.0 * math.sin(_i * 1.3), 1.0 - 5.3 * _i, 1.8, _t, 1.0, 3.0)
 FLOAT_DEPTH = {f[0]: f[7] for f in FLOATS}
 
 RAMPS = [

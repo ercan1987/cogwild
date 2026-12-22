@@ -31,7 +31,7 @@ def build() -> int:
         a = math.radians(deg)
         r = TREE_R + 2.2
         shelf.append((tx + r * math.cos(a), ty + h + 0.1, tz - r * math.sin(a)))
-    n += screw_path("SchraubenBaum", "Wiese", shelf[1:-1], 5, 0.7, air=True)
+    n += screw_path("SchraubenBaum", "Wiese", shelf[1:-1], 3, 0.7, air=True)
     sx, sy, sz = shelf[-1]
     inst("BaumPilz", T + "bounce_mushroom.tscn", "Wiese", sx, sy - 0.1, sz)
     deck = ty + TREE_TOP + 0.5
@@ -50,7 +50,7 @@ def build() -> int:
         clouds.append((x, deck + 1.0 + (fy - 1.2 - deck - 1.0) * t, z))
     for i, (x, y, z) in enumerate(clouds):
         inst(f"Wolke{i}", G + "cloud.tscn", "Wiese", x, y, z)
-    n += screw_path("SchraubenWolken", "Wiese", [(x, y + 0.1, z) for (x, y, z) in clouds[1:4]], 3, 0.8, air=True)
+    n += screw_path("SchraubenWolken", "Wiese", [(x, y + 0.1, z) for (x, y, z) in clouds[1:4]], 2, 0.8, air=True)
     inst("Insel", L + "floating_island.tscn", "Wiese", fx, fy, fz)
     inst("InselHonig", HONEY, "Wiese", fx - 1.0, fy + 0.6, fz + 1.0)
     inst("InselSeil", T + "zipline.tscn", "Wiese", fx + 3.0, fy + 2.4, fz + 2.5, 0, f"end_point = Vector3({-5 - fx - 3.0:.1f}, {H(-5, 50) + 3.0 - fy - 2.4:.1f}, {50 - fz - 2.5:.1f})\n")
