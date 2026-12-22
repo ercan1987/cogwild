@@ -47,5 +47,29 @@ func _run() -> void:
 	_ok("Adlerhorst-Simse im Wind", good == hs.size() - 1, "%d/%d" % [good, hs.size() - 1])
 	_aim(Vector3(-20, 40, -66))
 	_ok("Ranken hoch auf den Adlerhorst", await _climb(44.0, 7.0), "y %.1f" % p.global_position.y)
+	# Runde 4: Himmels-Archipel
+	var ar: Array = [N("Wiese/Insel").global_position + Vector3(-3.5, 0, 0.5)]
+	for i in 3: ar.append(PTS["Himmelstritt%d" % i])
+	ar.append(PTS["Himmelsweide"] + Vector3(3.0, 0, -2.0))
+	await _chain("Himmelstritte zur Himmelsweide (38 m)", ar)
+	await _bounce(N("Himmel/WeidenPilz"), PTS["Pilzwolke"] + Vector3(1.0, 0, 1.0), 47.0, Vector3(2.0, 0, 0))
+	_ok("Sprungpilz auf die Pilzwolke (46 m)", p.is_on_floor() and absf(p.global_position.y - 46.0) < 0.7, "y %.1f" % p.global_position.y)
+	await _put(N("Himmel/PilzAufwind").global_position)
+	await _tap(&"jump"); await _wait(0.3)
+	await _fly(PTS["Windturm"], 6.0, true, 59.0)
+	_ok("Aufwind trägt zur Windturm-Insel (58 m)", p.is_on_floor() and absf(p.global_position.y - 58.0) < 0.7, "y %.1f" % p.global_position.y)
+	var tr: Array = [PTS["Windturm"] + Vector3(2.0, 0, -1.0)]
+	for i in 4: tr.append(PTS["Himmelstreppe%d" % i])
+	tr.append(PTS["Himmelsgarten"] + Vector3(-2.0, 0, -2.0))
+	await _chain("Felstreppe zum Himmelsgarten (68 m)", tr)
+	var zg: Node3D = N("Himmel/GartenSeil")
+	await _put(zg.global_position + Vector3(-0.5, -3.0, 0.3))
+	await _tap(&"jump")
+	rode = false
+	for i in 100:
+		await _wait(0.1)
+		rode = rode or _state() == &"Zipline"
+		if rode and _state() != &"Zipline" and p.is_on_floor(): break
+	_ok("Seilrutsche Himmelsgarten -> Kronen-Plateau", rode and absf(p.global_position.y - 52.0) < 0.8, "bei %s" % p.global_position.snapped(Vector3.ONE * 0.1))
 	_report("KLAPPERKLIPPEN 2.0 C (Himmel)")
 	get_tree().quit()

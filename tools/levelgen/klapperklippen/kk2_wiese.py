@@ -21,7 +21,7 @@ def build() -> int:
     on_ground("StufenPilz", T + "bounce_mushroom.tscn", "Wiese", -48.6, 33.5)
     inst("Roboter3", G + "windup_robot.tscn", "Wiese", -63, 7.0, 27, 30)
     inst("StufenHonig", HONEY, "Wiese", -56, 7.6, 24)
-    n += screw_path("SchraubenStufe", "Wiese", [(-54, 7.1, 32), (-60, 7.1, 35), (-66, 7.1, 30)], 3)
+    n += screw_path("SchraubenStufe", "Wiese", [(-54, 7.1, 32), (-66, 7.1, 30)], 2)
     # Riesenbaum: Pilz-Simse rundherum, Sprungpilz zum Baumhaus, Wolken zur Insel
     tx, tz = S.TREE
     ty = H(tx, tz, ramps=False)
@@ -52,7 +52,7 @@ def build() -> int:
         inst(f"Wolke{i}", G + "cloud.tscn", "Wiese", x, y, z)
     n += screw_path("SchraubenWolken", "Wiese", [(x, y + 0.1, z) for (x, y, z) in clouds[1:4]], 3, 0.8, air=True)
     inst("Insel", L + "floating_island.tscn", "Wiese", fx, fy, fz)
-    inst("InselZahnrad", GEAR, "Wiese", fx - 1.0, fy + 1.3, fz + 1.0)
+    inst("InselHonig", HONEY, "Wiese", fx - 1.0, fy + 0.6, fz + 1.0)
     inst("InselSeil", T + "zipline.tscn", "Wiese", fx + 3.0, fy + 2.4, fz + 2.5, 0, f"end_point = Vector3({-5 - fx - 3.0:.1f}, {H(-5, 50) + 3.0 - fy - 2.4:.1f}, {50 - fz - 2.5:.1f})\n")
     # Wiese: Bäume, Blumen, Büsche, Pilze, Wegschrauben
     for i, (x, z) in enumerate([(-66, 44), (-30, 22), (-40, 30), (-58, 52), (-22, 46)]):

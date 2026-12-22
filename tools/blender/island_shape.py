@@ -230,6 +230,25 @@ def _crown():
 
 
 _crown()
+
+
+def _archipelago():
+    """Himmels-Archipel über Brunos Wiese: schwebende Insel (30) -> Himmelsweide (38) -> Pilzwolke (46)
+    -> Windturm-Insel (58) -> Felstreppe -> Himmelsgarten (68), höchster Punkt der Welt."""
+    ax, az, bx, bz = -38.5, 34.5, -46.6, 40.3
+    for i in range(3):
+        t = (i + 1) / 4
+        add_float(f"Himmelstritt{i}", ax + (bx - ax) * t, az + (bz - az) * t, 1.6, 32.0 + 2.0 * i, 1.0, 3.0)
+    add_float("Himmelsweide", -52, 44, 7.0, 38.0, 2.0, 8.0, 6.0)
+    add_float("Pilzwolke", -58, 34, 4.0, 46.0, 1.6, 5.0)
+    add_float("Windturm", -50, 24, 4.5, 58.0, 1.8, 6.0)
+    for i in range(4):
+        a = math.radians(175 + 30 * i)
+        add_float(f"Himmelstreppe{i}", -38 + 8.8 * math.cos(a), 18 + 8.8 * math.sin(a), 1.6, 60.0 + 2.0 * i, 1.0, 3.0)
+    add_float("Himmelsgarten", -38, 18, 6.5, 68.0, 2.4, 9.0, 5.8)
+
+
+_archipelago()
 FLOAT_DEPTH = {f[0]: f[7] for f in FLOATS}
 
 RAMPS = [
@@ -361,10 +380,13 @@ def ramp_list():
     return _RAMPS
 
 
-def height(x: float, z: float, ramps: bool = True, below: float = 999.0) -> float:
-    """Oberste begehbare Fläche bei (x, z) unterhalb von 'below' (für Höhlenböden: below = Decke)."""
+def height(x: float, z: float, ramps: bool = True, below: float = 999.0, floats: bool = False) -> float:
+    """Oberste begehbare Fläche bei (x, z) unterhalb von 'below' (für Höhlenböden: below = Decke).
+    Schwebende Felsen zählen nur mit floats=True (sonst landen Bodenobjekte auf ihnen)."""
     h = base(x, z)
     for (_n, p, a, b, _t, _f, _u) in pieces():
+        if not floats and _n in FLOAT_DEPTH:
+            continue
         if b <= below and b > h and inside(p, x, z):
             h = b
     if ramps:

@@ -43,7 +43,7 @@ def build_hafen() -> int:
     inst("Krabbe1", EN + "crab_cannon.tscn", "Hafen", 79, DECK + 0.1, 4.0, 90)
     inst("Roboter2", G + "windup_robot.tscn", "Hafen", 79.5, DECK, 9.0, 0)
     inst("Oeldose2", OIL, "Hafen", 79, DECK + 1.0, 2.4)
-    n += screw_path("SchraubenSteg", "Hafen", [(79, DECK + 0.1, 15), (79, DECK + 0.1, 6)], 3, air=True)
+    n += screw_path("SchraubenSteg", "Hafen", [(79, DECK + 0.1, 15), (79, DECK + 0.1, 6)], 2, air=True)
     inst("Floss", PL + "moving_raft.tscn", "Hafen", 56.5, 0.05, 11, 0, "points = PackedVector3Array(18, 0, 0)\nspeed = 3.0\nwait = 1.2\n")
     n += screw_path("SchraubenDaecher", "Hafen", [(52, DECK + 3.5, 3)], 1, air=True)
     n += screw_path("SchraubenDachNord", "Hafen", [(60, DECK + 3.5, 6.5)], 1, air=True)
@@ -51,7 +51,7 @@ def build_hafen() -> int:
     # Hafenkran am Südkai: Leiter hoch, Ausleger übers Becken (Sprung ins Wasser)
     inst("Kran", L + "crane.tscn", "Hafen", 66, 2.0, 18, 0)
     ladder("KranLeiter", "Hafen", 66, 2.0, 16.95, 0, 10.2, 1.2)
-    n += screw_path("SchraubenKran", "Hafen", [(66, 12.8, 15), (66, 12.8, 9)], 3, air=True)
+    n += screw_path("SchraubenKran", "Hafen", [(66, 12.8, 15), (66, 12.8, 9)], 2, air=True)
     inst("KranHonig", HONEY, "Hafen", 66, 13.3, 8.2)
     # Kai: Kisten, Krüge, Laternen, Krabben-Kanone
     for i, (x, z) in enumerate([(56, 18.5), (59, 19), (72, 19.5)]):
@@ -111,7 +111,7 @@ def build_muehle() -> int:
     for i, (x, y, z) in enumerate([(44.5, 16.8, -42.0), (47.0, 18.5, -43.2)]):
         inst(f"Broeckel{i}", PL + "crumble_slab.tscn", "Muehle", x, y, z)
     vines("T4Ranken", "Muehle", wx, wz, 200.0, 15.0, 20.0, 2.4)
-    n += screw_path("SchraubenTerrassen", "Muehle", [(29, 5.1, -31), (34.5, 5.2, -28.3), (38.4, 7.6, -30.4), (42.4, 9.9, -32.6)], 4)
+    n += screw_path("SchraubenTerrassen", "Muehle", [(29, 5.1, -31), (34.5, 5.2, -28.3), (38.4, 7.6, -30.4), (42.4, 9.9, -32.6)], 3)
     on_ground("Moewe1", EN + "gull_drone.tscn", "Muehle", 38, -36, 0, "circle_height = 6.0\n", dy=0.5)
     on_ground("Moewe2", EN + "gull_drone.tscn", "Muehle", 45, -44, 0, "circle_height = 8.0\n", dy=0.5)
     for i, (x, z) in enumerate([(30, -36), (34, -44), (50, -30)]):

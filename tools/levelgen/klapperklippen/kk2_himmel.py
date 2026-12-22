@@ -31,4 +31,27 @@ def build() -> int:
     inst("HorstHonig", HONEY, "Himmel", -18.5, 44.6, -64.5)
     sx, sz = px - 0.54 * 4.5, pz - 0.84 * 4.5
     inst("KronenSeil", T + "zipline.tscn", "Himmel", sx, ptop + 2.4, sz, 0, f"end_point = Vector3({-19 - sx:.1f}, {46.0 - ptop - 2.4:.1f}, {-64.5 - sz:.1f})\n")
+    # Runde 4: Himmels-Archipel (30 -> 68): Tritte, Sprungpilz, Aufwind, Felstreppe, Himmelsgarten mit Zahnrad
+    def top(name, dy=0.0):
+        f = _float(name)
+        return (f[1], f[5] + dy, f[2])
+    n += screw_path("SchraubenHimmelstritte", "Himmel", [top(f"Himmelstritt{i}", 0.1) for i in range(3)], 3, 0.7, air=True)
+    inst("WeidenPilz", T + "bounce_mushroom.tscn", "Himmel", -55.0, 38.0, 40.0)
+    for i, (x, z) in enumerate([(-49, 46), (-53, 48)]):
+        inst(f"WeidenBlumen{i}", PR + "flower_patch.tscn", "Himmel", x, 38.0, z, i * 70)
+    inst("WeidenHonig", HONEY, "Himmel", -50.0, 38.6, 42.0)
+    inst("PilzAufwind", T + "updraft.tscn", "Himmel", -55.5, 46.0, 30.5, 0, "size = Vector3(3.5, 15, 3.5)\n")
+    n += screw_path("SchraubenTreppe", "Himmel", [top(f"Himmelstreppe{i}", 0.1) for i in range(4)], 4, 0.7, air=True)
+    gx, gy, gz = top("Himmelsgarten")
+    inst("InselZahnrad", GEAR, "Himmel", gx + 1.5, gy + 1.3, gz - 1.0)
+    n += screw_path("SchraubenGarten", "Himmel", [(gx - 3, gy + 0.1, gz + 2), (gx + 3, gy + 0.1, gz + 3)], 2, 0.7, air=True)
+    for i, (x, z, sc) in enumerate([(gx - 3.5, gz - 2.5, 1.0), (gx + 3.5, gz + 1.0, 0.8)]):
+        inst(f"GartenBaum{i}", PR + "tree_round.tscn", "Himmel", x, gy, z, i * 90, "", sc)
+    d = math.hypot(px - gx, pz - gz)
+    ux, uz = (px - gx) / d, (pz - gz) / d
+    sx2, sz2 = gx + ux * 4.8, gz + uz * 4.8
+    ex2, ez2 = px - ux * 3.5, pz - uz * 3.5
+    inst("GartenSeil", T + "zipline.tscn", "Himmel", sx2, gy + 3.0, sz2, 0, f"end_point = Vector3({ex2 - sx2:.1f}, {ptop + 1.9 - gy - 3.0:.1f}, {ez2 - sz2:.1f})\n")
+    for i, (x, y, z) in enumerate([(-45, 52, 30), (-40, 74, 14)]):
+        inst(f"MoeweH{i}", LF + "gull.tscn", "Himmel", x, y, z)
     return n

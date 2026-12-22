@@ -78,11 +78,10 @@ def build_see() -> int:
     stream("BachUfer", "See_Zone", x, H(x, zc + 1.5) - 0.02, zc + 0.3, shore, 3.4)
     inst("GrottenHonig", HONEY, "See_Zone", x, 1.8, zc - 8.0)
     inst("GrottenKamera", "res://scenes/camera/camera_zone.tscn", "See_Zone", x, 2.8, zc - 12, 0, "size = Vector3(5.5, 3.2, 26)\nuse_yaw = false\npitch_deg = 10.0\ndistance = 5.0\n")
-    n += screw_path("SchraubenGrotte", "See_Zone", [(x, 1.3, zc - 3), (x, 1.3, zc - 14)], 3)
+    n += screw_path("SchraubenGrotte", "See_Zone", [(x, 1.3, zc - 3), (x, 1.3, zc - 14)], 2)
     # Seerosen-Kette vom Südufer zum Wasserfall, Wrack mit Truhe, Seegras
     for i, (px, pz) in enumerate([(-35, -12), (-33, -17), (-32, -22), (-32.5, -27), (-33.5, -31.5)]):
         inst(f"Seerose{i}", PL + "lily_pad.tscn", "See_Zone", px, S.LAKE_SURFACE, pz)
-    n += screw_path("SchraubenSeerosen", "See_Zone", [(-35, 1.3, -12), (-33.5, 1.3, -31.5)], 2, air=True)
     wrx, wrz = lx - 2, lz
     inst("Wrack", L + "wreck.tscn", "See_Zone", wrx, H(wrx, wrz) + 0.3, wrz, 30)
     inst("WrackZahnrad", GEAR, "See_Zone/Wrack", 0, 2.0, 2.6, 0, HIDDEN)

@@ -28,10 +28,10 @@ def build() -> int:
     inst("FelsPalme", T + "palm.tscn", "Strand", -16.6, 4.5, 68.0)
     inst("Roboter1", G + "windup_robot.tscn", "Strand", -22, 9.0, 63, 160)
     inst("BrandungsHonig", HONEY, "Strand", -24, 9.6, 66)
-    n += screw_path("SchraubenBrandung", "Strand", [(-19.5, 9.1, 62), (-24.5, 9.1, 63)], 2)
+    n += screw_path("SchraubenBrandung", "Strand", [(-22, 9.1, 62)], 1)
     # Felsbogen: gehaltener Sprung auf der Muschel, oben Schrauben, über Bröckelplatten zur Fasskanzel
     on_ground("BogenMuschel", T + "bounce_clam.tscn", "Strand", 36.0, 56.0)
-    n += screw_path("SchraubenBogen", "Strand", [(33.5, 9.1, 61), (40.5, 9.1, 62)], 2)
+    n += screw_path("SchraubenBogen", "Strand", [(37, 9.1, 61.5)], 1)
     for i, (x, z) in enumerate([(32, 65.5), (28.5, 67.5)]):
         inst(f"Broeckel{i}", PL + "crumble_slab.tscn", "Strand", x, 8.3 - i * 0.6, z)
     inst("KanzelStampf", PZ + "pound_spot.tscn", "Strand", 22, 7.0, 68)
