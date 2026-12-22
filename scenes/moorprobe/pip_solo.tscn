@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/player/pip_solo.gd" id="1"]
+[ext_resource type="Resource" path="res://resources/pip_config.tres" id="cfg"]
+[ext_resource type="PackedScene" path="res://assets/models/moorprobe/pip.glb" id="3"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="4"]
+[ext_resource type="Material" path="res://assets/shaders/toon_kit_material.tres" id="5"]
+
+[sub_resource type="CapsuleShape3D" id="cap"]
+radius = 0.16
+height = 0.46
+
+[node name="PipSolo" type="CharacterBody3D"]
+script = ExtResource("1")
+collision_layer = 2
+collision_mask = 1
+config = ExtResource("cfg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+shape = SubResource("cap")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Model" parent="Visual" instance=ExtResource("3")]
+
+[node name="Mat" type="Node" parent="Visual/Model"]
+script = ExtResource("4")
+material = ExtResource("5")

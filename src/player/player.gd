@@ -27,6 +27,8 @@ var peck_used: bool = false
 var takeoff_y: float = 0.0
 var peak_y: float = 0.0
 var input_locked: bool = false
+## Getragener Gegenstand (Carryable) oder null – solange gibt es keine Angriffe.
+var carrying: Node3D = null
 var _spawn: Transform3D
 var _locks: Dictionary = {}
 
@@ -90,7 +92,7 @@ func held(action: StringName) -> bool:
 
 
 func pressed(action: StringName) -> bool:
-	if input_locked or not Input.is_action_just_pressed(action):
+	if input_locked or not Input.is_action_just_pressed(action) or (carrying and action == &"attack"):
 		return false
 	# Der Klick, der die Maus einfängt, ist kein Angriff.
 	if action == &"attack" and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED \

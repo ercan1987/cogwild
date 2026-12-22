@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/puzzles/pip_tube.gd" id="1"]
+
+
+[node name="PipExit" type="Node3D"]
+script = ExtResource("1")
+exit = true
+

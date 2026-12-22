@@ -20,6 +20,9 @@ var _picked: bool = false
 
 
 func _ready() -> void:
+	if _streamed() and GameState.is_taken(str(get_path())):  # in einem nachgeladenen Gebiet schon eingesammelt
+		queue_free()
+		return
 	add_to_group(&"collectible")
 	_t = randf() * TAU
 	body_entered.connect(_on_body_entered)
@@ -49,9 +52,11 @@ func trigger() -> void:
 
 
 func _on_body_entered(body: Node) -> void:
-	if _picked or not visible or not body.is_in_group("player"):
+	if _picked or not visible or not (body.is_in_group("player") or body.is_in_group("pip_active")):
 		return
 	_picked = true
+	if _streamed():
+		GameState.mark_taken(str(get_path()))
 	set_deferred(&"monitoring", false)
 	EventBus.collectible_picked.emit(kind, global_position)
 	if celebrate:
@@ -63,3 +68,13 @@ func _on_body_entered(body: Node) -> void:
 	t.chain().tween_property(_visual, "scale", Vector3.ZERO, 0.15)
 	t.chain().tween_interval(0.5)
 	t.chain().tween_callback(queue_free)
+
+
+## Liegt das Objekt in einem nachgeladenen Gebiet (RegionStreamer)? Nur dort muss es sich merken, dass es weg ist.
+func _streamed() -> bool:
+	var n: Node = get_parent()
+	while n:
+		if n.is_in_group(&"streamed_cell"):
+			return true
+		n = n.get_parent()
+	return false

@@ -8,6 +8,7 @@ var lv: Node3D
 
 func _ok(name: String, cond: bool, info: String = "") -> void:
 	results.append("%s  %s  –  %s" % ["OK    " if cond else "FEHLER", name, info])
+	print("  > ", results.back())
 	if not cond: fails += 1
 
 func _wait(s: float) -> void:

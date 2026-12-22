@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/puzzles/dial_lock.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/moorprobe/tresor.glb" id="2"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="3"]
+[ext_resource type="Material" path="res://assets/shaders/toon_metal_material.tres" id="4"]
+[ext_resource type="Script" path="res://src/puzzles/reward_mover.gd" id="5"]
+[ext_resource type="PackedScene" path="res://assets/models/moorprobe/tresor_door.glb" id="6"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="7"]
+[ext_resource type="Material" path="res://assets/shaders/toon_metal_material.tres" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/moorprobe/dial_r.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/moorprobe/dial_g.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/moorprobe/dial_b.tscn" id="11"]
+
+[sub_resource type="BoxShape3D" id="door"]
+size = Vector3(1.5, 1.7, 0.14)
+
+[node name="Tresor" type="Node3D"]
+script = ExtResource("1")
+dials = Array[NodePath]([NodePath("Door/DialR"), NodePath("Door/DialG"), NodePath("Door/DialB")])
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="Mat" type="Node" parent="Model"]
+script = ExtResource("3")
+material = ExtResource("4")
+
+[node name="Door" type="AnimatableBody3D" parent="."]
+script = ExtResource("5")
+offset = Vector3(1.65, 0, 0)
+duration = 1.6
+
+[node name="Model" parent="Door" instance=ExtResource("6")]
+
+[node name="Mat" type="Node" parent="Door/Model"]
+script = ExtResource("7")
+material = ExtResource("8")
+
+[node name="Shape" type="CollisionShape3D" parent="Door"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.76)
+shape = SubResource("door")
+
+[node name="DialR" parent="Door" instance=ExtResource("9")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, -0.45, 1.35, -0.84)
+
+[node name="DialG" parent="Door" instance=ExtResource("10")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.0, 1.35, -0.84)
+
+[node name="DialB" parent="Door" instance=ExtResource("11")]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0.45, 1.35, -0.84)

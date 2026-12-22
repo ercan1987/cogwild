@@ -31,3 +31,80 @@ boss_outro_2,Kapitän Rostzange,"Das war nicht das letzte Mal! Die Baronin wird 
 boss_hint,,"Wenn die Scheren im Sand stecken: auf den Panzer und STAMPFEN!"
 kk_schild_hub,,"Klapperfels: Über den Wendelpfad bis zur Spitze! Westen: Brunos Wiese und der Tiefe See. Osten: Muschelhafen. Norden: Steilklippe und Windmühle."
 kk_schild_gezeiten,,"Gezeitenhöhle: Bei Flut steht das Wasser hoch. Oben auf dem Felssockel sitzt der Gezeiten-Schalter – ein kräftiger Stampfer lässt das Wasser ablaufen."
+prompt_benutzen,,F Benutzen
+prompt_kurbel,,F Uhr weiterdrehen
+prompt_pumpe,,F Pumpen
+prompt_hebel,,F Hebel ziehen
+prompt_drehrad,,F Drehen
+prompt_tragen,,F Aufheben
+prompt_einsetzen,,F Einsetzen
+prompt_lesen,,F Lesen
+prompt_pip_los,,F Pip losschicken
+prompt_pip_zurueck,,F Zurück zu Rusty
+zeit_morgen,,Morgen – Ebbe
+zeit_mittag,,Mittag
+zeit_abend,,Abend – Flut
+zeit_nacht,,Nacht
+pumpe_leer,,Hier ist nichts mehr zu pumpen.
+pumpe_ziel_voll,,Blubb! Das Nachbarbecken ist noch voll.
+pumpe_moor_voll,,Blubb! Das Moor ist zu hoch – es nimmt nur bei Ebbe Wasser auf.
+hebel_becken_voll,,Der Hebel klemmt.
+hebel_falsche_zeit,,Jetzt passiert nichts.
+schleuse_becken_voll,,Die Schleuse rührt sich nicht – erst müssen alle drei Becken trocken sein.
+schleuse_kein_druck,,Die Schleuse ächzt … ohne den Druck der Flut bekommt man sie nicht auf.
+tresor_offen,,Klack-klack-klack: Der Tresor springt auf!
+tragen_hinweis,,F = ablegen. Fällt sie ins Wasser, liegt sie wieder am letzten Platz.
+tragen_zurueck,,Platsch – zurück an den letzten Ablageplatz.
+halterung_falsch,,Das passt hier nicht hinein.
+uhrwerk_laeuft,,Tick … tack … TICK-TACK! Das Uhrwerk läuft wieder!
+pip_solo_start,,Pip allein unterwegs! R = zurück zu Rusty.
+hint_keine,Pip,"Tschiep! Hier gibt's gerade nichts zu knobeln, Rusty."
+probe_schild_1,Schild,"Willkommen in der Moorprobe (Meilenstein M0)! Hier läuft alles über Rätsel, nicht übers Klettern."
+probe_schild_2,Schild,"F = benutzen, aufheben, ablegen. H = Pip um einen Tipp bitten (jedes Mal ein bisschen deutlicher)."
+probe_schild_3,Schild,"Zeiger-Kurbeln stellen die Inseluhr: Morgen ist Ebbe, Abend ist Flut, nachts leuchtet das Moor."
+schleuse_schild_1,Schleusenwärter,"Die alte Uhrmacherstadt ist abgesoffen. Drei Becken, drei Pumpen."
+schleuse_schild_2,Schleusenwärter,"Jede Pumpe drückt ihr Becken ins nächste – aber NUR in ein leeres! Die letzte Pumpe schiebt ins Moor, und das nimmt nur bei Ebbe was auf."
+schleuse_schild_3,Schleusenwärter,"Sind alle Becken trocken, kann man bei Flut die große Schleuse zur Werkstatt aufdrücken."
+notiz_1,Uhrmacher-Notiz,"Mein Tresor öffnet sich nur mit drei Stunden: Rot, Grün, Blau."
+notiz_2,Uhrmacher-Notiz,"Drei Uhren blieben stehen, als das Moor kam. Die rote versank im Schlamm vor dem Dorf."
+notiz_3,Uhrmacher-Notiz,"Die grüne liegt auf meinem Dach – von unten sieht man sie nie."
+notiz_4,Uhrmacher-Notiz,"Die blaue hat Zeiger aus Glühholz. Die sieht man nur, wenn es dunkel ist."
+notiz_5,Pip,"Tschiep! Und die Hemmung im Tresor gehört bestimmt in die große Kuckucksuhr im hohlen Stumpf!"
+riegel_hinweis,,Ein Riegel – von innen zu öffnen.
+hint_moor_1_1,Pip,"Die Becken der versunkenen Stadt sind voll. Lies mal das Schild vom Schleusenwärter!"
+hint_moor_1_2,Pip,"Die Pumpe an Becken C schiebt ins Moor – das geht nur bei Ebbe. Dreh die Uhr auf Morgen!"
+hint_moor_1_3,Pip,"Uhr auf Morgen stellen, dann die Pumpe an der Ostwand von Becken C benutzen."
+hint_moor_2_1,Pip,"Becken B muss leer werden. Wohin kann sein Wasser fließen?"
+hint_moor_2_2,Pip,"B pumpt nur in ein LEERES Becken C. Erst C leeren, dann B nach C pumpen."
+hint_moor_2_3,Pip,"Reihenfolge bei Ebbe: C ins Moor, B nach C, C wieder ins Moor."
+hint_moor_3_1,Pip,"Jetzt fehlt noch Becken A."
+hint_moor_3_2,Pip,"A kann nur nach B – und B nur nach C. Das Wasser muss Becken für Becken weiter."
+hint_moor_3_3,Pip,"Bei Ebbe: A nach B, B nach C, C ins Moor. Dann sind alle drei trocken."
+hint_moor_4_1,Pip,"Alle Becken trocken! Die große Schleuse an Becken C wartet."
+hint_moor_4_2,Pip,"Der Schleusenwärter sagt: Die Schleuse geht nur mit dem Druck der Flut auf."
+hint_moor_4_3,Pip,"Uhr auf Abend (Flut) stellen und den Hebel an der Südwand von Becken C ziehen."
+hint_moor_5_1,Pip,"Hinter der Schleuse liegt die Werkstatt des Uhrmachers. Da liegt doch ein Zettel!"
+hint_moor_5_2,Pip,"Die Notiz hängt in der Werkstatt an der Wand neben dem Tresor."
+hint_moor_5_3,Pip,"Geh durch die offene Schleuse in Becken C nach Westen und lies die Notiz."
+hint_moor_6_1,Pip,"Die rote Uhr ist im Schlamm versunken – irgendwo vor dem Dorf."
+hint_moor_6_2,Pip,"Such am Ufer östlich vom Dorfplatz nach einem Schlammhaufen. Mit dem Bohrer-Stampfer spritzt er weg!"
+hint_moor_6_3,Pip,"Schlammhaufen nordöstlich vom Dorfplatz, bei Ebbe oder Mittag trocken: Sprung, dann Ducken in der Luft."
+hint_moor_7_1,Pip,"Drei Uhren, drei Stunden: Rot, Grün, Blau. Hast du alle gesehen?"
+hint_moor_7_2,Pip,"Grün liegt auf dem Dach des Uhrmacherhauses – schau von oben, von der Felsnadel! Blau braucht die Nacht."
+hint_moor_7_3,Pip,"Über die Simse an der Westklippe und den Felsbogen auf die Felsnadel. Und nachts die Uhr an der Hütte am Dorfplatz anschauen."
+hint_moor_8_1,Pip,"Die Hemmung passt in den Kuckucksstumpf – aber vor der Halterung ist ein Gitter."
+hint_moor_8_2,Pip,"Das Gitter ist von innen verriegelt. Für dich ist da kein Durchkommen – für mich schon!"
+hint_moor_8_3,Pip,"Schick mich durch die Messingröhre an der Ostseite des Stumpfs. Innen ziehe ich den Riegel!"
+hint_moor_9_1,Pip,"Das Gitter ist offen. Jetzt fehlt nur die Hemmung."
+hint_moor_9_2,Pip,"Die Hemmung lag im Tresor. Trag sie über die Stege zum Stumpf."
+hint_moor_9_3,Pip,"Hemmung aufheben (F), zum Stumpf tragen, in die Halterung hinter dem Gitter einsetzen (F)."
+hint_moor_10_1,Pip,"Die erste Etage im Stumpf ist viel zu hoch zum Springen."
+hint_moor_10_2,Pip,"Durch die Wurzeln steigt bei Flut das Wasser im Stumpf …"
+hint_moor_10_3,Pip,"Dreh die Kurbel im Stumpf auf Abend, schwimm nach oben und kletter auf die Etage."
+hint_moor_11_1,Pip,"Von hier oben geht es nicht weiter – noch nicht."
+hint_moor_11_2,Pip,"Es heißt, im Stumpf wachsen Pilze, die nur nachts leuchten."
+hint_moor_11_3,Pip,"Kurbel auf dieser Etage auf Nacht stellen, dann über die Leuchtpilze nach oben."
+hint_moor_12_1,Pip,"Die drehenden Arme laufen nur, wenn das Uhrwerk tickt. Ganz oben wartet der Kuckuck!"
+hint_moor_12_2,Pip,"Die Kuckuckstür geht auf, wenn sich die Uhrzeit ändert."
+hint_moor_12_3,Pip,"Ganz oben die Kurbel drehen und dann schnell durch die Kuckuckstür auf den Balkon!"
+berg_schild_1,Schild,"Der Hohle Berg: Dieses Gebiet wurde gerade erst nachgeladen. Oben durchs Oberlicht trägt dich der Aufwind hinaus."

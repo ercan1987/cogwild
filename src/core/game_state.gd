@@ -12,6 +12,9 @@ var totals: Dictionary = {}
 var max_health: int = START_HEALTH
 var health: int = START_HEALTH
 var abilities: Dictionary = {}
+## Rätselbuch: gefundene Hinweis-IDs; taken: eingesammelte Objekte in nachgeladenen Gebieten (Knotenpfad).
+var journal: PackedStringArray = []
+var taken: Dictionary = {}
 
 
 func _ready() -> void:
@@ -22,6 +25,7 @@ func _ready() -> void:
 ## Neue Welt betreten: Zähler auf 0, Gesamtzahlen aus der LevelInfo übernehmen.
 func start_world(id: StringName, world_totals: Dictionary) -> void:
 	world_id = id
+	taken.clear()
 	_reset_counts()
 	for k: StringName in world_totals:
 		totals[k] = int(world_totals[k])
@@ -82,3 +86,16 @@ func _reset_counts() -> void:
 	for k: StringName in KINDS:
 		counts[k] = 0
 		totals[k] = 0
+
+
+func note_hint(id: String) -> void:
+	if not journal.has(id):
+		journal.append(id)
+
+
+func mark_taken(key: String) -> void:
+	taken[key] = true
+
+
+func is_taken(key: String) -> bool:
+	return taken.has(key)

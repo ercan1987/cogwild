@@ -89,7 +89,7 @@ Dörfer mit Figuren (Pfahldorf im Moor, Wichtel-Minenstadt im Berg, Baronin-Arbe
 
 ## 7. Meilensteine (jeder wird getestet und veröffentlicht)
 
-1. **M0 Technik-Probe:** Rätsel-Baukasten 2.0 (Tragen/Einsetzen, Wasser-Logik, Getriebe, Weltuhr) mit einer kompletten Probe-Kette (Schleusen → Tresor → Hemmung → Uhr); Gebiets-Nachladen, Fernsicht, neues 3D-Felsverfahren (Überhänge, Höhlen, hohler Berg), Uhrzeiger-Zustände (Ebbe/Flut, Nacht), Pip-Röhre – an einem Probe-Abschnitt gemessen.
+1. ✅ **M0 Technik-Probe** (fertig, siehe `docs/M0_MOORPROBE.md`, spielbar unter `/probe/`): Rätsel-Baukasten 2.0 (Tragen/Einsetzen, Wasser-Logik, Getriebe, Weltuhr) mit einer kompletten Probe-Kette (Schleusen → Tresor → Hemmung → Uhr); Gebiets-Nachladen, Fernsicht, neues 3D-Felsverfahren (Überhänge, Höhlen, hohler Berg), Uhrzeiger-Zustände (Ebbe/Flut, Nacht), Pip-Röhre – an einem Probe-Abschnitt gemessen.
 2. **M1 Großform:** alle Gebiete und Verbindungswege als begehbare Rohform mit allen Ebenen, Wahrzeichen als Silhouetten.
 3. **M2 Kurbelhain** (Hub) + Anbindung Klapperklippen, Speichern/Laden.
 4. **M3 Tick-Tack-Moor** inkl. Oma Rosi.

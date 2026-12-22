@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/puzzles/readable_sign.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/moorprobe/sign.glb" id="2"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="3"]
+[ext_resource type="Material" path="res://assets/shaders/toon_kit_material.tres" id="4"]
+
+
+[node name="Sign" type="Node3D"]
+script = ExtResource("1")
+prompt_height = 2.4
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="Mat" type="Node" parent="Model"]
+script = ExtResource("3")
+material = ExtResource("4")

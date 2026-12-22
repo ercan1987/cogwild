@@ -42,3 +42,9 @@ signal minigame_timer(seconds_left: float, shown: bool)
 signal hud_message(text_id: String)
 ## Boss-Lebensbalken: Name (Text-ID), verbleibende Treffer, Gesamt, sichtbar?
 signal boss_health(name_id: String, left: int, total: int, shown: bool)
+## Weltuhr: neue Tageszeit (WorldClock.MORGEN … NACHT).
+signal world_time_changed(phase: int)
+## Kamera folgt vorübergehend einem anderen Knoten (z. B. Pip allein); null = wieder Rusty.
+signal camera_focus_changed(node: Node3D)
+## Pip ist allein unterwegs (Röhren) bzw. wieder im Werkzeugkasten.
+signal pip_solo_changed(active: bool)

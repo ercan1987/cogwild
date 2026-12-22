@@ -4,6 +4,8 @@ extends Resource
 
 @export_group("Standard-Offset")
 @export var distance: float = 9.0
+## Abstand, wenn die Kamera Pip allein folgt (enge Röhren).
+@export var focus_distance: float = 3.6
 @export var pivot_height: float = 2.2
 @export var pitch_deg: float = 12.0
 @export var look_ahead: float = 1.5

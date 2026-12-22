@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/rotator.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/moorprobe/rot_arm.glb" id="2"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="3"]
+[ext_resource type="Material" path="res://assets/shaders/toon_kit_material.tres" id="4"]
+
+[sub_resource type="BoxShape3D" id="s0"]
+size = Vector3(3.1, 0.2, 1.5)
+
+[node name="RotArm" type="AnimatableBody3D"]
+script = ExtResource("1")
+axis = Vector3(0, 1, 0)
+degrees_per_second = 0.0
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="Mat" type="Node" parent="Model"]
+script = ExtResource("3")
+material = ExtResource("4")
+
+[node name="Shape0" type="CollisionShape3D" parent="."]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 2.05, 0.05, 0)
+shape = SubResource("s0")

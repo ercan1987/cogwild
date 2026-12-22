@@ -24,6 +24,8 @@ var _zones: Array[CameraZone] = []
 var _zone_last: CameraZone
 var _zone_w: float = 0.0
 var _shake: float = 0.0
+## Vorübergehendes Ziel (Pip allein); null = Rusty.
+var focus: Node3D = null
 
 
 func _ready() -> void:
@@ -45,6 +47,7 @@ func _ready() -> void:
 	EventBus.camera_zone_entered.connect(func(z: Node) -> void: _zones.append(z as CameraZone))
 	EventBus.camera_zone_exited.connect(func(z: Node) -> void: _zones.erase(z as CameraZone))
 	EventBus.camera_shake.connect(func(s: float) -> void: _shake = maxf(_shake, s))
+	EventBus.camera_focus_changed.connect(func(n: Node3D) -> void: focus = n)
 
 
 func get_yaw() -> float:
@@ -59,11 +62,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var m: InputEventMouseMotion = event as InputEventMouseMotion
 		_turn(-m.relative.x * config.mouse_sensitivity, m.relative.y * config.mouse_sensitivity)
-	elif event.is_action_pressed(&"camera_snap_left"):
-		yaw_goal += deg_to_rad(config.snap_step_deg)
-		_manual_t = 0.0
-	elif event.is_action_pressed(&"camera_snap_right"):
-		yaw_goal -= deg_to_rad(config.snap_step_deg)
+	elif event.is_action_pressed(&"camera_snap_left") or event.is_action_pressed(&"camera_snap_right"):
+		yaw_goal += deg_to_rad(config.snap_step_deg) * (1.0 if event.is_action_pressed(&"camera_snap_left") else -1.0)
 		_manual_t = 0.0
 	elif event.is_action_pressed(&"first_person"):
 		first_person = not first_person
@@ -90,6 +90,10 @@ func _physics_process(delta: float) -> void:
 
 ## Höhe halten: in der Luft eingefroren, mit Sicherheits-Clamp nach oben/unten.
 func _update_anchor(delta: float) -> void:
+	if focus:
+		anchor_y = lerpf(anchor_y, focus.global_position.y, 1.0 - exp(-delta * config.land_follow_speed))
+		_xz = _xz.lerp(focus.global_position, 1.0 - exp(-delta * config.follow_xz_speed))
+		return
 	var ty: float = target.global_position.y
 	if target.is_on_floor() or target.swim.in_water_state():  # im Wasser folgt die Höhe immer
 		anchor_y = lerpf(anchor_y, ty, 1.0 - exp(-delta * config.land_follow_speed))
@@ -107,7 +111,7 @@ func _update_anchor(delta: float) -> void:
 ## Sanftes Mitdrehen hinter die Laufrichtung, höchstens 60°/s, nicht beim Laufen auf die Kamera zu.
 func _auto_follow(delta: float) -> void:
 	var hv: Vector3 = target.motor.horizontal_velocity()
-	if _manual_t < config.auto_follow_delay or hv.length() < config.auto_follow_min_speed or first_person:
+	if focus or _manual_t < config.auto_follow_delay or hv.length() < config.auto_follow_min_speed or first_person:
 		return
 	var behind: float = atan2(-hv.x, -hv.z)
 	var diff: float = angle_difference(yaw_goal, behind)
@@ -124,7 +128,7 @@ func _apply(delta: float) -> void:
 	_zone_w = move_toward(_zone_w, 1.0 if zone else 0.0, delta * config.zone_blend_speed)
 	var y: float = yaw
 	var p: float = pitch
-	var d: float = config.distance
+	var d: float = config.focus_distance if focus else config.distance
 	if _zone_last and _zone_w > 0.0:
 		var k: float = smoothstep(0.0, 1.0, _zone_w)
 		if _zone_last.use_yaw:

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/puzzles/reward_mover.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/moorprobe/exit_door.glb" id="2"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="3"]
+[ext_resource type="Material" path="res://assets/shaders/toon_kit_material.tres" id="4"]
+
+
+[node name="Gate" type="AnimatableBody3D"]
+script = ExtResource("1")
+offset = Vector3(0, 3.4, 0)
+duration = 2.0
+shake = 0.2
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="Mat" type="Node" parent="Model"]
+script = ExtResource("3")
+material = ExtResource("4")
