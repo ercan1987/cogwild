@@ -193,6 +193,29 @@ LEDGES += [
 ]
 
 # Rampen (x0, z0, x1, z1, Breite, Art): Höhen kommen automatisch vom Gelände an beiden Enden.
+# ----------------------------------------------------------------------------- Himmels-Etagen
+# Schwebende Felsen: (Name, x, z, Radius x, Radius z, Oberkante, Dicke, Tiefe des Kegels darunter, Oberfläche)
+FLOATS = []
+CROWN = 9   # schwebende Felsen der Kronen-Wendel
+
+
+def add_float(name, x, z, r, top, thick=1.2, depth=None, rz=None, kind="grass"):
+    FLOATS.append((name, x, z, r, rz if rz is not None else r * 0.85, top, thick, depth if depth is not None else r * 1.3, kind))
+
+
+def _crown():
+    """Uhrwerk-Krone: Wendel aus schwebenden Felsen vom Gipfel (37) zum Kronen-Plateau (52) über dem Klapperfels."""
+    cx, cz = 2.0, -17.0
+    for i in range(CROWN):
+        a = math.radians(20 - i * 40)
+        add_float(f"Krone{i}", cx + 8.2 * math.cos(a), cz + 8.2 * math.sin(a), 1.9, 38.6 + i * 1.4, 1.0, 3.0)
+    a = math.radians(20 - CROWN * 40 + 8)
+    add_float("KronenPlateau", cx + 16.0 * math.cos(a), cz + 16.0 * math.sin(a), 6.5, 52.0, 2.5, 9.0, 5.8)
+
+
+_crown()
+FLOAT_DEPTH = {f[0]: f[7] for f in FLOATS}
+
 RAMPS = [
     (24.0, 7.0, 11.0, -7.0, 4.5, "path"),        # Hub -> Felssockel
     (33.0, -15.0, 38.5, -27.5, 4.5, "path"),     # Hafen -> Terrasse 1
@@ -251,6 +274,8 @@ def pieces():
             out.append((name, p, a, b, top, flare, under))
     for i, (x, z, r, t) in enumerate(LEDGES):
         out.append((f"Sims{i}", blob(x, z, r, r * 0.8, 20 + i, 10), t - 1.3, t, "grass", 0.15, True))
+    for (name, x, z, rx, rz, top, thick, depth, kind) in FLOATS:
+        out.append((name, blob(x, z, rx, rz, 40 + len(name) + int(top), 12 if rx < 4 else 18), top - thick, top, kind, 0.1, True))
     _PIECES = out
     return out
 
@@ -305,7 +330,11 @@ def ramp_list():
     global _RAMPS
     if _RAMPS is None:
         _RAMPS = []
-        for (ax, az, bx, bz, w, kind) in RAMPS:
+        for r in RAMPS:
+            if len(r) == 8:  # Brücke mit festen Höhen
+                _RAMPS.append(r)
+                continue
+            (ax, az, bx, bz, w, kind) = r
             ay = height(ax, az, ramps=False)
             by = height(bx, bz, ramps=False)
             if kind == "slide":

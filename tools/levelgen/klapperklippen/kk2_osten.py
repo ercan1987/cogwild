@@ -62,7 +62,7 @@ def build_hafen() -> int:
     for i, (x, z) in enumerate([(50, -6.5), (74, -7), (58, 17), (74, 17)]):
         on_ground(f"Laterne{i}", PR + "lamp_post.tscn", "Hafen", x, z, 90)
     on_ground("Krabbe2", EN + "crab_cannon.tscn", "Hafen", 84, 21, 200, dy=0.1)
-    n += screw_path("SchraubenHafen", "Hafen", [(26, None, 4), (36, None, 6), (46, None, 2), (50, None, -9.5), (66, None, -9)], 4)
+    n += screw_path("SchraubenHafen", "Hafen", [(26, None, 4), (36, None, 6), (46, None, 2), (50, None, -9.5), (66, None, -9)], 2)
     for i, (x, z) in enumerate([(66, 2), (72, 9)]):
         inst(f"Fisch{i}", LF + "fish_jumper.tscn", "Hafen", x, 0, z, i * 100)
     # Leuchtturm auf dem Felsen (Kurbel + ausklappende Stufen), Seilrutsche zum Hüttendach

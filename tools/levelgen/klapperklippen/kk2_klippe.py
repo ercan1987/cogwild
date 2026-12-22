@@ -32,7 +32,7 @@ def build_klippe() -> int:
     z1 = face_z(-20, 12.4, -44, -70)
     inst("Hoehle1Rahmen", L + "mine_frame.tscn", "Klippe", -20, 7.0, z1 + 0.2, 0)
     inst("Hoehle1Kamera", "res://scenes/camera/camera_zone.tscn", "Klippe", -20, 9.4, -63, 0, "size = Vector3(6, 4.8, 22)\nuse_yaw = false\npitch_deg = 12.0\ndistance = 6.0\n")
-    n += screw_path("SchraubenBank", "Klippe", [(-24, 7.1, -47), (-10, 7.1, -47), (4, 7.1, -47), (12, 7.1, -48.5)], 5)
+    n += screw_path("SchraubenBank", "Klippe", [(-24, 7.1, -47), (-10, 7.1, -47), (4, 7.1, -47), (12, 7.1, -48.5)], 4)
     inst("BankKiste", G + "breakable_crate.tscn", "Klippe", -14, 7.0, -48, 20, "amount = 1\n")
     n += 1
     # Zielscheiben (Muttern-Spucker): über der Bank, in Höhle 1, neben dem Wasserfall
@@ -97,7 +97,7 @@ def build_see() -> int:
     on_ground("Luft1", G + "water/air_bubbles.tscn", "See_Zone", lx + 7, lz - 7)
     on_ground("Luft2", G + "water/air_bubbles.tscn", "See_Zone", lx - 6, lz + 6)
     n += screw_path("SchraubenSeegrund", "See_Zone", [(lx + 10, -3.0, lz + 3), (lx + 6, -5.5, lz + 2), (wrx + 3.5, -6.5, wrz)], 3, air=True)
-    n += screw_path("SchraubenSeeufer", "See_Zone", [(lx + 19 * math.cos(a), None, lz + 19 * math.sin(a)) for a in (1.2, 1.8, 2.4, 3.0)], 3)
+    n += screw_path("SchraubenSeeufer", "See_Zone", [(lx + 19 * math.cos(a), None, lz + 19 * math.sin(a)) for a in (1.2, 1.8, 2.4, 3.0)], 1)
     for i, (fx, fz) in enumerate([(lx - 4, lz - 6), (lx + 5, lz + 7)]):
         inst(f"Fisch{i}", LF + "fish_jumper.tscn", "See_Zone", fx, S.LAKE_SURFACE, fz, i * 120)
     return n

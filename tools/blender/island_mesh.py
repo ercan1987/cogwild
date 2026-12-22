@@ -128,7 +128,19 @@ class Mesher:
         top_pts = pts[-1]
         tone = top_col if seed % 2 else tuple(c * 0.94 for c in top_col)
         self.face(top_pts, tone, (0, 1, 0))
-        if under:
+        depth = S.FLOAT_DEPTH.get(name)
+        if depth:  # schwebender Fels: Unterseite als zackiger Kegel
+            ring = pts[0]
+            mx = sum(q[0] for q in ring) / len(ring)
+            mz = sum(q[2] for q in ring) / len(ring)
+            mid = [(mx + (q[0] - mx) * 0.55 + _noise(q[0], q[2], 7) * 0.4, y0 - depth * 0.45, mz + (q[2] - mz) * 0.55) for q in ring]
+            apex = (mx, y0 - depth, mz)
+            for j in range(n):
+                k = (j + 1) % n
+                col = STRATA[(j + seed) % len(STRATA)]
+                self.face([ring[j], ring[k], mid[k], mid[j]], col, (ring[j][0] - mx, -0.6, ring[j][2] - mz))
+                self.face([mid[j], mid[k], apex], UNDER, (mid[j][0] - mx, -1.0, mid[j][2] - mz))
+        elif under:
             self.face(pts[0], UNDER, (0, -1, 0))
 
     @staticmethod

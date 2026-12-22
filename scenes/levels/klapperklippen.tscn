@@ -83,11 +83,12 @@
 [ext_resource type="PackedScene" path="res://scenes/modular_kit/props/bush.tscn" id="r81"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/life/frog.tscn" id="r82"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/life/butterfly.tscn" id="r83"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="r84"]
-[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r85"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="r86"]
-[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="r87"]
-[ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="r88"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/bell_tower.tscn" id="r84"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="r85"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r86"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="r87"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="r88"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="r89"]
 
 [sub_resource type="ProceduralSkyMaterial" id="skymat"]
 sky_top_color = Color(0.2, 0.48, 0.95, 1)
@@ -119,8 +120,8 @@ _data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 6, 1.0, 66, 0, 0, 0, 0, 
 point_count = 4
 
 [sub_resource type="Curve3D" id="curve_SchraubenStrand"]
-_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 1.52, 52, 0, 0, 0, 0, 0, 0, 0.0, 1.57, 48.67, 0, 0, 0, 0, 0, 0, 0.0, 1.48, 45.33, 0, 0, 0, 0, 0, 0, 0, 1.42, 42, 0, 0, 0, 0, 0, 0, 0.33, 1.4, 38.67, 0, 0, 0, 0, 0, 0, 0.67, 1.42, 35.33, 0, 0, 0, 0, 0, 0, 1, 1.48, 32, 0, 0, 0, 0, 0, 0, 1.5, 1.57, 29.0, 0, 0, 0, 0, 0, 0, 2, 1.68, 26), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)}
-point_count = 9
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 1.52, 52, 0, 0, 0, 0, 0, 0, 0.17, 1.57, 48.67, 0, 0, 0, 0, 0, 0, 0.33, 1.47, 45.33, 0, 0, 0, 0, 0, 0, 0.5, 1.41, 42.0, 0, 0, 0, 0, 0, 0, 0.67, 1.39, 38.67, 0, 0, 0, 0, 0, 0, 0.83, 1.41, 35.33, 0, 0, 0, 0, 0, 0, 1, 1.48, 32), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)}
+point_count = 7
 
 [sub_resource type="Curve3D" id="curve_SchraubenBrandung"]
 _data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -19.5, 9.1, 62, 0, 0, 0, 0, 0, 0, -24.5, 9.1, 63), "tilts": PackedFloat32Array(0, 0)}
@@ -212,6 +213,13 @@ point_count = 3
 [sub_resource type="Curve3D" id="curve_SchraubenWiese"]
 _data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -14, 2.06, 24, 0, 0, 0, 0, 0, 0, -16.8, 2.15, 25.2, 0, 0, 0, 0, 0, 0, -19.6, 2.25, 26.4, 0, 0, 0, 0, 0, 0, -22.4, 2.35, 27.6, 0, 0, 0, 0, 0, 0, -25.2, 2.45, 28.8, 0, 0, 0, 0, 0, 0, -28, 2.52, 30, 0, 0, 0, 0, 0, 0, -30.5, 2.61, 32.0, 0, 0, 0, 0, 0, 0, -33.0, 2.61, 34.0, 0, 0, 0, 0, 0, 0, -35.5, 2.55, 36.0, 0, 0, 0, 0, 0, 0, -38, 2.46, 38, 0, 0, 0, 0, 0, 0, -41.33, 2.29, 38.67, 0, 0, 0, 0, 0, 0, -44.67, 1.96, 39.33, 0, 0, 0, 0, 0, 0, -48, 1.44, 40, 0, 0, 0, 0, 0, 0, -47.33, 1.15, 43.33, 0, 0, 0, 0, 0, 0, -46.67, 1.07, 46.67, 0, 0, 0, 0, 0, 0, -46, 0.59, 50, 0, 0, 0, 0, 0, 0, -42.8, 0.58, 49.2, 0, 0, 0, 0, 0, 0, -39.6, 1.02, 48.4, 0, 0, 0, 0, 0, 0, -36.4, 1.7, 47.6, 0, 0, 0, 0, 0, 0, -33.2, 2.41, 46.8, 0, 0, 0, 0, 0, 0, -30, 2.6, 46), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)}
 point_count = 21
+
+[sub_resource type="Curve3D" id="curve_SchraubenKrone"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 9.71, 38.7, -14.2, 0, 0, 0, 0, 0, 0, 9.71, 40.1, -19.8, 0, 0, 0, 0, 0, 0, 6.1, 41.5, -24.1, 0, 0, 0, 0, 0, 0, 0.58, 42.9, -25.08, 0, 0, 0, 0, 0, 0, -4.28, 44.3, -22.27, 0, 0, 0, 0, 0, 0, -6.2, 45.7, -17.0, 0, 0, 0, 0, 0, 0, -4.28, 47.1, -11.73, 0, 0, 0, 0, 0, 0, 0.58, 48.5, -8.92, 0, 0, 0, 0, 0, 0, 6.1, 49.9, -9.9), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)}
+point_count = 9
+
+[sub_resource type="BoxShape3D" id="ladder_TurmLeiter"]
+size = Vector3(1.2, 7.3, 1.6)
 
 [node name="Klapperklippen" type="Node3D"]
 
@@ -371,7 +379,7 @@ amount = 1
 [node name="SchraubenStrand" type="Path3D" parent="Strand"]
 script = ExtResource("r9")
 curve = SubResource("curve_SchraubenStrand")
-count = 3
+count = 1
 height = 0.7
 
 [node name="SchraubenDuene" parent="Strand" instance=ExtResource("r11")]
@@ -533,8 +541,8 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 9.00, 
 target = NodePath("../KanonenZielKante")
 flight_time = 1.9
 
-[node name="GipfelSchluessel" parent="Turm" instance=ExtResource("r14")]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 2.00, 38.00, -18.50)
+[node name="GipfelHonig2" parent="Turm" instance=ExtResource("r18")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 2.00, 37.60, -18.50)
 
 [node name="GipfelHonig" parent="Turm" instance=ExtResource("r18")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 4.00, 37.60, -16.00)
@@ -642,7 +650,7 @@ distance = 6.0
 [node name="SchraubenBank" type="Path3D" parent="Klippe"]
 script = ExtResource("r9")
 curve = SubResource("curve_SchraubenBank")
-count = 5
+count = 4
 height = 0.7
 
 [node name="BankKiste" parent="Klippe" instance=ExtResource("r10")]
@@ -870,7 +878,7 @@ height = 0.7
 [node name="SchraubenSeeufer" type="Path3D" parent="See_Zone"]
 script = ExtResource("r9")
 curve = SubResource("curve_SchraubenSeeufer")
-count = 3
+count = 1
 height = 0.7
 
 [node name="Fisch0" parent="See_Zone" instance=ExtResource("r25")]
@@ -1043,7 +1051,7 @@ transform = Transform3D(-0.9397, 0, -0.3420, 0, 1.0, 0, 0.3420, 0, -0.9397, 84.0
 [node name="SchraubenHafen" type="Path3D" parent="Hafen"]
 script = ExtResource("r9")
 curve = SubResource("curve_SchraubenHafen")
-count = 4
+count = 2
 height = 0.7
 
 [node name="Fisch0" parent="Hafen" instance=ExtResource("r25")]
@@ -1383,7 +1391,7 @@ transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, 0.1736, -38.00
 [node name="SchraubenWiese" type="Path3D" parent="Wiese"]
 script = ExtResource("r9")
 curve = SubResource("curve_SchraubenWiese")
-count = 5
+count = 3
 height = 0.7
 
 [node name="WiesenKrug" parent="Wiese" instance=ExtResource("r28")]
@@ -1673,21 +1681,55 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -40.00
 [node name="FalterB3" parent="Mitte" instance=ExtResource("r83")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -16.00, 3.58, -19.00)
 
+[node name="Himmel" type="Node3D" parent="."]
+
+[node name="SchraubenKrone" type="Path3D" parent="Himmel"]
+script = ExtResource("r9")
+curve = SubResource("curve_SchraubenKrone")
+count = 9
+height = 0.7
+
+[node name="KronenHonig" parent="Himmel" instance=ExtResource("r18")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -4.28, 44.80, -22.27)
+
+[node name="Glockenturm" parent="Himmel" instance=ExtResource("r84")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.13, 52.00, -9.49)
+
+[node name="TurmLeiter" type="Area3D" parent="Himmel"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.13, 52.00, -12.09)
+script = ExtResource("r58")
+mode = 1
+height = 7.3
+radius = 0.2
+width = 1.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Himmel/TurmLeiter"]
+shape = SubResource("ladder_TurmLeiter")
+
+[node name="GlockenSchluessel" parent="Himmel" instance=ExtResource("r14")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.13, 60.30, -8.89)
+
+[node name="Moewe0" parent="Himmel" instance=ExtResource("r24")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 20.13, 62.00, -13.49)
+
+[node name="Moewe1" parent="Himmel" instance=ExtResource("r24")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 8.13, 58.00, -3.49)
+
 [node name="RoboterZaehler" type="Node3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
 script = ExtResource("r15")
 sources = Array[NodePath]([NodePath("../Strand/Roboter1"), NodePath("../Hafen/Roboter2"), NodePath("../Wiese/Roboter3"), NodePath("../Klippe/Roboter4"), NodePath("../Hoehle/Roboter5")])
 reward_target = NodePath("../Strand/RoboterZahnrad")
 
-[node name="Player" parent="." instance=ExtResource("r84")]
+[node name="Player" parent="." instance=ExtResource("r85")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 1.18, 56.00)
 
-[node name="CameraRig" parent="." instance=ExtResource("r85")]
+[node name="CameraRig" parent="." instance=ExtResource("r86")]
 target_path = NodePath("../Player")
 
-[node name="Hud" parent="." instance=ExtResource("r86")]
+[node name="Hud" parent="." instance=ExtResource("r87")]
 
-[node name="DialogueBox" parent="." instance=ExtResource("r87")]
+[node name="DialogueBox" parent="." instance=ExtResource("r88")]
 
-[node name="DebugOverlay" parent="." instance=ExtResource("r88")]
+[node name="DebugOverlay" parent="." instance=ExtResource("r89")]
 visible = false

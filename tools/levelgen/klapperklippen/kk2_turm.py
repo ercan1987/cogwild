@@ -21,7 +21,7 @@ def build() -> int:
     marker("KanonenZielKante", "Turm", 6, 26.4, -63)
     inst("TurmKanone", T + "barrel_cannon.tscn", "Turm", 9.0, 23.0, -20.5, 0, 'target = NodePath("../KanonenZielKante")\nflight_time = 1.9\n')
     # Gipfel (37): Schlüssel, Honig, Kanone zur schwebenden Insel
-    inst("GipfelSchluessel", KEY, "Turm", 2.0, 38.0, -18.5)
+    inst("GipfelHonig2", HONEY, "Turm", 2.0, 37.6, -18.5)
     inst("GipfelHonig", HONEY, "Turm", 4.0, 37.6, -16.0)
     marker("KanonenZielInsel", "Turm", S.FLOAT[0], S.FLOAT[1] + 0.5, S.FLOAT[2])
     inst("GipfelKanone", T + "barrel_cannon.tscn", "Turm", 1.0, 37.0, -15.0, 0, 'target = NodePath("../KanonenZielInsel")\nflight_time = 2.3\n')

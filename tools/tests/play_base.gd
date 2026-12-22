@@ -128,3 +128,22 @@ func _report(title: String) -> void:
 	print("==== %s ====" % title)
 	for r: String in results: print(r)
 	print("Fehlgeschlagen: %d" % fails)
+
+## Benannte Punkte aus tools/tests/kk2_points.txt (vom Level-Generator geschrieben).
+var PTS: Dictionary = {}
+
+func _load_points() -> void:
+	var f: FileAccess = FileAccess.open("res://tools/tests/kk2_points.txt", FileAccess.READ)
+	while f and not f.eof_reached():
+		var v: PackedStringArray = f.get_line().split(",")
+		if v.size() == 4: PTS[v[0]] = Vector3(float(v[1]), float(v[2]), float(v[3]))
+
+## Klettert vorwärts (Leiter/Ranken), bis Rusty oben auf festem Boden steht.
+func _climb(target_y: float, seconds: float) -> bool:
+	_act(&"move_forward", true)
+	for i in int(seconds / 0.05):
+		await _wait(0.05)
+		if p.is_on_floor() and p.global_position.y > target_y - 0.5: break
+	_act(&"move_forward", false)
+	await _wait(0.4)
+	return p.is_on_floor() and p.global_position.y > target_y - 0.6

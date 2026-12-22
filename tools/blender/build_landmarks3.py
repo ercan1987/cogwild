@@ -111,7 +111,31 @@ def mine_frame(v, c) -> None:
     v.box((1.6, 0.3, 3.7), (0.35, 0.35, 0.5), (1.0, 0.85, 0.4))
 
 
-LANDMARKS = {"giant_tree": giant_tree, "pier": pier, "stilt_hut": stilt_hut, "crane": crane, "mine_frame": mine_frame}
+STONE, STONE_D, ROOF, BRASS = (0.82, 0.76, 0.66), (0.66, 0.6, 0.52), (0.36, 0.5, 0.82), (0.95, 0.75, 0.3)
+
+
+def bell_tower(v, c) -> None:
+    """Glockenturm (Sockel 5 × 5 × 7 m, Glockenstube mit Boden auf 7.3 m, Dach mit Spitze bis 14 m). Leiter vorne (+Y)."""
+    v.box((0, 0, 3.5), (5.0, 5.0, 7.0), lambda p: STONE if int(p.z / 1.2) % 2 else STONE_D, jitter=0.03)
+    c.box((0, 0, 3.65), (5.0, 5.0, 7.3), None)
+    v.box((0, 0, 7.15), (5.4, 5.4, 0.3), WOOD_L)
+    for (x, y) in ((-2.3, -2.3), (2.3, -2.3), (-2.3, 2.3), (2.3, 2.3)):
+        v.box((x, y, 8.8), (0.5, 0.5, 3.0), STONE_D)
+        c.box((x, y, 8.8), (0.5, 0.5, 3.0), None)
+    v.box((0, 0, 10.45), (5.6, 5.6, 0.3), WOOD_D)
+    c.box((0, 0, 10.45), (5.6, 5.6, 0.3), None)
+    v.cone((0, 0, 12.0), 4.0, 0.15, 3.0, ROOF, seg=4, rot=(0, 0, 45))
+    v.cone((0, 0, 14.0), 0.08, 0.08, 1.4, IRON, seg=4)
+    v.box((0.35, 0, 14.4), (0.6, 0.05, 0.4), RED)
+    v.cone((0, 0, 9.0), 1.1, 0.45, 1.5, BRASS, seg=10)
+    v.sphere((0, 0, 8.2), 0.25, BRASS, seg=6, rings=3)
+    for i in range(7):  # Leitersprossen vorne
+        v.box((0, 2.55, 0.5 + i), (1.0, 0.1, 0.1), WOOD_L)
+    for s in (-1, 1):
+        v.box((0.55 * s, 2.55, 3.6), (0.1, 0.1, 7.2), WOOD_D)
+
+
+LANDMARKS = {"giant_tree": giant_tree, "pier": pier, "stilt_hut": stilt_hut, "crane": crane, "mine_frame": mine_frame, "bell_tower": bell_tower}
 
 if __name__ == "__main__":
     build_all(LANDMARKS)

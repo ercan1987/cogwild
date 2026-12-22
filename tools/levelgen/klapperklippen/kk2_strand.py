@@ -15,7 +15,7 @@ def build() -> int:
         on_ground(f"Kiste{i}", G + "breakable_crate.tscn", "Strand", x, z, i * 30, 'amount = 1\n')
     n += 2
     # Brotkrumen-Schrauben vom Start zum Hub, Dünenfels als erster Hüpfer
-    n += screw_path("SchraubenStrand", "Strand", [(0, None, 52), (0, None, 42), (1, None, 32), (2, None, 26)], 3)
+    n += screw_path("SchraubenStrand", "Strand", [(0, None, 52), (1, None, 32)], 1)
     n += screw_path("SchraubenDuene", "Strand", [(-7, 3.3, 46)], 1)
     # Kurbelfels: Palme hoch, oben der Stampf-Schalter -> Schlüssel taucht im Meer auf
     on_ground("KurbelPalme", T + "palm.tscn", "Strand", 13.6, 41.5, 0)

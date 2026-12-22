@@ -63,7 +63,7 @@ def build() -> int:
         on_ground(f"Busch{i}", PR + "bush.tscn", "Wiese", x, z, i * 90)
     for i, (x, z, s) in enumerate([(-44, 12, 1.2), (-56, 10, 0.9), (-38, 20, 1.0)]):
         on_ground(f"Pilz{i}", PR + "mushroom_big.tscn", "Wiese", x, z, i * 40, "", scale=s)
-    n += screw_path("SchraubenWiese", "Wiese", [(-14, None, 24), (-28, None, 30), (-38, None, 38), (-48, None, 40), (-46, None, 50), (-30, None, 46)], 5)
+    n += screw_path("SchraubenWiese", "Wiese", [(-14, None, 24), (-28, None, 30), (-38, None, 38), (-48, None, 40), (-46, None, 50), (-30, None, 46)], 3)
     on_ground("WiesenKrug", G + "clay_pot.tscn", "Wiese", -40, 44)
     for i, (x, y, z) in enumerate([(-44, 18, 34), (-56, 26, 12)]):
         inst(f"Moewe{i}", LF + "gull.tscn", "Wiese", x, y, z)
