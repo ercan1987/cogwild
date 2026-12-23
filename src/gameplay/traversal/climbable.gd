@@ -43,7 +43,7 @@ func block_regrab(seconds: float) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if Engine.is_editor_hint() or Time.get_ticks_msec() < _blocked_until:
+	if Engine.is_editor_hint() or not monitoring or Time.get_ticks_msec() < _blocked_until:
 		return
 	for b: Node3D in get_overlapping_bodies():
 		var p: Player = b as Player

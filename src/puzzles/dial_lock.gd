@@ -24,7 +24,9 @@ func _check() -> void:
 
 func _on_completed() -> void:
 	EventBus.camera_shake.emit(0.15)
-	EventBus.hud_message.emit("tresor_offen")
+	if not GameState.restoring:
+		EventBus.hud_message.emit("tresor_offen")
+		EventBus.sfx_requested.emit("break")
 	for p: NodePath in dials:
 		(get_node(p) as CodeDial).locked = true
 	for p: NodePath in reward_targets:

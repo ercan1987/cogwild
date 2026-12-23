@@ -24,6 +24,8 @@ func _physics_process(delta: float) -> void:
 	_t += delta
 	match _state:
 		0:
+			if not _detector.monitoring:
+				return
 			for b: Node3D in _detector.get_overlapping_bodies():
 				if b is Player and (b as Player).is_on_floor():
 					_state = 1

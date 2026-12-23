@@ -43,6 +43,7 @@ func _interact(by: Node3D) -> void:
 	carrier = p
 	_pick_frame = Engine.get_process_frames()
 	p.carrying = self
+	EventBus.sfx_requested.emit("tag")
 	say("tragen_hinweis")
 
 
@@ -80,6 +81,7 @@ func _drop() -> void:
 		return
 	global_position = hit["position"] as Vector3
 	_home = global_transform
+	EventBus.progress_changed.emit()
 
 
 func _in_water(at: Vector3) -> bool:
@@ -112,3 +114,19 @@ func _release() -> void:
 	if carrier:
 		carrier.carrying = null
 	carrier = null
+
+
+func save_state() -> Variant:
+	var t: Transform3D = global_transform if carrier == null else _home
+	return {"pos": [t.origin.x, t.origin.y, t.origin.z], "shown": visible, "placed": placed}
+
+
+func load_state(v: Variant) -> void:
+	var d: Dictionary = v
+	var pos: Array = d.get("pos", [])
+	if pos.size() == 3:
+		global_position = Vector3(pos[0], pos[1], pos[2])
+		_home = global_transform
+	visible = bool(d.get("shown", visible))
+	active = visible and not bool(d.get("placed", false))
+	placed = bool(d.get("placed", false))

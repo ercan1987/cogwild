@@ -32,6 +32,12 @@ func _interact(_by: Node3D) -> void:
 		_wiggle()
 		say(fail_phase_id)
 		return
+	EventBus.sfx_requested.emit("switch")
+	complete()
+
+
+## Wirkung hier (nicht in _interact), damit ein Speicherstand sie beim Laden wiederherstellt.
+func _on_completed() -> void:
 	var h: Node3D = get_node_or_null(handle_path) as Node3D
 	if h:
 		create_tween().set_trans(Tween.TRANS_BACK).tween_property(h, "rotation:x", -1.0, 0.4)
@@ -39,7 +45,6 @@ func _interact(_by: Node3D) -> void:
 		var t: Node = get_node_or_null(p)
 		if t and t.has_method(reward_method):
 			t.call(reward_method)
-	complete()
 
 
 func _wiggle() -> void:

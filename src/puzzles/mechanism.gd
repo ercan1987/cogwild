@@ -5,6 +5,8 @@ extends Node
 
 @export var rotators: Array[NodePath] = []
 @export var speeds: PackedFloat32Array = []
+## Kamera zeigt kurz das anlaufende Uhrwerk (Pfad auf einen der Rotatoren; leer = keine Kamerafahrt).
+@export var showcase_target: NodePath
 
 var running: bool = false
 
@@ -18,7 +20,11 @@ func trigger() -> void:
 	if running:
 		return
 	running = true
-	EventBus.hud_message.emit("uhrwerk_laeuft")
+	EventBus.progress_changed.emit()
+	if not GameState.restoring:
+		EventBus.hud_message.emit("uhrwerk_laeuft")
+	if has_node(showcase_target):
+		EventBus.showcase_requested.emit(get_node(showcase_target) as Node3D, 3.0)
 	for i: int in rotators.size():
 		var r: Rotator = get_node(rotators[i]) as Rotator
 		create_tween().tween_property(r, "degrees_per_second", speeds[mini(i, speeds.size() - 1)], 1.5)

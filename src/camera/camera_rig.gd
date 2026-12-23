@@ -24,8 +24,7 @@ var _zones: Array[CameraZone] = []
 var _zone_last: CameraZone
 var _zone_w: float = 0.0
 var _shake: float = 0.0
-## Vorübergehendes Ziel (Pip allein); null = Rusty.
-var focus: Node3D = null
+var focus: Node3D = null  ## vorübergehendes Ziel (Pip allein); null = Rusty
 
 
 func _ready() -> void:
@@ -49,6 +48,7 @@ func _ready() -> void:
 	EventBus.camera_shake.connect(func(s: float) -> void: _shake = maxf(_shake, s))
 	EventBus.camera_focus_changed.connect(func(n: Node3D) -> void: focus = n)
 	EventBus.camera_drag.connect(func(d: Vector2) -> void: _turn(d.x, d.y))
+	add_child(CameraShowcase.new())
 
 
 func get_yaw() -> float:

@@ -29,6 +29,7 @@ func _interact(_by: Node3D) -> void:
 		say("pumpe_ziel_voll")
 		_cough()
 		return
+	EventBus.sfx_requested.emit("splash")
 	src.set_full(false)
 	if dst:
 		dst.set_full(true)

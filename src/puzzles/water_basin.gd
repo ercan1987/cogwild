@@ -35,6 +35,7 @@ func set_full(on: bool) -> bool:
 	t.tween_property(w, "position:y", full_y if on else empty_y, drain_time)
 	t.tween_callback(_done)
 	level_changed.emit(on)
+	EventBus.progress_changed.emit()
 	return true
 
 
@@ -43,3 +44,15 @@ func _done() -> void:
 	(get_node(water) as Node3D).visible = full
 	if not full:
 		complete()
+
+
+func save_state() -> Variant:
+	return full
+
+
+## Speicherstand: Wasserstand sofort setzen.
+func load_state(v: Variant) -> void:
+	full = bool(v)
+	var w: Node3D = get_node(water) as Node3D
+	w.position.y = full_y if full else empty_y
+	w.visible = full

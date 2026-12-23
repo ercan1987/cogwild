@@ -368,6 +368,7 @@ shape = SubResource("border")
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
 script = ExtResource("r5")
 world_id = &"klapperklippen"
+music = "music_level1"
 totals = {"clock_key": 5, "gear": 10, "oil_can": 2, "robot": 5, "screw": 100}
 
 [node name="Strand" type="Node3D" parent="."]

@@ -1,6 +1,6 @@
 extends Node
 ## Spielstand der laufenden Sitzung (Autoload "GameState"): Zähler der aktuellen Welt und Gesundheit.
-## Speichern/Laden folgt in Phase 4 – bis dahin lebt alles nur im Speicher.
+## Speichern/Laden übernimmt SaveManager über snapshot()/apply_snapshot().
 
 const KINDS: Array[StringName] = [&"gear", &"screw", &"robot", &"oil_can", &"clock_key"]
 const START_HEALTH: int = 5
@@ -14,6 +14,8 @@ var health: int = START_HEALTH
 var abilities: Dictionary = {}
 ## Rätselbuch: gefundene Hinweis-IDs; taken: eingesammelte Objekte in nachgeladenen Gebieten (Knotenpfad).
 var journal: PackedStringArray = []
+## true, während ein Speicherstand eingespielt wird (keine Jingles, Kamerafahrten, Meldungen).
+var restoring: bool = false
 var taken: Dictionary = {}
 
 
@@ -99,3 +101,22 @@ func mark_taken(key: String) -> void:
 
 func is_taken(key: String) -> bool:
 	return taken.has(key)
+
+
+## Für den Speicherstand: Zähler, Fähigkeiten, Rätselbuch, eingesammelte Objekte.
+func snapshot() -> Dictionary:
+	return {"counts": counts.duplicate(), "abilities": abilities.keys(), "journal": Array(journal), "taken": taken.keys()}
+
+
+func apply_snapshot(d: Dictionary) -> void:
+	for k: Variant in d.get("counts", {}):
+		counts[StringName(str(k))] = int(d["counts"][k])
+	for a: Variant in d.get("abilities", []):
+		abilities[StringName(str(a))] = true
+	journal = PackedStringArray(d.get("journal", []))
+	for t: Variant in d.get("taken", []):
+		taken[str(t)] = true
+	max_health = START_HEALTH + count(&"oil_can") / OIL_CANS_PER_SEGMENT
+	heal_full()
+	for k: StringName in KINDS:
+		EventBus.collectible_count_changed.emit(k, count(k), total(k))

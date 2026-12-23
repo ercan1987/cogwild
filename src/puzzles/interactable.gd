@@ -36,6 +36,8 @@ func _process(_delta: float) -> void:
 	_prompt.visible = is_near() and can_use() and _is_nearest()
 	if _prompt.visible and Input.is_action_just_pressed(&"interact"):
 		_interact(Interactable.actor(get_tree()))
+	elif _prompt.visible and Input.is_action_just_pressed(&"attack"):
+		_interact_alt(Interactable.actor(get_tree()))
 
 
 ## Wer gerade gesteuert wird: Pip (allein) oder Rusty.
@@ -84,6 +86,16 @@ func _is_nearest() -> bool:
 ## Die eigentliche Handlung.
 func _interact(_by: Node3D) -> void:
 	pass
+
+
+## Zweite Handlung mit "Hieb" (z. B. Kurbel zurückdrehen); normalerweise nichts.
+func _interact_alt(_by: Node3D) -> void:
+	pass
+
+
+func set_prompt(text: String) -> void:
+	if _prompt:
+		_prompt.text = text
 
 
 ## Kurze Meldung mitten im Bild (Text aus data/dialogues.csv).

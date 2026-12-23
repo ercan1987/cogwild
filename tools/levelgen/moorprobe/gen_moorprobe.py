@@ -50,6 +50,17 @@ def environment(fog_begin=60.0, fog_end=210.0):
     node("Zeit", "Node", ".", 'environment = NodePath("../WorldEnvironment")\nsun = NodePath("../Sonne")\n', script="res://src/world/time_environment.gd")
 
 
+def timed(name, parent, phases, invert=False):
+    """Gruppe, die nur zu bestimmten Tageszeiten da ist (Bewohner mit Tagesablauf)."""
+    group(name, parent, script="res://src/world/time_visibility.gd", extra=f"phases = {ints(*phases)}\n" + ("invert = true\n" if invert else ""))
+
+
+def zipline(name, parent, a, b):
+    """Seilrutsche von a (Standfläche) nach b (Landefläche) – Höhen sind Oberkanten."""
+    inst(name, G + "traversal/zipline.tscn", parent, a[0], a[1] + 2.4, a[2], 0,
+         f"end_point = Vector3({b[0] - a[0]:.2f}, {b[1] + 1.9 - a[1] - 2.4:.2f}, {b[2] - a[2]:.2f})\n")
+
+
 def water(name, parent, x0, x1, z0, z1, y, depth):
     inst(name, G + "water/water_volume.tscn", parent, (x0 + x1) / 2, y, (z0 + z1) / 2, 0, f"size = Vector3({x1 - x0:.2f}, {depth:.2f}, {z1 - z0:.2f})\n")
 
@@ -89,6 +100,15 @@ def village():
     model("Zeiger", "hand_glow", "Dorf/NachtZeiger", -7.2, D + 2.0, 42.0, 90, rz=2 * 30, mat=GLOW)
     for (x, z) in ((-10, 31), (-4, 35), (2, 39), (8, 31), (12, 43), (-12, 44)):
         screw("Dorf", x, D, z)
+    timed("Nachtleben", "Dorf", [3])
+    inst("Motte", M + "npc_motte.tscn", "Dorf/Nachtleben", -10.0, D, 39.5, 135,
+         f'dialogue_ids = {strs("motte_1", "motte_2", "motte_3")}\nrepeat_ids = {strs("motte_wieder")}\n')
+    for i, (x, z) in enumerate(((-13.4, 33), (13.4, 40), (-2, 45.4))):
+        inst(f"Frosch{i}", G + "life/frog.tscn", "Dorf/Nachtleben", x, D, z)
+    timed("Tagleben", "Dorf", [3], invert=True)
+    for i, (x, z) in enumerate(((-6, 36), (6, 44))):
+        inst(f"Falter{i}", G + "life/butterfly.tscn", "Dorf/Tagleben", x, D + 1.5, z)
+    model("Flutmarke", "tide_gauge", "Dorf", 15.5, L.MOOR_FLOOR, 31.0)
 
 
 def basins():
@@ -112,8 +132,9 @@ def basins():
     inst("Schleuse", M + "lever.tscn", "Becken", -41.5, rim, L.BASIN_Z["C"][1] + L.WALL_T / 2, 0,
          f'need_empty = {paths("../BeckenA", "../BeckenB", "../BeckenC")}\nneed_phase = 2\nfail_basin_id = "schleuse_becken_voll"\n'
          f'fail_phase_id = "schleuse_kein_druck"\nreward_targets = {paths("../Tor", "../ZahnradSchleuse")}\n')
-    inst("Tor", M + "gate.tscn", "Becken", L.GATE_X, L.BASIN_FLOOR, -5.0)
-    inst("ZahnradSchleuse", C + "gear.tscn", "Becken", bx, L.BASIN_FLOOR + 1.2, -5.0, 0, HIDDEN)
+    inst("Tor", M + "gate.tscn", "Becken", L.GATE_X, L.BASIN_FLOOR, -5.0, 0, "showcase = 3.0\n")
+    inst("ZahnradSchleuse", C + "gear.tscn", "Becken", bx, L.BASIN_FLOOR + 1.2, -5.0, 0, HIDDEN + f'quip_ids = {strs("quip_schleuse")}\n')
+    model("Flutmarke", "tide_gauge", "Becken", -32.0, L.MOOR_FLOOR, 8.0)
     inst("Schleusenschild", M + "sign.tscn", "Becken", -30.0, D, 11.6, 180,
          f'dialogue_ids = {strs("schleuse_schild_1", "schleuse_schild_2", "schleuse_schild_3")}\n')
     inst("Kurbel", M + "clock_crank.tscn", "Becken", -27.0, D, 9.6, 0)
@@ -125,7 +146,7 @@ def werkstatt():
     inst("Tresor", M + "tresor.tscn", "Werkstatt", wx0 + 1.1, wy, -5.0, -90,
          f'code = {ints(4, 9, 2)}\nreward_targets = {paths("Door", "../ZahnradTresor", "../Hemmung")}\n')
     inst("Hemmung", M + "hemmung.tscn", "Werkstatt", wx0 + 3.2, wy, -6.2, 0, HIDDEN)
-    inst("ZahnradTresor", C + "gear.tscn", "Werkstatt", wx0 + 3.2, wy + 1.0, -3.2, 0, HIDDEN)
+    inst("ZahnradTresor", C + "gear.tscn", "Werkstatt", wx0 + 3.2, wy + 1.0, -3.2, 0, HIDDEN + f'quip_ids = {strs("quip_tresor_1", "quip_tresor_2")}\n')
     inst("Notiz", M + "sign.tscn", "Werkstatt", wx1 - 2.5, wy, wz0 + 0.4, 180,
          f'dialogue_ids = {strs("notiz_1", "notiz_2", "notiz_3", "notiz_4", "notiz_5")}\n')
     (rx0, rz0), (rx1, rz1) = L.RAMP
@@ -146,6 +167,8 @@ def climb():
     px, pz, _pr, ptop = L.PILLAR
     screw("Kletterweg", px, ptop, pz - 2.0)
     screw("Kletterweg", px + 1.5, ptop, pz + 1.5)
+    zipline("NadelSeil", "Kletterweg", (px - 0.8, ptop, pz + 0.6), (-6.0, D, 33.0))
+    inst("Moewe", G + "enemies/gull_drone.tscn", "Kletterweg", (ax0 + ax1) / 2, atop + 0.5, az, 0, "circle_radius = 6.0\ncircle_height = 5.0\nswoop_depth = 4.0\n")
     for k in range(3):   # Ebbe-Grotte in der Ostklippe
         screw("Kletterweg", 47.0 + k * 1.6, -2.6, 6.0)
 
@@ -158,7 +181,8 @@ def stump():
         inst(f"Arm{i + 1}", M + "rot_arm.tscn", "Stumpf", SX, y, SZ, ry)
         arms.append(f"../Arm{i + 1}")
     model("Achse", "axle", "Stumpf", SX, L.F3_Y, SZ)
-    node("Uhrwerk", "Node", "Stumpf", f"rotators = {paths(*arms)}\nspeeds = {floats(20.0, 20.0, 20.0)}\n", script="res://src/puzzles/mechanism.gd")
+    node("Uhrwerk", "Node", "Stumpf", f"rotators = {paths(*arms)}\nspeeds = {floats(20.0, 20.0, 20.0)}\nshowcase_target = NodePath(\"../Arm2\")\n",
+         script="res://src/puzzles/mechanism.gd")
     # Kammer mit Halterung hinter dem Gitter; Pip kommt durch die Messingröhre
     inst("Gitter", M + "grille.tscn", "Stumpf", L.GRILLE_X, L.STUMP_FLOOR, SZ)
     inst("Halterung", M + "socket.tscn", "Stumpf", 38.9, L.STUMP_FLOOR + 1.4, SZ, 90, f'reward_targets = {paths("../Uhrwerk")}\n')
@@ -176,7 +200,18 @@ def stump():
     group("Pilze", "Stumpf", script="res://src/world/time_visibility.gd", extra=f"phases = {ints(3)}\n")
     for i, (deg, top) in enumerate(L.FUNGUS):
         x, y, z = polar(4.5, deg, top - 0.25)
-        inst(f"Pilz{i}", M + "fungus.tscn", "Stumpf/Pilze", x, y, z)
+        inst(f"Pilz{i}", M + "fungus_fading.tscn", "Stumpf/Pilze", x, y, z)
+    # Abkürzungen, die man sich verdient: nach dem ersten Aufstieg bleiben Ranken bzw. Pilze für immer
+    group("RankenAbkuerzung", "Stumpf", script="res://src/gameplay/reveal.gd")
+    rx, _, rz = polar(5.25, 150.0, 0)
+    inst("Ranken", G + "traversal/vine_wall.tscn", "Stumpf/RankenAbkuerzung", rx, L.STUMP_FLOOR, rz, yaw_to(SX - rx, SZ - rz),
+         f"height = {L.F2_Y - L.STUMP_FLOOR:.1f}\nwidth = 2.2\n")
+    group("PilzbrueckeDauer", "Stumpf", script="res://src/gameplay/reveal.gd")
+    for i, (deg, top) in enumerate(L.FUNGUS):
+        x, y, z = polar(4.5, deg, top - 0.25)
+        inst(f"Pilz{i}", M + "fungus.tscn", "Stumpf/PilzbrueckeDauer", x, y, z)
+    fx, _, fz = polar(5.5, 205.0, 0)
+    model("Flutmarke", "flood_mark", "Stumpf", fx, L.STUMP_WATER[2], fz, yaw_to(SX - fx, SZ - fz))
     # Zeiger-Kurbeln auf drei Etagen
     for name, (deg, y, r) in (("KurbelUnten", (200.0, L.STUMP_FLOOR, 4.4)), ("KurbelMitte", (90.0, L.F2_Y, 4.4)), ("KurbelOben", (60.0, L.F4_Y, 5.4))):
         x, _, z = polar(r, deg, y)
@@ -185,21 +220,54 @@ def stump():
     group("Kuckuck", "Stumpf")
     inst("Door", M + "cuckoo_door.tscn", "Stumpf/Kuckuck", SX, L.F4_Y, SZ + 6.3, 0, 'mechanism = NodePath("../../Uhrwerk")\n')
     model("Bird", "cuckoo_bird", "Stumpf/Kuckuck", SX, L.F4_Y + 1.0, SZ + 5.2, 180)
-    inst("ZahnradKuckuck", C + "gear.tscn", "Stumpf", SX, L.F4_Y + 1.0, SZ + 8.6)
+    inst("ZahnradKuckuck", C + "gear.tscn", "Stumpf", SX, L.F4_Y + 1.0, SZ + 8.6, 0, f'quip_ids = {strs("quip_kuckuck_1", "quip_kuckuck_2")}\n')
+    zipline("BalkonSeil", "Stumpf", (SX, L.F4_Y, SZ + 9.4), (12.5, D, 38.0))
+    model("Flutmarke", "tide_gauge", "Stumpf", 27.0, L.MOOR_FLOOR, -5.0)
+    for i, z in enumerate((22.0, 6.0)):   # Käfer auf dem Tragweg: mit der Hemmung über dem Kopf kann Rusty nicht hauen
+        inst(f"Kaefer{i}", G + "enemies/rust_beetle.tscn", "Stumpf", 30.1, D + 0.1, z, 0, "wander_radius = 3.0\nleash = 8.0\n")
     for (deg, y) in ((60, L.F2_Y), (90, L.F2_Y), (120, L.F2_Y), (250, L.F3_Y), (290, L.F3_Y), (70, L.F4_Y), (110, L.F4_Y)):
         x, _, z = polar(5.0 if y < L.F3_Y else 5.5, deg, y)
         screw("Stumpf", x, y, z)
     for name, (deg, y, r) in (("ErreichtF2", (90.0, L.F2_Y, 4.7)), ("ErreichtF3", (285.0, L.F3_Y, 5.4)), ("ErreichtBalkon", (90.0, L.F4_Y, 8.4))):
         x, _, z = polar(r, deg, y)
-        node(name, "Node3D", "Stumpf", "radius = 3.0\nheight = 1.6\n", x, y, z, script="res://src/puzzles/reach_marker.gd")
+        reward = {"ErreichtF2": paths("../RankenAbkuerzung"), "ErreichtF3": paths("../PilzbrueckeDauer")}.get(name)
+        node(name, "Node3D", "Stumpf", "radius = 3.0\nheight = 1.6\n" + (f"reward_targets = {reward}\n" if reward else ""), x, y, z,
+             script="res://src/puzzles/reach_marker.gd")
     inst("Innenkamera", "res://scenes/camera/camera_zone.tscn", "Stumpf", SX, (L.STUMP_FLOOR + L.STUMP_TOP) / 2, SZ, 0,
          f"size = Vector3({2 * L.STUMP_R_IN:.1f}, {L.STUMP_TOP - L.STUMP_FLOOR:.1f}, {2 * L.STUMP_R_IN:.1f})\nuse_yaw = false\npitch_deg = 32.0\ndistance = 6.0\n")
+
+
+def north():
+    group("Nordweg")
+    fx, fz = L.FISHER_ISLAND
+    timed("Morgens", "Nordweg", [0])
+    inst("Quak", M + "npc_quak.tscn", "Nordweg/Morgens", fx - 2.5, D, fz + 1.0, 200,
+         f'dialogue_ids = {strs("quak_1", "quak_2", "quak_3")}\nrepeat_ids = {strs("quak_wieder")}\n')
+    for i, (x, z) in enumerate(L.CRUMBLE_PLANKS):
+        inst(f"Broeckel{i}", G + "platforms/crumble_slab.tscn", "Nordweg", x, D, z)
+    for (x, z) in ((0.0, 2.0), (0.0, -5.2), (3.0, -13.0), (9.0, -11.0), (15.5, -16.0), (15.5, -28.0), (15.5, -40.4), (6.0, -47.0)):
+        screw("Nordweg", x, D, z)
+    inst("Moewe", G + "enemies/gull_drone.tscn", "Nordweg", fx, D + 0.5, fz, 0, "circle_radius = 3.5\ncircle_height = 5.0\nswoop_depth = 4.0\n")
+    # Ausstiege: wer ins Moor fällt, springt aus dem Wasser an die Ranken und klettert zurück auf den Steg
+    for i, (x, z, ox, oz) in enumerate(((-1.2, 18.0, -1, 0), (1.2, 2.0, 1, 0), (-5.0, -10.0, -1, 0), (13.0, -16.0, -1, 0), (16.7, -28.0, 1, 0), (18.0, -47.0, 1, 0))):
+        inst(f"Ausstieg{i}", G + "traversal/vine_wall.tscn", "Nordweg", x + ox * 0.05, L.MOOR_FLOOR, z + oz * 0.05, yaw_to(ox, oz),
+             f"height = {D - L.MOOR_FLOOR:.1f}\nwidth = 1.4\nair_grab = true\n")
+    group("Tunnel")
+    (nx0, ny0, nz0), (nx1, _ny1, nz1) = L.TUNNEL_NICHE
+    inst("Fels", G + "puzzles/breakable_rock.tscn", "Tunnel", L.TUNNEL[1][0] + 0.3, ny0, (nz0 + nz1) / 2)
+    for k in range(3):
+        screw("Tunnel", nx1 - 0.8 - k * 0.0, ny0, nz0 + 0.4 + k * 0.5)
+    for i, z in enumerate((-62.0, -88.0)):
+        inst(f"Kaefer{i}", G + "enemies/rust_beetle.tscn", "Tunnel", 0.0, D + 0.1, z, 0, "wander_radius = 2.0\nleash = 6.0\n")
+    for i, z in enumerate((-58.0, -70.0, -82.0, -94.0)):
+        inst(f"Leuchtpilz{i}", M + "fungus.tscn", "Tunnel", -2.0 if i % 2 else 2.0, D + 0.1, z, 0, "", s=0.5)
 
 
 def chain():
     steps = ["Becken/PumpeC", "Becken/BeckenB", "Becken/BeckenA", "Becken/Schleuse", "Werkstatt/Notiz", "Dorf/Schlammdeckel",
              "Werkstatt/Tresor", "Stumpf/Riegel", "Stumpf/Halterung", "Stumpf/ErreichtF2", "Stumpf/ErreichtF3", "Stumpf/ErreichtBalkon"]
-    node("Raetselkette", "Node", ".", f'steps = {paths(*["../" + s for s in steps])}\nhint_prefix = "hint_moor_"\n', script="res://src/puzzles/puzzle_chain.gd")
+    node("Raetselkette", "Node", ".", f'steps = {paths(*["../" + s for s in steps])}\nhint_prefix = "hint_moor_"\n'
+         'start_marker = NodePath("../Becken/Schleusenschild")\n', script="res://src/puzzles/puzzle_chain.gd")
     node("TippTaste", "Node", ".", "", script="res://src/ui/hint_button.gd")
 
 
@@ -239,13 +307,14 @@ def build_moor():
     werkstatt()
     climb()
     stump()
+    north()
     chain()
     mountain_link()
     borders(".", -60.0, 58.0, -100.0, 58.0)
     n_moor = len(B.SCREWS)
     berg_screws = 10
     node("LevelInfo", "Node", ".", f'world_id = &"moorprobe"\ntotals = {{"gear": 3, "screw": {n_moor + berg_screws}, "clock_key": 1}}\n'
-         f'extra = {{"screw": {berg_screws}, "clock_key": 1}}\ntest_abilities = {strs("ram_fist")}\n', script="res://src/core/level_info.gd")
+         f'extra = {{"screw": {berg_screws}, "clock_key": 1}}\ntest_abilities = {strs("ram_fist")}\nmusic = "music_hub"\n', script="res://src/core/level_info.gd")
     player_and_ui()
     B.write(os.path.join(ROOT, "scenes", "levels", "moorprobe.tscn"), '[node name="Moorprobe" type="Node3D"]\n')
     print("Moorprobe: Knoten", len(nodes), "Schrauben", n_moor, "+ Berg", berg_screws)
@@ -269,6 +338,7 @@ def build_berg(n_screws):
         a = math.radians(90.0 - prog % 360.0)
         B.screw(".", cx + r * math.cos(a), y, cz + r * math.sin(a))
     inst("Schluessel", C + "clock_key.tscn", ".", cx + 7.0, 52.2, cz)
+    zipline("GipfelSeil", ".", (cx, 51.4, cz + 6.5), (0.0, 22.6, -57.0))
     lo, hi = L.MOUNTAIN_BOUNDS
     subs.append('[sub_resource type="BoxShape3D" id="bx"]\nsize = Vector3(2, 90, 94)\n')
     subs.append('[sub_resource type="BoxShape3D" id="bz"]\nsize = Vector3(94, 90, 2)\n')

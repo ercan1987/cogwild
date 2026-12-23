@@ -53,6 +53,7 @@ GRILLE_X = 37.2
 
 # ---------------------------------------------------------------- Tunnel und Berg (nachgeladene Zelle)
 TUNNEL = ((-2.6, DECK_Y, -100.0), (2.6, 7.6, -50.0))
+TUNNEL_NICHE = ((2.0, DECK_Y, -76.4), (6.4, DECK_Y + 2.3, -74.6))   # Geheimnische hinter sprengbarem Fels
 MOUNTAIN = (0.0, -145.0)
 MOUNTAIN_BOUNDS = ((-46.0, -6.0, -192.0), (46.0, 56.0, -100.0))
 CAVE_R, CAVE_TOP_CYL, DOME_RY = 28.0, 30.0, 18.0
@@ -84,3 +85,12 @@ def ground(X, Z):
     portal = np.clip((8.0 - np.abs(X)) / 3.0, 0, 1) * np.clip((Z + 44.0) / -4.0, 0, 1)
     h = np.maximum(h, MOOR_FLOOR + (DECK_Y - 0.1 - MOOR_FLOOR) * portal)
     return h + 0.25 * np.sin(X * 0.21 + np.cos(Z * 0.17) * 2.0) * np.sin(Z * 0.19)
+
+
+# Nordsteg: gegliedert statt 80 m geradeaus (x0, x1, z0, z1, entlang x?)
+NORTH_DECKS = [(-1.2, 1.2, 9.0, 29.0, False), (-1.2, 1.2, -4.0, 9.0, False),          # Lücke z -6.5..-4 (Sprung)
+               (-5.0, 5.0, -15.0, -6.5, True), (5.0, 13.0, -12.2, -9.8, True), (13.0, 18.0, -20.0, -9.0, True),
+               (14.3, 16.7, -36.0, -20.0, False), (12.0, 18.0, -50.0, -44.6, True), (-1.2, 12.0, -48.2, -45.8, True),
+               (-1.2, 1.2, -52.0, -45.8, False)]
+CRUMBLE_PLANKS = [(15.5, -38.3), (15.5, -42.5)]   # Bröckelplanken zwischen Steg und Plattform
+FISHER_ISLAND = (0.0, -11.0)

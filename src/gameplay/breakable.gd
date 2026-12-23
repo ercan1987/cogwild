@@ -39,7 +39,7 @@ func _on_completed() -> void:
 	for c: Node in get_children():
 		if c is CollisionObject3D:
 			(c as CollisionObject3D).collision_layer = 0
-	for i in amount:
+	for i in (0 if GameState.restoring else amount):  # beim Laden kein neuer Inhalt
 		var item: Node3D = contents.instantiate() as Node3D
 		get_parent().add_child(item)
 		var a: float = TAU * i / maxf(1.0, amount) + randf() * 0.5

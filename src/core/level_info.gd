@@ -10,6 +10,8 @@ extends Node
 @export var extra: Dictionary = {}
 ## Nur für Test-Level: Fähigkeiten, die hier von Anfang an verfügbar sind (z. B. "ram_fist").
 @export var test_abilities: PackedStringArray = []
+## Musik der Welt (Datei in assets/audio/music ohne Endung).
+@export var music: String = ""
 
 
 func _ready() -> void:
@@ -28,6 +30,8 @@ func _start() -> void:
 	WorldClock.reset()
 	for a: String in test_abilities:
 		GameState.unlock(StringName(a), false)
+	Audio.start_world(music)
+	SaveManager.restore(get_parent())
 
 
 func count_placed() -> Dictionary:

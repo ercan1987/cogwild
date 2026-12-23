@@ -50,3 +50,13 @@ signal camera_focus_changed(node: Node3D)
 signal pip_solo_changed(active: bool)
 ## Touch-Kamera: Drehung in Grad (x = Gieren, y = Neigen), wie Mausbewegung.
 signal camera_drag(delta_deg: Vector2)
+## Eine Dialogzeile wird angezeigt (für das Stimmen-Brabbeln).
+signal dialogue_line_shown(speaker: String)
+## Kurzes Geräusch abspielen (Name aus assets/audio/sfx ohne Endung).
+signal sfx_requested(sound_name: String)
+## Ursache-Wirkung-Kamera: zeigt kurz, was sich gerade verändert hat.
+signal showcase_requested(target: Node3D, seconds: float)
+signal showcase_started(target: Node3D)
+signal showcase_finished
+## Fortschritt (Rätselschritt, Becken, Gegenstand …) – der Speicherstand merkt ihn sich.
+signal progress_changed

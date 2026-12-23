@@ -17,10 +17,11 @@ func _ready() -> void:
 	EventBus.gear_celebration_started.connect(_on_started)
 
 
-func _on_started(_gear: Node3D) -> void:
+func _on_started(gear: Node3D) -> void:
 	if _busy:
 		return
 	_busy = true
+	var quips: PackedStringArray = (gear as Collectible).quip_ids if gear is Collectible else PackedStringArray()
 	player.anim.play_override(&"Cheer", duration)
 	_zone = CameraZone.new()
 	_zone.yaw_deg = rad_to_deg(player.facing) + 180.0
@@ -33,3 +34,5 @@ func _on_started(_gear: Node3D) -> void:
 	_zone.queue_free()
 	_busy = false
 	EventBus.gear_celebration_finished.emit()
+	if not quips.is_empty():   # Spruch von Pip oder Stichelei der Baronin
+		EventBus.dialogue_requested.emit(quips, self)

@@ -7,6 +7,10 @@ extends Area3D
 
 @export var kind: StringName = &"screw"
 @export var celebrate: bool = false
+## Spruch nach dem Zahnrad-Jubel (Dialog-IDs, z. B. von Pip oder der Baronin).
+@export var quip_ids: PackedStringArray = []
+## Kamera zeigt kurz, wo das Zahnrad erscheint, wenn es per trigger() auftaucht.
+@export var showcase: float = 0.0
 @export var start_hidden: bool = false
 @export var spin_speed: float = 3.0
 @export var bob_height: float = 0.12
@@ -49,14 +53,15 @@ func trigger() -> void:
 	_visual.scale = Vector3.ZERO
 	create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT) \
 		.tween_property(_visual, "scale", Vector3.ONE, 0.5)
+	if showcase > 0.0:
+		EventBus.showcase_requested.emit(self, showcase)
 
 
 func _on_body_entered(body: Node) -> void:
 	if _picked or not visible or not (body.is_in_group("player") or body.is_in_group("pip_active")):
 		return
 	_picked = true
-	if _streamed():
-		GameState.mark_taken(str(get_path()))
+	GameState.mark_taken(str(get_path()))
 	set_deferred(&"monitoring", false)
 	EventBus.collectible_picked.emit(kind, global_position)
 	if celebrate:

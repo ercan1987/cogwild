@@ -7,6 +7,8 @@ extends EnemyBase
 @export var circle_speed: float = 0.6
 @export var swoop_range: float = 9.0
 @export var swoop_time: float = 1.1
+## Rusty muss ungefähr auf Revierhöhe sein (0 = egal) – sonst stürzt sie z. B. vom Felsbogen bis ins Becken
+@export var swoop_depth: float = 0.0
 
 @onready var _wing_l: Node3D = $Visual/Model/wing_l
 @onready var _wing_r: Node3D = $Visual/Model/wing_r
@@ -47,7 +49,7 @@ func _behave(delta: float) -> void:
 	var step: Vector3 = (goal - global_position) * minf(1.0, 2.0 * delta)
 	face(step, delta)
 	global_position += step
-	if p and _cool <= 0.0 and Vector2(p.global_position.x - global_position.x, p.global_position.z - global_position.z).length() < swoop_range:
+	if p and _cool <= 0.0 and (swoop_depth <= 0.0 or absf(p.global_position.y - home.y) < swoop_depth) and Vector2(p.global_position.x - global_position.x, p.global_position.z - global_position.z).length() < swoop_range:
 		_swoop_t = 0.0
 		_swoop_from = global_position
 		_swoop_to = p.global_position

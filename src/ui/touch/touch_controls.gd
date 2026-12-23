@@ -73,7 +73,7 @@ func _process(delta: float) -> void:
 	cam.update(delta)
 	var text: String = _prompt_text()
 	_use.highlight = text != ""
-	_use.label = text.trim_prefix("F").strip_edges() if text != "" else "F"
+	_use.label = text.get_slice("\n", 0).trim_prefix("F").trim_prefix(":").strip_edges() if text != "" else "F"
 	queue_redraw()
 
 

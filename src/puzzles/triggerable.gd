@@ -15,6 +15,8 @@ func complete() -> void:
 	is_completed = true
 	_on_completed()
 	completed.emit(self)
+	if not Engine.is_editor_hint():
+		EventBus.progress_changed.emit()
 
 
 ## Wieder scharf machen (z. B. Kurbel, die zurückdreht).

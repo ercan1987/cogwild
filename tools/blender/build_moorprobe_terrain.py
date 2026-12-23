@@ -26,7 +26,7 @@ BARK, BARK2, BARK_IN, BARK_IN2, WOOD = (0.47, 0.31, 0.18), (0.39, 0.25, 0.15), (
 CAVE, CAVE2, CRYSTAL = (0.66, 0.63, 0.7), (0.57, 0.55, 0.62), (0.6, 0.92, 1.0)
 IN_FLOOR, IN_WALL, IN_WALL2, IN_CEIL = (0.8, 0.68, 0.48), (0.74, 0.66, 0.54), (0.66, 0.58, 0.47), (0.56, 0.5, 0.44)
 INTERIORS = [L.WERKSTATT, L.PASSAGE, ((L.RAMP[0][0], -8.0, L.RAMP[0][1] - 2.0), (L.RAMP[1][0], 8.0, L.RAMP[1][1] + 2.0)),
-             ((L.EXIT[0][0], 2.0, L.EXIT[0][1]), (L.EXIT[1][0], 8.0, L.EXIT[1][1])), L.TUNNEL]
+             ((L.EXIT[0][0], 2.0, L.EXIT[0][1]), (L.EXIT[1][0], 8.0, L.EXIT[1][1])), L.TUNNEL, L.TUNNEL_NICHE]
 
 
 def ground_height(v: Volume):
@@ -92,6 +92,7 @@ def build_moor():
     (ex0, ez0), (ex1, ez1) = L.EXIT
     v.cut(v.box((ex0, L.DECK_Y, ez0), (ex1, L.DECK_Y + 3.6, ez1)))
     v.cut(v.box(*L.TUNNEL, round_=0.6))
+    v.cut(v.box(*L.TUNNEL_NICHE, round_=0.4))
     v.cut(v.ellipsoid((51.0, -0.6, 6.0), (6.5, 2.8, 4.5)), 0.8)          # Ebbe-Grotte
     v.cut(v.box((44.0, -2.6, 4.0), (50.0, 0.6, 8.0)))
     verts, faces = v.mesh()

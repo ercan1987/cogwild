@@ -1,12 +1,17 @@
 class_name CodeDial
 extends Interactable
-## Drehrad eines Zahlenschlosses (Stellungen 1–12 wie ein Zifferblatt). Jedes Benutzen dreht eine Stunde weiter.
+## Drehrad eines Zahlenschlosses (Stellungen 1–12 wie ein Zifferblatt). F dreht eine Stunde weiter
+## (gedrückt halten = weiterdrehen), Hieb eine Stunde zurück.
 
 signal turned(value: int)
 
 @export var value: int = 12
 @export var wheel_path: NodePath = ^"Model/Wheel"
 @export var locked: bool = false
+@export var repeat_delay: float = 0.45
+@export var repeat_every: float = 0.2
+
+var _held: float = 0.0
 
 
 func _setup() -> void:
@@ -20,9 +25,30 @@ func can_use() -> bool:
 
 
 func _interact(_by: Node3D) -> void:
-	value = value % 12 + 1
+	_step(1)
+
+
+func _interact_alt(_by: Node3D) -> void:
+	_step(-1)
+
+
+func _step(dir: int) -> void:
+	value = posmod(value - 1 + dir, 12) + 1
 	_show(true)
+	EventBus.sfx_requested.emit("menu_move")
 	turned.emit(value)
+	EventBus.progress_changed.emit()
+
+
+func _process(delta: float) -> void:
+	super(delta)
+	if prompt_text() != "" and Input.is_action_pressed(&"interact") and not locked:
+		_held += delta
+		if _held > repeat_delay:
+			_held -= repeat_every
+			_step(1)
+	else:
+		_held = 0.0
 
 
 func _show(smooth: bool) -> void:
@@ -34,3 +60,12 @@ func _show(smooth: bool) -> void:
 		create_tween().set_trans(Tween.TRANS_BACK).tween_property(w, "rotation:z", goal, 0.25)
 	else:
 		w.rotation.z = goal
+
+
+func save_state() -> Variant:
+	return value
+
+
+func load_state(v: Variant) -> void:
+	value = int(v)
+	_show(false)

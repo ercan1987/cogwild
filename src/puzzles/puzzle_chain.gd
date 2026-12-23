@@ -7,12 +7,39 @@ extends Node
 
 @export var steps: Array[NodePath] = []
 @export var hint_prefix: String = "hint_moor_"
+## Wo die Kette beginnt (z. B. ein Schild): dort schwebt ein „!“, bis der erste Schritt gelöst ist.
+@export var start_marker: NodePath
 
 var _levels: Dictionary = {}
+var _mark: Label3D
 
 
 func _ready() -> void:
 	add_to_group(&"puzzle_chain")
+	var at: Node3D = get_node_or_null(start_marker) as Node3D
+	if at == null and not steps.is_empty():
+		at = get_node_or_null(steps[0]) as Node3D
+	if at:
+		_mark = Label3D.new()
+		_mark.text = "!"
+		_mark.font_size = 160
+		_mark.outline_size = 36
+		_mark.modulate = Color(1, 0.72, 0.2)
+		_mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_mark.position = Vector3.UP * 3.4
+		at.add_child.call_deferred(_mark)
+
+
+func _process(_delta: float) -> void:
+	if _mark == null:
+		return
+	var started: bool = next_step() != 0
+	var t: Triggerable = _mark.get_parent() as Triggerable
+	if started or (t and t.is_completed):
+		_mark.queue_free()
+		_mark = null
+		return
+	_mark.position.y = 3.4 + sin(Time.get_ticks_msec() * 0.004) * 0.25
 
 
 func next_step() -> int:

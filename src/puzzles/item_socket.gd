@@ -32,6 +32,7 @@ func _interact(by: Node3D) -> void:
 
 func _on_completed() -> void:
 	EventBus.camera_shake.emit(0.15)
+	EventBus.sfx_requested.emit("switch")
 	for path: NodePath in reward_targets:
 		var t: Node = get_node_or_null(path)
 		if t and t.has_method(&"trigger"):

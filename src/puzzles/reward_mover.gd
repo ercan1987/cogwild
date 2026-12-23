@@ -6,6 +6,8 @@ extends AnimatableBody3D
 @export var offset: Vector3 = Vector3(0, 3, 0)
 @export var duration: float = 1.2
 @export var shake: float = 0.1
+## Kamera zeigt kurz, wie sich das bewegt (für Belohnungen, die Rusty sonst nicht sieht).
+@export var showcase: float = 0.0
 
 var _triggered: bool = false
 var _home: Vector3
@@ -22,6 +24,9 @@ func trigger() -> void:
 	_triggered = true
 	EventBus.camera_shake.emit(shake)
 	_move_to(_home + offset)
+	EventBus.progress_changed.emit()
+	if showcase > 0.0:
+		EventBus.showcase_requested.emit(self, showcase)
 
 
 ## Zurück in die Ausgangslage (z. B. wenn eine Kurbel zurückdreht).

@@ -8,7 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/moorprobe/sign.tscn" id="r6"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/screw.tscn" id="r7"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/clock_key.tscn" id="r8"]
-[ext_resource type="PackedScene" path="res://scenes/camera/camera_zone.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/zipline.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_zone.tscn" id="r10"]
 
 [sub_resource type="BoxShape3D" id="bx"]
 size = Vector3(2, 90, 94)
@@ -38,38 +39,42 @@ lift = 8.5
 transform = Transform3D(-1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, -1.0000, 3.200, 3.000, -121.000)
 dialogue_ids = PackedStringArray("berg_schild_1")
 
-[node name="Schraube42" parent="." instance=ExtResource("r7")]
+[node name="Schraube53" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 23.708, 6.975, -133.386)
 
-[node name="Schraube43" parent="." instance=ExtResource("r7")]
+[node name="Schraube54" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -5.354, 10.525, -170.851)
 
-[node name="Schraube44" parent="." instance=ExtResource("r7")]
+[node name="Schraube55" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -17.145, 14.075, -124.925)
 
-[node name="Schraube45" parent="." instance=ExtResource("r7")]
+[node name="Schraube56" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 26.371, 17.625, -143.756)
 
-[node name="Schraube46" parent="." instance=ExtResource("r7")]
+[node name="Schraube57" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -15.180, 21.175, -166.599)
 
-[node name="Schraube47" parent="." instance=ExtResource("r7")]
+[node name="Schraube58" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -3.263, 25.003, -118.802)
 
-[node name="Schraube48" parent="." instance=ExtResource("r7")]
+[node name="Schraube59" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 24.696, 28.275, -154.332)
 
-[node name="Schraube49" parent="." instance=ExtResource("r7")]
+[node name="Schraube60" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -22.463, 31.825, -158.765)
 
-[node name="Schraube50" parent="." instance=ExtResource("r7")]
+[node name="Schraube61" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 2.792, 35.375, -119.714)
 
-[node name="Schraube51" parent="." instance=ExtResource("r7")]
+[node name="Schraube62" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 16.737, 38.925, -161.219)
 
 [node name="Schluessel" parent="." instance=ExtResource("r8")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 7.000, 52.200, -145.000)
+
+[node name="GipfelSeil" parent="." instance=ExtResource("r9")]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.000, 53.800, -138.500)
+end_point = Vector3(0.00, -29.30, 81.50)
 
 [node name="Grenze" type="StaticBody3D" parent="."]
 
@@ -85,7 +90,7 @@ shape = SubResource("bx")
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.000, 40.000, -192.000)
 shape = SubResource("bz")
 
-[node name="Hoehlenkamera" parent="." instance=ExtResource("r9")]
+[node name="Hoehlenkamera" parent="." instance=ExtResource("r10")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.000, 22.000, -145.000)
 size = Vector3(52.0, 40, 52.0)
 use_yaw = false

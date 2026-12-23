@@ -134,6 +134,26 @@ def main():
     s.node('[node name="Visual" type="Node3D" parent="."]\n')
     s.model("pip", parent="Visual")
     s.save("pip_solo", r)
+    # Leuchtpilz, der nachts unter Rusty verlöscht (Bröckel-Plattform) – schnell weiterhüpfen
+    s, r = scripted("FungusFading", "res://src/gameplay/platforms/crumble_platform.gd", None, root_type="AnimatableBody3D",
+                    props="shake_time = 1.0\nrespawn = 3.0\n", shapes=[(*cyl(0.95, 0.3), T(0, -0.05, 0))], body=None)
+    s.node('[node name="Model" type="Node3D" parent="."]\n')
+    s.model("fungus", parent="Model", name="Fungus", mat=GLOW)
+    s.sub("CylinderShape3D", "det", "radius = 0.9\nheight = 0.6\n")
+    s.node('[node name="Detector" type="Area3D" parent="."]\n')
+    s.node('[node name="Shape" type="CollisionShape3D" parent="Detector"]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)\nshape = SubResource("det")\n')
+    s.save("fungus_fading", r)
+    # Bewohner (NpcBase): Dialoge setzt das Level
+    for name, glb, h in (("Quak", "npc_quak", 1.9), ("Motte", "npc_motte", 2.2)):
+        s, r = scripted(name, "res://src/gameplay/npc_base.gd", None, shapes=[(*cyl(0.5, 1.6), T(0, 0.8, 0))])
+        s.node('[node name="Visual" type="Node3D" parent="."]\n')
+        s.model(glb, parent="Visual")
+        eyes = s.res("res://scenes/player/googly_eyes.tscn", "PackedScene")
+        font = s.res("res://assets/fonts/LilitaOne-Regular.ttf", "FontFile")
+        s.node(f'[node name="Eyes" parent="Visual" instance=ExtResource("{eyes}")]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, {h - 0.6}, -0.34)\nspacing = 0.26\neye_radius = 0.09\n')
+        s.node(f'[node name="Prompt" type="Label3D" parent="."]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, {h + 0.5}, 0)\npixel_size = 0.008\nbillboard = 1\n'
+               f'no_depth_test = true\nmodulate = Color(1, 0.9, 0.4, 1)\noutline_modulate = Color(0.08, 0.05, 0.1, 1)\ntext = "F  Reden"\nfont = ExtResource("{font}")\nfont_size = 40\noutline_size = 12\n')
+        s.save("npc_" + name.lower(), r)
     print("Prefabs geschrieben:", len(os.listdir(OUT)))
 
 

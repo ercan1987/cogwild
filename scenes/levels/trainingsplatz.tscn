@@ -588,6 +588,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 66, 0, 38)
 
 [node name="LevelInfo" type="Node" parent="."]
 script = ExtResource("levelinfo")
+music = "music_arcade"
 test_abilities = PackedStringArray("ram_fist")
 
 [node name="Player" parent="." instance=ExtResource("player")]

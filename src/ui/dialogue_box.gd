@@ -42,6 +42,7 @@ func _on_requested(ids: PackedStringArray, source: Node) -> void:
 func _show_line() -> void:
 	var l: Dictionary = DialogueDB.line(_ids[_index])
 	_speaker.text = l.speaker
+	EventBus.dialogue_line_shown.emit(str(l.speaker))
 	_text.text = l.text
 	_text.visible_characters = 0
 	_shown = 0.0

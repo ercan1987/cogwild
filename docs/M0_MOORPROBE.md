@@ -42,6 +42,36 @@ Alle Maße stehen an einer Stelle: `tools/levelgen/moorprobe/mp_layout.py`.
 
 Höchstwerte an 14 Kamera-Punkten: 41.300 Dreiecke, 82 Draw Calls (Budget 60.000 / 120). Innenräume 10–14 Draw Calls.
 
+## Feinschliff nach der Design-Analyse (Dez. 2026)
+
+**Belohnung und Rückmeldung**
+- Audio-Autoload `Audio`: Musik mit A/B-Überblendung je Welt (`LevelInfo.music`), Jingles mit Ducking, Geräusche für Moves, Landungen, Sammeln, Rätselteile, Stimmen-Gebrabbel je Sprecher (`resources/audio_config.tres`).
+- Kamerafahrt (`CameraShowcase`): Tor, Uhrwerk und versteckte Zahnräder zeigen kurz, was sich verändert hat. Springen überspringt.
+- Zahnrad-Sprüche von Pip/Rusty nach dem Jubel (`quip_*` in `dialogues.csv`).
+
+**Speicherstand** (`SaveManager`, `user://cogwild_save.json`)
+- Speichert automatisch nach Fortschritt, Tageszeitwechsel und alle 15 s: erledigte Rätselteile, Becken, Drehräder, getragene Objekte, Zähler, geholte Sammelobjekte, Tagebuch, Position (nur auf festem Boden).
+- Beim Laden wird alles still eingespielt (keine Jingles, Kamerafahrten oder Meldungen außer „Spielstand geladen“).
+- Neu anfangen: `?neu` an die Adresse hängen.
+
+**Bedienung**
+- Zeiger-Kurbel: F = vor, Hieb = zurück; der Hinweis zeigt vorher, welche Tageszeit kommt.
+- Drehrad: F = +1, Hieb = −1, F halten dreht schnell weiter.
+- Flutmarken (Pegel mit Ebbe/Mittag/Flut) am Dorf, an den Becken und am Stumpf, Hochwasser-Strich im Stumpf.
+- Orangefarbenes „!“ über dem Schleusenschild markiert den Start der Rätselkette, bis der erste Schritt erledigt ist.
+
+**Leveldesign**
+- Nordsteg statt 80 m geradeaus: Lücke zum Springen, Fischer-Insel mit Fischer Quak (nur morgens), Zickzack, Möwen-Drohne, zwei Bröckelplanken.
+- Ausstiegs-Ranken an den Stegen: Wer ins Moor fällt, springt aus dem Wasser und klettert zurück.
+- Tunnel: Leuchtpilze, zwei Rostkäfer, Geheimnische mit Schrauben hinter sprengbarem Fels.
+- Seilrutschen zurück: Felsnadel → Dorf, Kuckucksbalkon → Dorf, Berggipfel → Nordklippe.
+- Verdiente Abkürzungen im Stumpf: nach Etage 2 bleiben Ranken vom Boden bis Etage 2, nach Etage 3 eine dauerhafte Pilzbrücke.
+- Nachts verlöschen die Leuchtpilze unter Rusty – zügig weiterhüpfen.
+- Gegner: Rostkäfer auf dem Tragweg (mit der Hemmung kann Rusty nicht hauen), Möwen-Drohne am Felsbogen.
+- Bewohner mit Tagesablauf: Laternenmacherin Motte und Frösche nachts, Falter tagsüber.
+
+**Tests**: `m0_check` (Kette), `m0_extra_check` (Feinschliff, 19 Prüfungen), `save_check` (Speichern/Laden, 10 Prüfungen).
+
 ## Erkenntnisse für M1
 
 - Volumen-Gelände: 0,6-m-Raster reicht für Simse ab 1,2 m Breite; schmalere Kanten gehen beim Ausdünnen verloren.

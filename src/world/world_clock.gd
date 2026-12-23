@@ -29,9 +29,13 @@ func advance() -> void:
 	set_phase(phase + 1)
 
 
+func retreat() -> void:
+	set_phase(phase - 1)
+
+
 func is_phase(p: int) -> bool:
 	return phase == p
 
 
-func name_id() -> String:
-	return config.name_ids[phase]
+func name_id(p: int = -1) -> String:
+	return config.name_ids[posmod(phase if p < 0 else p, config.phase_count())]

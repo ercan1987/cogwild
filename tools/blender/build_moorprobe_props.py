@@ -87,7 +87,8 @@ def village():
     deck(v, c, -14, 14, 29, 45, along_x=False)
     deck(v, c, -44, -14, 29, 31.5)
     deck(v, c, -44, -40, 31.5, 37, along_x=False)
-    deck(v, c, -1.2, 1.2, -50, 29, along_x=False)
+    for (x0, x1, z0, z1, ax) in L.NORTH_DECKS:
+        deck(v, c, x0, x1, z0, z1, along_x=ax)
     deck(v, c, -34.4, -1.2, 9, 11)
     deck(v, c, -36.0, -34.0, 0.2, 9, along_x=False)
     deck(v, c, -9.2, -6.8, 21.5, 29, along_x=False)
@@ -95,6 +96,12 @@ def village():
     deck(v, c, 29, 31.2, -8.6, 32, along_x=False)
     for (x, z, roof) in ((8, 41, THATCH), (-5, 42, THATCH2), (10, 33.5, THATCH2)):
         hut(v, c, x, z, roof=roof)
+    fx, fz = L.FISHER_ISLAND   # Fischerhütte: kleiner Schuppen mit Netzen
+    v.box(P(fx + 3.2, D + 1.0, fz - 2.6), (2.2, 2.0, 2.0), lambda p: WALL2 if p.z % 1.0 < 0.5 else WALL)
+    v.cone(P(fx + 3.2, D + 2.6, fz - 2.6), 1.9, 0.1, 1.2, THATCH2, seg=4, rot=(0, 0, 45))
+    c.box(P(fx + 3.2, D + 1.0, fz - 2.6), (2.2, 2.0, 2.0), None)
+    for k in range(3):
+        v.box(P(fx - 3.0 + k * 0.7, D + 0.9, fz - 3.9), (0.08, 0.05, 1.8), POST)
     ux, uz = L.UHRMACHER   # Uhrmacherhaus: zwei Stockwerke, flaches Dach mit Uhr
     hgt = L.UHRMACHER_ROOF - D
     v.box(P(ux, D + hgt / 2, uz), (5.0, 5.0, hgt), lambda p: WALL if int(p.z / 1.5) % 2 else WALL2)
@@ -349,6 +356,57 @@ def gate(name="gate", w=3.2, h=3.3, color=IRON):
     save(name, {"Gate": (b, None), "Gate-colonly": (c, None)})
 
 
+def npc_quak():
+    """Fischer Quak: Frosch mit Hut und Angel (Vorderseite +Y)."""
+    b = Builder(44)
+    FROG, FROG2, HAT = (0.45, 0.72, 0.3), (0.85, 0.9, 0.6), (0.85, 0.7, 0.35)
+    b.sphere((0, 0, 0.55), 0.5, FROG, scale=(1, 0.9, 0.9), seg=10, rings=7)
+    b.sphere((0, 0.18, 0.45), 0.36, FROG2, scale=(1, 0.7, 0.9), seg=8, rings=6)
+    b.sphere((0, 0.05, 1.05), 0.38, FROG, scale=(1.15, 1, 0.8), seg=10, rings=7)
+    b.cone((0, 0.0, 1.42), 0.55, 0.55, 0.06, HAT, seg=12)
+    b.cone((0, 0.0, 1.55), 0.28, 0.24, 0.26, HAT, seg=10)
+    for x in (-0.3, 0.3):
+        b.sphere((x, 0.15, 0.08), 0.2, FROG, scale=(1, 1.6, 0.5), seg=7, rings=4)
+    b.cone((0.45, 0.2, 1.1), 0.03, 0.02, 2.2, POST, rot=(-35, 0, 0), seg=5)
+    b.box((0, 0.4, 1.0), (0.3, 0.05, 0.06), (0.8, 0.3, 0.3))
+    save("npc_quak", {"Quak": (b, None)})
+
+
+def npc_motte():
+    """Laternenmacherin Motte: Nachtfalter mit Laterne."""
+    b = Builder(45)
+    FUR, WING, WING2 = (0.62, 0.55, 0.62), (0.78, 0.7, 0.88), (0.6, 0.52, 0.75)
+    b.cone((0, 0, 0.6), 0.32, 0.22, 1.2, FUR, seg=8)
+    b.sphere((0, 0.02, 1.35), 0.3, FUR, seg=9, rings=6)
+    for x in (-1, 1):
+        b.sphere((x * 0.55, -0.15, 1.0), 0.45, WING if x > 0 else WING2, scale=(1, 0.15, 1.3), seg=8, rings=5, smooth=False)
+        b.cone((x * 0.12, 0.05, 1.75), 0.02, 0.05, 0.4, FUR, rot=(0, x * 25, 0), seg=4)
+    b.cone((0.45, 0.35, 0.75), 0.18, 0.18, 0.35, (1.0, 0.85, 0.4), seg=6)
+    b.cone((0.45, 0.35, 0.98), 0.2, 0.05, 0.12, IRON, seg=6)
+    save("npc_motte", {"Motte": (b, None)})
+
+
+def tide_gauge():
+    """Flutmarken-Pfahl: Bänder auf Ebbe-, Mittag- und Flut-Höhe (Ursprung = Moorboden)."""
+    b, c = Builder(46), Builder(47)
+    top = L.DECK_Y + 2.2 - L.MOOR_FLOOR
+    b.cone((0, 0, top / 2), 0.16, 0.13, top, CREAM, seg=6)
+    for lv, col in ((L.MOOR_LEVELS[0], SUN), (L.MOOR_LEVELS[1], NOON), (L.MOOR_LEVELS[2], DUSK)):
+        b.cone((0, 0, lv - L.MOOR_FLOOR), 0.22, 0.22, 0.22, col, seg=8)
+    b.sphere((0, 0, top + 0.1), 0.2, DUSK, seg=6, rings=4)
+    c.cone((0, 0, top / 2), 0.2, 0.2, top, None, seg=6)
+    save("tide_gauge", {"Gauge": (b, None), "Gauge-colonly": (c, None)})
+
+
+def flood_mark():
+    """Orange Flutmarke an der Innenwand des Stumpfs (zeigt, wie hoch die Flut steigt)."""
+    b = Builder(48)
+    b.box((0, 0, 0), (1.6, 0.08, 0.22), DUSK)
+    for x in (-0.55, 0.0, 0.55):
+        b.cone((x, 0.06, 0.25), 0.1, 0.0, 0.18, DUSK, seg=4)
+    save("flood_mark", {"Mark": (b, None)})
+
+
 def main():
     for f in (village, basins, mangrove, clock_crank, pump, lever, tresor, hemmung, socket, grille, mud_lid, cuckoo,
               fungus, rot_arm, axle, duct, pip, sign):
@@ -361,6 +419,8 @@ def main():
     hand("hand_glow", GLOW)
     gate()
     gate("exit_door", 3.4, 3.5, PLANK2)
+    for f in (npc_quak, npc_motte, tide_gauge, flood_mark):
+        f()
 
 
 main()

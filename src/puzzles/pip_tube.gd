@@ -26,5 +26,6 @@ func _interact(by: Node3D) -> void:
 		pip.finish()
 		return
 	var spawn: Node3D = get_node_or_null(^"Spawn") as Node3D
+	EventBus.sfx_requested.emit("warp")
 	pip.start(spawn.global_transform if spawn else global_transform, by as Player)
 	complete()
