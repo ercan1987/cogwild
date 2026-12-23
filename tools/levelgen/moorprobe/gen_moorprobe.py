@@ -82,8 +82,8 @@ def moor_water():
 def village():
     group("Dorf")
     model("Stege", "village", "Dorf", 0, 0, 0)
-    inst("Willkommen", M + "sign.tscn", "Dorf", -3.0, D, 40.5, 180, f'dialogue_ids = {strs("probe_schild_1", "probe_schild_2", "probe_schild_3")}\n')
     inst("Kurbel", M + "clock_crank.tscn", "Dorf", 4.0, D, 37.0, 180)
+    einstieg()
     # Uhr 1 (rot, 4 Uhr) im Schlamm nordöstlich vom Dorfplatz
     cx, cz = 16.0, 25.5
     gy = float(L.ground(cx, cz))
@@ -109,6 +109,48 @@ def village():
     for i, (x, z) in enumerate(((-6, 36), (6, 44))):
         inst(f"Falter{i}", G + "life/butterfly.tscn", "Dorf/Tagleben", x, D + 1.5, z)
     model("Flutmarke", "tide_gauge", "Dorf", 15.5, L.MOOR_FLOOR, 31.0)
+
+
+def einstieg():
+    """Abholen und Einleiten: Dorf-Kurbel -> erste Ebbe -> Schlammpfad mit Schraubenspur -> Ausguck mit
+    Einstiegs-Zahnrad, Übungs-Zielscheibe und Seil Richtung Becken."""
+    node("ErsteEbbe", "Node3D", "Dorf", "phase = 0\n", 4.0, D, 37.0, script="res://src/puzzles/phase_reached.gd")
+    tip("TippKurbel", "Dorf", "tip_kurbel", 4.0, D, 37.0, 3.5, until="../ErsteEbbe")
+    for (x, z) in ((2.0, 41.0), (7.0, 40.0), (10.0, 41.5), (12.6, 42.8)):   # Spur vom Start über die Kurbel zur Kante
+        screw("Dorf", x, D, z)
+    pts = L.MUD_PATH
+    for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+        for k in range(2):
+            f = (k + 0.5) / 2
+            screw("Dorf", x0 + (x1 - x0) * f, L.MUD_TOP, z0 + (z1 - z0) * f)
+    a0x, a0z, a0top = L.AUSGUCK[0]
+    inst("AusguckRanken", G + "traversal/vine_wall.tscn", "Dorf", a0x - 1.35, L.MUD_TOP - 0.6, a0z, yaw_to(-1, 0),
+         f"height = {a0top - L.MUD_TOP + 0.6:.1f}\nwidth = 1.6\nair_grab = true\n")
+    tip("TippRanken", "Dorf", "tip_ranken", a0x - 2.4, L.MUD_TOP, a0z, 2.5)
+    tip("TippFlattern", "Dorf", "tip_flattern", a0x, a0top, a0z, 1.8)
+    inst("PlatzAusstieg", G + "traversal/vine_wall.tscn", "Dorf", 14.05, L.MOOR_FLOOR, 44.5, yaw_to(1, 0),
+         f"height = {D - L.MOOR_FLOOR:.1f}\nwidth = 1.4\nair_grab = true\n")
+    for (x, z, top) in L.AUSGUCK[1:-1]:
+        screw("Dorf", x, top, z)
+    tx, tz, ttop = L.AUSGUCK[-1]
+    inst("ZahnradAusguck", C + "gear.tscn", "Dorf", tx + 0.2, ttop + 1.2, tz + 0.2, 0, f'quip_ids = {strs("quip_ausguck")}\n')
+    node("ErreichtAusguck", "Node3D", "Dorf", "radius = 1.8\nheight = 1.6\n", tx, ttop, tz, script="res://src/puzzles/reach_marker.gd")
+    # Übungs-Zielscheibe: frei, ohne Druck; Treffer lässt Honig auf dem Ausguck erscheinen
+    dx, dz = L.DORF_TARGET
+    inst("UebungsScheibe", G + "puzzles/hit_target.tscn", "Dorf", dx, 6.2, dz, yaw_to(tx - dx, tz - dz), 'accepts = PackedStringArray("nut")\n')
+    group("ScheibenLohn", "Dorf", script="res://src/gameplay/reveal.gd")
+    inst("Honig", C + "honey_pot.tscn", "Dorf/ScheibenLohn", tx + 0.6, ttop + 0.1, tz + 0.6)
+    node("ScheibenSchnur", "Node3D", "Dorf", f'sources = {paths("../UebungsScheibe")}\nrequired_count = 1\nreward_target = NodePath("../ScheibenLohn")\n',
+         script="res://src/puzzles/logic_counter.gd")
+    tip("TippZielen", "Dorf", "tip_zielen", tx, ttop, tz, 2.2, after="../ErreichtAusguck")
+    zipline("AusguckSeil", "Dorf", (tx - 0.9, ttop, tz - 0.9), (-6.0, D, 10.0))
+
+
+def tip(name, parent, tip_id, x, y, z, radius, after="", until=""):
+    extra = f'tip_id = "{tip_id}"\nradius = {radius}\n'
+    extra += f'after = NodePath("{after}")\n' if after else ""
+    extra += f'until = NodePath("{until}")\n' if until else ""
+    node(name, "Node3D", parent, extra, x, y, z, script="res://src/ui/context_tip.gd")
 
 
 def basins():
@@ -138,6 +180,14 @@ def basins():
     inst("Schleusenschild", M + "sign.tscn", "Becken", -30.0, D, 11.6, 180,
          f'dialogue_ids = {strs("schleuse_schild_1", "schleuse_schild_2", "schleuse_schild_3")}\n')
     inst("Kurbel", M + "clock_crank.tscn", "Becken", -27.0, D, 9.6, 0)
+    # Belohnung für das erste Becken: Truhe am Grund von C (erst trocken gut zu erreichen)
+    inst("Truhe", G + "puzzles/treasure_chest.tscn", "Becken", -37.2, L.BASIN_FLOOR, -1.8, 180, 'reward = NodePath("../TruheInhalt")\n')
+    group("TruheInhalt", "Becken", script="res://src/gameplay/reveal.gd")
+    for k in range(3):
+        screw("Becken/TruheInhalt", -38.6 + k * 1.2, L.BASIN_FLOOR, -3.4)
+    tip("TippTruhe", "Becken", "tip_truhe", -37.2, L.BASIN_FLOOR, -1.8, 3.0)
+    for i, x in enumerate((-18.0, -26.0)):   # Kisten auf dem langen Steg zu den Becken
+        inst(f"Kiste{i}", G + "breakable_crate.tscn", "Becken", x, D, 10.0, i * 25, f'contents = ExtResource("{res(C + "honey_pot.tscn", "PackedScene")}")\nkind = &"honey"\namount = 1\n')
 
 
 def werkstatt():
@@ -167,6 +217,7 @@ def climb():
     px, pz, _pr, ptop = L.PILLAR
     screw("Kletterweg", px, ptop, pz - 2.0)
     screw("Kletterweg", px + 1.5, ptop, pz + 1.5)
+    model("Laterne", "lantern", "Kletterweg", px + 1.6, ptop, pz - 1.4)
     zipline("NadelSeil", "Kletterweg", (px - 0.8, ptop, pz + 0.6), (-6.0, D, 33.0))
     inst("Moewe", G + "enemies/gull_drone.tscn", "Kletterweg", (ax0 + ax1) / 2, atop + 0.5, az, 0, "circle_radius = 6.0\ncircle_height = 5.0\nswoop_depth = 4.0\n")
     for k in range(3):   # Ebbe-Grotte in der Ostklippe
@@ -181,7 +232,15 @@ def stump():
         inst(f"Arm{i + 1}", M + "rot_arm.tscn", "Stumpf", SX, y, SZ, ry)
         arms.append(f"../Arm{i + 1}")
     model("Achse", "axle", "Stumpf", SX, L.F3_Y, SZ)
-    node("Uhrwerk", "Node", "Stumpf", f"rotators = {paths(*arms)}\nspeeds = {floats(20.0, 20.0, 20.0)}\nshowcase_target = NodePath(\"../Arm2\")\n",
+    # Leitpunkt: große Uhr außen am Stumpf, Blick zum Dorf; ihr Zeiger steht, bis das Uhrwerk läuft
+    ux, uz = SX - 0.48 * 7.6, SZ + 0.88 * 7.6
+    uyaw = yaw_to(-0.48, 0.88)
+    model("StumpfUhr", "clock_big", "Stumpf", ux, 22.0, uz, uyaw, s=4.5)
+    node("StumpfZeiger", "AnimatableBody3D", "Stumpf", "axis = Vector3(0, 0, 1)\ndegrees_per_second = 0.0\n", ux, 22.0, uz,
+         script="res://src/gameplay/rotator.gd", ry=uyaw)
+    model("Zeiger", "hand", "Stumpf/StumpfZeiger", 0, 0, -0.05, 0, rz=-120, s=4.5)
+    arms.append("../StumpfZeiger")
+    node("Uhrwerk", "Node", "Stumpf", f"rotators = {paths(*arms)}\nspeeds = {floats(20.0, 20.0, 20.0, -45.0)}\nshowcase_target = NodePath(\"../Arm2\")\n",
          script="res://src/puzzles/mechanism.gd")
     # Kammer mit Halterung hinter dem Gitter. Der Riegel innen hängt an einer Zugschnur zur Zielscheibe
     # über dem Gitter: mit dem Muttern-Spucker (Ego-Blick) treffen, dann hebt sich das Gitter.
@@ -225,6 +284,11 @@ def stump():
     inst("Door", M + "cuckoo_door.tscn", "Stumpf/Kuckuck", SX, L.F4_Y, SZ + 6.3, 0, 'mechanism = NodePath("../../Uhrwerk")\n')
     model("Bird", "cuckoo_bird", "Stumpf/Kuckuck", SX, L.F4_Y + 1.0, SZ + 5.2, 180)
     inst("ZahnradKuckuck", C + "gear.tscn", "Stumpf", SX, L.F4_Y + 1.0, SZ + 8.6, 0, f'quip_ids = {strs("quip_kuckuck_1", "quip_kuckuck_2")}\n')
+    f3x, f3y, f3z = polar(5.4, 285.0, L.F3_Y)
+    node("Fangnetz", "Node3D", "Stumpf", f'size = Vector3(10, 3, 10)\nback_to = Vector3({f3x - SX:.2f}, {f3y + 0.3 - 16.0:.2f}, {f3z - SZ:.2f})\n'
+         f'after = NodePath("../ErreichtF3")\nmin_peak_y = {L.F3_Y + 1.0}\n', SX, 16.0, SZ, script="res://src/gameplay/fall_catcher.gd")
+    for i, z in enumerate((28.0, 12.0, -3.0)):   # Kisten auf dem langen Tragweg
+        inst(f"Kiste{i}", G + "breakable_crate.tscn", "Stumpf", 29.6, D, z, i * 20, f'contents = ExtResource("{res(C + "honey_pot.tscn", "PackedScene")}")\nkind = &"honey"\namount = 1\n')
     zipline("BalkonSeil", "Stumpf", (SX, L.F4_Y, SZ + 9.4), (12.5, D, 38.0))
     model("Flutmarke", "tide_gauge", "Stumpf", 27.0, L.MOOR_FLOOR, -5.0)
     for i, z in enumerate((22.0, 6.0)):   # Käfer auf dem Tragweg: mit der Hemmung über dem Kopf kann Rusty nicht hauen
@@ -251,6 +315,7 @@ def north():
         inst(f"Broeckel{i}", G + "platforms/crumble_slab.tscn", "Nordweg", x, D, z)
     for (x, z) in ((0.0, 2.0), (0.0, -5.2), (3.0, -13.0), (9.0, -11.0), (15.5, -16.0), (15.5, -28.0), (15.5, -40.4), (6.0, -47.0)):
         screw("Nordweg", x, D, z)
+    node("BergZiel", "Node3D", "Nordweg", "", 0.0, D, -51.0)
     inst("Moewe", G + "enemies/gull_drone.tscn", "Nordweg", fx, D + 0.5, fz, 0, "circle_radius = 3.5\ncircle_height = 5.0\nswoop_depth = 4.0\n")
     # Ausstiege: wer ins Moor fällt, springt aus dem Wasser an die Ranken und klettert zurück auf den Steg
     for i, (x, z, ox, oz) in enumerate(((-1.2, 18.0, -1, 0), (1.2, 2.0, 1, 0), (-5.0, -10.0, -1, 0), (13.0, -16.0, -1, 0), (16.7, -28.0, 1, 0), (18.0, -47.0, 1, 0))):
@@ -268,11 +333,19 @@ def north():
 
 
 def chain():
-    steps = ["Becken/PumpeC", "Becken/BeckenB", "Becken/BeckenA", "Becken/Schleuse", "Werkstatt/Notiz", "Dorf/Schlammdeckel",
-             "Werkstatt/Tresor", "Stumpf/Riegel", "Stumpf/Halterung", "Stumpf/ErreichtF2", "Stumpf/ErreichtF3", "Stumpf/ErreichtBalkon"]
-    node("Raetselkette", "Node", ".", f'steps = {paths(*["../" + s for s in steps])}\nhint_prefix = "hint_moor_"\n'
-         'start_marker = NodePath("../Becken/Schleusenschild")\n', script="res://src/puzzles/puzzle_chain.gd")
+    steps = ["Dorf/ErsteEbbe", "Dorf/ErreichtAusguck", "Becken/PumpeC", "Becken/BeckenB", "Becken/BeckenA", "Becken/Schleuse",
+             "Werkstatt/Notiz", "Dorf/Schlammdeckel", "Werkstatt/Tresor", "Stumpf/Riegel", "Stumpf/Halterung",
+             "Stumpf/ErreichtF2", "Stumpf/ErreichtF3", "Stumpf/ErreichtBalkon"]
+    node("Raetselkette", "Node", ".", f'steps = {paths(*["../" + s for s in steps])}\nhint_prefix = "hint_moor_"\n', script="res://src/puzzles/puzzle_chain.gd")
+    # Was Kamera und „!“ je Schritt zeigen; "-" = nichts (Such-Schritte sollen Entdeckungen bleiben)
+    looks = ["Dorf/Kurbel", "Dorf/ErreichtAusguck", "Becken/Schleusenschild", "Becken/PumpeB", "Becken/PumpeA", "Becken/Schleuse",
+             "Werkstatt/Notiz", "-", "Werkstatt/Tresor", "Stumpf/Zielscheibe", "Stumpf/Halterung", "", "", "Stumpf/Kuckuck/Door"]
+    node("Wegweiser", "Node", "Raetselkette", f'look_targets = {paths(*[("../" + t) if t else "" for t in looks])}\n'
+         'final_target = NodePath("../Nordweg/BergZiel")\nfinal_id = "weiter_moor_ende"\n', script="res://src/puzzles/chain_guide.gd")
     node("TippTaste", "Node", ".", "", script="res://src/ui/hint_button.gd")
+    node("Einstiegsflug", "Node3D", ".", "points = PackedVector3Array(6, 30, 72, 14, 26, 8, 22, 15, 58, 2, 7.5, 50)\n"
+         "looks = PackedVector3Array(32, 18, -18, 32, 22, -18, 23, 8, 42, 6, 4, 38)\n"
+         f'dialogue_ids = {strs("intro_1", "intro_2", "intro_3")}\n', script="res://src/camera/camera_flight.gd")
 
 
 def mountain_link():
@@ -293,7 +366,7 @@ def borders(parent, x0, x1, z0, z1, y0=-12.0, h=80.0, gap=None):
 
 
 def player_and_ui():
-    nodes.append(f'[node name="Player" parent="." instance=ExtResource("{res("res://scenes/player/player.tscn")}")]\ntransform = {B.xf(0, D + 0.2, 43.5, 0)}\n')
+    nodes.append(f'[node name="Player" parent="." instance=ExtResource("{res("res://scenes/player/player.tscn")}")]\ntransform = {B.xf(0, D + 0.2, 43.5, 73.0)}\n')
     nodes.append(f'[node name="CameraRig" parent="." instance=ExtResource("{res("res://scenes/camera/camera_rig.tscn")}")]\ntarget_path = NodePath("../Player")\n')
     for n, p in (("Hud", "hud"), ("DialogueBox", "dialogue_box"), ("DebugOverlay", "debug_overlay")):
         nodes.append(f'[node name="{n}" parent="." instance=ExtResource("{res(f"res://scenes/ui/{p}.tscn")}")]\n' + ("visible = false\n" if n == "DebugOverlay" else ""))
@@ -316,7 +389,7 @@ def build_moor():
     borders(".", -60.0, 58.0, -100.0, 58.0)
     n_moor = len(B.SCREWS)
     berg_screws = 10
-    node("LevelInfo", "Node", ".", f'world_id = &"moorprobe"\ntotals = {{"gear": 3, "screw": {n_moor + berg_screws}, "clock_key": 1}}\n'
+    node("LevelInfo", "Node", ".", f'world_id = &"moorprobe"\ntotals = {{"gear": 4, "screw": {n_moor + berg_screws}, "clock_key": 1}}\n'
          f'extra = {{"screw": {berg_screws}, "clock_key": 1}}\ntest_abilities = {strs("ram_fist")}\nmusic = "music_hub"\n', script="res://src/core/level_info.gd")
     player_and_ui()
     B.write(os.path.join(ROOT, "scenes", "levels", "moorprobe.tscn"), '[node name="Moorprobe" type="Node3D"]\n')

@@ -60,3 +60,7 @@ signal showcase_started(target: Node3D)
 signal showcase_finished
 ## Fortschritt (Rätselschritt, Becken, Gegenstand …) – der Speicherstand merkt ihn sich.
 signal progress_changed
+
+## Kurzer Zuruf (meist Pip) am Bildschirmrand, ohne das Spiel anzuhalten – Tipps, Schubser, Kontext-Hilfe.
+@warning_ignore("unused_signal")
+signal callout_requested(text_id: String)

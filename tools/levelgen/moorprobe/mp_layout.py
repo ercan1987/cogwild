@@ -82,6 +82,9 @@ def ground(X, Z):
     for (bx, bz, brx, brz, btop) in MUD_BANKS:
         k = np.sqrt(((X - bx) / brx) ** 2 + ((Z - bz) / brz) ** 2)
         h = np.maximum(h, MOOR_FLOOR + (btop - MOOR_FLOOR) * np.clip((1.3 - k) / 0.4, 0, 1))
+    # Ebbe-Bucht östlich vom Dorfplatz: tiefer, damit der Schlammpfad nur bei Ebbe trocken liegt
+    k = np.sqrt(((X - 21.0) / 8.5) ** 2 + ((Z - 43.5) / 7.0) ** 2)
+    h = np.minimum(h, -3.0 + 3.6 * np.clip((k - 0.75) / 0.35, 0, 1))
     portal = np.clip((8.0 - np.abs(X)) / 3.0, 0, 1) * np.clip((Z + 44.0) / -4.0, 0, 1)
     h = np.maximum(h, MOOR_FLOOR + (DECK_Y - 0.1 - MOOR_FLOOR) * portal)
     return h + 0.25 * np.sin(X * 0.21 + np.cos(Z * 0.17) * 2.0) * np.sin(Z * 0.19)
@@ -94,3 +97,9 @@ NORTH_DECKS = [(-1.2, 1.2, 9.0, 29.0, False), (-1.2, 1.2, -4.0, 9.0, False),    
                (-1.2, 1.2, -52.0, -45.8, False)]
 CRUMBLE_PLANKS = [(15.5, -38.3), (15.5, -42.5)]   # Bröckelplanken zwischen Steg und Plattform
 FISHER_ISLAND = (0.0, -11.0)
+
+# Einstieg am Dorfplatz: Schlammpfad (nur bei Ebbe trocken) zum Ausguck, oben das Einstiegs-Zahnrad
+MUD_TOP = -1.4
+MUD_PATH = [(14.6, 43.0), (17.6, 45.6), (20.2, 43.0), (21.0, 40.0)]   # Mittellinie, 2,4 m breit
+AUSGUCK = [(23.5, 40.0, 4.4), (26.2, 42.6, 6.5), (24.0, 45.2, 8.6), (21.2, 43.6, 10.7)]   # x, z, Oberkante
+DORF_TARGET = (15.0, 49.0)            # Übungs-Zielscheibe auf einem Pfahl im Wasser

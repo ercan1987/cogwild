@@ -81,6 +81,33 @@ def hut(v, c, x, z, w=4.2, d=3.6, h=2.8, roof=THATCH, yaw=0.0):
     c.cone(P(x, y + h + 1.0, z), max(w, d) * 0.85, 0.15, 2.0, None, seg=4, rot=(0, 0, 45))
 
 
+def ausguck(v, c):
+    """Schlammpfad (Ebbe) und Ausguck: Sockel mit Ranken, drei Plattformen auf Pfählen, oben Fahnenmast."""
+    pts = L.MUD_PATH
+    for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+        length = math.hypot(x1 - x0, z1 - z0) + 1.2
+        yaw = math.degrees(math.atan2(-(z1 - z0), x1 - x0))
+        pos = P((x0 + x1) / 2, (L.MUD_TOP + L.MOOR_FLOOR) / 2, (z0 + z1) / 2)
+        size = (length, 2.4, L.MUD_TOP - L.MOOR_FLOOR)
+        v.box(pos, size, lambda p: MUD if (p.x + p.y) % 1.4 < 0.7 else MUD2, rot=(0, 0, yaw))
+        c.box(pos, size, None, rot=(0, 0, yaw))
+    for i, (x, z, top) in enumerate(L.AUSGUCK):
+        if i == 0:   # massiver Sockel aus Brettern, an der Westseite wachsen Ranken
+            h = top - L.MOOR_FLOOR
+            v.box(P(x, L.MOOR_FLOOR + h / 2, z), (2.6, 2.6, h), lambda p: PLANK if int(p.z / 0.6) % 2 else PLANK2)
+            c.box(P(x, L.MOOR_FLOOR + h / 2, z), (2.6, 2.6, h), None)
+            continue
+        v.box(P(x, top - 0.2, z), (2.6, 2.6, 0.4), lambda p: PLANK if int((p.x + p.y) / 0.5) % 2 else PLANK2)
+        c.box(P(x, top - 0.2, z), (2.6, 2.6, 0.4), None)
+        for dx, dz in ((-1.1, -1.1), (1.1, -1.1), (-1.1, 1.1), (1.1, 1.1)):
+            v.cone(P(x + dx, (top + L.MOOR_FLOOR) / 2 - 0.2, z + dz), 0.13, 0.11, top - L.MOOR_FLOOR - 0.4, POST, seg=5)
+    x, z, top = L.AUSGUCK[-1]
+    v.cone(P(x + 1.0, top + 1.6, z + 1.0), 0.07, 0.07, 3.2, POST, seg=5)          # Fahnenmast
+    v.box(P(x + 1.5, top + 2.8, z + 1.0), (0.9, 0.04, 0.6), RED)
+    tx, tz = L.DORF_TARGET   # Pfahl der Übungs-Zielscheibe
+    v.cone(P(tx, (L.MOOR_FLOOR + 6.2) / 2, tz), 0.16, 0.14, 6.2 - L.MOOR_FLOOR, POST, seg=6)
+
+
 def village():
     v, c = Builder(3), Builder(4)
     D = L.DECK_Y
@@ -102,6 +129,7 @@ def village():
     c.box(P(fx + 3.2, D + 1.0, fz - 2.6), (2.2, 2.0, 2.0), None)
     for k in range(3):
         v.box(P(fx - 3.0 + k * 0.7, D + 0.9, fz - 3.9), (0.08, 0.05, 1.8), POST)
+    ausguck(v, c)
     ux, uz = L.UHRMACHER   # Uhrmacherhaus: zwei Stockwerke, flaches Dach mit Uhr
     hgt = L.UHRMACHER_ROOF - D
     v.box(P(ux, D + hgt / 2, uz), (5.0, 5.0, hgt), lambda p: WALL if int(p.z / 1.5) % 2 else WALL2)
@@ -407,6 +435,16 @@ def flood_mark():
     save("flood_mark", {"Mark": (b, None)})
 
 
+def lantern():
+    """Leitpunkt: Laterne auf einem Mast, leuchtet (Vertex-Farbe GLOW, Material ohne Licht)."""
+    b, g = Builder(40), Builder(41)
+    b.cone((0, 0, 1.6), 0.09, 0.07, 3.2, POST, seg=5)
+    b.box((0, 0, 3.25), (0.7, 0.7, 0.1), IRON2)
+    b.cone((0, 0, 4.25), 0.55, 0.05, 0.5, IRON2, seg=4, rot=(0, 0, 45))
+    g.box((0, 0, 3.65), (0.55, 0.55, 0.7), SUN)
+    save("lantern", {"Lantern": (b, None), "Glow": (g, None)})
+
+
 def main():
     for f in (village, basins, mangrove, clock_crank, pump, lever, tresor, hemmung, socket, grille, mud_lid, cuckoo,
               fungus, rot_arm, axle, duct, pip, sign):
@@ -419,7 +457,8 @@ def main():
     hand("hand_glow", GLOW)
     gate()
     gate("exit_door", 3.4, 3.5, PLANK2)
-    for f in (npc_quak, npc_motte, tide_gauge, flood_mark):
+    clock_face("clock_big", BRASS)
+    for f in (npc_quak, npc_motte, tide_gauge, flood_mark, lantern):
         f()
 
 

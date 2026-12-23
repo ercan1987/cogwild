@@ -39,6 +39,10 @@ func _next() -> void:
 		return
 	_busy = true
 	var player: Player = get_tree().get_first_node_in_group(&"player") as Player
+	var waited: float = 0.0   # erst Jubel und Dialoge zu Ende laufen lassen
+	while player and player.input_locked and waited < 20.0:
+		await get_tree().process_frame
+		waited += get_process_delta_time()
 	var prev: Camera3D = get_viewport().get_camera_3d()
 	_place(target, player, prev)
 	_cam.current = true

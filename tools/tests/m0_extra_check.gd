@@ -33,16 +33,16 @@ func _run() -> void:
 	print("==== M0 Moorprobe – Feinschliff ====")
 	# Kettenmarker und Kurbel-Vorschau
 	var marker: Label3D = null
-	for c: Node in N("Becken/Schleusenschild").get_children():
+	for c: Node in N("Dorf/Kurbel").get_children():
 		if c is Label3D and (c as Label3D).text == "!": marker = c
-	_ok("Startmarker \"!\" über dem Schleusenschild", marker != null and marker.text == "!", str(marker))
+	_ok("Startmarker \"!\" über der Dorf-Kurbel", marker != null and marker.text == "!", str(marker))
 	var crank: ClockCrank = N("Becken/Kurbel") as ClockCrank
 	var before: int = WorldClock.phase
 	await _put(crank.global_position + Vector3(0, 0, 1.2)); await _wait(0.2)
 	_ok("Kurbel-Hinweis zeigt vor und zurück", crank.prompt_text().contains("zurück"), crank.prompt_text().replace("\n", " | "))
 	await _tap(&"attack"); await _wait(0.4)
 	_ok("Hieb an der Kurbel dreht die Uhr zurück", WorldClock.phase == posmod(before - 1, 4), "%d -> %d" % [before, WorldClock.phase])
-	await _wait(1.3); await _tap(&"interact"); await _wait(0.4)
+	await _wait(1.3); await _unlock(); await _tap(&"interact"); await _wait(0.4)
 	_ok("F dreht wieder vor", WorldClock.phase == before)
 	# Nordsteg: Lücke, Fischer-Insel, Zickzack, Bröckelplanken, Tunnel
 	N("Nordweg/Moewe").queue_free()   # Weg prüfen, nicht den Kampf (die Möwe kann Rusty ins Moor stoßen)

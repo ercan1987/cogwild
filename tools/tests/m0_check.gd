@@ -127,6 +127,11 @@ func _run() -> void:
 	# Hilfe: H gibt den ersten Tipp, nochmal H den deutlicheren
 	await _tap(&"hint"); await _unlock(); await _tap(&"hint"); await _unlock()
 	_ok("Tipp-Taste: Stufe 1 und 2 zum ersten Schritt", GameState.journal.has("hint_moor_1_1") and GameState.journal.has("hint_moor_1_2"), str(GameState.journal))
+	# Einstieg (ausführlich in m0_einstieg_check): Dorf-Kurbel auf Morgen, oben auf dem Ausguck das erste Zahnrad
+	await _crank_to("Dorf/Kurbel", WorldClock.MORGEN, Vector3(0, 0, -1.2))
+	await _put(Vector3(21.2, 10.9, 43.6), 1.0); await _unlock(); await _wait(1.5); await _unlock(); await _wait(3.0); await _unlock()
+	_ok("Einstieg: erste Ebbe und Ausguck-Zahnrad", chain.next_step() == 2 and GameState.count(&"gear") == 1, "Schritt %d" % chain.next_step())
+	WorldClock.set_phase(WorldClock.MITTAG); await _wait(3.0)
 	# 1-3: Schleusen – erst falsch (Mittag / volles Ziel), dann richtige Reihenfolge bei Ebbe
 	await _pump("C")
 	_ok("Pumpe C geht mittags nicht (Moor zu hoch)", _basin("C").full)
@@ -243,7 +248,7 @@ func _run() -> void:
 	await _put(_polar(5.4, 90.0, 27.5))
 	await _walk(_polar(8.6, 90.0, 27.5), 3.0); await _wait(0.5); await _unlock()
 	_ok("Kuckuckstür auf, Balkon-Zahnrad geholt", GameState.count(&"gear") == gears + 1 and (N("Stumpf/ErreichtBalkon") as Triggerable).is_completed)
-	_ok("Alle 3 Zahnräder, Kette gelöst", GameState.count(&"gear") == 3 and chain.is_solved(), "Zahnräder %d, offener Schritt %d" % [GameState.count(&"gear"), chain.next_step()])
+	_ok("Alle 4 Zahnräder, Kette gelöst", GameState.count(&"gear") == 4 and chain.is_solved(), "Zahnräder %d, offener Schritt %d" % [GameState.count(&"gear"), chain.next_step()])
 	# Nachladen: Berg-Zelle lädt im Tunnel, Fernsicht verschwindet, Eingesammeltes bleibt weg
 	var st: RegionStreamer = lv.get_node("BergZelle") as RegionStreamer
 	_ok("Berg anfangs nicht geladen, Fernsicht sichtbar", not st.is_loaded() and N("Fernsicht").visible)

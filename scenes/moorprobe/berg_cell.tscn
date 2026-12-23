@@ -39,34 +39,34 @@ lift = 8.5
 transform = Transform3D(-1.0000, 0.0000, -0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, -1.0000, 3.200, 3.000, -121.000)
 dialogue_ids = PackedStringArray("berg_schild_1")
 
-[node name="Schraube53" parent="." instance=ExtResource("r7")]
+[node name="Schraube68" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 23.708, 6.975, -133.386)
 
-[node name="Schraube54" parent="." instance=ExtResource("r7")]
+[node name="Schraube69" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -5.354, 10.525, -170.851)
 
-[node name="Schraube55" parent="." instance=ExtResource("r7")]
+[node name="Schraube70" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -17.145, 14.075, -124.925)
 
-[node name="Schraube56" parent="." instance=ExtResource("r7")]
+[node name="Schraube71" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 26.371, 17.625, -143.756)
 
-[node name="Schraube57" parent="." instance=ExtResource("r7")]
+[node name="Schraube72" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -15.180, 21.175, -166.599)
 
-[node name="Schraube58" parent="." instance=ExtResource("r7")]
+[node name="Schraube73" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -3.263, 25.003, -118.802)
 
-[node name="Schraube59" parent="." instance=ExtResource("r7")]
+[node name="Schraube74" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 24.696, 28.275, -154.332)
 
-[node name="Schraube60" parent="." instance=ExtResource("r7")]
+[node name="Schraube75" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -22.463, 31.825, -158.765)
 
-[node name="Schraube61" parent="." instance=ExtResource("r7")]
+[node name="Schraube76" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 2.792, 35.375, -119.714)
 
-[node name="Schraube62" parent="." instance=ExtResource("r7")]
+[node name="Schraube77" parent="." instance=ExtResource("r7")]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 16.737, 38.925, -161.219)
 
 [node name="Schluessel" parent="." instance=ExtResource("r8")]

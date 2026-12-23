@@ -26,6 +26,7 @@ func _ready() -> void:
 	EventBus.gear_celebration_started.connect(func(_g: Node3D) -> void: _show_row(&"gear", show_time + 2.0))
 	_on_health(GameState.health, GameState.max_health)
 	_health_t = 0.0
+	add_child(PipCallout.new())
 
 
 func _build_row(k: StringName) -> void:
