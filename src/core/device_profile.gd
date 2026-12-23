@@ -3,6 +3,8 @@ extends Node
 ## Geräte-Auflösung (z. B. 2532 × 1170) – das kostet ein Vielfaches und macht jede Eingabe zäh.
 ## Auf Mobilgeräten: 3D-Auflösung passend skaliert (Oberfläche bleibt scharf), kein MSAA, 60 Bilder/s
 ## als Obergrenze und dynamische Auflösung: fällt die Bildrate, sinkt die 3D-Auflösung, sonst steigt sie.
+## PC (Forward+-Renderer): volle Qualität – weiche Schatten der Sonne, Umgebungsverdeckung (SSAO), indirektes Licht
+## (SSIL), Leuchten (Glow), MSAA 4×. Browser und Handy nutzen den Kompatibilitäts-Renderer als vereinfachte Fassung.
 ## URL-Zusätze im Browser: ?hd = volle Auflösung, ?fps = Bildrate anzeigen.
 
 @export var target_height: float = 720.0    ## gewünschte 3D-Pixelhöhe auf Mobilgeräten
@@ -13,6 +15,7 @@ extends Node
 @export var check_every: float = 1.5
 
 var mobile: bool = false
+var high: bool = false   ## PC-Qualität (Forward+)
 var dynamic: bool = true
 var _t: float = 0.0
 var _fps_label: Label
@@ -24,8 +27,32 @@ func _ready() -> void:
 		query = str(JavaScriptBridge.eval("location.search", true))
 	if TouchControls.is_mobile() and not query.contains("hd"):
 		apply_mobile()
-	if query.contains("fps"):
+	if query.contains("fps") or OS.get_cmdline_user_args().has("--fps"):
 		_show_fps()
+	high = RenderingServer.get_current_rendering_method() == "forward_plus"
+	if high:
+		get_tree().root.msaa_3d = Viewport.MSAA_4X
+		get_tree().node_added.connect(_upgrade)
+
+
+## PC-Fassung: Umgebung und Sonne beim Laden einer Szene aufwerten (die Level bleiben für alle Fassungen gleich).
+func _upgrade(n: Node) -> void:
+	if n is WorldEnvironment:
+		var env: Environment = (n as WorldEnvironment).environment
+		if env:
+			env.ssao_enabled = true
+			env.ssao_radius = 1.2
+			env.ssao_intensity = 1.6
+			env.ssil_enabled = true
+			env.glow_enabled = true
+			env.glow_intensity = 0.6
+			env.glow_bloom = 0.08
+			env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	elif n is DirectionalLight3D:
+		var sun: DirectionalLight3D = n as DirectionalLight3D
+		sun.shadow_enabled = true
+		sun.shadow_blur = 1.5
+		sun.directional_shadow_max_distance = 80.0
 
 
 func apply_mobile() -> void:

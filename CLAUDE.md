@@ -6,9 +6,9 @@ Vollständige Design-Referenz: `docs/COGWILD_SPEC_V2.md`.
 
 ## Technische Leitplanken (NICHT verhandelbar)
 - **Engine:** Godot 4 (exakte Version aus `project.godot` beachten — keine APIs aus fremden Versionen raten).
-- **Renderer:** `gl_compatibility` (WebGL 2 / Browser-fähig für Playtests & Itch.io-Demo, später PC/Steam-Build).
+- **Plattformen (Entscheidung Dez. 2026):** PC-Spiel steht im Vordergrund (Renderer `forward_plus`: Schatten, SSAO, SSIL, Glow, MSAA 4×, später Fell-Shader). Browser und Handy sind eine vereinfachte Fassung mit `gl_compatibility` (`rendering_method.web`/`.mobile`). Level bleiben für alle Fassungen gleich; die PC-Aufwertung macht das Autoload `Device`.
 - **Sprache:** Strikt typisiertes GDScript (`var x: float = 0.0`, `func foo() -> void:`). Keine GDExtensions, kein C#, keine externen Plugins mit nativem Code.
-- **Performance-Budget (Browser):** Max. 60.000 Dreiecke, max. 120 Draw Calls pro Frame, 1 DirectionalLight, Vertex-Colors + 128px-Texturen, farbiger Distanznebel.
+- **Performance-Budget (Browser/Handy, vereinfachte Fassung):** Max. 60.000 Dreiecke, max. 120 Draw Calls pro Frame, 1 DirectionalLight, Vertex-Colors + 128px-Texturen, farbiger Distanznebel.
 - **Audio (Web-Export):** Keine riskanten Multi-Track-Sync-Hacks ohne Browser-Test. Zonen-Musik nutzt sauberes Crossfading (`AudioStreamPlayer` A/B-Deck) oder im Browser verifiziertes `AudioStreamSynchronized`.
 
 ## Goldene Regeln für Claude (Anti-Chaos-Protokoll)
