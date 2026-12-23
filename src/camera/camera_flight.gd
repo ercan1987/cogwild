@@ -26,7 +26,9 @@ func _ready() -> void:
 
 func _start() -> void:
 	await get_tree().create_timer(0.3).timeout
-	if not allowed or points.size() < 2 or SaveManager.has_save(GameState.world_id):
+	var saved: bool = SaveManager.has_save(GameState.world_id)
+	print("Einstiegsflug: erlaubt=%s, Spielstand=%s, Welt=%s" % [allowed, saved, GameState.world_id])
+	if not allowed or points.size() < 2 or saved:
 		return
 	await play()
 
