@@ -54,7 +54,7 @@ Schreibweise: Schritte mit „→“, **[Z]** = Zahnrad, **[BS]** = Bauplan-Seit
 2. **Uhrmacher-Tresor [Z]** (braucht 1): Code = die Zeit, die die drei stehengebliebenen Uhren im Pfahldorf zeigen → eine ist mit
    Schlamm verdeckt (Stampfer), eine hängt im Kronendach (nur von oben lesbar), eine spiegelt sich im Wasser (Ziffern umgedreht lesen) →
    im Tresor: **Hemmung**, Zahnrad.
-3. **Kuckucksuhr [Z]** (braucht Hemmung): Pip kriecht durch die Röhre in den Kuckucksstumpf, findet die Lücke → Rusty trägt die
+3. **Kuckucksuhr [Z]** (braucht Hemmung): das Gitter im Stumpf hängt an einer Zugschnur zur Zielscheibe (Muttern-Spucker); die Messingröhre ist nur ein Vorgeschmack auf Welt 3 (Pip-Solo bei Mira) → Rusty trägt die
    Hemmung über die Wurzelbögen hinauf → Uhr läuft; der Kuckuck öffnet zu jeder Uhrzeit eine andere Etagentür →
    die 4 Etagen nur durch passendes Umstellen der Zeiger-Kurbel draußen nacheinander durchqueren → Zahnrad im Uhrkopf.
 4. **Frosch-Chor [Z]:** Notenrolle ist in 3 Teile zerrissen (Krötenhöhle, Kronendach, Glühwürmchen-Nest nur nachts) → zusammensetzen →

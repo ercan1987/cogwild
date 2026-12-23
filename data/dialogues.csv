@@ -70,7 +70,7 @@ notiz_2,Uhrmacher-Notiz,"Drei Uhren blieben stehen, als das Moor kam. Die rote v
 notiz_3,Uhrmacher-Notiz,"Die grüne liegt auf meinem Dach – von unten sieht man sie nie."
 notiz_4,Uhrmacher-Notiz,"Die blaue hat Zeiger aus Glühholz. Die sieht man nur, wenn es dunkel ist."
 notiz_5,Pip,"Tschiep! Und die Hemmung im Tresor gehört bestimmt in die große Kuckucksuhr im hohlen Stumpf!"
-riegel_hinweis,,Ein Riegel – von innen zu öffnen.
+riegel_hinweis,,Ein Riegel mit Zugschnur nach oben.
 hint_moor_1_1,Pip,"Die Becken der versunkenen Stadt sind voll. Lies mal das Schild vom Schleusenwärter!"
 hint_moor_1_2,Pip,"Die Pumpe an Becken C schiebt ins Moor – das geht nur bei Ebbe. Dreh die Uhr auf Morgen!"
 hint_moor_1_3,Pip,"Uhr auf Morgen stellen, dann die Pumpe an der Ostwand von Becken C benutzen."
@@ -93,8 +93,8 @@ hint_moor_7_1,Pip,"Drei Uhren, drei Stunden: Rot, Grün, Blau. Hast du alle gese
 hint_moor_7_2,Pip,"Grün liegt auf dem Dach des Uhrmacherhauses – schau von oben, von der Felsnadel! Blau braucht die Nacht."
 hint_moor_7_3,Pip,"Über die Simse an der Westklippe und den Felsbogen auf die Felsnadel. Und nachts die Uhr an der Hütte am Dorfplatz anschauen."
 hint_moor_8_1,Pip,"Die Hemmung passt in den Kuckucksstumpf – aber vor der Halterung ist ein Gitter."
-hint_moor_8_2,Pip,"Das Gitter ist von innen verriegelt. Für dich ist da kein Durchkommen – für mich schon!"
-hint_moor_8_3,Pip,"Schick mich durch die Messingröhre an der Ostseite des Stumpfs. Innen ziehe ich den Riegel!"
+hint_moor_8_2,Pip,"Der Riegel innen hat eine Schnur – sie führt hoch zu der Zielscheibe über dem Gitter."
+hint_moor_8_3,Pip,"Ego-Blick an, auf die Scheibe über dem Gitter zielen und eine Mutter spucken!"
 hint_moor_9_1,Pip,"Das Gitter ist offen. Jetzt fehlt nur die Hemmung."
 hint_moor_9_2,Pip,"Die Hemmung lag im Tresor. Trag sie über die Stege zum Stumpf."
 hint_moor_9_3,Pip,"Hemmung aufheben (F), zum Stumpf tragen, in die Halterung hinter dem Gitter einsetzen (F)."
@@ -123,3 +123,5 @@ quak_1,Fischer Quak,"Quak. Morgens beißen sie. Danach nur noch die Möwen-Drohn
 quak_2,Fischer Quak,"Der alte Nordsteg ist eingebrochen. Spring über die Lücke, und auf den morschen Planken hinten bloß nicht stehen bleiben."
 quak_3,Fischer Quak,"Wenn du später schnell zurück willst: Vom Berggipfel geht ein Seil runter auf die Klippe. Hab ich selbst gespannt. Quak."
 quak_wieder,Fischer Quak,"Komm morgen früh wieder. Mittags schlaf ich. Quak."
+roehre_schild_1,Schild,"Messingröhre – nur für ganz Kleine. Wer hier durch will, muss schlüpfen können."
+roehre_schild_2,Pip,"Tschiep! Da passe ich fast durch … aber allein trau ich mich noch nicht. Vielleicht kann mir das mal jemand beibringen."

@@ -1,6 +1,6 @@
 extends "res://tools/tests/play_base.gd"
 ## Meilenstein M0 (nur lokal): die komplette Rätselkette der Moorprobe mit der echten Steuerung –
-## Schleusen in richtiger Reihenfolge, Werkstatt, Uhren, Tresor, Hemmung tragen, Pip-Röhre,
+## Schleusen in richtiger Reihenfolge, Werkstatt, Uhren, Tresor, Hemmung tragen, Zielscheibe über dem Gitter,
 ## Kuckucksstumpf über Flut, Nachtpilze und Uhrwerk-Arme, dazu Hinweise und das Nachladen des Bergs.
 
 const SX: float = 32.0
@@ -118,18 +118,6 @@ func _board(i: int, top: float) -> bool:
 		await _wait(0.03)
 	return false
 
-
-func _pip_walk(pip: PipSolo, to: Vector3, seconds: float) -> void:
-	_stick(1.0)
-	for i in int(seconds / 0.05):
-		await _wait(0.05)
-		var d: Vector3 = to - pip.global_position
-		rig.yaw = atan2(-d.x, -d.z); rig.yaw_goal = rig.yaw
-		if Vector2(d.x, d.z).length() < 0.4: break
-	_stick(0.0)
-	await _wait(0.2)
-
-
 func _run() -> void:
 	lv = (load("res://scenes/levels/moorprobe.tscn") as PackedScene).instantiate()
 	add_child(lv)
@@ -199,17 +187,18 @@ func _run() -> void:
 	await _put(Vector3(35.0, 2.6, SZ))
 	await _walk(Vector3(39.0, 2.5, SZ), 2.0)
 	_ok("Gitter versperrt die Kammer", p.global_position.x < 37.1, "x %.2f" % p.global_position.x)
-	# Pip durch die Röhre: Riegel ziehen
+	# Zielscheibe über dem Gitter mit dem Muttern-Spucker treffen: Zugschnur zieht den Riegel
 	var screws0: int = GameState.count(&"screw")
-	await _use("Stumpf/RoehreEingang", Vector3(0.9, 0, 0))
-	var pip: PipSolo = lv.get_node("PipSolo") as PipSolo
-	_ok("Pip startet allein in der Röhre", pip.is_in_group(&"pip_active") and p.input_locked)
-	await _pip_walk(pip, Vector3(39.1, 2.8, SZ + 0.3), 4.0)
-	await _tap(&"interact"); await _wait(1.8)
-	_ok("Pip sammelt Röhren-Schrauben und zieht den Riegel", GameState.count(&"screw") >= screws0 + 3 and (N("Stumpf/Riegel") as Triggerable).is_completed,
-		"Schrauben +%d" % (GameState.count(&"screw") - screws0))
-	await _tap(&"respawn"); await _wait(0.4)
-	_ok("Pip zurück, Rusty wieder steuerbar", not pip.is_in_group(&"pip_active") and not p.input_locked)
+	var target: HitTarget = N("Stumpf/Zielscheibe") as HitTarget
+	await _put(Vector3(34.0, 2.6, SZ))
+	var nut: NutProjectile = (load("res://scenes/gameplay/projectiles/nut.tscn") as PackedScene).instantiate()
+	lv.add_child(nut)
+	var from: Vector3 = p.global_position + Vector3(0, 1.4, 0)
+	nut.launch(from, (target.hit_position() - from).normalized() * 30.0 + Vector3.UP * 0.6, p)
+	await _wait(2.0)
+	_ok("Mutter trifft die Scheibe über dem Gitter, Riegel geht auf", target.is_completed and (N("Stumpf/Riegel") as Triggerable).is_completed)
+	await _walk(Vector3(38.6, 2.5, SZ - 1.0), 2.0); await _walk(Vector3(38.6, 2.5, SZ + 1.0), 2.0)
+	_ok("Gitter offen, Kammer-Schrauben geholt", GameState.count(&"screw") >= screws0 + 3, "Schrauben +%d" % (GameState.count(&"screw") - screws0))
 	# 9: Hemmung einsetzen
 	await _put(hem.global_position + Vector3(1.0, 0, 0)); await _tap(&"interact"); await _wait(0.2)
 	await _put(Vector3(35.5, 2.6, SZ))

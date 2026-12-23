@@ -9,7 +9,7 @@ Zweck: Bevor die große Welt gebaut wird, beweist M0 alle neuen Grundlagen an ei
 |---|---|
 | Weltuhr | Autoload `WorldClock` (Morgen/Mittag/Abend/Nacht), Werte in `resources/time_of_day.tres`, Zeiger-Kurbeln (`ClockCrank`), `TimeEnvironment` (Licht/Himmel/Nebel), `TideFollower` (Ebbe/Flut), `TimeVisibility` (z. B. Leuchtpilze nur nachts), Uhrzeit oben im HUD |
 | Rätsel-Baukasten 2.0 | `Interactable` (F-Taste, nur das nächste Objekt reagiert), `WaterBasin` + `BasinPump` (Becken-Logik), `ConditionLever` (Bedingungen: Becken leer, Tageszeit), `CodeDial` + `DialLock` (Zahlenschloss), `MudLid` (Stampfer), `Carryable` + `ItemSocket` (Tragen/Einsetzen), `Mechanism` + `CuckooDoor` (Uhrwerk), `ReadableSign`, `ReachMarker` |
-| Pip allein | `PipSolo` (eigene kleine Steuerung, passt durch 0,7-m-Röhren), `PipTube` (Eingang/Ausgang), Kamera folgt Pip (`camera_focus_changed`) |
+| Pip allein | `PipSolo`, `PipTube` sind gebaut und getestet, werden aber erst ab Welt 3 (Mira) eingesetzt; in der Moorprobe nicht mehr verbaut |
 | Hilfe | `PuzzleChain` + Taste **H**: Pip gibt Tipps in 3 Stufen (Richtung → Werkzeug → Lösung), gefundene Tipps im Rätselbuch (`GameState.journal`) |
 | Volumen-Felsen | `tools/blender/volume_rock.py`: Gelände als Distanzfeld → Marching Cubes → ausgedünnt, Vertex-Farben je Fläche. Echte Überhänge, Felsbogen, Felsnadel mit Pilzkappe, Gänge im Fels, hohler Baumstumpf, hohler Berg |
 | Nachladen | `RegionStreamer`: der Hohle Berg lädt im Tunnel nach und wird wieder entladen; Fernsicht-Modell (700 Dreiecke) steht solange an seiner Stelle; Eingesammeltes bleibt weg (`GameState.taken`) |
@@ -21,7 +21,7 @@ Zweck: Bevor die große Welt gebaut wird, beweist M0 alle neuen Grundlagen an ei
 2. **Werkstatt:** Notiz des Uhrmachers (drei Uhren: Rot im Schlamm, Grün auf dem Dach, Blau mit Glühholz-Zeigern).
    Rot freistampfen (nicht bei Flut), Grün nur von oben sichtbar (Simse → Felsbogen → Felsnadel), Blau nur nachts → Tresor 4-9-2, Zahnrad 2 und Hemmung.
    Abkürzung: Riegel innen öffnet den Gang zurück ins Dorf.
-3. **Kuckucksstumpf:** Gitter ist von innen verriegelt → Pip durch die Messingröhre, Riegel ziehen. Hemmung tragen und einsetzen → Uhrwerk läuft.
+3. **Kuckucksstumpf:** Gitter ist von innen verriegelt; die Zugschnur des Riegels führt zur Zielscheibe über dem Gitter → mit dem Muttern-Spucker treffen. Die Messingröhre trägt nur ein Schild (Vorgeschmack auf Pip-Solo in Welt 3). Hemmung tragen und einsetzen → Uhrwerk läuft.
    Etage 2 nur mit Flut (Wasser steigt im Stumpf), Etage 3 nur nachts (Leuchtpilze), Etage 4 über die drehende Wendeltreppe,
    Kuckuckstür öffnet bei jedem Zeitwechsel → Balkon, Zahnrad 3.
 

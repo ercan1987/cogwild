@@ -1,5 +1,5 @@
 """Erzeugt scenes/levels/moorprobe.tscn (Meilenstein M0) und scenes/moorprobe/berg_cell.tscn (nachgeladenes Gebiet).
-Rätselkette: Schleusen -> Werkstatt/Notiz -> drei Uhren -> Tresor -> Hemmung -> Pip-Röhre -> Kuckucksstumpf (4 Etagen).
+Rätselkette: Schleusen -> Werkstatt/Notiz -> drei Uhren -> Tresor -> Hemmung -> Zielscheibe über dem Gitter -> Kuckucksstumpf (4 Etagen).
 Aufruf: python3 tools/levelgen/moorprobe/gen_moorprobe.py"""
 import math
 import os
@@ -183,16 +183,20 @@ def stump():
     model("Achse", "axle", "Stumpf", SX, L.F3_Y, SZ)
     node("Uhrwerk", "Node", "Stumpf", f"rotators = {paths(*arms)}\nspeeds = {floats(20.0, 20.0, 20.0)}\nshowcase_target = NodePath(\"../Arm2\")\n",
          script="res://src/puzzles/mechanism.gd")
-    # Kammer mit Halterung hinter dem Gitter; Pip kommt durch die Messingröhre
+    # Kammer mit Halterung hinter dem Gitter. Der Riegel innen hängt an einer Zugschnur zur Zielscheibe
+    # über dem Gitter: mit dem Muttern-Spucker (Ego-Blick) treffen, dann hebt sich das Gitter.
     inst("Gitter", M + "grille.tscn", "Stumpf", L.GRILLE_X, L.STUMP_FLOOR, SZ)
     inst("Halterung", M + "socket.tscn", "Stumpf", 38.9, L.STUMP_FLOOR + 1.4, SZ, 90, f'reward_targets = {paths("../Uhrwerk")}\n')
     inst("Riegel", M + "latch.tscn", "Stumpf", 39.0, L.STUMP_FLOOR, SZ + 1.1, 90, f'reward_targets = {paths("../Gitter")}\n')
-    model("Roehre", "duct", "Stumpf", L.DUCT[0][0], L.STUMP_FLOOR, SZ)
-    mouth = L.DUCT[1][0] + 1.6
-    inst("RoehreEingang", M + "pip_tube.tscn", "Stumpf", mouth + 0.6, L.STUMP_FLOOR, SZ)
-    inst("RoehreAusgang", M + "pip_exit.tscn", "Stumpf", 37.8, L.STUMP_FLOOR, SZ - 1.1)
+    inst("Zielscheibe", G + "puzzles/hit_target.tscn", "Stumpf", L.GRILLE_X - 0.1, L.NICHE[1][1] + 0.4, SZ, -90, 'accepts = PackedStringArray("nut")\n')
+    node("Zugschnur", "Node3D", "Stumpf", f'sources = {paths("../Zielscheibe")}\nrequired_count = 1\nreward_target = NodePath("../Riegel")\nreward_method = &"complete"\n',
+         script="res://src/puzzles/logic_counter.gd")
     for k in range(3):
-        screw("Stumpf", mouth - 0.8 - k * 1.2, L.STUMP_FLOOR + 0.05, SZ)
+        screw("Stumpf", 38.6, L.STUMP_FLOOR + 0.05, SZ - 1.0 + k * 1.0)
+    # Messingröhre: zu eng für Rusty – Pip lernt das Schlüpfen erst in Welt 3 bei Mira
+    model("Roehre", "duct", "Stumpf", L.DUCT[0][0], L.STUMP_FLOOR, SZ)
+    inst("RoehrenSchild", M + "sign.tscn", "Stumpf", L.DUCT[1][0] + 2.6, L.STUMP_FLOOR, SZ + 2.0, -90,
+         f'dialogue_ids = {strs("roehre_schild_1", "roehre_schild_2")}\n')
     # Wasser im Stumpf: steigt bei Flut bis zur ersten Etage
     inst("Wasser", G + "water/water_volume.tscn", "Stumpf", SX, L.STUMP_WATER[1], SZ, 0, "size = Vector3(7.8, 13.0, 7.8)\n")
     node("Gezeiten", "Node", "Stumpf", f'targets = {paths("../Wasser")}\nlevels = {floats(*L.STUMP_WATER)}\n', script="res://src/world/tide_follower.gd")
@@ -291,7 +295,6 @@ def borders(parent, x0, x1, z0, z1, y0=-12.0, h=80.0, gap=None):
 def player_and_ui():
     nodes.append(f'[node name="Player" parent="." instance=ExtResource("{res("res://scenes/player/player.tscn")}")]\ntransform = {B.xf(0, D + 0.2, 43.5, 0)}\n')
     nodes.append(f'[node name="CameraRig" parent="." instance=ExtResource("{res("res://scenes/camera/camera_rig.tscn")}")]\ntarget_path = NodePath("../Player")\n')
-    inst("PipSolo", M + "pip_solo.tscn", ".", 0, -50, 0)
     for n, p in (("Hud", "hud"), ("DialogueBox", "dialogue_box"), ("DebugOverlay", "debug_overlay")):
         nodes.append(f'[node name="{n}" parent="." instance=ExtResource("{res(f"res://scenes/ui/{p}.tscn")}")]\n' + ("visible = false\n" if n == "DebugOverlay" else ""))
 
