@@ -39,7 +39,7 @@ func _turn(dir: int) -> void:
 
 
 func _show_time(phase: int) -> void:
-	set_prompt("F: Uhr weiter → %s\nHieb: zurück → %s" % [DialogueDB.line(WorldClock.name_id(posmod(phase + 1, 4))).text, DialogueDB.line(WorldClock.name_id(posmod(phase - 1, 4))).text])
+	set_prompt("F: Uhr vor (%s)\nHieb: zurück (%s)" % [DialogueDB.line(WorldClock.name_id(posmod(phase + 1, 4))).text, DialogueDB.line(WorldClock.name_id(posmod(phase - 1, 4))).text])
 	var hand: Node3D = get_node_or_null(hand_path) as Node3D
 	if hand:
 		create_tween().set_trans(Tween.TRANS_BACK).tween_property(hand, "rotation:z", phase * TAU / 4.0, 0.6)

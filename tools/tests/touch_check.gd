@@ -97,10 +97,10 @@ func _run() -> void:
 	# Benutzen-Knopf leuchtet mit Text an der Zeiger-Kurbel und stellt die Uhr
 	await _put(N("Dorf/Kurbel").global_position + Vector3(0, 0, -1.2)); await _wait(0.3)
 	var ub: TouchButton = _btn(&"interact")
-	var lit: bool = ub.highlight and ub.label.begins_with("Uhr weiter")
+	var lit: bool = ub.highlight and ub.label.begins_with("Uhr vor")
 	var ph: int = WorldClock.phase
 	_touch(4, ub.center, true); await _wait(0.1); _touch(4, ub.center, false); await _wait(0.3)
-	_ok("Benutzen-Knopf leuchtet mit „Uhr weiter → …“ und stellt die Uhr", lit and WorldClock.phase == (ph + 1) % 4, "Text „%s“" % ub.label)
+	_ok("Benutzen-Knopf leuchtet mit „Uhr vor (…)“ und stellt die Uhr", lit and WorldClock.phase == (ph + 1) % 4, "Text „%s“" % ub.label)
 	# Tipp-Knopf (H)
 	var hb: TouchButton = _btn(&"hint")
 	_touch(5, hb.center, true); await _wait(0.1); _touch(5, hb.center, false); await _wait(0.3)
