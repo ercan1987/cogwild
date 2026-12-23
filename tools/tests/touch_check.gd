@@ -106,6 +106,46 @@ func _run() -> void:
 	_touch(5, hb.center, true); await _wait(0.1); _touch(5, hb.center, false); await _wait(0.3)
 	await _unlock()
 	_ok("Tipp-Knopf fragt Pip", GameState.journal.size() > 0, str(GameState.journal))
+	# Zielen-Knopf (Ego-Blick) an und aus
+	var ab: TouchButton = _btn(&"first_person")
+	_touch(6, ab.center, true); await _wait(0.1); _touch(6, ab.center, false); await _wait(0.3)
+	var fp_on: bool = rig.first_person and ab.label == "Zurück"
+	_touch(6, ab.center, true); await _wait(0.1); _touch(6, ab.center, false); await _wait(0.3)
+	_ok("Zielen-Knopf schaltet den Ego-Blick an und wieder aus", fp_on and not rig.first_person)
+	# Dialog: ein Tipp irgendwo blättert weiter
+	var box: DialogueBox = lv.get_node("DialogueBox") as DialogueBox
+	EventBus.dialogue_requested.emit(PackedStringArray(["intro_1", "intro_2"]), self); await _wait(0.6)
+	var free_spot: Vector2 = Vector2(tc.size.x * 0.6, h * 0.14)   # frei: kein Knopf, nicht Stick-Seite
+	for k in 4:
+		_touch(7, free_spot, true); await _wait(0.1); _touch(7, free_spot, false); await _wait(0.35)
+	_ok("Dialog: Tippen irgendwo blättert weiter und schließt", not box.is_open() and not p.input_locked and not Input.is_action_pressed(&"jump"))
+	# Doppelt tippen auf der Kamera-Seite: Kamera hinter Rusty
+	rig.yaw_goal = p.facing + 2.0; rig.yaw = rig.yaw_goal; await _wait(0.2)
+	var dt: InputEventScreenTouch = InputEventScreenTouch.new()
+	dt.index = 8; dt.position = _win(free_spot); dt.pressed = true; dt.double_tap = true
+	Input.parse_input_event(dt); await _wait(0.05); _touch(8, free_spot, false); await _wait(0.8)
+	_ok("Doppeltippen dreht die Kamera hinter Rusty", absf(angle_difference(rig.yaw, p.facing)) < 0.1, "%.0f°" % rad_to_deg(angle_difference(rig.yaw, p.facing)))
+	# Ein Daumen: vom Sprung-Knopf weiterwischen dreht die Kamera, Sprung bleibt gehalten (Flattern)
+	var yaw_j: float = rig.yaw
+	_touch(2, jb.center, true); await _wait(0.05)
+	await _drag(2, jb.center, jb.center + Vector2(-h * 0.35, -h * 0.05), 10)
+	var held: bool = Input.is_action_pressed(&"jump")
+	_touch(2, jb.center + Vector2(-h * 0.35, -h * 0.05), false); await _wait(0.6)
+	_ok("Vom Sprung-Knopf wischen: Kamera dreht, Sprung bleibt gedrückt", held and absf(rad_to_deg(angle_difference(yaw_j, rig.yaw))) > 20.0 and not Input.is_action_pressed(&"jump"),
+		"%.0f°" % rad_to_deg(angle_difference(yaw_j, rig.yaw)))
+	# Optionen: Kamera-Tempo umschalten, außerhalb tippen schließt
+	_touch(9, tc.options.center, true); await _wait(0.05); _touch(9, tc.options.center, false); await _wait(0.1)
+	var opened: bool = tc.settings.open
+	tc.queue_redraw(); await _wait(0.1)
+	_touch(9, tc.settings._rects[0].get_center(), true); await _wait(0.05); _touch(9, tc.settings._rects[0].get_center(), false); await _wait(0.1)
+	var faster: bool = tc.settings.camera_factor() > 1.2
+	_touch(9, Vector2(20, 20), true); await _wait(0.05); _touch(9, Vector2(20, 20), false); await _wait(0.1)
+	_ok("Optionen: öffnen, Kamera schneller stellen, daneben tippen schließt", opened and faster and not tc.settings.open)
+	DirAccess.remove_absolute(TouchSettings.PATH)
+	# Handy-Leistungsprofil: 3D-Auflösung runter, kein MSAA
+	Device.apply_mobile()
+	_ok("Handy-Profil: 3D-Auflösung skaliert, kein MSAA, 60 fps", get_tree().root.scaling_3d_scale < 0.95 and get_tree().root.msaa_3d == Viewport.MSAA_DISABLED and Engine.max_fps == 60,
+		"3D %.0f%%" % (get_tree().root.scaling_3d_scale * 100.0))
 	_ok("Nichts bleibt hängen", not Input.is_action_pressed(&"jump") and not Input.is_action_pressed(&"crouch") and Input.get_vector("move_left", "move_right", "move_forward", "move_back") == Vector2.ZERO)
 	_report("Touch-Steuerung")
 	get_tree().quit(1 if fails > 0 else 0)

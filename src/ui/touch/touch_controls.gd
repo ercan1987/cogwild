@@ -1,9 +1,9 @@
 class_name TouchControls
 extends Control
-## Touch-Steuerung für Handy/Tablet: linker Daumen = schwebender Stick, rechte Seite = Kamera wischen,
-## Knöpfe für Sprung, Hieb, Ducken, Benutzen (+ Tipp, Pip zurück). Mehrere Finger gleichzeitig.
-## Vom Ducken-Knopf auf Sprung/Hieb rutschen = beides gedrückt (Salto, Ramm-Faust) mit einem Daumen.
-## Erscheint auf Mobilgeräten sofort, sonst bei der ersten Berührung.
+## Touch-Steuerung für Handy/Tablet: linker Daumen = schwebender Stick (Ruheplatz sichtbar), rechte Seite =
+## Kamera wischen (doppelt tippen = hinter Rusty), Knöpfe für Sprung, Hieb, Ducken, Benutzen, Zielen.
+## Vom Sprung-Knopf weiterwischen dreht die Kamera (ein Daumen reicht). Während Dialogen und Kamerafahrten
+## genügt ein Tipp irgendwo. „Optionen“: Kamera-Tempo, Knopfgröße, Auto-Kamera, Linkshänder.
 
 @export var config: TouchConfig = preload("res://resources/touch_config.tres")
 @export var font: Font
@@ -12,29 +12,48 @@ var stick: TouchStick = TouchStick.new()
 var cam: TouchCamera = TouchCamera.new()
 var buttons: Array[TouchButton] = []
 var router: TouchRouter = TouchRouter.new()
+var settings: TouchSettings = TouchSettings.new()
+var options: TouchButton
 var _use: TouchButton
+var _aim: TouchButton
 var _pip: TouchButton
 
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	settings.load_saved()
 	stick.config = config
 	cam.config = config
+	cam.settings = settings
 	router.controls = self
-	_use = TouchButton.new(&"interact", "F", Vector2(0.15, 0.45))
-	_pip = TouchButton.new(&"respawn", "Pip zurück", Vector2(0.15, 0.68), 0, 0.8)
+	var m: float = config.edge_margin
+	_use = TouchButton.new(&"interact", "Nutzen", Vector2(0.17 + m, 0.5 + m))
+	_aim = TouchButton.new(&"first_person", "Zielen", Vector2(0.64 + m, 0.16 + m), 0, 0.72)
+	_pip = TouchButton.new(&"respawn", "Pip zurück", Vector2(0.17 + m, 0.74 + m), 0, 0.8)
 	_pip.visible = false
-	buttons = [TouchButton.new(&"jump", "Sprung", Vector2(0.17, 0.2), 0, config.jump_scale),
-		TouchButton.new(&"attack", "Hieb", Vector2(0.4, 0.13)), TouchButton.new(&"crouch", "Ducken", Vector2(0.38, 0.36)),
-		_use, _pip, TouchButton.new(&"hint", "?", Vector2(0.08, 0.2), 1, 0.6)]
+	options = TouchButton.new(&"", "Optionen", Vector2(0.11 + m, 0.09), 2, 0.55)
+	buttons = [TouchButton.new(&"jump", "Sprung", Vector2(0.19 + m, 0.24 + m), 0, config.jump_scale),
+		TouchButton.new(&"attack", "Hieb", Vector2(0.43 + m, 0.16 + m)), TouchButton.new(&"crouch", "Ducken", Vector2(0.41 + m, 0.4 + m)),
+		_use, _aim, _pip, TouchButton.new(&"hint", "?", Vector2(0.27 + m, 0.09), 2, 0.55), options]
 	EventBus.pip_solo_changed.connect(func(on: bool) -> void: _pip.visible = on)
+	EventBus.first_person_toggled.connect(func(on: bool) -> void: _aim.label = "Zurück" if on else "Zielen")
 	visible = TouchControls.is_mobile()
-	_layout()
+	if visible:   # Kamera-Einstellungen nur, wenn wirklich mit Touch gespielt wird
+		_apply_settings.call_deferred()
+	else:
+		_layout()
 
 
 static func is_mobile() -> bool:
-	return OS.has_feature("web_android") or OS.has_feature("web_ios") or OS.has_feature("android") or OS.has_feature("ios")
+	if OS.has_feature("web_android") or OS.has_feature("web_ios") or OS.has_feature("android") or OS.has_feature("ios"):
+		return true
+	return OS.has_feature("web") and bool(JavaScriptBridge.eval("matchMedia('(pointer: coarse)').matches", true))
+
+
+func _apply_settings() -> void:
+	settings.apply_camera(get_tree().get_first_node_in_group(&"camera_rig") as CameraRig)
+	_layout()
 
 
 func _notification(what: int) -> void:
@@ -46,7 +65,18 @@ func _notification(what: int) -> void:
 
 func _layout() -> void:
 	for b: TouchButton in buttons:
-		b.layout(size, config.button_radius * size.y)
+		b.layout(size, config.button_radius * size.y * settings.size_factor(), settings.left_handed())
+
+
+## Ruheplatz des Sticks (dort erscheint er als Schatten, solange kein Daumen drauf ist).
+func stick_home() -> Vector2:
+	var x: float = (0.26 + config.edge_margin) * size.y
+	return Vector2(size.x - x if settings.left_handed() else x, size.y - (0.28 + config.edge_margin) * size.y)
+
+
+func in_stick_zone(pos: Vector2) -> bool:
+	var z: float = size.x * config.stick_zone
+	return pos.x > size.x - z if settings.left_handed() else pos.x < z
 
 
 func _input(event: InputEvent) -> void:
@@ -54,9 +84,12 @@ func _input(event: InputEvent) -> void:
 		var t: InputEventScreenTouch = event as InputEventScreenTouch
 		if not visible:
 			visible = true
-			_layout()
-		if t.pressed:
-			router.press(t.index, t.position)
+			_apply_settings()
+		if t.pressed and settings.open:
+			if settings.tap(t.position):
+				_apply_settings()
+		elif t.pressed:
+			router.press(t.index, t.position, t.double_tap)
 		else:
 			router.lift(t.index)
 		get_viewport().set_input_as_handled()
@@ -71,9 +104,10 @@ func _process(delta: float) -> void:
 		return
 	stick.update(delta)
 	cam.update(delta)
+	router.update()
 	var text: String = _prompt_text()
 	_use.highlight = text != ""
-	_use.label = text.get_slice("\n", 0).trim_prefix("F").trim_prefix(":").strip_edges() if text != "" else "F"
+	_use.label = text.get_slice("\n", 0).trim_prefix("F").trim_prefix(":").get_slice(" (", 0).strip_edges() if text != "" else "Nutzen"
 	queue_redraw()
 
 
@@ -96,6 +130,11 @@ func _draw() -> void:
 		var w: float = font.get_string_size(msg, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		draw_string(font, Vector2((size.x - w) * 0.5, size.y * 0.5), msg, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 0.9, 0.6))
 		return
-	stick.draw(self, config.stick_radius * size.y, config.opacity_pressed)
+	var r: float = config.stick_radius * size.y
+	if not stick.active:   # Schatten-Stick zeigt, wo der Daumen hingehört
+		draw_arc(stick_home(), r, 0.0, TAU, 48, Color(1, 1, 1, config.opacity * 0.45), 3.0, true)
+		draw_circle(stick_home(), r * 0.42, Color(1, 1, 1, config.opacity * 0.25))
+	stick.draw(self, r, config.opacity_pressed)
 	for b: TouchButton in buttons:
 		b.draw(self, font, config)
+	settings.draw(self, size, font)

@@ -21,6 +21,7 @@ GameState="*res://src/core/game_state.gd"
 WorldClock="*res://src/world/world_clock.gd"
 Audio="*res://src/audio/audio_manager.gd"
 SaveManager="*res://src/core/save_manager.gd"
+Device="*res://src/core/device_profile.gd"
 
 [display]
 

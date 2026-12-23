@@ -4,6 +4,7 @@ extends RefCounted
 ## ruckelige Touch-Ereignisse und ein kurzes Nachgleiten nach dem Loslassen.
 
 var config: TouchConfig
+var settings: TouchSettings
 var active: bool = false
 var _velocity: Vector2 = Vector2.ZERO
 var _pending: Vector2 = Vector2.ZERO
@@ -15,7 +16,7 @@ func begin() -> void:
 
 
 func drag(relative: Vector2, height: float) -> void:
-	var deg: Vector2 = -relative / height * config.camera_deg_per_height
+	var deg: Vector2 = -relative / height * config.camera_deg_per_height * (settings.camera_factor() if settings else 1.0)
 	deg.y *= -config.camera_pitch_factor
 	_pending += deg
 

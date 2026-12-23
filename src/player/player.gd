@@ -149,3 +149,7 @@ func set_locked(reason: StringName, on: bool) -> void:
 	else:
 		_locks.erase(reason)
 	input_locked = not _locks.is_empty()
+
+
+func is_locked_by(reason: StringName) -> bool:
+	return _locks.has(reason)
