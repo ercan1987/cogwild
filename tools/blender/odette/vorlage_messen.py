@@ -39,8 +39,8 @@ def project(p):
 def surface(x, z):
     """Tiefe der Kopfoberfläche (Augenöffnung: Augapfel) von vorn gesehen."""
     p = np.column_stack([x, np.full(len(x), -0.60), z])
-    for _ in range(110):
-        p[:, 1] += 0.7 * body.head(body.Points(p))
+    for _ in range(200):
+        p[:, 1] += 0.45 * body.head(body.Points(p))
     for s in (-1, 1):
         g = body.Points(p)
         inside = body.almond(g, s) < 0

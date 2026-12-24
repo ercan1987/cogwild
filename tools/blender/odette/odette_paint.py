@@ -1,15 +1,14 @@
 """Farben auf Odettes Körper: glattes, cremefarbenes Gesicht mit Lidschatten, Lidstrich, Brauen und Lächeln; pflaumenfarbene Kappe."""
-import math
-
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 from scipy.spatial import cKDTree
 
 import odette_body as body
 from kit import lin
+from odette_beak_paint import blend
+from odette_beak_paint import paint as beak_paint
 from odette_body import AIM, LID, Points
 from paint import noise, soft
-from sdf import spline
 
 PLUM_D, PLUM_L = "#2B1B30", "#55344E"
 CREAM_D, CREAM_L = "#BC8F62", "#DDBB90"
@@ -45,11 +44,6 @@ def cream(p):
     return np.minimum.reduce([face, chest, neck])
 
 
-def blend(col, h, a):
-    a = np.clip(a, 0, 1)[:, None]
-    return col * (1 - a) + (lin(h) if isinstance(h, str) else h) * a
-
-
 def body_maps(p, n, gear):
     g = Points(p)
     st = noise(p * np.array([130, 130, 26]), 1) * 0.6 + noise(p * np.array([260, 260, 52]), 2) * 0.4
@@ -70,7 +64,6 @@ def body_maps(p, n, gear):
     col = fur * (1 - c)[:, None] + skin * c[:, None]
     ln = (1 - c) * 0.75 + c * 0.10
     front = (y < -0.02) & (z > 1.30)
-    nx = n[:, 0]
     # Modellierung wie gemalt: weiche Schatten zwischen Auge und Schnabelwurzel und unter den Brauen
     for s in (-1, 1):
         xe, ze = x * s - AIM[0], z - AIM[1]
@@ -79,30 +72,9 @@ def body_maps(p, n, gear):
         h = np.exp(-((xe - 0.005) / 0.080) ** 2 - ((ze - 0.132) / 0.026) ** 2) * front * (x * s > 0)
         col = blend(col, "#B78A64", np.clip(h * 0.55, 0, 1) * c)
     col = blend(col, "#B07C58", np.clip((1.345 - z) / 0.05, 0, 1) * np.clip((z - 1.12) / 0.12, 0, 1) * 0.55 * c)                 # unter dem Kinn
-    # Schnabel: elfenbeinhell wie das Gesicht, Grat am hellsten, Wände und Spitze rosig-beige beschattet
-    bk, fc, ed = body.hook(g), body.face(g), body.edge(x)
-    b = soft(bk - 0.003, 0.012) * np.clip((fc - 0.001) / 0.016, 0, 1) * front * np.clip((1.60 - z) / 0.08, 0, 1)
-    flank = np.clip(ax / (np.interp(z, *body.HOOK) + 1e-4), 0, 1)
-    col = blend(col, "#D9C09A", b * 0.35)
-    col = blend(col, "#E2CDA8", b * np.clip(1 - flank / 0.55, 0, 1) * 0.25)
-    col = blend(col, "#E0A68E", b * np.clip((flank - 0.30) / 0.5, 0, 1) * np.clip((1.52 - z) / 0.06, 0, 1) * 0.65)
-    col = blend(col, "#A8866A", b * np.clip((1.400 - z) / 0.022, 0, 1) * 0.55)
-    for sx, sz, r, al in ((-0.031, 1.534, 0.0060, 0.75), (0.031, 1.534, 0.0055, 0.45), (-0.046, 1.521, 0.0045, 0.35)):      # Nasenlöcher, Sommersprosse
-        col = blend(col, "#5A3A2A", np.clip(1 - np.hypot(x - sx, z - sz) / r, 0, 1) ** 0.7 * front * al)
-    # Mund: schiefes Lächeln – rechts eine kräftige Linie mit Schwung am Ende, neben der Hakenspitze die dunkle Öffnung, links nur ein Grübchen
-    line = body.mouth_line()
-    near = np.flatnonzero((y < -0.10) & (z > 1.33) & (z < 1.56) & (ax < 0.20))
-    if len(near):                                                                    # Linie auf das tatsächliche Netz legen, sonst reißt sie an der Lippenkante ab
-        line = p[near[cKDTree(p[near]).query(line, workers=-1)[1]]]
-    d, i = cKDTree(line).query(p, workers=-1)
-    t = i / (len(line) - 1)                                                          # 0 = ihr rechter Mundwinkel (dort ein dunkler Tupfer), 0.504 = Spitze, 1 = linker Mundwinkel
-    wide = np.interp(t, [0, .025, .08, .30, .43, .475, .504, .53, .57, .65, .74, 1], [.0068, .0060, .0064, .0076, .0088, .0105, .0045, .0020, 0, 0, 0, 0])
-    crease = soft(d - wide, 0.0030) * (wide > 0) * front
-    under = np.clip((ed - z + 0.004) / 0.004, 0, 1) * np.clip(-n[:, 2] * 1.6 - 0.35, 0, 1) * np.exp(-((z - ed) / 0.012) ** 2) * np.clip((0.115 - ax) / 0.03, 0, 1) * front * np.interp(x, [-0.03, 0.03], [1.0, 0.35])
     for s in (-1, 1):
         col = blend(col, "#D08A70", np.clip(1 - np.linalg.norm((p - np.array((s * 0.198, -0.150, 1.462))) / np.array((0.052, 0.07, 0.036)), axis=1), 0, 1) * 0.65 * c)
-    col = blend(col, "#2C1810", np.maximum(crease, under))
-    col = blend(col, "#8C7038", np.clip(1 - np.hypot(x - 0.127, z - 1.460) / 0.011, 0, 1) ** 0.8 * front * 0.65)       # Grübchen am linken Mundwinkel
+    col = beak_paint(col, p, n, front)
     # Augen: großes rundes Auge unter schwerem Lid – breiter Lidstrich, rosiger Lidschatten bis zur Lidfalte, zartes Unterlid
     for s in (-1, 1):
         a = body.almond(g, s)

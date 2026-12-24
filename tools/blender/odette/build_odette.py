@@ -69,7 +69,7 @@ def attitude(objs, pose):
 def main():
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    fell = sculpt("Odette_Fell", body.fur_body(), 15000)
+    fell = sculpt("Odette_Fell", body.fur_body(), 20000)
     skin = details.Skin(fell)
     haut = skin_parts()
     wrap = kit.color(sculpt("Tuch", dress.scarf_wrap(), 5200), dress.silk, 0.25)

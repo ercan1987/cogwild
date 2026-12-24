@@ -1,13 +1,18 @@
 """Greift Linien der Vorlage am 3D-Kopf ab: Bildpunkte im 707er-Rahmen von docs/konzept/odette/gesicht_vorn_gross.png werden mit der
 Kamera des Prüfbilds auf die Kopfform geworfen (vorlage_vorschau.cast) und als (x, z) in den Maßen von odette_body ausgegeben.
 Daraus stammen die Tabellen BROWS, TOP und LOW in odette_paint.py – nach jeder Änderung an der Kopfform neu abgreifen.
+Zum Schluss die Gegenprobe für den Schnabel: Mundlinie, Nasenloch und Grübchen des Modells im Bild gegen die Stellen der Vorlage.
 Aufruf: python3 tools/blender/odette/vorlage_abgreifen.py"""
 import sys
 
 sys.argv = sys.argv[:1]
 import numpy as np
 
-import vorlage_vorschau as vv
+import vorlage_vorschau as vv  # richtet auch den Suchpfad ein
+
+import odette_beak as beak  # noqa: E402
+import odette_body as body  # noqa: E402
+import vorlage_messen as vm  # noqa: E402
 
 LINES = {                                             # in stark vergrößerten Ausschnitten der Vorlage abgelesen
     "Kappe, ihre rechte Seite": [(437, 322), (425, 315), (400, 305), (375, 297), (350, 288), (325, 270), (300, 257), (275, 252), (250, 254), (235, 262), (220, 278), (205, 293)],
@@ -22,11 +27,32 @@ LINES = {                                             # in stark vergrößerten 
 }
 
 
+MOUTH = [(308, 565), (320, 573), (330, 582), (340, 590), (350, 598), (360, 606), (370, 611), (380, 615), (390, 620), (400, 624), (410, 628), (420, 633),
+         (430, 639), (440, 646), (450, 655)]                                         # Mitte des Strichs, vom Mundwinkel zur Hakenspitze
+SPOTS = {"Nasenloch": ((414, 500), (-beak.NOSTRIL[0], beak.NOSTRIL[1])), "Sommersprosse": ((384, 520), beak.FRECKLE), "Grübchen links": ((556, 566), beak.DIMPLE)}
+
+
+def beak():
+    """Schnabel: wo erscheint die Mundlinie des Modells im Bild, verglichen mit dem Strich der Vorlage (Höhe an derselben Stelle)."""
+    line = vm.project(body.mouth_line(240))
+    near = line[: int(np.argmax(line[:, 1]))]                                        # bis zur Hakenspitze
+    print("Mundlinie: Vorlage → Modell (Abweichung der Höhe in Bildpunkten)")
+    print("   " + " ".join(f"{u}:{np.interp(u, near[:, 0], near[:, 1]) - v:+.0f}" for u, v in MOUTH))
+    print(f"   Mundwinkel im Modell bei ({line[0, 0]:.0f},{line[0, 1]:.0f}), Hakenspitze bei ({near[-1, 0]:.0f},{near[-1, 1]:.0f})")
+    for name, ((u, v), (x, z)) in SPOTS.items():
+        q = np.array([[x, -0.60, z]])
+        for _ in range(200):                                                        # Fläche mit Schnabel, aber ohne das Nasenloch – sonst läge der Punkt im Loch
+            q[:, 1] += 0.45 * body.face(body.Pushed(body.Points(q)))
+        q = vm.project(q)[0]
+        print(f"{name}: Vorlage ({u},{v}), Modell ({q[0]:.0f},{q[1]:.0f})")
+
+
 def main():
     for name, pts in LINES.items():
         p = vv.cast(np.array([a for a, _b in pts], float), np.array([b for _a, b in pts], float))
         print(name)
         print("   " + " ".join(f"({q[0]:+.3f},{q[2]:.3f})" if abs(q[1]) < 0.3 else "(daneben)" for q in p))
+    beak()
 
 
 if __name__ == "__main__":
