@@ -75,3 +75,19 @@ def spline(pts, n):
 def both(fn):
     """Spiegelbildlich auf beiden Seiten: fn(s) mit s = -1 / +1, hart vereinigt."""
     return np.minimum(fn(-1), fn(1))
+
+
+class Frame:
+    """Die Punkte eines Gitters in einem gedrehten, verschobenen Achsenkreuz (Ursprung o, Achsen ex/ey/ez): damit lassen sich Formen
+    schräg im Raum bauen (Hände), ohne ihre Maße umzurechnen."""
+
+    def __init__(self, g, o, ex, ey, ez):
+        d = (g.X - o[0], g.Y - o[1], g.Z - o[2])
+        self.X, self.Y, self.Z = (sum(d[i] * float(e[i]) for i in range(3)) for e in (ex, ey, ez))
+
+
+class Points:
+    """Punktwolke (N, 3) mit derselben Schnittstelle wie ein Gitter, um Formen an beliebigen Stellen auszuwerten."""
+
+    def __init__(self, p):
+        self.X, self.Y, self.Z = p[:, 0], p[:, 1], p[:, 2]

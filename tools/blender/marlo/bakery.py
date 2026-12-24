@@ -64,24 +64,44 @@ def srgb(c):
     return np.where(c > 0.0031308, 1.055 * np.clip(c, 1e-6, 1) ** (1 / 2.4) - 0.055, 12.92 * c)
 
 
-def fur_textures(fell, gear, maps, path, angle=1.25):
-    """UV abwickeln, Position/Normale/Verdeckung backen, daraus <path>_fell.png und <path>_fellkarte.png malen."""
+def unwrap(fell, angle, parts):
+    """UV abwickeln. parts(Flächenmitten) -> Nummer je Fläche: Jede Gruppe wird für sich abgewickelt, damit Teile, die voreinander
+    liegen (ein Arm vor der Brust), nicht auf dieselbe Stelle der Textur fallen."""
     kit.active(fell)
-    bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.smart_project(angle_limit=angle, island_margin=0.006)
-    bpy.ops.object.mode_set(mode="OBJECT")
+    me = fell.data
+    labels = np.zeros(len(me.polygons), int) if parts is None else np.asarray(parts(np.array([q.center[:] for q in me.polygons])))
+    bpy.context.tool_settings.mesh_select_mode = (False, False, True)
+    for k in np.unique(labels):
+        for item, n in ((me.vertices, len(me.vertices)), (me.edges, len(me.edges))):
+            item.foreach_set("select", np.zeros(n, bool))
+        me.polygons.foreach_set("select", labels == k)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.uv.smart_project(angle_limit=angle, island_margin=0.006)
+        bpy.ops.object.mode_set(mode="OBJECT")
+    if len(np.unique(labels)) > 1:
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.select_all(action="SELECT")
+        bpy.ops.uv.average_islands_scale()
+        bpy.ops.uv.pack_islands(margin=0.006)
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def fur_textures(fell, gear, maps, path, angle=1.25, parts=None):
+    """UV abwickeln, Position/Normale/Verdeckung backen, daraus <path>_fell.png und <path>_fellkarte.png malen."""
+    unwrap(fell, angle, parts)
     uv = fell.data.uv_layers.active.data
     ua = sum(abs(sum(uv[a].uv.x * uv[b].uv.y - uv[b].uv.x * uv[a].uv.y for a, b in zip(q.loop_indices, list(q.loop_indices)[1:] + [q.loop_indices[0]]))) / 2 for q in fell.data.polygons)
     print("UV je Einheit:", round((ua / sum(q.area for q in fell.data.polygons)) ** 0.5, 4))
     pos, nor = bake(fell, "POSITION"), bake(fell, "NORMAL") * 2 - 1
     ao = bake(fell, "AO", 48)[..., 0]
-    bad = 0                                                       # Kontrolle: zeigt jede Fläche auf ihre eigene Stelle der Textur?
+    bad = []                                                      # Kontrolle: zeigt jede Fläche auf ihre eigene Stelle der Textur?
     for q in fell.data.polygons:
         c = np.mean([uv[i].uv[:] for i in q.loop_indices], 0)
         t = pos[min(SIZE - 1, int(c[1] * SIZE)), min(SIZE - 1, int(c[0] * SIZE))]
-        bad += np.linalg.norm(t - np.array(q.center)) > 0.02
-    print("Flächen mit falscher Texturstelle:", bad)
+        if np.linalg.norm(t - np.array(q.center)) > 0.02:
+            bad.append((np.round(q.center, 2).tolist(), round(q.area ** 0.5, 3), bool(np.abs(t).sum() < 1e-6)))
+    print("Flächen mit falscher Texturstelle:", len(bad), "(Ort, Kantenlänge, Texel leer):", bad[:10])
     hit = np.abs(pos).sum(2) > 1e-6
     col, fur = np.zeros((SIZE, SIZE, 3)), np.zeros((SIZE, SIZE, 3))
     c, ln, st = maps(pos[hit].astype(float), nor[hit].astype(float), gear)

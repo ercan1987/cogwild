@@ -4,26 +4,52 @@ import math
 import numpy as np
 
 import kit
+from flora import lotus
 
-Z0, TILT = 2.232, math.radians(-11)
-PROFILE = [(0.735, -0.115), (0.70, -0.098), (0.60, -0.055), (0.50, -0.022), (0.43, -0.006), (0.402, 0.004), (0.396, 0.04), (0.392, 0.10),
-           (0.382, 0.18), (0.366, 0.25), (0.338, 0.305), (0.29, 0.34), (0.21, 0.352), (0.12, 0.346), (0.045, 0.340)]
+Z0, TILT, BACK = 2.215, math.radians(-10), 0.02      # Höhe des Kronenansatzes, Neigung nach hinten, Versatz nach hinten
+CROWN = [(0.445, 0.0), (0.443, 0.048), (0.435, 0.109), (0.415, 0.169), (0.38, 0.224), (0.33, 0.267), (0.26, 0.309), (0.17, 0.339), (0.06, 0.355)]     # Krone: (Radius, Höhe)
+LEAN = -0.03                                          # die Kuppe der Krone hängt etwas zu seiner Rechten
+BRIM = 9                                              # Reihen der Krempe
+EDGE, ROLL = (1.74, 0.545), 0.015                       # Krempenkante: tiefste Stelle (hinten), Anstieg bis vorn; seine linke Seite steht höher
+REACH = (0.66, 0.08)                                  # Abstand der Kante von der Hutachse vorn, Zuwachs bis hinten
 
 
-def hat_point(th, r, z):
-    """Hutfläche: th = Winkel (0 = vorn), r/z aus dem Profil; Krempe seitlich und hinten tiefer, Kniff in der Krone."""
-    x, y = r * math.sin(th), -r * math.cos(th) * 0.98 + 0.03
-    brim = max(0.0, (r - 0.41) / 0.33) if z < 0.02 else 0.0
-    z -= brim * (0.085 * math.sin(th) ** 2 + 0.05 * max(0.0, -math.cos(th))) - 0.03 * brim * max(0.0, math.cos(th))
-    top = max(0.0, min(1.0, (z - 0.26) / 0.08))
-    z -= 0.050 * top * math.exp(-(x / 0.085) ** 2) * (0.75 + 0.25 * math.cos(2 * th))
+def place(th, r, h):
+    """Punkt des Huts: th = Winkel (0 = vorn), r = Abstand von der Hutachse, h = Höhe über dem Kronenansatz."""
+    t = min(max(h / CROWN[-1][1], 0.0), 1.0)
+    x, y = r * math.sin(th) + LEAN * t * t * (3 - 2 * t), -r * math.cos(th) + BACK
     c, s = math.cos(TILT), math.sin(TILT)
-    return (x, y * c - z * s, Z0 + y * s + z * c)
+    return (x, y * c - h * s, Z0 + y * s + h * c)
+
+
+def brim(th, t, lift=0.0):
+    """Krempe eines Schlapphuts, t = 0 (Krone) .. 1 (Kante): vorn hochgeschlagen, zu den Seiten fällt sie ab, hinten hängt sie tief.
+    Die Kante folgt dem Umriss der Vorlage; dazwischen wölbt sich die Krempe erst hinaus, dann hinab."""
+    u = (1 - math.cos(th)) / 2
+    x0, y0, z0 = place(th, CROWN[0][0], 0.0)
+    far = REACH[0] + REACH[1] * u ** 0.6
+    z1 = EDGE[0] + EDGE[1] * (1 - u ** 1.5) ** 2 + ROLL * math.sin(th)
+    k = 1 - (1 - t) ** 1.4
+    return (x0 + (far * math.sin(th) - x0) * k, y0 + (-far * math.cos(th) + BACK - y0) * k, z0 + (z1 - z0) * t ** 1.2 + lift)
 
 
 def crown(th, h, out=0.0):
-    r = float(np.interp(h, [p[1] for p in PROFILE[5:12]], [p[0] for p in PROFILE[5:12]])) + out
-    return hat_point(th, r, max(h, 0.0201))
+    return place(th, float(np.interp(h, [q[1] for q in CROWN], [q[0] for q in CROWN])) + out, h)
+
+
+def drape(q, out):
+    """Den Punkt q auf die Krone legen (nächster Punkt der Drehfläche), um out abgehoben."""
+    c, s = math.cos(TILT), math.sin(TILT)
+    y0, h = q[1] * c + (q[2] - Z0) * s, -q[1] * s + (q[2] - Z0) * c
+    hs = np.linspace(0.0, CROWN[-1][1] + 0.004, 240)
+    rs = np.interp(hs, [p[1] for p in CROWN] + [CROWN[-1][1] + 0.004], [p[0] for p in CROWN] + [0.0])
+    t = np.clip(hs / CROWN[-1][1], 0, 1)
+    x0 = q[0] - LEAN * t * t * (3 - 2 * t)
+    i = int(np.argmin((np.hypot(x0, y0 - BACK) - rs) ** 2 + (hs - h) ** 2))
+    j, k = max(i - 1, 0), min(i + 1, len(hs) - 1)
+    nr, nh = hs[k] - hs[j], rs[j] - rs[k]
+    n = math.hypot(nr, nh)
+    return place(math.atan2(x0[i], -(y0 - BACK)), rs[i] + out * nr / n, hs[i] + out * nh / n)
 
 
 def rings(name, rows, closed_top=False):
@@ -39,11 +65,11 @@ def rings(name, rows, closed_top=False):
 def hat():
     n = 56
     ang = [i / n * math.tau for i in range(n)]
-    felt = rings("Hut", [[hat_point(a, r, z) for a in ang] for r, z in PROFILE], True)
+    felt = rings("Hut", [[brim(a, 1 - i / BRIM) for a in ang] for i in range(BRIM)] + [[place(a, r, h) for a in ang] for r, h in CROWN], True)
     kit.apply(felt, "SOLIDIFY", thickness=0.022, offset=-1)
     kit.apply(felt, "BEVEL", width=0.006, segments=2, limit_method="ANGLE")
     kit.apply(felt, "SUBSURF", levels=1)
-    kit.color(felt, lambda p, nr: kit.speckle(p, "#7C6F4B", 0.10))
+    kit.color(felt, felt_color)
     parts = [felt]
     rows = []
     for i in range(23):   # geripptes Band
@@ -53,41 +79,51 @@ def hat():
     kit.color(band, lambda p, nr: kit.speckle(p, "#574528", 0.12))
     parts.append(band)
     parts.append(seam(ang))
-    for th, h, rad, turn in ((-0.16, 0.165, 0.158, 2.8), (-1.45, 0.150, 0.125, 1.2), (2.55, 0.150, 0.135, -0.6)):
+    for th, h, rad, turn in ((-0.06, 0.215, 0.185, 3.6), (-1.52, 0.035, 0.075, 1.2), (2.55, 0.140, 0.125, -0.6)):
         parts.append(pad(th, h, rad, turn))
-    parts += flower(0.80, 0.135)
-    rivet = kit.ball("Niete", crown(-0.78, 0.17, 0.004), 0.011, 12)
+    parts += flower(0.80, 0.055)
+    rivet = kit.ball("Niete", crown(-0.95, 0.15, 0.004), 0.011, 12)
     kit.color(rivet, lambda p, nr: kit.flat(p, "#8D8C88"), 0.7)
     return parts + [rivet]
 
 
 def seam(ang):
     """Naht kurz vor der Krempenkante."""
-    line = [hat_point(a, 0.682, -0.0885) for a in ang] 
-    o = kit.tube("Naht", [(x, y, z + 0.004) for x, y, z in line], 0.0035, closed=True, sides=5)
+    o = kit.tube("Naht", [brim(a, 0.93, 0.004) for a in ang], 0.0035, closed=True, sides=5)
     kit.color(o, lambda p, nr: kit.flat(p, "#5B5034"))
     return o
 
 
+def felt_color(p, n):
+    """Filz: oben oliv, die Unterseite der Krempe dunkelbraun (wie gezeichnet)."""
+    rad = p[:, :2] - np.array((0.0, BACK))
+    rad /= np.maximum(np.linalg.norm(rad, axis=1, keepdims=True), 1e-6)
+    under = np.clip(0.5 - (n[:, 2] * 0.7 + (n[:, :2] * rad).sum(1) * 0.7) * 4, 0, 1) * ((p[:, 2] - Z0) * math.cos(TILT) - p[:, 1] * math.sin(TILT) < 0.02)
+    return kit.speckle(p, "#575339", 0.10) * (1 - under)[:, None] + kit.speckle(p, "#4A3317", 0.10) * under[:, None]
+
+
 def pad(th, h, rad, turn):
-    """Seerosenblatt: Scheibe mit Kerbe, schmiegt sich an die Krone, Adern als leichte Rippen."""
+    """Seerosenblatt: Scheibe mit Kerbe (bei turn), liegt auf der Krone auf, Adern als leichte Rippen."""
     nr, na = 7, 40
+    c = np.array(crown(th, h))
+    eu = np.array(crown(th + 0.01, h)) - c
+    ew = np.array(crown(th, h + 0.004)) - np.array(crown(th, h - 0.004))
+    eu, ew = eu / np.linalg.norm(eu), ew / np.linalg.norm(ew)
     v, f = [], []
     for i in range(nr + 1):
         for j in range(na + 1):
             a = turn + 0.17 + j / na * (math.tau - 0.34)
             r = rad * i / nr * (1 + 0.018 * math.sin(a * 9))
-            u, w = r * math.cos(a), r * math.sin(a)
             rib = 0.0022 * max(0.0, math.cos((a - turn) * 11)) * (i / nr) + 0.006 * (i / nr) ** 6
-            v.append(crown(th + u / 0.40, min(h + w, 0.325), 0.016 + rib))
+            v.append(drape(c + eu * r * math.cos(a) + ew * r * math.sin(a), 0.014 + rib))
     for i in range(nr):
         for j in range(na):
             q = i * (na + 1) + j
             f.append((q, q + 1, q + na + 2, q + na + 1))
     o = kit.mesh("Seerosenblatt", v, f)
     kit.apply(o, "SOLIDIFY", thickness=0.008, offset=1)
-    c = np.array(crown(th, h, 0.016))
-    kit.color(o, lambda p, nrm: kit.mix("#B9D872", "#5C9A45", np.clip(np.linalg.norm(p - c, axis=1) / rad * 5.0, 0, 1)) * (0.92 + 0.16 * veins(p, c, rad)[:, None]), 0.4)
+    c = np.array(drape(c, 0.014))
+    kit.color(o, lambda p, nrm: kit.mix("#8C9A4E", "#4F6E30", np.clip(np.linalg.norm(p - c, axis=1) / rad * 5.0, 0, 1)) * (0.92 + 0.16 * veins(p, c, rad)[:, None]), 0.4)
     return o
 
 
@@ -102,36 +138,4 @@ def flower(th, h):
     from mathutils import Matrix, Vector
     base = Vector(crown(th, h, -0.022))
     up = Vector((math.sin(th) * 0.75, -math.cos(th) * 0.75, 0.75)).normalized()
-    return lotus(Matrix.Translation(base) @ up.to_track_quat("Z", "Y").to_matrix().to_4x4())
-
-
-def lotus(m, inner="#D93A78", outer="#F79ABB", slim=1.0, more=1.0):
-    """Seerose: drei Kränze gewölbter, spitzer Blütenblätter, gelbe Staubfäden; m = Lage (auch skaliert)."""
-    from mathutils import Vector
-    v, f, t = [], [], []
-    for count, lean, length, wid, off in [(round(a * more), b, c, d * slim, e) for a, b, c, d, e in ((9, 1.05, 0.165, 0.046, 0.0), (8, 0.66, 0.152, 0.043, 0.4), (6, 0.32, 0.120, 0.034, 0.1))]:
-        for k in range(count):
-            a = off + k / count * math.tau
-            s = len(v)
-            for i in range(8):
-                q = i / 7
-                w = wid * max(0.30 * (1 - q), (4 * q * (1 - q)) ** 0.62) * (0.85 + 0.3 * q)
-                for j in range(5):
-                    b = (j - 2) / 2
-                    out = 0.012 + length * q * math.sin(lean) - 0.022 * q * q
-                    hh = length * q * math.cos(lean) + 0.030 * q * q + 0.011 * b * b
-                    v.append(m @ Vector((out * math.cos(a) - b * w * math.sin(a), out * math.sin(a) + b * w * math.cos(a), hh)))
-                    t.append(q)
-            f += [(s + i * 5 + j, s + i * 5 + j + 1, s + i * 5 + j + 6, s + i * 5 + j + 5) for i in range(7) for j in range(4)]
-    o = kit.mesh("Bluete", v, f)
-    t = np.array(t)
-    kit.color(o, lambda p, nr: kit.mix(inner, outer, np.clip(t * 1.2, 0, 1)))
-    kit.apply(o, "SOLIDIFY", thickness=0.0035 * m.median_scale, offset=0)
-    parts = [o]
-    for k in range(16):
-        a, r = k * 2.4, 0.006 + 0.0015 * k
-        p0, p1 = m @ Vector((r * math.cos(a), r * math.sin(a), 0.0)), m @ Vector((r * 1.7 * math.cos(a), r * 1.7 * math.sin(a), 0.085))
-        s = kit.tube("Staub", [p0, p1], 0.0055 * m.median_scale, sides=5)
-        kit.color(s, lambda p, nr: kit.flat(p, "#F2B632"))
-        parts.append(s)
-    return parts
+    return lotus(Matrix.Translation(base) @ up.to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Scale(1.12, 4), "#CF3F72", "#EE8FA6")

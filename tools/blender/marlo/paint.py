@@ -3,8 +3,13 @@ Farbe (sRGB) und die Fellkarte (Rot = Haarlänge, Grün = Umgebungsverdeckung, B
 import numpy as np
 from scipy.spatial import cKDTree
 
-from body import EYE, EYE_R, MOUTH, MOUTH_R, SMILE
+import limbs
+import pose
+from body import EYE, EYE_R, MOUTH, MOUTH_R, PAD, SMILE
 from kit import lin
+from sdf import Points
+
+FUR, CREAM = ("#542D17", "#794927"), ("#BFA27A", "#E6D2AA")           # Fell kastanienbraun (dunkel, hell), helles Fell – an der Vorlage abgegriffen
 
 
 def noise(p, seed=0):
@@ -26,52 +31,63 @@ def soft(d, w):
     return np.clip(0.5 - d / w, 0, 1)
 
 
-def cream(p):
+def cream(p, q):
+    """Helles Fell: Schnauze, Wangen und Kinn (q = Punkte in Kopfmaßen) sowie Brust und Bauch (p = Punkte der Haltung, ohne die Arme)."""
+    x, y, z = np.abs(q[:, 0]), q[:, 1], q[:, 2]
+    line = np.interp(x, [0, .07, .12, .20, .30, .38, .46, .52], [1.925, 1.935, 1.930, 1.922, 1.925, 1.930, 1.915, 1.885])
+    face = np.maximum.reduce([z - line, 1.50 - z, y - np.interp(z, [1.45, 1.58, 1.72, 1.86, 1.95], [-0.12, 0.02, 0.07, 0.03, -0.10])])
     x, y, z = np.abs(p[:, 0]), p[:, 1], p[:, 2]
-    line = np.interp(x, [0, .06, .11, .17, .25, .33, .41, .50], [1.870, 1.880, 1.868, 1.852, 1.862, 1.905, 1.925, 1.900])
-    face = np.maximum.reduce([z - line, 1.50 - z, y + np.interp(z, [1.45, 1.6, 1.75, 1.95], [0.16, 0.10, 0.075, 0.13])])
-    w = np.interp(z, [.20, .27, .38, .58, .85, 1.10, 1.30, 1.45, 1.60], [.0, .13, .21, .285, .300, .270, .255, .285, .36])
-    chest = np.maximum.reduce([x - w, y + 0.02, z - 1.62, 0.20 - z])
+    w = np.interp(z, [.20, .27, .38, .58, .85, 1.10, 1.30, 1.45, 1.60], [.0, .13, .21, .285, .300, .280, .290, .310, .36])
+    chest = np.maximum.reduce([x - w, y + 0.02, z - 1.62, 0.20 - z, 0.035 - limbs.arms(Points(p))])
     return np.minimum(face, chest)
 
 
 def body_maps(p, n, gear):
     """p, n: (N, 3); gear: Punkte von Gurten/Seil/Hut, dort liegt das Fell an."""
+    q = pose.unturn(p)                                # Gesicht wird in Kopfmaßen gemalt
     st = noise(p * np.array([95, 95, 20]), 1) * 0.6 + noise(p * np.array([190, 190, 42]), 2) * 0.4      # Strähnen nach unten
     big = noise(p * 5.0, 3)
     warp = (noise(p * np.array([70, 70, 16]), 4) - 0.5) * 0.050
-    fur = lin("#8E4420") * (1 - st)[:, None] + lin("#C06C34") * st[:, None]
+    fur = lin(FUR[0]) * (1 - st)[:, None] + lin(FUR[1]) * st[:, None]
     fur *= (0.86 + 0.28 * big)[:, None]
     up = np.clip(n[:, 2] * 0.5 + 0.5, 0, 1)
     fur *= (0.80 + 0.28 * up)[:, None]
-    cr = lin("#DCC49A") * (1 - st)[:, None] + lin("#FBEDD2") * st[:, None]
-    c = soft(cream(p) + warp, 0.022)[:, None]
+    fur *= (0.62 + 0.38 * np.clip((p[:, 2] - 0.12) / 0.30, 0, 1))[:, None]                        # Beine unten dunkler, wie gezeichnet
+    fur *= (1 - 0.30 * soft(limbs.tail(Points(p)) - 0.03, 0.04) * (p[:, 2] < 0.9))[:, None]        # Schweif etwas dunkler
+    cr = lin(CREAM[0]) * (1 - st)[:, None] + lin(CREAM[1]) * st[:, None]
+    c = soft(cream(p, q) + warp, 0.022)[:, None]
     col = fur * (1 - c) + cr * c
     ln = np.ones(len(p))
-    ax = np.abs(p[:, 0])
-    # Brauen: dunkler Bogen über dem Auge
-    b = np.abs(p[:, 2] - (2.168 - 3.2 * (ax - 0.165) ** 2)) - np.interp(ax, [.08, .10, .14, .20, .29, .32], [.008, .021, .026, .023, .008, .0])
-    b = soft(np.maximum.reduce([b, 0.085 - ax, ax - 0.315, p[:, 1] + 0.15]) + warp * 0.15, 0.010)[:, None]
+    ax = np.abs(q[:, 0])
+    # Brauen: kurzer, kräftiger dunkler Bogen über dem Auge, außen abfallend
+    b = np.abs(q[:, 2] - (2.200 - np.where(ax > 0.21, 5.5, 2.6) * (ax - 0.21) ** 2)) - np.interp(ax, [.125, .14, .18, .24, .30, .32], [.0, .017, .024, .022, .011, .0])
+    b = soft(np.maximum.reduce([b, 0.125 - ax, ax - 0.32, q[:, 1] + 0.15]) + warp * 0.12, 0.008)[:, None]
     col = col * (1 - b) + lin("#2C140B") * (0.8 + 0.5 * st)[:, None] * b
-    # Augenrand
-    e = np.sqrt((ax - EYE[0]) ** 2 + (p[:, 1] - EYE[1]) ** 2 + (p[:, 2] - EYE[2]) ** 2)
-    rim = soft(e - EYE_R - 0.016, 0.008)[:, None]
+    ln = ln * (1 - 0.55 * b[:, 0])
+    # Augenhöhle: dunkel bis an den Augenrand (face.rim), rund ums Auge ganz kurzes Fell, damit der Rand frei bleibt
+    e = np.sqrt((ax - EYE[0]) ** 2 + (q[:, 1] - EYE[1]) ** 2 + (q[:, 2] - EYE[2]) ** 2)
+    rim = soft(e - EYE_R - 0.012, 0.005)[:, None]
     col = col * (1 - rim) + lin("#2A140C") * rim
-    ln *= np.clip((e - EYE_R - 0.016) / 0.05, 0, 1) * 0.7 + 0.3 * (e > EYE_R + 0.022)
+    ln *= np.clip((e - EYE_R - 0.022) / 0.05, 0, 1) * 0.88 + 0.12
     # Mundhöhle
-    zz = p[:, 2] - MOUTH[2] - (SMILE - 0.05) * p[:, 0] ** 2
-    m = np.sqrt((p[:, 0] / (MOUTH_R[0] - 0.022)) ** 2 + ((p[:, 1] - MOUTH[1]) / 0.232) ** 2 + (zz / MOUTH_R[2]) ** 2) - 1
-    puff = np.sqrt(((ax - 0.122) / 0.176) ** 2 + ((p[:, 1] + 0.462) / 0.146) ** 2 + ((p[:, 2] - 1.780) / 0.110) ** 2) - 1
-    inside = soft(np.maximum(m - 0.07, -puff + 0.02) * 0.12, 0.010)
+    zz = q[:, 2] - MOUTH[2] - (SMILE - 0.05) * q[:, 0] ** 2
+    m = np.sqrt((q[:, 0] / (MOUTH_R[0] - 0.022)) ** 2 + ((q[:, 1] - MOUTH[1]) / 0.232) ** 2 + (zz / MOUTH_R[2]) ** 2) - 1
+    puff = np.sqrt(((ax - PAD[0][0]) / (PAD[1][0] + 0.004)) ** 2 + ((q[:, 1] - PAD[0][1]) / (PAD[1][1] + 0.004)) ** 2 + ((q[:, 2] - PAD[0][2]) / (PAD[1][2] + 0.004)) ** 2) - 1
+    inside = soft(np.maximum(m - 0.07, -puff + 0.10) * 0.12, 0.010)
     lip = np.clip(1 - np.abs(m) / 0.10, 0, 1) * (puff > 0.01)
     col = col * (1 - inside)[:, None] + lin("#3A0B10") * inside[:, None]
     ln *= (1 - inside) * (1 - 0.9 * lip)
+    # Furche von der Nase zur Oberlippe
+    groove = soft(ax - 0.004, 0.004) * (q[:, 2] > 1.775) * (q[:, 2] < 1.855) * (q[:, 1] < -0.5)
+    col = col * (1 - groove)[:, None] + lin("#5A3320") * groove[:, None]
     # Gesicht kurzhaarig, Hände/Füße auslaufend, unter Hut und Gurten angelegt
-    front = np.clip((-p[:, 1] - 0.15) / 0.25, 0, 1) * (p[:, 2] > 1.55)
-    ln *= 1 - 0.55 * front
-    ln *= np.clip((np.linalg.norm(np.stack([ax, p[:, 1], p[:, 2]], 1) - np.array((0.72, -0.105, 0.82)), axis=1) - 0.06) / 0.10, 0.15, 1)
+    front = np.clip((-q[:, 1] - 0.15) / 0.25, 0, 1) * (q[:, 2] > 1.55)
+    ln *= 1 - 0.62 * front
+    ln *= np.clip(np.linalg.norm(p - np.array(limbs.TAIL[-1]), axis=1) / 0.22, 0.3, 1)      # Schweifspitze läuft spitz aus
+    for s in (-1, 1):
+        ln *= np.clip((np.linalg.norm(p - np.array(limbs.ARMS[s][-1]), axis=1) - 0.05) / 0.10, 0.15, 1)
     ln *= np.clip((p[:, 2] - 0.05) / 0.10, 0.1, 1)
     d, _i = cKDTree(gear).query(p, workers=-1)
     ln *= np.clip((d - 0.022) / 0.045, 0.05, 1)
-    ln *= np.clip((2.33 - p[:, 2]) / 0.06, 0, 1)
+    ln *= np.clip((2.33 - q[:, 2]) / 0.06, 0, 1)
     return np.clip(col, 0, 1), np.clip(ln, 0, 1), st

@@ -13,16 +13,21 @@
 shader = ExtResource("fur")
 shader_parameter/albedo_tex = ExtResource("fell")
 shader_parameter/fur_map = ExtResource("karte")
+shader_parameter/fur_length = 0.026
+shader_parameter/density = 1400.0
+shader_parameter/thickness = 1.05
+shader_parameter/root_shade = 0.74
 
 [sub_resource type="ShaderMaterial" id="m_gear"]
 shader = ExtResource("gear")
+shader_parameter/simple_gamma = 0.52
 
 [sub_resource type="StandardMaterial3D" id="m_eye"]
 albedo_texture = ExtResource("auge")
-roughness = 0.3
-metallic_specular = 0.3
+roughness = 0.4
+metallic_specular = 0.2
 clearcoat_enabled = true
-clearcoat = 0.35
+clearcoat = 0.18
 clearcoat_roughness = 0.03
 
 [node name="MarloModel" type="Node3D"]
@@ -33,6 +38,7 @@ clearcoat_roughness = 0.03
 script = ExtResource("shells")
 mesh = NodePath("../Modell/Marlo_Fell")
 fur = SubResource("m_fur")
+simple_depth = 1.05
 
 [node name="Materialien" type="Node" parent="."]
 script = ExtResource("slots")
@@ -40,5 +46,8 @@ model = NodePath("../Modell")
 slots = Dictionary[String, Material]({
 "Marlo_Haut": SubResource("m_gear"),
 "Marlo_Augen": SubResource("m_eye"),
-"Marlo_Zeug": SubResource("m_gear")
+"Marlo_Zeug": SubResource("m_gear"),
+"Marlo_Hut": SubResource("m_gear"),
+"Marlo_Mund": SubResource("m_gear")
 })
+no_shadow = Array[String](["Marlo_Hut", "Marlo_Mund"])

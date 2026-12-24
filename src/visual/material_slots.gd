@@ -6,6 +6,8 @@ extends Node
 
 @export var model: NodePath
 @export var slots: Dictionary[String, Material] = {}
+## Netze, die keinen Schatten werfen (z. B. ein Hut, der sonst das Gesicht verdunkelt).
+@export var no_shadow: Array[String] = []
 
 
 func _ready() -> void:
@@ -18,3 +20,7 @@ func _ready() -> void:
 			mesh.material_override = slots[part]
 		else:
 			push_error("MaterialSlots: Netz fehlt: " + part)
+	for part: String in no_shadow:
+		var mesh: MeshInstance3D = root.get_node_or_null(part) as MeshInstance3D
+		if mesh:
+			mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

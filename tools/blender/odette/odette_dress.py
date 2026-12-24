@@ -5,7 +5,7 @@ import numpy as np
 from mathutils import Matrix, Vector
 
 import kit
-from cloth import lotus
+from flora import lotus
 from odette_body import AIM, EYE, EYE_R, LID, lid_top
 
 TOE, LOOK = -0.126, -0.144                            # Blick: Augen leicht zur Mitte und beide ein Stück nach rechts – der Seitenblick der Vorlage
