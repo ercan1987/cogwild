@@ -105,11 +105,11 @@ def flower(th, h):
     return lotus(Matrix.Translation(base) @ up.to_track_quat("Z", "Y").to_matrix().to_4x4())
 
 
-def lotus(m, inner="#D93A78", outer="#F79ABB"):
+def lotus(m, inner="#D93A78", outer="#F79ABB", slim=1.0, more=1.0):
     """Seerose: drei Kränze gewölbter, spitzer Blütenblätter, gelbe Staubfäden; m = Lage (auch skaliert)."""
     from mathutils import Vector
     v, f, t = [], [], []
-    for count, lean, length, wid, off in ((9, 1.05, 0.165, 0.046, 0.0), (8, 0.66, 0.152, 0.043, 0.4), (6, 0.32, 0.120, 0.034, 0.1)):
+    for count, lean, length, wid, off in [(round(a * more), b, c, d * slim, e) for a, b, c, d, e in ((9, 1.05, 0.165, 0.046, 0.0), (8, 0.66, 0.152, 0.043, 0.4), (6, 0.32, 0.120, 0.034, 0.1))]:
         for k in range(count):
             a = off + k / count * math.tau
             s = len(v)

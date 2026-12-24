@@ -6,7 +6,7 @@ render_mode cull_disabled;
 #include "res://assets/shaders/fur_light.gdshaderinc"
 
 uniform float barb_width = 0.0075;
-uniform float barb_strength : hint_range(0.0, 1.0) = 0.22;
+uniform float barb_strength : hint_range(0.0, 1.0) = 0.10;
 uniform float sheen : hint_range(0.0, 2.0) = 1.0;
 uniform float wind = 0.010;
 uniform float light_scale = 1.0;
@@ -31,10 +31,10 @@ void fragment() {
 	float quill = 1.0 - smoothstep(0.03, 0.09, across);
 	vec3 base = max(COLOR.rgb, vec3(0.0));
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
-	base = pow(base, vec3(0.62));   // Browser/Handy zeigen dunkle Töne sonst fast schwarz
+	base = pow(base, vec3(0.50));   // Browser/Handy zeigen dunkle Töne sonst fast schwarz
 #endif
 	NORMAL = normalize(NORMAL + vec3(0.0, 0.0, 0.0001));
-	ALBEDO = base * (1.0 + barb * barb_strength + (hash1(id) - 0.5) * 0.16 * fade) * (1.0 - 0.22 * smoothstep(0.55, 1.0, across)) * (1.0 - 0.28 * quill);
+	ALBEDO = base * (1.0 + barb * barb_strength + (hash1(id) - 0.5) * 0.08 * fade) * (1.0 - 0.22 * smoothstep(0.55, 1.0, across)) * (1.0 - 0.14 * quill);
 	ROUGHNESS = 0.75;
 	SPECULAR = 0.10;
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY

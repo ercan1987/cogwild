@@ -15,7 +15,7 @@
 shader = ExtResource("fur")
 shader_parameter/albedo_tex = ExtResource("fell")
 shader_parameter/fur_map = ExtResource("karte")
-shader_parameter/fur_length = 0.024
+shader_parameter/fur_length = 0.018
 shader_parameter/density = 480.0
 shader_parameter/comb = Vector3(0, -0.8, -0.2)
 shader_parameter/wind = 0.03
@@ -34,13 +34,6 @@ metallic_specular = 0.3
 clearcoat_enabled = true
 clearcoat = 0.35
 clearcoat_roughness = 0.03
-
-[sub_resource type="StandardMaterial3D" id="m_glass"]
-transparency = 1
-cull_mode = 2
-albedo_color = Color(1, 1, 1, 0.03)
-roughness = 0.04
-metallic_specular = 0.25
 
 [node name="OdetteModel" type="Node3D"]
 script = ExtResource("look")
@@ -61,10 +54,11 @@ slots = Dictionary[String, Material]({
 "Odette_Haut": SubResource("m_gear"),
 "Odette_Augen": SubResource("m_eye"),
 "Odette_Zeug": SubResource("m_gear"),
-"Odette_Glas": SubResource("m_glass"),
 "Odette_Federn": SubResource("m_feather"),
 "Odette_Steht": SubResource("m_feather"),
 "Odette_Steht_Arm": SubResource("m_gear"),
+"Odette_Zeigt": SubResource("m_feather"),
+"Odette_Zeigt_Arm": SubResource("m_gear"),
 "Odette_Fliegt": SubResource("m_feather"),
 "Odette_Fliegt_Arm": SubResource("m_gear")
 })

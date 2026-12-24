@@ -1,5 +1,5 @@
 extends Node
-## Bilder einer Figurenbühne: godot ... marlo_shot.tscn -- <ordner> <marlo|odette|helden> [fliegt]. Vorn, schräg, Seite, hinten, Gesicht.
+## Bilder einer Figurenbühne: godot ... marlo_shot.tscn -- <ordner> <marlo|odette|helden> [zeigt|fliegt] [konzept]. Vorn, schräg, Seite, hinten, Gesicht.
 
 
 func _ready() -> void:
@@ -12,13 +12,25 @@ func _ready() -> void:
 	if st.has_node(^"Bedienung"):
 		(st.get_node(^"Bedienung") as CanvasLayer).visible = false
 	var bird: BirdLook = st.get_node_or_null(^"Drehteller/Odette") as BirdLook
+	if bird and args.has("zeigt"):
+		bird.pose = BirdLook.Pose.PRAESENTIEREN
 	if bird and args.has("fliegt"):
-		bird.flying = true
+		bird.pose = BirdLook.Pose.FLIEGEN
 		(bird.get_node(^"Modell") as Node3D).position.y = bird.hover_height
+	var views: Array = [["vorn", 0.0, 1.0, 0.06], ["schraeg", 0.55, 1.0, 0.10], ["seite", 1.57, 1.1, 0.06], ["hinten", 2.7, 1.0, 0.14], ["gesicht", 0.25, 0.42, 0.02]]
+	if args.has("konzept"):   # neutraler Hintergrund und Blickwinkel wie auf dem Konzeptblatt
+		for part: String in ["Buehne", "Wasser"]:
+			(st.get_node(part) as Node3D).visible = false
+		var env: Environment = (st.get_node(^"WorldEnvironment") as WorldEnvironment).environment
+		env.background_mode = Environment.BG_COLOR
+		env.background_color = Color("#fbeed8")
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+		env.fog_enabled = false
+		views = [["vorn", 0.34, 1.0, 0.02], ["schraeg", 0.80, 1.0, 0.02], ["seite", 1.57, 1.1, 0.02], ["hinten", 2.75, 1.0, 0.04], ["gesicht", 0.36, 0.40, 0.0]]
 	print("Renderer ", RenderingServer.get_current_rendering_method())
 	var d: float = st.distance
-	for v: Array in [["vorn", 0.0, d, 0.06], ["schraeg", 0.55, d, 0.10], ["seite", 1.57, d * 1.1, 0.06], ["hinten", 2.7, d, 0.14], ["gesicht", 0.25, d * 0.42, 0.02]]:
-		st.angle = v[1]; st.distance = v[2]; st.pitch = v[3]
+	for v: Array in views:
+		st.angle = v[1]; st.distance = d * float(v[2]); st.pitch = v[3]
 		for i: int in 4:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw

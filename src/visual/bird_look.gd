@@ -1,12 +1,16 @@
 @tool
 class_name BirdLook
 extends Node3D
-## Odettes Aussehen: schaltet zwischen den Haltungen (stehend, schwebend) um und gleicht das Federlicht
-## für Browser und Handy an. Ohne Skelett sind die beiden Flügelstellungen zwei fertige Netze.
+## Odettes Aussehen: schaltet zwischen den Haltungen um (Flügel in der Hüfte, präsentierend, fliegend) und gleicht
+## das Federlicht für Browser und Handy an. Ohne Skelett ist jede Flügelstellung ein fertiges Netz.
 
-@export var flying: bool = false:
+enum Pose { HUEFTE, PRAESENTIEREN, FLIEGEN }
+
+const PARTS: Array[String] = ["Odette_Steht", "Odette_Zeigt", "Odette_Fliegt"]
+
+@export var pose: Pose = Pose.HUEFTE:
 	set(value):
-		flying = value
+		pose = value
 		_show_pose()
 @export var hover_height: float = 0.34
 @export var feather: ShaderMaterial
@@ -24,7 +28,7 @@ func _process(delta: float) -> void:
 	if Engine.is_editor_hint():
 		return
 	_t += delta
-	var target: float = hover_height + sin(_t * 1.8) * 0.045 if flying else 0.0
+	var target: float = hover_height + sin(_t * 1.8) * 0.045 if pose == Pose.FLIEGEN else 0.0
 	var body: Node3D = $Modell
 	body.position.y = lerpf(body.position.y, target, 1.0 - exp(-6.0 * delta))
 
@@ -32,7 +36,6 @@ func _process(delta: float) -> void:
 func _show_pose() -> void:
 	if not is_inside_tree():
 		return
-	for part: String in ["Odette_Steht", "Odette_Steht_Arm"]:
-		(get_node("Modell/" + part) as Node3D).visible = not flying
-	for part: String in ["Odette_Fliegt", "Odette_Fliegt_Arm"]:
-		(get_node("Modell/" + part) as Node3D).visible = flying
+	for i: int in PARTS.size():
+		(get_node("Modell/" + PARTS[i]) as Node3D).visible = i == pose
+		(get_node("Modell/" + PARTS[i] + "_Arm") as Node3D).visible = i == pose

@@ -44,6 +44,9 @@ def quads(o, faces, symmetric=False):
     bpy.context.collection.objects.link(high)
     active(o)
     bpy.ops.object.quadriflow_remesh(mode="FACES", target_faces=faces, use_mesh_symmetry=symmetric, use_preserve_sharp=False, smooth_normals=True)
+    if len(o.data.polygons) > faces * 3:      # QuadriFlow gescheitert (Netz unverändert): gleichmäßiges Gitternetz als Ersatz
+        area = sum(p.area for p in high.data.polygons)
+        apply(o, "REMESH", mode="VOXEL", voxel_size=(area / faces) ** 0.5, use_smooth_shade=True)
     apply(o, "SHRINKWRAP", target=high, wrap_method="NEAREST_SURFACEPOINT")
     bpy.data.objects.remove(high)
     o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons))

@@ -162,14 +162,16 @@ def lid(s):
     return [o, kit.color(edge, lambda p, n: kit.flat(p, "#1E0D07"), 0.3)]
 
 
-def eye_image(size=512, dark="#8A4716", light="#E19A3E"):
+def eye_image(size=512, dark="#8A4716", light="#E19A3E", iris_size=1.0):
     """Iris-Textur (sRGB, 0..1): Augenweiß mit Schatten oben, bernsteinfarbene Iris mit Rand und Strahlen, Pupille, Glanz."""
     g = (np.arange(size * 2) + 0.5) / (size * 2) * 2 - 1
     x, z = np.meshgrid(g * EYE_R, g * EYE_R)      # Zeile 0 = unten (wie Blender-Bilder)
+    shade = z
+    x, z = x / iris_size, z / iris_size
     r, a = np.hypot(x, z), np.arctan2(z, x)
     s = lambda d, w=0.0012: np.clip(0.5 - d / w, 0, 1)[..., None]
     hexc = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255.0
-    col = hexc("#FCF8F1") * (1 - 0.22 * np.clip((z - 0.045) / 0.06, 0, 1))[..., None]
+    col = hexc("#FCF8F1") * (1 - 0.22 * np.clip((shade - 0.045) / 0.06, 0, 1))[..., None]
     ray = 0.5 + 0.5 * np.sin(a * 23 + 2 * np.sin(a * 7))
     iris = hexc(dark) + (hexc(light) - hexc(dark)) * np.clip((r - 0.046) / 0.032 * 0.7 + 0.25 * ray - 0.35 * z / 0.08, 0, 1)[..., None]
     col = col + (hexc("#2C140A") - col) * s(r - 0.0855)

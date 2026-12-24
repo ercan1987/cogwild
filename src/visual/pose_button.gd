@@ -1,22 +1,25 @@
 class_name PoseButton
 extends Button
-## Knopf auf der Figurenbühne: schaltet Odette zwischen Stehen und Schweben um.
+## Knopf auf der Figurenbühne: schaltet Odettes Haltungen der Reihe nach durch.
 
 @export var bird: NodePath
+## Beschriftung = Haltung, die der nächste Druck zeigt. Einzelne Texte, weil der Export Textlisten in abgeleiteten Szenen verliert.
+@export var text_hip: String = ""
+@export var text_show: String = ""
 @export var text_fly: String = ""
-@export var text_stand: String = ""
 
 
 func _ready() -> void:
-	pressed.connect(_toggle)
+	pressed.connect(_next)
 	_label()
 
 
-func _toggle() -> void:
+func _next() -> void:
 	var b: BirdLook = get_node(bird) as BirdLook
-	b.flying = not b.flying
+	b.pose = ((b.pose + 1) % BirdLook.PARTS.size()) as BirdLook.Pose
 	_label()
 
 
 func _label() -> void:
-	text = text_stand if (get_node(bird) as BirdLook).flying else text_fly
+	var labels: Array[String] = [text_hip, text_show, text_fly]
+	text = labels[((get_node(bird) as BirdLook).pose + 1) % labels.size()]

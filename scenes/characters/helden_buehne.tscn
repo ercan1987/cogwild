@@ -32,5 +32,6 @@ focus_mode = 0
 theme_override_font_sizes/font_size = 26
 script = ExtResource("knopf")
 bird = NodePath("../../Drehteller/Odette")
+text_hip = "Hüfte"
+text_show = "Präsentieren"
 text_fly = "Fliegen"
-text_stand = "Stehen"
