@@ -47,7 +47,8 @@ func _upgrade(n: Node) -> void:
 			env.glow_enabled = true
 			env.glow_intensity = 0.6
 			env.glow_bloom = 0.08
-			env.tonemap_mode = Environment.TONE_MAPPER_AGX
+			if not env.has_meta(&"eigener_look"):   # Szenen mit eigener Farbstimmung behalten ihr Tonemapping
+				env.tonemap_mode = Environment.TONE_MAPPER_AGX
 	elif n is DirectionalLight3D:
 		var sun: DirectionalLight3D = n as DirectionalLight3D
 		sun.shadow_enabled = true

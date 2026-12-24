@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/marlo/marlo.glb" id="glb"]
+[ext_resource type="Shader" path="res://assets/shaders/fur.gdshader" id="fur"]
+[ext_resource type="Shader" path="res://assets/shaders/character_gear.gdshader" id="gear"]
+[ext_resource type="Texture2D" path="res://assets/models/marlo/marlo_fell.png" id="fell"]
+[ext_resource type="Texture2D" path="res://assets/models/marlo/marlo_fellkarte.png" id="karte"]
+[ext_resource type="Texture2D" path="res://assets/models/marlo/marlo_auge.png" id="auge"]
+[ext_resource type="Script" path="res://src/visual/fur_shells.gd" id="shells"]
+
+[sub_resource type="ShaderMaterial" id="m_fur"]
+shader = ExtResource("fur")
+shader_parameter/albedo_tex = ExtResource("fell")
+shader_parameter/fur_map = ExtResource("karte")
+
+[sub_resource type="ShaderMaterial" id="m_gear"]
+shader = ExtResource("gear")
+
+[sub_resource type="StandardMaterial3D" id="m_eye"]
+albedo_texture = ExtResource("auge")
+roughness = 0.3
+metallic_specular = 0.3
+clearcoat_enabled = true
+clearcoat = 0.35
+clearcoat_roughness = 0.03
+
+[node name="MarloModel" type="Node3D"]
+
+[node name="Modell" parent="." instance=ExtResource("glb")]
+
+[node name="Marlo_Haut" parent="Modell" index="0"]
+material_override = SubResource("m_gear")
+
+[node name="Marlo_Augen" parent="Modell" index="0"]
+material_override = SubResource("m_eye")
+
+[node name="Marlo_Zeug" parent="Modell" index="0"]
+material_override = SubResource("m_gear")
+
+[node name="Fell" type="Node" parent="."]
+script = ExtResource("shells")
+mesh = NodePath("../Modell/Marlo_Fell")
+fur = SubResource("m_fur")
