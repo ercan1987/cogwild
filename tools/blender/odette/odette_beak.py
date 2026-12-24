@@ -27,6 +27,11 @@ def edge(x):
     return np.where(x < 0, EDGE_R(ax), EDGE_L(ax))
 
 
+def seam(x):
+    """Höhe der Fuge zwischen Ober- und Unterschnabel: dort sitzt der gemalte Strich, und dort ist der Mund ins Netz geschnitten."""
+    return edge(x) - 0.006
+
+
 def soft_edge(x):
     """Dieselbe Linie ohne die Kerbe der Hakenspitze: daran hängt der Unterschnabel, sonst bekäme er unter der Spitze eine Falte."""
     return SOFT(np.clip(x, -0.20, 0.20))

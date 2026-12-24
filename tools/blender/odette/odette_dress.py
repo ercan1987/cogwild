@@ -1,11 +1,10 @@
-"""Schaltuch mit V-Ausschnitt, Knoten und Zipfeln, Seerosen-Broschen, feines Augenglas mit Kettchen, Lidstrich und Wimpern."""
+"""Schaltuch mit V-Ausschnitt, Knoten und Zipfeln, Seerosen-Broschen, Lidstrich und Wimpern (die Brille steht in odette_glasses.py)."""
 import math
 
 import numpy as np
 from mathutils import Matrix, Vector
 
 import kit
-import odette_body as body
 from cloth import lotus
 from odette_body import AIM, EYE, EYE_R, LID, lid_top
 
@@ -87,27 +86,6 @@ def brooch(pos, facing, size):
 
 def brass(p, n):
     return kit.mix("#4A2E10", "#A07434", np.clip(n[:, 2] * 0.5 + 0.55, 0, 1))
-
-
-def eyeglass(s, skin):
-    """Hauchfeiner Messingring unter dem Auge, Kettchen am Kiefer entlang bis zum Tuch."""
-    def at(a):                                        # flache Ellipse in der Ansicht von vorn, die auf Lid und Wange aufliegt
-        x, z = s * (AIM[0] - 0.005) + s * 0.088 * math.cos(a), AIM[1] + 0.004 + 0.077 * math.sin(a)
-        h = skin.t.ray_cast(Vector((x, -1, z)), Vector((0, 1, 0)))
-        y = min(h[0].y if h[0] else -0.12, EYE[1] - math.sqrt(max(1e-6, EYE_R ** 2 - (x - s * EYE[0]) ** 2 - (z - EYE[2]) ** 2)))
-        return Vector((x, y - 0.006, z))
-    ring = np.array([tuple(at(a)) for a in np.linspace(math.radians(8), math.radians(-176), 52)])      # untere Fassung, oben verdeckt das Lid
-    for _ in range(5):
-        ring[1:-1, 1] = ring[1:-1, 1] * 0.5 + (ring[:-2, 1] + ring[2:, 1]) * 0.25
-    parts = [kit.color(kit.tube("Augenglas", ring, 0.0019, False, 8), brass, 0.9)]
-    a = Vector(ring[3])
-    b = Vector((s * 0.150, -0.150, 1.150)) if s > 0 else Vector((s * 0.165, -0.130, 1.150))
-    line = [a.lerp(b, t) + Vector((s * 0.022, -0.010, -0.030)) * math.sin(math.pi * t) for t in np.linspace(0, 1, 44)]
-    p, _t, fr = kit.frames(line)
-    for k in range(2):
-        q = [p[i] + (fr[i][0] * math.cos(i * 1.25 + k * math.pi) + fr[i][1] * math.sin(i * 1.25 + k * math.pi)) * 0.0014 for i in range(len(p))]
-        parts.append(kit.color(kit.tube("Kette", q, 0.0016, sides=5), brass, 0.9))
-    return parts
 
 
 def lashes(s):

@@ -5,7 +5,7 @@ import math
 from functools import lru_cache
 
 import numpy as np
-from odette_beak import CORNERS, NOSTRIL, edge, offset  # noqa: F401
+from odette_beak import CORNERS, NOSTRIL, edge, offset, seam  # noqa: F401
 from odette_scale import HEAD_PIVOT, HEAD_SCALE, NECK, Settled, settle, settled, unsettle  # noqa: F401 – gehören zur Körperform, stehen aber für sich
 from sdf import Grid, both, cone, cut, ell, spline, tube, union
 
@@ -99,7 +99,7 @@ def head(g):
 def mouth_line(n=400):
     """Mundlinie in der Fuge zwischen Ober- und Unterschnabel, von ihrem rechten zum linken Mundwinkel."""
     x = np.linspace(*CORNERS, n)
-    p = np.column_stack([x, np.full(n, -0.60), edge(x) - 0.006])
+    p = np.column_stack([x, np.full(n, -0.60), seam(x)])
     for _ in range(160):
         p[:, 1] += 0.45 * head(Points(p))
     return p

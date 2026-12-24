@@ -90,13 +90,14 @@ def fur_textures(fell, gear, maps, path, angle=1.25):
     image("fellkarte", fur, path=path + "_fellkarte.png", linear=True)
 
 
-def export(path, groups):
-    """groups: (Objekt, Materialname oder None = Material behalten)"""
+def export(path, groups, apply=True):
+    """groups: (Objekt, Materialname oder None = Material behalten). apply=False, wenn Formschlüssel mit sollen: der Exporter lässt
+    sie sonst weg (alle Modifikatoren sind hier ohnehin schon angewendet)."""
     for o, m in groups:
         if m:
             kit.paint(o, kit.material(m, "#ffffff"))
         o.data.calc_loop_triangles()
         print(o.name, "Dreiecke:", len(o.data.loop_triangles))
     bpy.ops.object.select_all(action="SELECT")
-    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_yup=True, export_apply=True,
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True, export_yup=True, export_apply=apply, export_try_sparse_sk=False,
                               export_vertex_color="ACTIVE", export_all_vertex_colors=True, export_materials="EXPORT", export_animations=False)

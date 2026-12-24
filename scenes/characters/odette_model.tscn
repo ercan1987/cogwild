@@ -52,6 +52,7 @@ script = ExtResource("slots")
 model = NodePath("../Modell")
 slots = Dictionary[String, Material]({
 "Odette_Haut": SubResource("m_gear"),
+"Odette_Mund": SubResource("m_gear"),
 "Odette_Augen": SubResource("m_eye"),
 "Odette_Zeug": SubResource("m_gear"),
 "Odette_Federn": SubResource("m_feather"),

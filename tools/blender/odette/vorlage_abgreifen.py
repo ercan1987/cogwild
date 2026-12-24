@@ -1,7 +1,7 @@
 """Greift Linien der Vorlage am 3D-Kopf ab: Bildpunkte im 707er-Rahmen von docs/konzept/odette/gesicht_vorn_gross.png werden mit der
 Kamera des Prüfbilds auf die Kopfform geworfen (vorlage_vorschau.cast) und als (x, z) in den Maßen von odette_body ausgegeben.
 Daraus stammen die Tabellen BROWS, TOP und LOW in odette_paint.py – nach jeder Änderung an der Kopfform neu abgreifen.
-Zum Schluss die Gegenprobe für den Schnabel: Mundlinie, Nasenloch und Grübchen des Modells im Bild gegen die Stellen der Vorlage.
+Zum Schluss die Gegenprobe für Schnabel und Brille: Mundlinie, Nasenloch, Grübchen und Brillenringe des Modells im Bild gegen die Vorlage.
 Aufruf: python3 tools/blender/odette/vorlage_abgreifen.py"""
 import sys
 
@@ -11,6 +11,7 @@ import numpy as np
 import vorlage_vorschau as vv  # richtet auch den Suchpfad ein
 
 import odette_beak as beak  # noqa: E402
+import odette_glasses as glasses  # noqa: E402
 import odette_body as body  # noqa: E402
 import vorlage_messen as vm  # noqa: E402
 
@@ -30,6 +31,17 @@ LINES = {                                             # in stark vergrößerten 
 MOUTH = [(308, 565), (320, 573), (330, 582), (340, 590), (350, 598), (360, 606), (370, 611), (380, 615), (390, 620), (400, 624), (410, 628), (420, 633),
          (430, 639), (440, 646), (450, 655)]                                         # Mitte des Strichs, vom Mundwinkel zur Hakenspitze
 SPOTS = {"Nasenloch": ((414, 500), (-beak.NOSTRIL[0], beak.NOSTRIL[1])), "Sommersprosse": ((384, 520), beak.FRECKLE), "Grübchen links": ((556, 566), beak.DIMPLE)}
+
+
+RIMS = {-1: [(185, 480), (200, 508), (220, 518), (240, 529), (260, 531), (280, 531), (300, 530), (320, 519), (350, 480)],
+        1: [(550, 511), (560, 520), (580, 530), (600, 530), (620, 521), (640, 510), (650, 485)]}                 # Brillenringe: dunkelste Linie in den Helligkeitsprofilen
+
+
+def rims():
+    """Brille: wie weit liegen die Punkte der Vorlage vom Ring des Modells entfernt (im Bild)."""
+    for s, pts in RIMS.items():
+        uv = vm.project(glasses.rim(s, lambda x, z: vm.surface(x, z)[:, 1], 160))
+        print(f"Brille {'rechts' if s < 0 else 'links'}: Abstand zur Vorlage " + " ".join(f"{np.linalg.norm(uv - np.array(q), axis=1).min():.0f}" for q in pts) + " Bildpunkte")
 
 
 def beak():
@@ -53,6 +65,7 @@ def main():
         print(name)
         print("   " + " ".join(f"({q[0]:+.3f},{q[2]:.3f})" if abs(q[1]) < 0.3 else "(daneben)" for q in p))
     beak()
+    rims()
 
 
 if __name__ == "__main__":
