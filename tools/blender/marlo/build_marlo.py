@@ -1,4 +1,5 @@
-"""Marlo, der Otter – Spielmodell ohne Skelett. Aufruf: python3 tools/blender/marlo/build_marlo.py [--schnell] [--neutral]
+"""Marlo, der Otter – Modell ohne Skelett. Aufruf: python3 tools/blender/marlo/build_marlo.py [--schnell] [--neutral] [--spiel]
+--spiel baut die Spielhaltung (Arme frei, Kopf gerade, Rucksack mittig) als marlo_spiel.glb: Grundlage für das Skelett (tools/blender/helden).
 Ergebnis: assets/models/marlo/marlo.glb (Fell, Haut, Augen, Zeug) + Texturen marlo_fell.png, marlo_fellkarte.png, marlo_auge.png."""
 import math
 import os
@@ -24,7 +25,10 @@ from bakery import export, fur_textures, image, join, sculpt, tag
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 OUT = os.path.join(ROOT, "assets/models/marlo")
 PACK = (Vector((-0.275, 0.44, 1.12)), math.radians(30), math.radians(9))     # Rucksack: hängt wie gezeichnet an seiner rechten Seite, nach vorn gedreht, oben zum Körper geneigt
+NAME = "marlo"
 LOOK, TOE = (-0.19, -0.04), -0.15                    # Blick zum Betrachter (der Kopf ist nach links gedreht); die Augen stehen wie gezeichnet leicht zur Nase
+if pose.GAME:                                         # Spielhaltung fürs Skelett (tools/blender/helden): Rucksack mittig auf dem Rücken, Blick geradeaus
+    PACK, NAME, LOOK, TOE = (Vector(pack.GAME_AT), 0.0, 0.0), "marlo_spiel", (0.0, -0.04), -0.08       # geradeaus schielt er sonst sichtbar
 
 
 def flatter(objs, front=-0.345, keep=0.6):
@@ -59,7 +63,10 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     fell = sculpt("Marlo_Fell", body.fur_body(), 13000)
     skin = details.Skin(fell)
-    tag(fell, limbs.parts(np.array([q.center[:] for q in fell.data.polygons])))
+    centres = np.array([q.center[:] for q in fell.data.polygons])
+    labels = limbs.parts(centres)
+    labels[face.socket(pose.unturn(centres))] = 7
+    tag(fell, labels)
     # Hände, Füße und Ohren tragen Fell: Sie kommen als eigene Stücke ins Fellnetz (Nummern für die getrennte Abwicklung)
     furry = [tag(sculpt("Pfote", limbs.paw(s), 1500), 4) for s in (-1, 1)]
     o = tag(sculpt("Fuss", limbs.foot(), 1300), 5)
@@ -77,16 +84,16 @@ def main():
     press = np.vstack([kit.coords(o)[0] for o in worn] + [kit.coords(o)[0] for o in korb if o.name.startswith("Korb_Kern")])
     haut = turned(kopf + face.whiskers() + face.forelock() + flatter([face.rim(-1), face.rim(1)])) + face.dots(skin)
     fell = join("Marlo_Fell", [fell] + furry)
-    fur_textures(fell, press, paint.body_maps, f"{OUT}/marlo")
+    fur_textures(fell, press, paint.body_maps, f"{OUT}/{NAME}")
     shape(fell, jaw.skin)
     image("marlo_auge", face.eye_image(), path=f"{OUT}/marlo_auge.png")
     augen = turned(flatter([details.eyeball(s, look=LOOK, toe=TOE) for s in (-1, 1)]))
     groups = [(fell, "marlo_fell"), (join("Marlo_Haut", haut), "marlo_zeug"), (join("Marlo_Augen", augen), "marlo_auge"), (join("Marlo_Zeug", zeug), "marlo_zeug"),
               (join("Marlo_Hut", hut), "marlo_zeug"), (shape(join("Marlo_Mund", mund), jaw.teeth_and_tongue), "marlo_zeug")]     # Hut und Zähne/Zunge als eigene Netze: Sie werfen
     # keinen Schatten (marlo_model.tscn), sonst lägen Gesicht und Zunge im Dunkeln
-    export(f"{OUT}/marlo.glb", groups, apply=False)                      # Formschlüssel bleiben nur ohne „apply“ erhalten
+    export(f"{OUT}/{NAME}.glb", groups, apply=False)                      # Formschlüssel bleiben nur ohne „apply“ erhalten
     os.makedirs("/tmp/ot", exist_ok=True)
-    bpy.ops.wm.save_as_mainfile(filepath="/tmp/ot/marlo.blend")
+    bpy.ops.wm.save_as_mainfile(filepath=f"/tmp/ot/{NAME}.blend")
 
 
 def nose_color(p, n):

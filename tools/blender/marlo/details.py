@@ -6,6 +6,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 import kit
+import pose
 from body import EYE, EYE_R
 from sdf import spline
 
@@ -15,6 +16,8 @@ STRAPS = {-1: [(-0.30, 0.36, 1.33), (-0.33, 0.20, 1.45), (-0.35, 0.02, 1.47), (-
                (-0.35, -0.10, 1.01), (-0.36, 0.10, 0.99), (-0.30, 0.28, 1.00)],
           1: [(0.21, 0.36, 1.33), (0.25, 0.20, 1.47), (0.27, 0.02, 1.50), (0.30, -0.18, 1.38), (0.34, -0.22, 1.22), (0.36, -0.12, 1.11),
               (0.365, 0.0, 1.06), (0.33, 0.20, 1.04)]}
+if pose.GAME:                                         # Spielhaltung: Rucksack mittig, beide Gurte gleich
+    STRAPS[-1] = [(-x, y, z) for x, y, z in STRAPS[1]]
 
 
 class Skin:

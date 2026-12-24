@@ -6,7 +6,7 @@
 - Titelbild mit beiden: Canva-Bild `MAHemRbK5iI`. Konzeptblatt Odette: Canva-Bild `MAHemYHh2tA`.
 - PC steht im Vordergrund, Browser und Handy sind die vereinfachte Fassung.
 
-**Marlo in 3D: dritte Fassung (Aussehen nachgebessert, Mund beweglich), als Nächstes Skelett und Einbau ins Level**
+**Marlo in 3D: dritte Fassung (Aussehen nachgebessert, Mund beweglich); Skelett und Einbau ins Level siehe unten**
 - Auftrag vom 24.12.2026 nach der zweiten Fassung: Aussehen noch etwas weiter optimieren (gewählt: Rucksack, Fell und Farben, Gesicht, Hände und Füße), dann Mund bewegen, danach Skelette für beide Figuren und beide ins Level einbauen. Odette sitzt im Spiel im Rucksack (seine Entscheidung).
 - Dritte Fassung: Hände, Füße und Ohren tragen jetzt Fell (eigene Stücke im Fellnetz, `tag`/`unwrap` in `bakery.py`, dunkel und kurz bemalt in `paint.py`); Fell feiner und weicher (Dichte 1650), etwas weniger rötlich, Beine und Schweif dunkler; Zähne kleiner; Blüte offen und zum Betrachter gedreht; Rucksack runder, feiner geflochten, dichter am Körper, Gurte breiter und dunkler; Schultern schmaler. Deckung der Umrisse 0,907.
 - Mund: Formschlüssel `Mund_zu` auf `Marlo_Fell` und `Marlo_Mund` (`tools/blender/marlo/jaw.py`: Unterkiefer dreht 22° um eine Achse quer durch den Kopf, Zunge und untere Zähne gehen mit, obere Zähne fahren hinter die Schnauzenpolster). Im Spiel: `mouth_open` (0 = zu, 1 = offen wie gezeichnet) in `src/visual/otter_look.gd`. Knopf „Sprechen / Mund auf / Mund zu“ auf `/marlo/` und `/helden/` (`beak_button.gd` mit `property`). In beiden Renderern und im Browser geprüft. Bild: `docs/konzept/marlo_3d/mund.jpg`.
@@ -89,13 +89,32 @@
 - Materialien der Modellteile setzt `src/visual/material_slots.gd`; dort auch `no_shadow` für Netze, die keinen Schatten werfen sollen. Nicht als Änderung an den Unterknoten der .glb speichern: das geht beim Export verloren (Textlisten in abgeleiteten Szenen ebenso). Den Web-Build immer im Browser testen.
 - Browser-Renderer: `discard` an Federn erzeugt helle Pünktchen, deshalb dort abgeschaltet; dunkle Punktfarben werden im Shader aufgehellt.
 
-**Als Nächstes (erst nach Freigabe des Aussehens)**
-- Skelett und Animationen für Marlo, dann für Odette (Flügel mit Schulter/Ellbogen/Handgelenk), dann Rusty & Pip im Spiel ersetzen.
-- Leichtere Fassung für Browser/Handy: zurzeit Marlo rund 133.000 und Odette rund 135.000 Dreiecke ohne Fellschichten, Budget dort 60.000 für das ganze Bild.
+**Skelett, Animationen und Einbau ins Level (24.12.2026, erste Fassung, im Spiel)**
+- Stand: Marlo mit Odette im Rucksack ist die Spielfigur in allen Leveln (`scenes/player/player.tscn`, Knoten `Visual/Body/Model`, Maßstab 0,7). Rusty & Pip sind dort ersetzt; `assets/models/chars/rusty_pip.glb` liegt noch im Repo, wird aber nicht mehr benutzt. Level-Dateien sind unberührt.
+- Die Bühnen-Modelle (`marlo.glb`, `odette.glb`) bleiben, wie sie freigegeben bzw. gezeigt sind. Fürs Spiel gibt es ein eigenes Duo-Modell mit einem Skelett und einem AnimationPlayer: `assets/models/helden/helden.glb` (PC, rund 271.000 Dreiecke ohne Fellschichten) und `helden_leicht.glb` (Browser/Handy, rund 66.600 Dreiecke).
+- Bauen (in dieser Reihenfolge):
+  1. `python3 tools/blender/marlo/build_marlo.py --spiel` (ca. 3 min): Marlo in Spielhaltung nach `assets/models/marlo/marlo_spiel.glb` (+ `marlo_spiel_fell.png`, `marlo_spiel_fellkarte.png`). Kopf gerade, Blick geradeaus, Arme frei neben dem Körper, Schweif mittig nach hinten, Rucksack mittig und oben offen, Hutkrempe hinten angehoben (damit Odette Platz hat). Grund: In der Vorlagen-Haltung sind Faust und Hand mit dem Körper verwachsen, das lässt sich nicht bewegen.
+  2. `python3 tools/blender/helden/build_helden.py` (ca. 10 s): lädt `marlo_spiel.glb` und `odette.glb`, setzt Odette auf 60 % verkleinert in den Rucksack (Oberkörper, Kopf, Flügel; Beine und Schleppe entfallen), baut das Skelett (`rig.py`), rechnet die Gewichte aus der Form der Körperteile (`rig.soft`, höchstens vier Knochen je Punkt), schreibt die 18 Animationen (`anims.py`) und beide Modelle (`light.py` dünnt für Browser/Handy aus; Formschlüssel und Gewichte bleiben erhalten).
+- Skelett (24 Knochen): `root`, `hips`, `chest`, `head`, `arm_l/r`, `fore_l/r`, `hand_l/r`, `leg_l/r`, `foot_l/r`, `tail`, `tail2`, `tail3`, `pack`, Odette: `od_body`, `od_head`, `od_wing_l/r`, `od_tip_l/r`. Das Modell blickt nach +Y (im Spiel -Z) wie das alte Modell.
+- Animationen (Namen wie in `src/player/player_animator.gd`): Idle, Run, Jump, Fall, Flutter, Salto, Claw, Roll, Peck, Pound, Cheer, Hurt, Swim, Dive, Ram, Climb, Slide, Hang. Odette: sitzt mit angelegten Flügeln (Flügel per Knochen auf 30 % verkleinert, sonst ragen sie durch den Korb), steigt beim Flattern und Jubeln aus dem Korb und breitet die Flügel aus, beugt sich beim Picken an seiner rechten Seite nach vorn.
+- Im Spiel: `scenes/characters/helden_spiel.tscn` mit `src/visual/duo_look.gd` (`DuoLook`): holt je nach Renderer das volle oder das leichte Modell als Kind „Modell“, `mouth_open` (Marlo, Vorgabe 0,2) und `beak_open` (Odette) über die Formschlüssel `Mund_zu` und `Schnabel_auf`. Fell: Marlo 28 Schichten am PC, 3 im Browser; Odette 16 am PC, keine im Browser.
+- Fehler unterwegs, behoben: Neben Marlos linkem Auge lag in Spielhaltung ein dunkler Fleck (die Augenhöhle fiel beim Abwickeln auf dieselbe Stelle der Textur wie die Schläfe). Die Augenhöhlen werden jetzt getrennt abgewickelt (`face.socket`, Nummer 7 in `build_marlo.py`); der Bau meldet wieder 0 Flächen mit falscher Texturstelle, auch für die Bühnen-Haltung (dort nur gebaut und geprüft, das freigegebene `marlo.glb` ist unverändert).
+- Geprüft: alle 18 Animationen einzeln gerendert (`tools/tests/duo_shots.tscn -- <ordner> [gesicht] [Animation ...]`); im Level Stehen, Laufen, Sprung, Flattern und Krallenhieb mit der Spielkamera (`tools/tests/duo_level_shots.tscn -- <ordner> [trainingsplatz|klapperklippen|moorprobe]`, meldet die laufende Animation) am PC-Renderer (Übungsplatz) und am Browser-Renderer (Welt 1); `compile_check` 0 Fehler; Web-Build im Browser ohne Bildschirm: Welt 1 und Übungsplatz laden ohne Fehlermeldung, Laufen und Springen gehen (Sprunghöhe 2,21 m), `/helden/` unverändert.
+- Nicht geprüft / offen:
+  - Die Animationen sind eine erste Fassung (Posen von Hand gesetzt, keine Feinarbeit an Gewicht, Nachschwingen, Gesicht). Schwimmen, Tauchen, Klettern, Rutschen, Seilbahn und Treffer sind nur als Einzelbild geprüft, nicht im Level.
+  - Bildrate auf einem echten Handy ist nicht gemessen. Budget für Browser/Handy laut CLAUDE.md: 60.000 Dreiecke fürs ganze Bild; das Duo allein braucht dort rund 66.600 plus drei Fellschichten (zusammen rund 97.500). Für das Budget braucht es ein eigens gebautes sparsames Modell.
+  - Im Spiel bewegt sich Marlos Mund noch nicht von selbst (kein Sprechen im Dialog, kein Ausdruck je Animation).
+  - Odette hat allein (Bühne, später als eigene Figur) weiterhin kein Skelett.
+  - Dialogtexte (`data/dialogues.csv`, 80 Zeilen), Spec und CLAUDE.md nennen noch Rusty und Pip.
+- Bilder: `docs/konzept/helden_3d/` (`animationen_vorn.jpg`, `animationen_hinten.jpg`, `im_level.jpg` oben PC, unten Browser-Fassung, `gesicht_spiel.jpg`, `leicht_browser.jpg`).
+
+**Als Nächstes**
+- Rückmeldung zu Duo und Animationen im Level abwarten, dann Animationen verfeinern (Mund und Schnabel je Animation, Sprechen im Dialog).
+- Sparsames Modell für Browser/Handy, das ins Budget passt.
+- Moves neu zuordnen (bisher auf Rusty & Pip bzw. die Libelle geschrieben), danach Spec, CLAUDE.md und Dialoge anpassen.
 
 **Offen**
 - Entschieden am 24.12.2026: Odette sitzt im Spiel in Marlos Rucksack (der frühere Vorschlag, sie nie in den Rucksack zu setzen, ist damit vom Tisch).
-- Moves neu zuordnen (bisher auf Rusty & Pip bzw. die Libelle geschrieben), danach Spec und Dialoge anpassen.
 
 **Andere Varianten (Canva):** A `MAHelp2BsaQ`, B `MAHel6JBNAE`, C `MAHel3-QPjQ`.
 Konzept-Dokument: https://claude.ai/artifact/QjqJMuboLFfQavd1HKxB4B

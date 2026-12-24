@@ -1,6 +1,8 @@
 """Marlos Arme, Hände, Füße und Schweif in der Haltung der Vorlage: Seine Rechte greift vor der Brust den Rucksackgurt, die Linke
 stützt sich in die Hüfte, der Schweif schwingt an seiner rechten Seite nach vorn. Gelenke als Punktfolgen (x < 0 = seine rechte Seite)."""
 import numpy as np
+
+import pose
 from sdf import Frame, Grid, cone, ell, tube, union
 
 ARMS = {-1: [(-0.25, 0.05, 1.345), (-0.375, 0.07, 1.20), (-0.400, 0.0, 1.04), (-0.380, -0.19, 1.07), (-0.345, -0.31, 1.135)],      # Schulter .. Handgelenk
@@ -9,6 +11,10 @@ THICK = [0.118, 0.108, 0.097, 0.089, 0.080]
 HANDS = {-1: ((0.75, -0.35, 0.56), (-0.30, -0.85, 0.43)), 1: ((-0.20, 0.45, -0.87), (0.85, -0.40, -0.35))}       # je Seite: Richtung der Finger, Handrücken
 TAIL = [(0.0, 0.26, 0.48), (-0.17, 0.50, 0.30), (-0.40, 0.52, 0.17), (-0.59, 0.34, 0.19), (-0.685, 0.16, 0.38), (-0.715, 0.07, 0.56), (-0.740, 0.04, 0.660), (-0.755, 0.03, 0.705)]
 TAIL_R = [0.21, 0.185, 0.155, 0.128, 0.100, 0.058, 0.026, 0.006]
+if pose.GAME:                                         # Spielhaltung: Arme hängen frei neben dem Körper, Schweif liegt mittig nach hinten
+    ARMS = {s: [(s * 0.25, 0.05, 1.345), (s * 0.42, 0.05, 1.20), (s * 0.53, 0.04, 1.02), (s * 0.575, 0.0, 0.87), (s * 0.60, -0.03, 0.74)] for s in (-1, 1)}
+    HANDS = {s: ((s * 0.25, -0.15, -0.95), (s * 0.95, 0.05, 0.25)) for s in (-1, 1)}
+    TAIL = [(0.0, 0.26, 0.48), (0.0, 0.50, 0.32), (0.0, 0.74, 0.20), (0.0, 0.96, 0.15), (0.0, 1.15, 0.16), (0.0, 1.30, 0.21), (0.0, 1.40, 0.27), (0.0, 1.455, 0.31)]
 TOES = ((0.195, -0.270), (0.275, -0.315), (0.360, -0.315), (0.440, -0.270))
 
 

@@ -5,9 +5,11 @@ import math
 import numpy as np
 
 import kit
+import pose
 
 C = np.array((0.0, 0.520, 1.06))        # Mitte
-HALF = (0.300, 0.152, 0.335)
+GAME_AT = (0.0, 0.52, 1.10)             # Lage im Spiel: mittig auf dem Rücken
+HALF = (0.300, 0.190 if pose.GAME else 0.152, 0.335)      # im Spiel tiefer: Odette sitzt darin
 GREEN = ["#55603A", "#626B44", "#4B5534", "#6B734C"]
 STRAW = ["#7C794C", "#878355", "#716E43"]
 LEATHER, BRASS = "#4A3D26", "#8A8174"
@@ -98,7 +100,7 @@ def box(name, c, half, h, bev=0.007):
 
 
 def backpack():
-    parts = weave("Korb", HALF, C, 34, 16) + lid()
+    parts = weave("Korb", HALF, C, 34, 16) + ([] if pose.GAME else lid())      # im Spiel offen, ohne Deckel
     back = C[1] + HALF[1]
     for x in (-0.135, 0.135):   # zwei Lederriemen mit Metallschnallen
         parts.append(leather(kit.tube("Riemen", [(x, back + 0.026, z) for z in np.linspace(C[2] + 0.18, C[2] - 0.21, 9)], 0.029, False, 8, 0.24, [(0, 1, 0)] * 9)))

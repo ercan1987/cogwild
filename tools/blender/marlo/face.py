@@ -55,6 +55,13 @@ def dots(skin):
     return parts
 
 
+def socket(q):
+    """Flächen der Augenhöhlen (Punkte in Kopfmaßen): Sie bekommen in der Textur einen eigenen Platz. Sonst fallen sie beim Abwickeln
+    mit der Schläfe auf dieselbe Stelle, und neben dem Auge erscheint ein dunkler Fleck."""
+    d = np.linalg.norm(np.column_stack([np.abs(q[:, 0]), q[:, 1], q[:, 2]]) - np.array(EYE), axis=1)
+    return d < EYE_R * 1.12
+
+
 def rim(s, n=56):
     """Dunkler Rand rund um das Auge wie gezeichnet: Er folgt der Kante, an der der Augapfel aus dem Kopf tritt; oben etwas kräftiger."""
     c = np.array((s * EYE[0], EYE[1], EYE[2]))

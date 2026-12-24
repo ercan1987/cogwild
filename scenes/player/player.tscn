@@ -7,10 +7,7 @@
 [ext_resource type="Script" path="res://src/player/player_motor.gd" id="motor"]
 [ext_resource type="Script" path="res://src/player/player_combat.gd" id="combat"]
 [ext_resource type="PackedScene" path="res://scenes/player/drop_shadow.tscn" id="shadow"]
-[ext_resource type="PackedScene" path="res://assets/models/chars/rusty_pip.glb" id="model"]
-[ext_resource type="Script" path="res://src/core/material_applier.gd" id="mat_apply"]
-[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="toon"]
-[ext_resource type="PackedScene" path="res://scenes/player/googly_eyes.tscn" id="eyes"]
+[ext_resource type="PackedScene" path="res://scenes/characters/helden_spiel.tscn" id="model"]
 [ext_resource type="Script" path="res://src/player/player_animator.gd" id="animator"]
 [ext_resource type="Script" path="res://src/player/states/hurt.gd" id="st_hurt"]
 [ext_resource type="Script" path="res://src/player/player_locks.gd" id="locks"]
@@ -72,35 +69,7 @@ shape = SubResource("shape")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 
 [node name="Model" parent="Visual/Body" instance=ExtResource("model")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
-
-[node name="ToonMaterial" type="Node" parent="Visual/Body/Model"]
-script = ExtResource("mat_apply")
-material = ExtResource("toon")
-
-[node name="RustyEyesMount" type="BoneAttachment3D" parent="Visual/Body"]
-bone_name = "head"
-bone_idx = 5
-use_external_skeleton = true
-external_skeleton = NodePath("../Model/RustyRig/Skeleton3D")
-
-[node name="RustyEyes" parent="Visual/Body/RustyEyesMount" instance=ExtResource("eyes")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.36)
-look_mode = 1
-spacing = 0.3
-eye_radius = 0.11
-
-[node name="PipEyesMount" type="BoneAttachment3D" parent="Visual/Body"]
-bone_name = "pip_head"
-bone_idx = 8
-use_external_skeleton = true
-external_skeleton = NodePath("../Model/RustyRig/Skeleton3D")
-
-[node name="PipEyes" parent="Visual/Body/PipEyesMount" instance=ExtResource("eyes")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17, -0.15)
-look_mode = 1
-spacing = 0.15
-eye_radius = 0.06
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, -0.8, 0)
 
 [node name="Dust" type="CPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)

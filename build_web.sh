@@ -16,7 +16,7 @@ PY
 mkdir -p docs
 rm -rf .godot/exported   # sonst landen veraltete, zwischengespeicherte Szenen im Build
 "$GODOT" --headless --path . --export-release "Web" docs/index.html
-sed -i 's|</title>|</title>\n<meta name="claude:search" content="Cogwild – Welt 1 Klapperklippen: 3D-Collectathon-Plattformer im Stil der N64-Klassiker. Rusty der Honigdachs und Pip der Spatz sammeln Goldene Zahnräder, tauchen zum Wrack und klettern auf den Leuchtturm.">|' docs/index.html
+sed -i 's|</title>|</title>\n<meta name="claude:search" content="Cogwild – Welt 1 Klapperklippen: 3D-Collectathon-Plattformer im Stil der N64-Klassiker. Marlo der Otter und Odette die Papageiendame sammeln Goldene Zahnräder, tauchen zum Wrack und klettern auf den Leuchtturm.">|' docs/index.html
 rm -f docs/*.import
 mkdir -p docs/trainingsplatz docs/probe docs/marlo docs/odette docs/helden
 cp docs/index.* docs/trainingsplatz/

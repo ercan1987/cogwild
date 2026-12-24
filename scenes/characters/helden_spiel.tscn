@@ -1,0 +1,97 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/fur.gdshader" id="fur"]
+[ext_resource type="Shader" path="res://assets/shaders/character_gear.gdshader" id="gear"]
+[ext_resource type="Shader" path="res://assets/shaders/feather.gdshader" id="feather"]
+[ext_resource type="Texture2D" path="res://assets/models/marlo/marlo_spiel_fell.png" id="m_fell"]
+[ext_resource type="Texture2D" path="res://assets/models/marlo/marlo_spiel_fellkarte.png" id="m_karte"]
+[ext_resource type="Texture2D" path="res://assets/models/marlo/marlo_auge.png" id="m_auge"]
+[ext_resource type="Texture2D" path="res://assets/models/odette/odette_fell.png" id="o_fell"]
+[ext_resource type="Texture2D" path="res://assets/models/odette/odette_fellkarte.png" id="o_karte"]
+[ext_resource type="Texture2D" path="res://assets/models/odette/odette_auge.png" id="o_auge"]
+[ext_resource type="Script" path="res://src/visual/fur_shells.gd" id="shells"]
+[ext_resource type="Script" path="res://src/visual/material_slots.gd" id="slots"]
+[ext_resource type="Script" path="res://src/visual/duo_look.gd" id="look"]
+
+[sub_resource type="ShaderMaterial" id="marlo_fur"]
+shader = ExtResource("fur")
+shader_parameter/albedo_tex = ExtResource("m_fell")
+shader_parameter/fur_map = ExtResource("m_karte")
+shader_parameter/fur_length = 0.026
+shader_parameter/density = 1650.0
+shader_parameter/thickness = 1.12
+shader_parameter/root_shade = 0.78
+shader_parameter/comb = Vector3(0, -0.75, -0.25)
+
+[sub_resource type="ShaderMaterial" id="marlo_gear"]
+shader = ExtResource("gear")
+shader_parameter/simple_gamma = 0.52
+
+[sub_resource type="StandardMaterial3D" id="marlo_eye"]
+albedo_texture = ExtResource("m_auge")
+roughness = 0.4
+metallic_specular = 0.2
+clearcoat_enabled = true
+clearcoat = 0.18
+clearcoat_roughness = 0.03
+
+[sub_resource type="ShaderMaterial" id="odette_fur"]
+shader = ExtResource("fur")
+shader_parameter/albedo_tex = ExtResource("o_fell")
+shader_parameter/fur_map = ExtResource("o_karte")
+shader_parameter/fur_length = 0.011
+shader_parameter/density = 480.0
+shader_parameter/comb = Vector3(0, -0.8, 0.2)
+shader_parameter/wind = 0.03
+
+[sub_resource type="ShaderMaterial" id="odette_gear"]
+shader = ExtResource("gear")
+shader_parameter/grain = 0.05
+
+[sub_resource type="ShaderMaterial" id="odette_feather"]
+shader = ExtResource("feather")
+
+[sub_resource type="StandardMaterial3D" id="odette_eye"]
+albedo_texture = ExtResource("o_auge")
+roughness = 0.35
+metallic_specular = 0.2
+clearcoat_enabled = true
+clearcoat = 0.18
+clearcoat_roughness = 0.03
+
+[node name="HeldenSpiel" type="Node3D"]
+script = ExtResource("look")
+feather = SubResource("odette_feather")
+
+[node name="FellMarlo" type="Node" parent="."]
+script = ExtResource("shells")
+mesh = NodePath("../Modell/HeldenRig/Skeleton3D/Marlo_Fell")
+fur = SubResource("marlo_fur")
+shells_simple = 3
+simple_depth = 1.05
+
+[node name="FellOdette" type="Node" parent="."]
+script = ExtResource("shells")
+mesh = NodePath("../Modell/HeldenRig/Skeleton3D/Odette_Fell")
+fur = SubResource("odette_fur")
+shells_pc = 16
+shells_simple = 0
+
+[node name="Materialien" type="Node" parent="."]
+script = ExtResource("slots")
+model = NodePath("../Modell/HeldenRig/Skeleton3D")
+slots = Dictionary[String, Material]({
+"Marlo_Haut": SubResource("marlo_gear"),
+"Marlo_Augen": SubResource("marlo_eye"),
+"Marlo_Zeug": SubResource("marlo_gear"),
+"Marlo_Hut": SubResource("marlo_gear"),
+"Marlo_Mund": SubResource("marlo_gear"),
+"Odette_Haut": SubResource("odette_gear"),
+"Odette_Mund": SubResource("odette_gear"),
+"Odette_Augen": SubResource("odette_eye"),
+"Odette_Zeug": SubResource("odette_gear"),
+"Odette_Federn": SubResource("odette_feather"),
+"Odette_Fliegt": SubResource("odette_feather"),
+"Odette_Fliegt_Arm": SubResource("odette_gear")
+})
+no_shadow = Array[String](["Marlo_Hut", "Marlo_Mund"])

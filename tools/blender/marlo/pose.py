@@ -7,7 +7,8 @@ import sys
 
 import numpy as np
 
-YAW, SIDE = (0.0, 0.0) if "--neutral" in sys.argv else (math.radians(11.5), -0.03)   # Kopf nach links gedreht (zu +x), Versatz in x
+GAME = "--spiel" in sys.argv                          # Spielhaltung fürs Skelett: Kopf gerade, Arme frei, Schweif mittig (limbs.py)
+YAW, SIDE = (0.0, 0.0) if GAME or "--neutral" in sys.argv else (math.radians(11.5), -0.03)   # Kopf nach links gedreht (zu +x), Versatz in x
 NECK, AXIS = (1.42, 1.60), (0.0, 0.03)                                  # Höhe, über die die Drehung einsetzt; Drehachse (x, y)
 
 

@@ -1,6 +1,6 @@
 class_name PlayerAnimator
 extends Node
-## Darstellung von Rusty & Pip: spielt passend zum Zustand die Modell-Animationen,
+## Darstellung des Duos (Marlo mit Odette im Rucksack, scenes/characters/helden_spiel.tscn): spielt passend zum Zustand die Modell-Animationen,
 ## dreht die Figur in Blickrichtung und kümmert sich um Squash & Stretch sowie
 ## code-gesteuerte Körperdrehungen (Salto, Rolle, Stampfer).
 

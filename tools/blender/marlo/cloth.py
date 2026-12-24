@@ -4,6 +4,7 @@ import math
 import numpy as np
 
 import kit
+import pose
 from flora import lotus
 
 Z0, TILT, BACK = 2.215, math.radians(-10), 0.02      # Höhe des Kronenansatzes, Neigung nach hinten, Versatz nach hinten
@@ -12,6 +13,8 @@ LEAN = -0.03                                          # die Kuppe der Krone hän
 BRIM = 9                                              # Reihen der Krempe
 EDGE, ROLL = (1.74, 0.545), 0.015                       # Krempenkante: tiefste Stelle (hinten), Anstieg bis vorn; seine linke Seite steht höher
 REACH = (0.66, 0.08)                                  # Abstand der Kante von der Hutachse vorn, Zuwachs bis hinten
+if pose.GAME:                                         # im Spiel sitzt Odette hinter ihm im Rucksack: Die Krempe hängt hinten nicht tief herab
+    EDGE, ROLL, REACH = (1.98, 0.305), 0.0, (0.66, 0.05)
 
 
 def place(th, r, h):

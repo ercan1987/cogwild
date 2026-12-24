@@ -14,13 +14,21 @@ EAR_DISH = (0.512, -0.048, 1.985)        # Mitte der Ohrmulde (x gespiegelt)
 PAD = ((0.128, -0.462, 1.812), (0.158, 0.142, 0.095))     # Schnauzenpolster (x gespiegelt): Mitte, Halbachsen
 
 
+CHEST = (((0, 0.03, 1.22), (0.360, 0.300, 0.38)), ((0, 0.04, 1.47), (0.338, 0.320, 0.21)))       # Brust, Schultern: (Mitte, Halbachsen)
+HIPS = (((0, 0.0, 0.84), (0.378, 0.345, 0.42)), ((0, 0.06, 0.52), (0.418, 0.380, 0.33)))         # Bauch, Becken
+LEG = ((0.26, 0.03, 0.42), (0.300, 0.0, 0.165), 0.192, 0.140)                                     # Bein (x gespiegelt): Hüfte, Knöchel, Radien
+
+
+def leg(g, s):
+    return cone(g, (s * LEG[0][0], LEG[0][1], LEG[0][2]), (s * LEG[1][0], LEG[1][1], LEG[1][2]), LEG[2], LEG[3])
+
+
 def torso(g):
     """Rumpf mit Beinen, Armen und Schweif (limbs.py)."""
-    t = ell(g, (0, 0.03, 1.22), (0.360, 0.300, 0.38))
-    t = union(t, ell(g, (0, 0.04, 1.47), (0.338, 0.320, 0.21)), 0.13)
-    t = union(t, ell(g, (0, 0.0, 0.84), (0.378, 0.345, 0.42)), 0.14)
-    t = union(t, ell(g, (0, 0.06, 0.52), (0.418, 0.380, 0.33)), 0.14)
-    t = union(t, both(lambda s: cone(g, (s * 0.26, 0.03, 0.42), (s * 0.300, 0.0, 0.165), 0.192, 0.140)), 0.07)
+    t = union(ell(g, *CHEST[0]), ell(g, *CHEST[1]), 0.13)
+    t = union(t, ell(g, *HIPS[0]), 0.14)
+    t = union(t, ell(g, *HIPS[1]), 0.14)
+    t = union(t, both(lambda s: leg(g, s)), 0.07)
     t = union(t, limbs.tail(g), 0.13)
     return union(t, limbs.arms(g), 0.08)
 
@@ -46,7 +54,7 @@ def field(g):
 
 
 def fur_body(h=0.0085):
-    g = Grid((-1.0, -0.75, -0.04), (1.0, 1.0, 2.45), h)
+    g = Grid((-1.0, -0.75, -0.04), (1.0, 1.7 if pose.GAME else 1.0, 2.45), h)        # in Spielhaltung reicht der Schweif weit nach hinten
     return g.mesh(field(g))
 
 
