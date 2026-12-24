@@ -48,7 +48,7 @@ def wings(name, build, mat):
 
 def attitude(objs):
     """Haltung: Kopf leicht geneigt und zur Seite gewandt, sanfter Hüftschwung."""
-    roll, yaw, pitch, c = math.radians(-2), math.radians(2), math.radians(2), np.array((0, 0.03, 1.27))
+    (roll, yaw, pitch), c = body.POSE, np.array(body.PIVOT)
     rx = np.array([[math.cos(roll), 0, math.sin(roll)], [0, 1, 0], [-math.sin(roll), 0, math.cos(roll)]])
     rz = np.array([[math.cos(yaw), -math.sin(yaw), 0], [math.sin(yaw), math.cos(yaw), 0], [0, 0, 1]])
     rp = np.array([[1, 0, 0], [0, math.cos(pitch), -math.sin(pitch)], [0, math.sin(pitch), math.cos(pitch)]])
@@ -85,7 +85,7 @@ def main():
     fly = wings("Odette_Fliegt", lambda p, s: feathers.wing(p, s, **FLY), mat)
     fur_textures(fell, press, paint.body_maps, f"{OUT}/odette", 0.80)
     image("auge", dress.eye_image(), path=f"{OUT}/odette_auge.png")
-    augen = join("Odette_Augen", [details.eyeball(s, body.EYE, body.EYE_R, (0.0, 0.0)) for s in (-1, 1)])
+    augen = join("Odette_Augen", [details.eyeball(s, body.EYE, body.EYE_R, (dress.LOOK, 0.0), dress.TOE) for s in (-1, 1)])
     haut, zeug = join("Odette_Haut", haut), join("Odette_Zeug", zeug)
     if "--neutral" not in sys.argv:
         attitude([fell, haut, augen, zeug, federn])

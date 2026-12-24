@@ -7,7 +7,9 @@ from mathutils import Matrix, Vector
 import kit
 import odette_body as body
 from cloth import lotus
-from odette_body import AIM, EYE, EYE_R, LID
+from odette_body import AIM, EYE, EYE_R, LID, lid_top
+
+TOE, LOOK = -0.126, -0.144                            # Blick: Augen leicht zur Mitte und beide ein Stück nach rechts – der Seitenblick der Vorlage
 from sdf import Grid, ell, spline, tube, union
 
 SAGE_D, SAGE_L = "#262F1B", "#626F49"
@@ -84,20 +86,20 @@ def brooch(pos, facing, size):
 
 
 def brass(p, n):
-    return kit.mix("#7A4E1C", "#D9A548", np.clip(n[:, 2] * 0.5 + 0.55, 0, 1))
+    return kit.mix("#4A2E10", "#A07434", np.clip(n[:, 2] * 0.5 + 0.55, 0, 1))
 
 
 def eyeglass(s, skin):
-    """Hauchfeiner Messingring um das Auge, Kettchen am Kiefer entlang bis zum Tuch."""
-    def at(a, r=0.084):                               # Kreis in der Ansicht von vorn, der auf Lid und Wange aufliegt
-        x, z = s * AIM[0] + s * r * 1.04 * math.cos(a), AIM[1] + 0.004 + r * math.sin(a)
+    """Hauchfeiner Messingring unter dem Auge, Kettchen am Kiefer entlang bis zum Tuch."""
+    def at(a):                                        # flache Ellipse in der Ansicht von vorn, die auf Lid und Wange aufliegt
+        x, z = s * (AIM[0] - 0.005) + s * 0.088 * math.cos(a), AIM[1] + 0.004 + 0.077 * math.sin(a)
         h = skin.t.ray_cast(Vector((x, -1, z)), Vector((0, 1, 0)))
         y = min(h[0].y if h[0] else -0.12, EYE[1] - math.sqrt(max(1e-6, EYE_R ** 2 - (x - s * EYE[0]) ** 2 - (z - EYE[2]) ** 2)))
-        return Vector((x, y - 0.007, z))
-    ring = np.array([tuple(at(a)) for a in np.linspace(math.radians(12), math.radians(-172), 52)])      # untere Fassung, oben verdeckt das Lid
+        return Vector((x, y - 0.006, z))
+    ring = np.array([tuple(at(a)) for a in np.linspace(math.radians(8), math.radians(-176), 52)])      # untere Fassung, oben verdeckt das Lid
     for _ in range(5):
         ring[1:-1, 1] = ring[1:-1, 1] * 0.5 + (ring[:-2, 1] + ring[2:, 1]) * 0.25
-    parts = [kit.color(kit.tube("Augenglas", ring, 0.0030, False, 8), brass, 0.9)]
+    parts = [kit.color(kit.tube("Augenglas", ring, 0.0019, False, 8), brass, 0.9)]
     a = Vector(ring[3])
     b = Vector((s * 0.150, -0.150, 1.150)) if s > 0 else Vector((s * 0.165, -0.130, 1.150))
     line = [a.lerp(b, t) + Vector((s * 0.022, -0.010, -0.030)) * math.sin(math.pi * t) for t in np.linspace(0, 1, 44)]
@@ -109,32 +111,30 @@ def eyeglass(s, skin):
 
 
 def lashes(s):
-    """Plastischer Lidstrich auf der oberen Lidkante und vier kurze, kräftige Wimpern am äußeren Augenwinkel."""
-    w, t, _b, tilt = LID
-    ro = (w * w + t * t) / (2 * t)
+    """Breiter, plastischer Lidstrich über der Augenöffnung, der außen als Schwung weiterläuft, und drei kurze Wimpern."""
+    w, _t, _b, tilt = LID
 
-    def edge(x, lift=0.0):
-        z = t - ro + math.sqrt(max(0.0, ro * ro - (x + 0.006) ** 2)) + lift
-        x, z = x * math.cos(tilt) - z * math.sin(tilt), x * math.sin(tilt) + z * math.cos(tilt)
+    def edge(u, lift=0.0):
+        v = float(lid_top(u)) + lift
+        x, z = u * math.cos(tilt) - v * math.sin(tilt), u * math.sin(tilt) + v * math.cos(tilt)
         r = EYE_R + 0.0110
         wx, wz = AIM[0] + x, AIM[1] + z
         return Vector((s * wx, EYE[1] - math.sqrt(max(4e-4, r * r - (wx - EYE[0]) ** 2 - (wz - EYE[2]) ** 2)), wz))
     dark = lambda p, n: kit.flat(p, "#160B12")
-    xs = np.linspace(-w * 0.98, w * 0.97, 36)
-    parts = [kit.color(kit.tube("Lidstrich", [edge(x, 0.002) for x in xs], np.interp(xs, [-w, -w * 0.5, 0.2 * w, w], [0.0020, 0.0062, 0.0105, 0.0112]), sides=8), dark, 0.35)]
-    p0 = edge(w * 0.80, 0.003)                       # Schwung: der Lidstrich läuft spitz nach außen weiter
-    q = [p0 + Vector((s * 0.058 * u, 0.044 * u * u, 0.012 * u + 0.012 * u * u)) for u in np.linspace(0, 1, 12)]
-    parts.append(kit.color(kit.tube("Schwung", q, [0.0105 * (1 - u) ** 0.80 + 0.0006 for u in np.linspace(0, 1, 12)], sides=9), dark, 0.35))
-    for x0, ln, dx, dz in ((0.68, 0.026, 0.90, 0.62), (0.84, 0.034, 1.00, 0.55), (0.97, 0.038, 1.05, 0.36)):
-        p0 = edge(w * x0, 0.002)
+    us = np.linspace(-w * 0.97, w * 0.86, 36)
+    parts = [kit.color(kit.tube("Lidstrich", [edge(u, 0.0110) for u in us], np.interp(us, [-w, -w * 0.6, 0.1 * w, w], [0.0030, 0.0082, 0.0115, 0.0120]), sides=10), dark, 0.35)]
+    p0 = edge(w * 0.86, 0.0110)
+    swing = [p0 + Vector((s * 0.075 * q, 0.055 * q * q, 0.004 * q + 0.010 * q * q)) for q in np.linspace(0, 1, 14)]
+    parts.append(kit.color(kit.tube("Schwung", swing, [0.0120 * (1 - q * q) ** 0.6 + 0.0006 for q in np.linspace(0, 1, 14)], sides=10), dark, 0.35))
+    for p0, ln, dx, dz in ((edge(w * 0.50, 0.017), 0.022, 0.70, 0.95), (edge(w * 0.74, 0.017), 0.028, 0.90, 0.85), (swing[5] + Vector((0, 0, 0.006)), 0.030, 1.00, 0.60)):
         d = Vector((s * dx, -0.45, 0.10)).normalized()
-        q = [p0 + d * (ln * u) + Vector((0, 0.010 * u, dz * ln * u ** 1.8)) for u in np.linspace(0, 1, 9)]
-        parts.append(kit.color(kit.tube("Wimper", q, [0.0040 * (1 - u) ** 0.8 + 0.0005 for u in np.linspace(0, 1, 9)], sides=7), dark, 0.35))
+        q = [p0 + d * (ln * k) + Vector((0, 0.010 * k, dz * ln * k ** 1.8)) for k in np.linspace(0, 1, 9)]
+        parts.append(kit.color(kit.tube("Wimper", q, [0.0040 * (1 - k) ** 0.8 + 0.0005 for k in np.linspace(0, 1, 9)], sides=7), dark, 0.35))
     return parts
 
 
 def eye_image(size=512):
-    """Odettes Auge: warmes, beschattetes Augenweiß; Iris oben dunkelbraun, unten bernstein leuchtend; weicher Rand, kleiner Glanzpunkt."""
+    """Odettes Auge: warmes, oben beschattetes Augenweiß; große honigfarbene Iris, oben dunkel, unten hell; große Pupille, kleiner Glanzpunkt."""
     g = (np.arange(size * 2) + 0.5) / (size * 2) * 2 - 1
     x, z = np.meshgrid(g, g)                          # Zeile 0 = unten; 1 = Rand des Augapfels
     r, a = np.hypot(x, z), np.arctan2(z, x)
@@ -145,13 +145,12 @@ def eye_image(size=512):
         return (t * t * (3 - 2 * t))[..., None]
     mix = lambda c, h, m: c + ((hexc(h) if isinstance(h, str) else h) - c) * m
     full = lambda h: np.broadcast_to(hexc(h), x.shape + (3,)).copy()
-    col = mix(full("#E6D8C0"), "#94776A", ss(0.02, 0.42, z) * 0.80)
-    col = mix(col, "#C9A98E", ss(0.45, 0.85, np.abs(x)) * 0.6)
-    iris = mix(mix(full("#8A4A12"), "#F0A52C", ss(0.10, -0.34, z)), "#3B1C0C", ss(-0.08, 0.24, z) * 0.95)
-    iris = iris * (0.95 + 0.07 * np.sin(a * 31 + 3 * np.sin(a * 5)))[..., None]
-    iris = mix(iris, "#5A2C0E", ss(0.40, 0.50, r) * 0.75)
-    col = mix(col, iris, 1 - ss(0.480, 0.515, r))
-    col = mix(col, "#0B0605", 1 - ss(0.240, 0.285, np.hypot(x, z - 0.02)))
-    col = mix(col, "#FFFFFF", 1 - ss(0.050, 0.070, np.hypot(x - 0.150, z - 0.125)))
-    col = mix(col, "#FFE9C0", (1 - ss(0.018, 0.034, np.hypot(x + 0.17, z + 0.20))) * 0.7)
+    col = mix(full("#B9AC9C"), "#6E5A50", ss(0.02, 0.40, z) * 0.80)
+    col = mix(col, "#96806E", ss(0.50, 0.85, np.abs(x)) * 0.6)
+    iris = mix(mix(full("#8A6838"), "#B48E4E", ss(0.10, -0.36, z)), "#38220F", ss(-0.06, 0.26, z) * 0.95)
+    iris = iris * (0.96 + 0.05 * np.sin(a * 31 + 3 * np.sin(a * 5)))[..., None]
+    iris = mix(iris, "#3A1E0C", ss(0.450, 0.515, r) * 0.85)
+    col = mix(col, iris, 1 - ss(0.498, 0.528, r))
+    col = mix(col, "#0B0605", 1 - ss(0.215, 0.250, np.hypot(x, z - 0.01)))
+    col = mix(col, "#FFF6EC", 1 - ss(0.046, 0.068, np.hypot(x - 0.145, z - 0.135)))
     return np.clip(col, 0, 1).reshape(size, 2, size, 2, 3).mean((1, 3))

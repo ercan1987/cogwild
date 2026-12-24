@@ -120,9 +120,9 @@ def hairs(skin):
     return parts
 
 
-def eyeball(s, eye=EYE, er=EYE_R, look=(-0.02, 0.0)):
+def eyeball(s, eye=EYE, er=EYE_R, look=(-0.02, 0.0), toe=0.02):
     """Augapfel, dessen Pol in Blickrichtung zeigt; uv = Winkelabstand vom Blick (Iris zeichnet der Shader)."""
-    g = Vector((s * 0.02 + look[0], -1, look[1])).normalized()
+    g = Vector((s * toe + look[0], -1, look[1])).normalized()
     x = Vector((1, 0, 0)) - g * g.x
     x.normalize()
     z = g.cross(x)

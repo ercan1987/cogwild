@@ -29,10 +29,10 @@ shader = ExtResource("feather")
 
 [sub_resource type="StandardMaterial3D" id="m_eye"]
 albedo_texture = ExtResource("auge")
-roughness = 0.3
-metallic_specular = 0.3
+roughness = 0.35
+metallic_specular = 0.2
 clearcoat_enabled = true
-clearcoat = 0.35
+clearcoat = 0.18
 clearcoat_roughness = 0.03
 
 [node name="OdetteModel" type="Node3D"]
