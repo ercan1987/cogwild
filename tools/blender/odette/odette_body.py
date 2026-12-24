@@ -5,9 +5,11 @@ import math
 import numpy as np
 from sdf import Grid, both, cone, cut, ell, spline, tube, union
 
-EYE = (0.148, -0.104, 1.566)
-EYE_R = 0.128
-LID = (0.074, 0.037, 0.047, math.radians(13))        # halbe Breite, Höhe oben, Höhe unten, Neigung (außen höher)
+WIDE = 1.12                                           # Kopf in der Breite gegenüber den ersten Messwerten
+AIM = (0.151, 1.572)                                  # Mitte der Augenöffnung in der Ansicht von vorn (x, z)
+EYE = (0.131, -0.082, 1.570)                          # Mittelpunkt des Augapfels: liegt vertieft hinter Stirn und Schnabelwurzel
+EYE_R = 0.109
+LID = (0.078, 0.038, 0.055, math.radians(17))         # halbe Breite, Höhe oben, Höhe unten, Neigung (außen höher)
 
 
 class Points:
@@ -20,50 +22,61 @@ class Points:
 def almond(g, s, grow=0.0):
     """Mandelform des Auges in der Ansicht von vorn (< 0 = Öffnung)."""
     w, t, b, a = LID
-    x, z = (g.X * s - EYE[0]), g.Z - EYE[2]
+    x, z = (g.X * s - AIM[0]), g.Z - AIM[1]
     x, z = x * math.cos(a) + z * math.sin(a), -x * math.sin(a) + z * math.cos(a)
     ro, ru = (w * w + t * t) / (2 * t), (w * w + b * b) / (2 * b)
     return np.maximum(np.sqrt((x + 0.006) ** 2 + (z - t + ro) ** 2) - ro, np.sqrt((x - 0.004) ** 2 + (z + b - ru) ** 2) - ru) - grow
 
 
 def face(g):
-    k = ell(g, (0, 0.012, 1.562), (0.262, 0.250, 0.240))
-    k = union(k, ell(g, (0, -0.075, 1.462), (0.212, 0.180, 0.135)), 0.07)                      # Wangen
-    k = union(k, ell(g, (0, -0.160, 1.386), (0.122, 0.142, 0.090)), 0.06)                      # Kinn
-    k = union(k, both(lambda s: ell(g, (s * 0.140, -0.176, 1.478), (0.060, 0.056, 0.046))), 0.045)   # Apfelbäckchen
-    return k
+    """Birnenförmiger Kopf: schmaler Oberkopf, volle Wangen, weiches Kinn; Augenhöhlen eingedrückt."""
+    k = ell(g, (0, 0.022, 1.600), (0.268, 0.240, 0.200))
+    k = union(k, ell(g, (0, 0.012, 1.466), (0.292, 0.232, 0.172)), 0.06)
+    k = cut(k, both(lambda s: ell(g, (s * 0.164, -0.292, 1.590), (0.092, 0.105, 0.078))), 0.055)            # Augenhöhlen
+    k = union(k, both(lambda s: ell(g, (s * EYE[0], EYE[1], EYE[2]), (EYE_R + 0.010,) * 3)), 0.020)           # Lider
+    k = union(k, ell(g, (0, -0.128, 1.362), (0.125, 0.118, 0.066)), 0.050)                                    # Unterschnabel und Kinn
+    return union(k, both(lambda s: ell(g, (s * 0.170, -0.148, 1.462), (0.060, 0.044, 0.046))), 0.050)       # Bäckchen
+
+
+RIDGE = ([1.355, 1.373, 1.390, 1.420, 1.450, 1.480, 1.520, 1.560, 1.600, 1.660, 1.720], [.274, .290, .294, .291, .284, .271, .254, .234, .220, .210, .180])
+SIDE = ([1.373, 1.400, 1.425, 1.479, 1.520, 1.572, 1.640], [.276, .270, .246, .204, .197, .180, .170])
+WIDTH = ([1.373, 1.385, 1.400, 1.425, 1.450, 1.479, 1.520, 1.572, 1.640], [.011, .020, .036, .070, .098, .116, .092, .056, .040])
+
+
+def edge(x):
+    """Unterkante des Schnabels = Mund: läuft von der Spitze schräg nach oben in die Mundwinkel (ihre rechte Seite höher)."""
+    x = x / WIDE
+    r = np.interp(np.abs(x), [0, .010, .028, .055, .080, .102, .117, .127, .20], [1.364, 1.374, 1.397, 1.407, 1.424, 1.452, 1.483, 1.512, 1.66])
+    l = np.interp(np.abs(x), [0, .010, .028, .055, .080, .102, .117, .127, .20], [1.364, 1.374, 1.395, 1.403, 1.417, 1.441, 1.469, 1.496, 1.66])
+    return np.where(x < 0, r, l)
 
 
 def beak(g):
-    b = tube(g, [(0, -0.190, 1.660), (0, -0.244, 1.605), (0, -0.300, 1.540), (0, -0.344, 1.468), (0, -0.356, 1.408), (0, -0.342, 1.374)], [0.034, 0.045, 0.057, 0.045, 0.024, 0.005], 40)
-    return union(b, both(lambda s: cone(g, (s * 0.060, -0.216, 1.528), (s * 0.014, -0.308, 1.458), 0.036, 0.032)), 0.040)
+    """Kurzer, breiter Hakenschnabel als Relief vor dem Gesicht: Grat, Flanken und die Mundkante als untere Begrenzung."""
+    ax, rd, sd, wd = np.abs(g.X) / WIDE, np.interp(g.Z, *RIDGE), np.interp(g.Z, *SIDE), np.interp(g.Z, *WIDTH)
+    q = ax / wd
+    y = np.where(q < 1, sd + (rd - sd) * (1 - np.minimum(q, 1) ** 1.35), sd - (ax - wd) * 1.1)
+    front, under = (-y - g.Y) * 0.72, (edge(g.X) - g.Z) * 0.75
+    k = 0.012
+    m = np.maximum(front, under) + np.maximum(k - np.abs(front - under), 0) ** 2 / (4 * k)
+    return np.maximum(np.maximum(m, g.Y + 0.02), g.Z - 1.70).astype(np.float32)
 
 
 def cranium(g):
-    """Gesicht mit Lidwölbungen, noch ohne Schnabel."""
-    return union(face(g), both(lambda s: ell(g, (s * EYE[0], EYE[1], EYE[2]), (EYE_R + 0.009,) * 3)), 0.022)
+    return face(g)
 
 
-def head(g, carve=None):
-    """carve = Schlauch der Mundlinie: wird VOR dem Schnabel eingekerbt, dessen Haken sich dann darüberlegt."""
-    f = cranium(g)
-    if carve is not None:
-        f = cut(f, carve, 0.005)
-    k = 0.005 + 0.055 * np.clip((g.Z - 1.455) / 0.050, 0, 1)
-    return union(f, beak(g), k)
+def head(g):
+    k = 0.004 + 0.044 * np.clip((g.Z - edge(g.X) - 0.014) / 0.055, 0, 1)      # oben fließend, an der Mundkante scharf
+    return union(face(g), beak(g), k)
 
 
-MOUTH_R = [(0.000, 1.402), (0.030, 1.404), (0.060, 1.411), (0.088, 1.424), (0.112, 1.443), (0.128, 1.466), (0.133, 1.488)]     # ihre rechte Seite: höher gezogen
-MOUTH_L = [(0.030, 1.403), (0.058, 1.408), (0.084, 1.418), (0.104, 1.433), (0.116, 1.452)]
-
-
-def mouth_line():
-    """Schiefes Lächeln: in der Ansicht von vorn gezeichnet und auf das Gesicht projiziert."""
-    xz = spline([(-x, z) for x, z in MOUTH_R[::-1]] + MOUTH_L, 140).astype(float)
-    p = np.column_stack([xz[:, 0], np.full(140, -0.60), xz[:, 1]])
+def mouth_line(n=160):
+    """Mundkante auf dem Gesicht, von ihrem rechten zum linken Mundwinkel, mit kleinem Grübchen am Ende."""
+    x = np.linspace(-0.123, 0.119, n) * WIDE
+    p = np.column_stack([x, np.full(n, -0.60), edge(x) - 0.003])
     for _ in range(90):
-        p[:, 1] += 0.8 * cranium(Points(p))
-    p[:, 1] = np.convolve(np.pad(p[:, 1], 4, mode="edge"), np.ones(9) / 9, "valid")
+        p[:, 1] += 0.7 * head(Points(p))
     return p
 
 
@@ -78,11 +91,10 @@ def torso(g):
 
 def fur_body(h=0.0052):
     g = Grid((-0.34, -0.42, 0.12), (0.34, 0.46, 1.86), h)
-    t = np.linspace(0, 1, 47)
-    d = union(torso(g), head(g, tube(g, mouth_line()[::3], np.interp(t, [0, .2, .42, .58, .8, 1], [.002, .005, .008, .008, .005, .002]), 80)), 0.045)
+    d = union(torso(g), head(g), 0.040)
     for s in (-1, 1):                                                          # Augen öffnen
         d = cut(d, np.maximum(almond(g, s), np.maximum(g.Y - EYE[1], 0.02 - g.X * s)), 0.004)
-    d = cut(d, both(lambda s: ell(g, (s * 0.026, -0.296, 1.588), (0.007, 0.014, 0.005))), 0.006)      # Nasenlöcher
+    d = cut(d, both(lambda s: ell(g, (s * 0.034, -0.262, 1.532), (0.006, 0.014, 0.004))), 0.005)      # Nasenlöcher
     return g.mesh(d)
 
 

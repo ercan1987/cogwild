@@ -17,6 +17,7 @@ func _ready() -> void:
 	if bird and args.has("fliegt"):
 		bird.pose = BirdLook.Pose.FLIEGEN
 		(bird.get_node(^"Modell") as Node3D).position.y = bird.hover_height
+	var d: float = st.distance
 	var views: Array = [["vorn", 0.0, 1.0, 0.06], ["schraeg", 0.55, 1.0, 0.10], ["seite", 1.57, 1.1, 0.06], ["hinten", 2.7, 1.0, 0.14], ["gesicht", 0.25, 0.42, 0.02]]
 	if args.has("konzept"):   # neutraler Hintergrund und Blickwinkel wie auf dem Konzeptblatt
 		for part: String in ["Buehne", "Wasser"]:
@@ -26,11 +27,15 @@ func _ready() -> void:
 		env.background_color = Color("#fbeed8")
 		env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 		env.fog_enabled = false
-		views = [["vorn", 0.34, 1.0, 0.02], ["schraeg", 0.80, 1.0, 0.02], ["seite", 1.57, 1.1, 0.02], ["hinten", 2.75, 1.0, 0.04], ["gesicht", 0.36, 0.40, 0.0]]
+		(st.get_node(st.camera) as Camera3D).fov = 14.0   # fast ohne Perspektive, wie gezeichnet
+		d *= 2.62
+		views = [["vorn", 0.34, 1.0, 0.02], ["schraeg", 0.80, 1.0, 0.02], ["seite", 1.57, 1.1, 0.02], ["hinten", 2.75, 1.0, 0.04], ["gesicht", 0.30, 0.36, 0.0], ["frontal", 0.0, 0.36, 0.0], ["profil", 1.5, 0.36, 0.0]]
 	print("Renderer ", RenderingServer.get_current_rendering_method())
-	var d: float = st.distance
 	for v: Array in views:
 		st.angle = v[1]; st.distance = d * float(v[2]); st.pitch = v[3]
+		if args.has("konzept") and float(v[2]) < 0.5:
+			st.look_height = 1.52
+			st.face_height = 1.52
 		for i: int in 4:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw

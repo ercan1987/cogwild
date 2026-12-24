@@ -13,7 +13,9 @@ uniform float light_scale = 1.0;
 
 void vertex() {
 	float free = smoothstep(0.15, 1.0, UV.y);
-	VERTEX += NORMAL * sin(TIME * 2.1 + VERTEX.x * 4.0 + VERTEX.y * 3.0 + COLOR.a * 6.0) * wind * free;
+	// gemeinsame Richtung je Feder: entlang NORMAL würden sich dünne Federkörper aufblähen und umstülpen
+	vec3 sway = normalize(vec3(cos(COLOR.a * 40.0), 0.25, sin(COLOR.a * 40.0)));
+	VERTEX += sway * sin(TIME * 2.1 + VERTEX.x * 4.0 + VERTEX.y * 3.0 + COLOR.a * 6.0) * wind * free;
 }
 
 float hash1(float p) {

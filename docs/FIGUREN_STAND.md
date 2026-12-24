@@ -11,8 +11,9 @@
 - Bauen: `python3 tools/blender/marlo/build_marlo.py` (ca. 2 min). `body.py` Körper, `cloth.py` Hut und Seerosen, `pack.py` Rucksack, `details.py` Gurte/Seil/Zähne/Lider/Augen, `paint.py` Fellfarben, `bakery.py` gemeinsame Bauschritte (backen, exportieren).
 - Fell: `assets/shaders/fur.gdshader` + `src/visual/fur_shells.gd`. Figur: `scenes/characters/marlo_model.tscn`. Bilder: `docs/konzept/marlo_3d/`.
 
-**Odette in 3D: zweite Fassung, komplett neu nach dem Konzeptblatt, wartet auf Rückmeldung (kein Skelett, noch nicht im Spiel)**
+**Odette in 3D: dritte Fassung, Gesicht neu nach ausgemessener Vorlage, wartet auf Rückmeldung (kein Skelett, noch nicht im Spiel)**
 - Rückmeldung zur ersten Fassung (24.12.2026): sah nicht aus wie das 2D-Konzept. Deshalb wird jetzt immer Bild neben Bild geprüft: `docs/konzept/odette_3d/vergleich_konzept.jpg`.
+- Rückmeldung zur zweiten Fassung (24.12.2026): das Gesicht sah nicht aus wie die Vorlage. Kopf, Augen, Schnabel, Mund und Brauen sind jetzt nach Messpunkten aus `docs/konzept/odette/gesicht_vorn_gross.png` gebaut; Vergleich: `docs/konzept/odette_3d/vergleich_gesicht.jpg`. Messwerte stehen als Tabellen oben in `odette_body.py` (`AIM`, `EYE`, `LID`, `WIDE`, `RIDGE`, `SIDE`, `WIDTH`, `edge`) und in `odette_paint.py` (`cream`, Brauen).
 - Ansehen: https://ercan1987.github.io/cogwild/odette/ (Knopf wechselt die Haltung), beide zusammen: https://ercan1987.github.io/cogwild/helden/. Am PC `-- --odette` bzw. `-- --helden`.
 - Bauen: `python3 tools/blender/odette/build_odette.py` (ca. 1,5 min; `--neutral` ohne Kopfneigung fürs Skelett). `odette_body.py` Kopf/Schnabel/Rumpf aus einem Guss, `odette_paint.py` Gesicht (Lidschatten, Brauen, Lächeln), `odette_feathers.py` Haube, Ärmel, Umhang, Flügel, Schleppe, `odette_dress.py` Schaltuch, Broschen, Augenglas, Wimpern.
 - Merkmale, die stimmen müssen: glattes Gesicht, Schnabel wächst aus der Stirn und hakt über den Mund, schiefes geschlossenes Lächeln, Mandelaugen mit Lidschatten, pflaumenfarbene Kappe mit Spitze, Haube fällt nach hinten rechts, Farben gedeckt.

@@ -7,7 +7,7 @@ from mathutils import Matrix, Vector
 import kit
 import odette_body as body
 from cloth import lotus
-from odette_body import EYE, EYE_R, LID
+from odette_body import AIM, EYE, EYE_R, LID
 from sdf import Grid, ell, spline, tube, union
 
 SAGE_D, SAGE_L = "#262F1B", "#626F49"
@@ -89,22 +89,22 @@ def brass(p, n):
 
 def eyeglass(s, skin):
     """Hauchfeiner Messingring um das Auge, Kettchen am Kiefer entlang bis zum Tuch."""
-    def at(a, r=0.075):                               # Kreis in der Ansicht von vorn, der auf Lid und Wange aufliegt
-        x, z = s * EYE[0] + s * r * 0.98 * math.cos(a), EYE[2] - 0.010 + r * math.sin(a)
+    def at(a, r=0.084):                               # Kreis in der Ansicht von vorn, der auf Lid und Wange aufliegt
+        x, z = s * AIM[0] + s * r * 1.04 * math.cos(a), AIM[1] + 0.004 + r * math.sin(a)
         h = skin.t.ray_cast(Vector((x, -1, z)), Vector((0, 1, 0)))
         y = min(h[0].y if h[0] else -0.12, EYE[1] - math.sqrt(max(1e-6, EYE_R ** 2 - (x - s * EYE[0]) ** 2 - (z - EYE[2]) ** 2)))
         return Vector((x, y - 0.007, z))
-    ring = np.array([tuple(at(a)) for a in np.linspace(math.radians(8), math.radians(-196), 52)])      # untere Fassung, oben verdeckt das Lid
+    ring = np.array([tuple(at(a)) for a in np.linspace(math.radians(12), math.radians(-172), 52)])      # untere Fassung, oben verdeckt das Lid
     for _ in range(5):
         ring[1:-1, 1] = ring[1:-1, 1] * 0.5 + (ring[:-2, 1] + ring[2:, 1]) * 0.25
-    parts = [kit.color(kit.tube("Augenglas", ring, 0.0038, False, 8), brass, 0.9)]
+    parts = [kit.color(kit.tube("Augenglas", ring, 0.0030, False, 8), brass, 0.9)]
     a = Vector(ring[3])
     b = Vector((s * 0.150, -0.150, 1.150)) if s > 0 else Vector((s * 0.165, -0.130, 1.150))
-    line = [a.lerp(b, t) + Vector((s * 0.050, -0.020, -0.045)) * math.sin(math.pi * t) for t in np.linspace(0, 1, 44)]
+    line = [a.lerp(b, t) + Vector((s * 0.022, -0.010, -0.030)) * math.sin(math.pi * t) for t in np.linspace(0, 1, 44)]
     p, _t, fr = kit.frames(line)
     for k in range(2):
-        q = [p[i] + (fr[i][0] * math.cos(i * 1.25 + k * math.pi) + fr[i][1] * math.sin(i * 1.25 + k * math.pi)) * 0.0019 for i in range(len(p))]
-        parts.append(kit.color(kit.tube("Kette", q, 0.0021, sides=5), brass, 0.9))
+        q = [p[i] + (fr[i][0] * math.cos(i * 1.25 + k * math.pi) + fr[i][1] * math.sin(i * 1.25 + k * math.pi)) * 0.0014 for i in range(len(p))]
+        parts.append(kit.color(kit.tube("Kette", q, 0.0016, sides=5), brass, 0.9))
     return parts
 
 
@@ -116,14 +116,42 @@ def lashes(s):
     def edge(x, lift=0.0):
         z = t - ro + math.sqrt(max(0.0, ro * ro - (x + 0.006) ** 2)) + lift
         x, z = x * math.cos(tilt) - z * math.sin(tilt), x * math.sin(tilt) + z * math.cos(tilt)
-        r = EYE_R + 0.0095
-        return Vector((s * (EYE[0] + x), EYE[1] - math.sqrt(max(1e-6, r * r - x * x - z * z)), EYE[2] + z))
+        r = EYE_R + 0.0110
+        wx, wz = AIM[0] + x, AIM[1] + z
+        return Vector((s * wx, EYE[1] - math.sqrt(max(4e-4, r * r - (wx - EYE[0]) ** 2 - (wz - EYE[2]) ** 2)), wz))
     dark = lambda p, n: kit.flat(p, "#160B12")
     xs = np.linspace(-w * 0.98, w * 0.97, 36)
-    parts = [kit.color(kit.tube("Lidstrich", [edge(x, 0.002) for x in xs], np.interp(xs, [-w, -w * 0.5, 0.2 * w, w], [0.0015, 0.0040, 0.0058, 0.0050]), sides=8), dark, 0.35)]
-    for x0, ln, dx, dz in ((0.40, 0.038, 0.55, 0.95), (0.62, 0.046, 0.80, 0.85), (0.82, 0.052, 1.00, 0.68), (0.99, 0.050, 1.10, 0.42)):
+    parts = [kit.color(kit.tube("Lidstrich", [edge(x, 0.002) for x in xs], np.interp(xs, [-w, -w * 0.5, 0.2 * w, w], [0.0020, 0.0062, 0.0105, 0.0112]), sides=8), dark, 0.35)]
+    p0 = edge(w * 0.80, 0.003)                       # Schwung: der Lidstrich läuft spitz nach außen weiter
+    q = [p0 + Vector((s * 0.058 * u, 0.044 * u * u, 0.012 * u + 0.012 * u * u)) for u in np.linspace(0, 1, 12)]
+    parts.append(kit.color(kit.tube("Schwung", q, [0.0105 * (1 - u) ** 0.80 + 0.0006 for u in np.linspace(0, 1, 12)], sides=9), dark, 0.35))
+    for x0, ln, dx, dz in ((0.68, 0.026, 0.90, 0.62), (0.84, 0.034, 1.00, 0.55), (0.97, 0.038, 1.05, 0.36)):
         p0 = edge(w * x0, 0.002)
         d = Vector((s * dx, -0.45, 0.10)).normalized()
         q = [p0 + d * (ln * u) + Vector((0, 0.010 * u, dz * ln * u ** 1.8)) for u in np.linspace(0, 1, 9)]
-        parts.append(kit.color(kit.tube("Wimper", q, [0.0052 * (1 - u) ** 0.8 + 0.0005 for u in np.linspace(0, 1, 9)], sides=7), dark, 0.35))
+        parts.append(kit.color(kit.tube("Wimper", q, [0.0040 * (1 - u) ** 0.8 + 0.0005 for u in np.linspace(0, 1, 9)], sides=7), dark, 0.35))
     return parts
+
+
+def eye_image(size=512):
+    """Odettes Auge: warmes, beschattetes Augenweiß; Iris oben dunkelbraun, unten bernstein leuchtend; weicher Rand, kleiner Glanzpunkt."""
+    g = (np.arange(size * 2) + 0.5) / (size * 2) * 2 - 1
+    x, z = np.meshgrid(g, g)                          # Zeile 0 = unten; 1 = Rand des Augapfels
+    r, a = np.hypot(x, z), np.arctan2(z, x)
+    hexc = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255.0
+
+    def ss(lo, hi, v):
+        t = np.clip((v - lo) / (hi - lo), 0, 1)
+        return (t * t * (3 - 2 * t))[..., None]
+    mix = lambda c, h, m: c + ((hexc(h) if isinstance(h, str) else h) - c) * m
+    full = lambda h: np.broadcast_to(hexc(h), x.shape + (3,)).copy()
+    col = mix(full("#E6D8C0"), "#94776A", ss(0.02, 0.42, z) * 0.80)
+    col = mix(col, "#C9A98E", ss(0.45, 0.85, np.abs(x)) * 0.6)
+    iris = mix(mix(full("#8A4A12"), "#F0A52C", ss(0.10, -0.34, z)), "#3B1C0C", ss(-0.08, 0.24, z) * 0.95)
+    iris = iris * (0.95 + 0.07 * np.sin(a * 31 + 3 * np.sin(a * 5)))[..., None]
+    iris = mix(iris, "#5A2C0E", ss(0.40, 0.50, r) * 0.75)
+    col = mix(col, iris, 1 - ss(0.480, 0.515, r))
+    col = mix(col, "#0B0605", 1 - ss(0.240, 0.285, np.hypot(x, z - 0.02)))
+    col = mix(col, "#FFFFFF", 1 - ss(0.050, 0.070, np.hypot(x - 0.150, z - 0.125)))
+    col = mix(col, "#FFE9C0", (1 - ss(0.018, 0.034, np.hypot(x + 0.17, z + 0.20))) * 0.7)
+    return np.clip(col, 0, 1).reshape(size, 2, size, 2, 3).mean((1, 3))
