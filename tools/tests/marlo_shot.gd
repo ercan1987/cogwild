@@ -1,5 +1,6 @@
 extends Node
-## Bilder einer Figurenbühne: godot ... marlo_shot.tscn -- <ordner> <marlo|odette|helden> [zeigt|fliegt] [konzept] [offen|halb]. Vorn, schräg, Seite, hinten, Gesicht.
+## Bilder einer Figurenbühne: godot ... marlo_shot.tscn -- <ordner> <marlo|odette|helden> [zeigt|fliegt] [konzept] [offen|halb] [zu|halbzu].
+## offen/halb öffnen Odettes Schnabel, zu/halbzu schließen Marlos Mund. Vorn, schräg, Seite, hinten, Gesicht.
 
 
 func _ready() -> void:
@@ -19,6 +20,9 @@ func _ready() -> void:
 		(bird.get_node(^"Modell") as Node3D).position.y = bird.hover_height
 	if bird and (args.has("offen") or args.has("halb")):   # Schnabel geöffnet
 		bird.beak_open = 1.0 if args.has("offen") else 0.5
+	var otter: OtterLook = st.get_node_or_null(^"Drehteller/Marlo") as OtterLook
+	if otter and (args.has("zu") or args.has("halbzu")):   # Mund geschlossen
+		otter.mouth_open = 0.0 if args.has("zu") else 0.5
 	var d: float = st.distance
 	var views: Array = [["vorn", 0.0, 1.0, 0.06], ["schraeg", 0.55, 1.0, 0.10], ["seite", 1.57, 1.1, 0.06], ["hinten", 2.7, 1.0, 0.14], ["gesicht", 0.25, 0.42, 0.02]]
 	if args.has("konzept"):   # neutraler Hintergrund und Blickwinkel wie auf dem Konzeptblatt

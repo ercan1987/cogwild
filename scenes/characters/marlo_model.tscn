@@ -8,15 +8,16 @@
 [ext_resource type="Texture2D" path="res://assets/models/marlo/marlo_auge.png" id="auge"]
 [ext_resource type="Script" path="res://src/visual/fur_shells.gd" id="shells"]
 [ext_resource type="Script" path="res://src/visual/material_slots.gd" id="slots"]
+[ext_resource type="Script" path="res://src/visual/otter_look.gd" id="look"]
 
 [sub_resource type="ShaderMaterial" id="m_fur"]
 shader = ExtResource("fur")
 shader_parameter/albedo_tex = ExtResource("fell")
 shader_parameter/fur_map = ExtResource("karte")
 shader_parameter/fur_length = 0.026
-shader_parameter/density = 1400.0
-shader_parameter/thickness = 1.05
-shader_parameter/root_shade = 0.74
+shader_parameter/density = 1650.0
+shader_parameter/thickness = 1.12
+shader_parameter/root_shade = 0.78
 
 [sub_resource type="ShaderMaterial" id="m_gear"]
 shader = ExtResource("gear")
@@ -31,6 +32,7 @@ clearcoat = 0.18
 clearcoat_roughness = 0.03
 
 [node name="MarloModel" type="Node3D"]
+script = ExtResource("look")
 
 [node name="Modell" parent="." instance=ExtResource("glb")]
 

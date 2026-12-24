@@ -1,8 +1,10 @@
 class_name BeakButton
 extends Button
-## Knopf auf der Figurenbühne: zeigt, dass Odettes Schnabel arbeitet. Der Reihe nach: plappern, weit öffnen, schließen.
+## Knopf auf der Figurenbühne: zeigt, dass Odettes Schnabel oder Marlos Mund arbeitet. Der Reihe nach: plappern, weit öffnen, schließen.
 
 @export var bird: NodePath
+## Eigenschaft der Figur, die der Knopf bewegt (0 = zu, 1 = weit offen): bei Odette „beak_open“, bei Marlo „mouth_open“.
+@export var property: String = "beak_open"
 ## Beschriftung = was der nächste Druck tut. Einzelne Texte, weil der Export Textlisten in abgeleiteten Szenen verliert.
 @export var text_talk: String = ""
 @export var text_open: String = ""
@@ -22,15 +24,15 @@ func _ready() -> void:
 
 
 func _next() -> void:
-	var b: BirdLook = get_node(bird) as BirdLook
+	var b: Node = get_node(bird)
 	if _move:
 		_move.kill()
 	_move = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	if _step == 0:
 		for open: float in syllables:
-			_move.tween_property(b, ^"beak_open", open, syllable_time)
+			_move.tween_property(b, NodePath(property), open, syllable_time)
 	else:
-		_move.tween_property(b, ^"beak_open", 1.0 if _step == 1 else 0.0, open_time)
+		_move.tween_property(b, NodePath(property), 1.0 if _step == 1 else 0.0, open_time)
 	_step = (_step + 1) % 3
 	_label()
 

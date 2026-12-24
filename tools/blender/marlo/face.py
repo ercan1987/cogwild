@@ -15,10 +15,10 @@ from sdf import Points
 
 def mouth():
     parts = []
-    spec = [(0.031, -0.540, 1.732, 0.027, 0.014, 0.044), (0.085, -0.527, 1.742, 0.017, 0.011, 0.026), (0.092, -0.480, 1.626, 0.012, 0.009, 0.018)]
+    spec = [(0.027, -0.540, 1.738, 0.023, 0.013, 0.037), (0.074, -0.528, 1.746, 0.014, 0.010, 0.021), (0.088, -0.480, 1.624, 0.010, 0.008, 0.015)]
     for x, y, z, a, b, c in spec:
         for s in (-1, 1):
-            parts.append(kit.color(kit.ball("Zahn", (s * x, y, z), 1.0, 14, (a, b, c)), lambda p, n: kit.flat(p, "#FFF8E8"), 0.8))
+            parts.append(kit.color(kit.ball("Zahn", (s * x, y, z), 1.0, 14, (a, b, c)), lambda p, n: kit.flat(p, "#F3EAD6"), 0.7))
     return parts
 
 

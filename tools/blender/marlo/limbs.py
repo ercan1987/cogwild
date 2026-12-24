@@ -37,22 +37,29 @@ def axes(s):
     return a, np.cross(b, a), b
 
 
-def paw(s, h=0.005):
-    """Dunkle Hand am Handgelenk der Seite s: Handteller, drei Finger, Daumen (zeigt zur Körpermitte)."""
-    w = np.array(ARMS[s][-1])
-    g = Grid(w - 0.30, w + 0.30, h)
-    f = Frame(g, w, *axes(s))                          # x = entlang der Finger, y = quer, z = Handrücken
+def paw_field(g, s):
+    """Hand am Handgelenk der Seite s als Form: Handteller, drei Finger, Daumen (zeigt zur Körpermitte)."""
+    f = Frame(g, np.array(ARMS[s][-1]), *axes(s))      # x = entlang der Finger, y = quer, z = Handrücken
     d = cone(f, (0, 0, 0), (0.080, 0, -0.005), 0.086, 0.088)
     for y in (-0.054, 0.0, 0.054):
         d = union(d, cone(f, (0.108, y, -0.010), (0.185 - abs(y) * 0.25, y * 1.12, -0.052), 0.041, 0.036), 0.020)
-    d = union(d, cone(f, (0.030, s * -0.074, -0.018), (0.090, s * -0.130, -0.048), 0.040, 0.034), 0.022)
-    return g.mesh(d)
+    return union(d, cone(f, (0.030, s * -0.074, -0.018), (0.090, s * -0.130, -0.048), 0.040, 0.034), 0.022)
 
 
-def foot(h=0.005):
-    """Fuß (seine linke Seite, wird gespiegelt) mit vier runden Zehen."""
-    g = Grid((0.06, -0.46, 0.0), (0.62, 0.22, 0.26), h)
+def paw(s, h=0.005):
+    w = np.array(ARMS[s][-1])
+    g = Grid(w - 0.30, w + 0.30, h)
+    return g.mesh(paw_field(g, s))
+
+
+def foot_field(g):
+    """Fuß (seine linke Seite, x > 0) mit vier runden Zehen als Form."""
     d = ell(g, (0.318, -0.08, 0.066), (0.162, 0.215, 0.080))
     for x, y in TOES:
         d = union(d, ell(g, (x, y, 0.056), (0.046, 0.066, 0.054)), 0.024)
-    return g.mesh(np.maximum(d, 0.006 - g.Z))
+    return np.maximum(d, 0.006 - g.Z)
+
+
+def foot(h=0.005):
+    g = Grid((0.06, -0.46, 0.0), (0.62, 0.22, 0.26), h)
+    return g.mesh(foot_field(g))

@@ -5,11 +5,12 @@ from scipy.spatial import cKDTree
 
 import limbs
 import pose
-from body import EYE, EYE_R, MOUTH, MOUTH_R, PAD, SMILE
+from body import EAR_DISH, EYE, EYE_R, MOUTH, MOUTH_R, PAD, SMILE, ear_field
 from kit import lin
 from sdf import Points
 
-FUR, CREAM = ("#542D17", "#794927"), ("#BFA27A", "#E6D2AA")           # Fell kastanienbraun (dunkel, hell), helles Fell – an der Vorlage abgegriffen
+FUR, CREAM = ("#5A3319", "#744927"), ("#C2A57C", "#E8D4AA")           # Fell kastanienbraun (dunkel, hell), helles Fell – an der Vorlage abgegriffen
+PAW = ("#2B170B", "#412515")                                          # Hände und Füße: dunkelbraun, kurz behaart
 
 
 def noise(p, seed=0):
@@ -49,16 +50,25 @@ def body_maps(p, n, gear):
     big = noise(p * 5.0, 3)
     warp = (noise(p * np.array([70, 70, 16]), 4) - 0.5) * 0.050
     fur = lin(FUR[0]) * (1 - st)[:, None] + lin(FUR[1]) * st[:, None]
-    fur *= (0.86 + 0.28 * big)[:, None]
+    fur *= (0.90 + 0.20 * big)[:, None]
     up = np.clip(n[:, 2] * 0.5 + 0.5, 0, 1)
     fur *= (0.80 + 0.28 * up)[:, None]
-    fur *= (0.62 + 0.38 * np.clip((p[:, 2] - 0.12) / 0.30, 0, 1))[:, None]                        # Beine unten dunkler, wie gezeichnet
-    fur *= (1 - 0.30 * soft(limbs.tail(Points(p)) - 0.03, 0.04) * (p[:, 2] < 0.9))[:, None]        # Schweif etwas dunkler
+    fur *= (0.55 + 0.45 * np.clip((p[:, 2] - 0.12) / 0.30, 0, 1))[:, None]                        # Beine unten dunkler, wie gezeichnet
+    fur *= (1 - 0.38 * soft(limbs.tail(Points(p)) - 0.03, 0.04) * (p[:, 2] < 0.9))[:, None]        # Schweif etwas dunkler
     cr = lin(CREAM[0]) * (1 - st)[:, None] + lin(CREAM[1]) * st[:, None]
-    c = soft(cream(p, q) + warp, 0.022)[:, None]
-    col = fur * (1 - c) + cr * c
-    ln = np.ones(len(p))
     ax = np.abs(q[:, 0])
+    mq = np.column_stack([ax, q[:, 1], q[:, 2]])
+    ear = soft(ear_field(Points(mq)) - 0.008, 0.006)
+    c = (soft(cream(p, q) + warp, 0.022) * (1 - ear))[:, None]
+    col = fur * (1 - c) + cr * c
+    # Hände und Füße: dunkles, kurzes Fell; Ohren kurzhaarig mit dunkler, glatter Mulde
+    at = Points(p)
+    limb = np.minimum(np.minimum(limbs.paw_field(at, -1), limbs.paw_field(at, 1)), limbs.foot_field(Points(np.column_stack([np.abs(p[:, 0]), p[:, 1], p[:, 2]]))))
+    paw = soft(limb - 0.008, 0.006)
+    col = col * (1 - paw)[:, None] + (lin(PAW[0]) * (1 - st)[:, None] + lin(PAW[1]) * st[:, None]) * ((0.85 + 0.30 * up) * paw)[:, None]
+    dish = np.clip((1.22 - np.linalg.norm((mq - np.array(EAR_DISH)) / np.array((0.050, 0.050, 0.060)), axis=1)) / 0.12, 0, 1) * ear
+    col = col * (1 - dish)[:, None] + lin("#3A1C11") * dish[:, None]
+    ln = (1 - 0.74 * paw) * (1 - 0.45 * ear) * (1 - dish)
     # Brauen: kurzer, kräftiger dunkler Bogen über dem Auge, außen abfallend
     b = np.abs(q[:, 2] - (2.200 - np.where(ax > 0.21, 5.5, 2.6) * (ax - 0.21) ** 2)) - np.interp(ax, [.125, .14, .18, .24, .30, .32], [.0, .017, .024, .022, .011, .0])
     b = soft(np.maximum.reduce([b, 0.125 - ax, ax - 0.32, q[:, 1] + 0.15]) + warp * 0.12, 0.008)[:, None]
@@ -84,8 +94,6 @@ def body_maps(p, n, gear):
     front = np.clip((-q[:, 1] - 0.15) / 0.25, 0, 1) * (q[:, 2] > 1.55)
     ln *= 1 - 0.62 * front
     ln *= np.clip(np.linalg.norm(p - np.array(limbs.TAIL[-1]), axis=1) / 0.22, 0.3, 1)      # Schweifspitze läuft spitz aus
-    for s in (-1, 1):
-        ln *= np.clip((np.linalg.norm(p - np.array(limbs.ARMS[s][-1]), axis=1) - 0.05) / 0.10, 0.15, 1)
     ln *= np.clip((p[:, 2] - 0.05) / 0.10, 0.1, 1)
     d, _i = cKDTree(gear).query(p, workers=-1)
     ln *= np.clip((d - 0.022) / 0.045, 0.05, 1)

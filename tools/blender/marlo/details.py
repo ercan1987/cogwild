@@ -59,9 +59,9 @@ def harness(skin):
     parts = []
     for s in (-1, 1):
         p, n = skin.lay(STRAPS[s], 44, 0.020)
-        o = kit.tube("Gurt", p, 0.043, False, 8, 0.26, n)
-        parts.append(kit.color(o, lambda c, m: kit.speckle(c, "#5A4E2C", 0.10)))
-        for e in (-0.034, 0.034):   # Ziernähte
+        o = kit.tube("Gurt", p, 0.050, False, 8, 0.24, n)
+        parts.append(kit.color(o, lambda c, m: kit.speckle(c, "#4C4326", 0.10)))
+        for e in (-0.040, 0.040):   # Ziernähte
             side = np.cross(np.gradient(p, axis=0), n)
             side /= np.linalg.norm(side, axis=1, keepdims=True)
             parts.append(kit.color(kit.tube("Gurtnaht", p + side * e + n * 0.011, 0.0032, sides=5), lambda c, m: kit.flat(c, "#7E7248")))

@@ -10,13 +10,14 @@ NOSE = (0.0, -0.575, 1.897)
 MOUTH = (0.0, -0.46, 1.700)
 NOSTRIL = (0.066, NOSE[1] - 0.048, NOSE[2] - 0.006)
 MOUTH_R, SMILE = (0.262, 0.22, 0.105), 1.55   # Halbachsen der Mundhöhle, Bogen der Mundwinkel
+EAR_DISH = (0.512, -0.048, 1.985)        # Mitte der Ohrmulde (x gespiegelt)
 PAD = ((0.128, -0.462, 1.812), (0.158, 0.142, 0.095))     # Schnauzenpolster (x gespiegelt): Mitte, Halbachsen
 
 
 def torso(g):
     """Rumpf mit Beinen, Armen und Schweif (limbs.py)."""
     t = ell(g, (0, 0.03, 1.22), (0.360, 0.300, 0.38))
-    t = union(t, ell(g, (0, 0.04, 1.47), (0.370, 0.320, 0.21)), 0.13)
+    t = union(t, ell(g, (0, 0.04, 1.47), (0.338, 0.320, 0.21)), 0.13)
     t = union(t, ell(g, (0, 0.0, 0.84), (0.378, 0.345, 0.42)), 0.14)
     t = union(t, ell(g, (0, 0.06, 0.52), (0.418, 0.380, 0.33)), 0.14)
     t = union(t, both(lambda s: cone(g, (s * 0.26, 0.03, 0.42), (s * 0.300, 0.0, 0.165), 0.192, 0.140)), 0.07)
@@ -49,11 +50,15 @@ def fur_body(h=0.0085):
     return g.mesh(field(g))
 
 
+def ear_field(g):
+    """Ohr (seine linke Seite, x > 0) in Kopfmaßen: runde Muschel mit Mulde nach vorn außen."""
+    d = ell(g, (0.482, 0.02, 1.985), (0.080, 0.064, 0.094))
+    return cut(d, ell(g, (EAR_DISH[0], EAR_DISH[1], EAR_DISH[2]), (0.050, 0.050, 0.060)), 0.018)
+
+
 def ear(h=0.004):
     g = Grid((0.36, -0.14, 1.84), (0.66, 0.18, 2.16), h)
-    d = ell(g, (0.482, 0.02, 1.985), (0.080, 0.064, 0.094))
-    d = cut(d, ell(g, (0.512, -0.048, 1.985), (0.050, 0.050, 0.060)), 0.018)
-    return g.mesh(d)
+    return g.mesh(ear_field(g))
 
 
 def nose(h=0.004):

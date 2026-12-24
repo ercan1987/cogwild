@@ -2,7 +2,31 @@
 
 [ext_resource type="PackedScene" path="res://scenes/characters/figuren_buehne.tscn" id="base"]
 [ext_resource type="PackedScene" path="res://scenes/characters/marlo_model.tscn" id="marlo"]
+[ext_resource type="Script" path="res://src/visual/beak_button.gd" id="schnabel"]
 
 [node name="MarloBuehne" instance=ExtResource("base")]
 
 [node name="Marlo" parent="Drehteller" index="0" instance=ExtResource("marlo")]
+
+[node name="Bedienung" type="CanvasLayer" parent="." index="8"]
+
+[node name="Mund" type="Button" parent="Bedienung" index="0"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -88.0
+offset_right = 120.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+script = ExtResource("schnabel")
+bird = NodePath("../../Drehteller/Marlo")
+property = "mouth_open"
+text_talk = "Sprechen"
+text_open = "Mund auf"
+text_close = "Mund zu"

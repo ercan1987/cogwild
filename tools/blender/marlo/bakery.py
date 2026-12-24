@@ -64,12 +64,21 @@ def srgb(c):
     return np.where(c > 0.0031308, 1.055 * np.clip(c, 1e-6, 1) ** (1 / 2.4) - 0.055, 12.92 * c)
 
 
-def unwrap(fell, angle, parts):
-    """UV abwickeln. parts(Flächenmitten) -> Nummer je Fläche: Jede Gruppe wird für sich abgewickelt, damit Teile, die voreinander
-    liegen (ein Arm vor der Brust), nicht auf dieselbe Stelle der Textur fallen."""
+def tag(o, labels):
+    """Flächen eines Netzes nummerieren (Flächenmerkmal „teil“, bleibt beim Zusammenfügen erhalten): Gruppen für unwrap()."""
+    a = o.data.attributes.get("teil") or o.data.attributes.new("teil", "INT", "FACE")
+    a.data.foreach_set("value", np.broadcast_to(np.asarray(labels, np.int32), (len(o.data.polygons),)).copy())
+    return o
+
+
+def unwrap(fell, angle):
+    """UV abwickeln. Trägt das Netz Nummern (tag), wird jede Gruppe für sich abgewickelt, damit Teile, die voreinander liegen
+    (ein Arm vor der Brust, die Hand am Gurt), nicht auf dieselbe Stelle der Textur fallen."""
     kit.active(fell)
     me = fell.data
-    labels = np.zeros(len(me.polygons), int) if parts is None else np.asarray(parts(np.array([q.center[:] for q in me.polygons])))
+    labels = np.zeros(len(me.polygons), np.int32)
+    if me.attributes.get("teil"):
+        me.attributes["teil"].data.foreach_get("value", labels)
     bpy.context.tool_settings.mesh_select_mode = (False, False, True)
     for k in np.unique(labels):
         for item, n in ((me.vertices, len(me.vertices)), (me.edges, len(me.edges))):
@@ -87,9 +96,9 @@ def unwrap(fell, angle, parts):
         bpy.ops.object.mode_set(mode="OBJECT")
 
 
-def fur_textures(fell, gear, maps, path, angle=1.25, parts=None):
+def fur_textures(fell, gear, maps, path, angle=1.25):
     """UV abwickeln, Position/Normale/Verdeckung backen, daraus <path>_fell.png und <path>_fellkarte.png malen."""
-    unwrap(fell, angle, parts)
+    unwrap(fell, angle)
     uv = fell.data.uv_layers.active.data
     ua = sum(abs(sum(uv[a].uv.x * uv[b].uv.y - uv[b].uv.x * uv[a].uv.y for a, b in zip(q.loop_indices, list(q.loop_indices)[1:] + [q.loop_indices[0]]))) / 2 for q in fell.data.polygons)
     print("UV je Einheit:", round((ua / sum(q.area for q in fell.data.polygons)) ** 0.5, 4))

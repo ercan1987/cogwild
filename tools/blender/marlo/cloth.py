@@ -137,5 +137,5 @@ def flower(th, h):
     """Rosa Seerose am Hutband."""
     from mathutils import Matrix, Vector
     base = Vector(crown(th, h, -0.022))
-    up = Vector((math.sin(th) * 0.75, -math.cos(th) * 0.75, 0.75)).normalized()
-    return lotus(Matrix.Translation(base) @ up.to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Scale(1.12, 4), "#CF3F72", "#EE8FA6")
+    up = Vector((math.sin(th) * 0.60, -math.cos(th) * 1.15, 0.50)).normalized()
+    return lotus(Matrix.Translation(base) @ up.to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Scale(1.12, 4), "#CB3C70", "#EE9AB0", spread=(1.12, 0.80, 0.52), stamens=(22, 0.0070, 0.062, 1.6))

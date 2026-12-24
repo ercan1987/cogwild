@@ -6,13 +6,16 @@
 - Titelbild mit beiden: Canva-Bild `MAHemRbK5iI`. Konzeptblatt Odette: Canva-Bild `MAHemYHh2tA`.
 - PC steht im Vordergrund, Browser und Handy sind die vereinfachte Fassung.
 
-**Marlo in 3D: zweite Fassung, komplett an die Vorderansicht der Vorlage angeglichen, wartet auf Rückmeldung (kein Skelett, noch nicht im Spiel)**
+**Marlo in 3D: dritte Fassung (Aussehen nachgebessert, Mund beweglich), als Nächstes Skelett und Einbau ins Level**
+- Auftrag vom 24.12.2026 nach der zweiten Fassung: Aussehen noch etwas weiter optimieren (gewählt: Rucksack, Fell und Farben, Gesicht, Hände und Füße), dann Mund bewegen, danach Skelette für beide Figuren und beide ins Level einbauen. Odette sitzt im Spiel im Rucksack (seine Entscheidung).
+- Dritte Fassung: Hände, Füße und Ohren tragen jetzt Fell (eigene Stücke im Fellnetz, `tag`/`unwrap` in `bakery.py`, dunkel und kurz bemalt in `paint.py`); Fell feiner und weicher (Dichte 1650), etwas weniger rötlich, Beine und Schweif dunkler; Zähne kleiner; Blüte offen und zum Betrachter gedreht; Rucksack runder, feiner geflochten, dichter am Körper, Gurte breiter und dunkler; Schultern schmaler. Deckung der Umrisse 0,907.
+- Mund: Formschlüssel `Mund_zu` auf `Marlo_Fell` und `Marlo_Mund` (`tools/blender/marlo/jaw.py`: Unterkiefer dreht 22° um eine Achse quer durch den Kopf, Zunge und untere Zähne gehen mit, obere Zähne fahren hinter die Schnauzenpolster). Im Spiel: `mouth_open` (0 = zu, 1 = offen wie gezeichnet) in `src/visual/otter_look.gd`. Knopf „Sprechen / Mund auf / Mund zu“ auf `/marlo/` und `/helden/` (`beak_button.gd` mit `property`). In beiden Renderern und im Browser geprüft. Bild: `docs/konzept/marlo_3d/mund.jpg`.
 - Auftrag vom 24.12.2026: Marlo wie Odette 1:1 an die 2D-Vorlage (`docs/konzept/stil_otter_moor_entdecker.png`, Vorderansicht) angleichen, und zwar alles: Fellfarbe und Fell, Gesicht, Hut, Körper und Haltung.
 - Gemessen statt geschätzt (Maßstab der Vorlage: 300 px = 1, Mitte bei x = 291 px, Boden bei y = 885 px):
   - `tools/tests/figur_ortho.tscn -- <ordner> marlo <name> <mitte_x> <mitte_z> <höhe>`: Bild gerade von vorn ohne Perspektive, liegt Punkt für Punkt auf dem Ausschnitt der Vorlage.
   - `tools/blender/marlo/vorlage_marlo.py <ordner>`: Deckung der Umrisse, Abweichung je Höhe, Vergleichsbilder. `vorschau_marlo.py`: Umriss in 4 Sekunden ohne Blender und Godot.
   - Im Prüfbild ohne Perspektive kann an scharfen Kanten ein einzelner gleißender Bildpunkt auftauchen (Bildschirm-Effekte von Godot); auf der Bühne mit normaler Kamera kommt er nicht vor (geprüft).
-- Messwerte der zweiten Fassung: Deckung der Umrisse 0,903 (erste Fassung 0,687). Hutumriss bis auf 6 px (0,02) an der Vorlage, seine freie linke Körperseite von den Füßen bis zur Achsel bis auf 10 px; an der Schulter steht das Modell 27 px weiter außen. Farben im Prüfbild gegen die Vorlage: Stirn, Schulter, Brust und Hutkrone innerhalb von rund 10 %, Beine und Schweif noch etwas heller als gezeichnet.
+- Messwerte der zweiten Fassung: Deckung der Umrisse 0,903 (erste Fassung 0,687; dritte 0,907). Hutumriss bis auf 6 px (0,02) an der Vorlage, seine freie linke Körperseite von den Füßen bis zur Achsel bis auf 10 px; an der Schulter steht das Modell 27 px weiter außen. Farben im Prüfbild gegen die Vorlage: Stirn, Schulter, Brust und Hutkrone innerhalb von rund 10 %, Beine und Schweif noch etwas heller als gezeichnet.
 - Was jetzt der Vorlage folgt:
   - Haltung: Kopf 11,5° zu seiner Linken gedreht und 0,03 zu seiner Rechten versetzt (`pose.py`), rechte Faust greift den Gurt vor der Brust, linke Hand in der Hüfte, Schweif schwingt an seiner rechten Seite nach vorn (`limbs.py`), Rucksack hängt rechts hinter dem Arm und ist oben zum Körper geneigt.
   - Gesicht: kleinere runde Augen mit dunkelbrauner Iris und kräftigem dunklem Rand (`face.rim`), Blick leicht zur Nase; kurze kräftige Brauen; schokobraune Nase mit Nasenlöchern; breites offenes Lachen mit Schnauzenpolstern, vier oberen und zwei unteren Zähnen, Zunge; helles Fell bis unter die Augen und über die Wangen; kleine Stirnlocke.
@@ -24,13 +27,13 @@
   - Arme und Schweif werden für die Textur getrennt abgewickelt (`limbs.parts`, `bakery.unwrap`): Sonst fällt der Arm vor der Brust auf dieselbe Stelle der Textur (falsche Farbflecken). Der Bau meldet solche Flächen („Flächen mit falscher Texturstelle“, muss 0 sein).
   - Browser/Handy zeigen dunkle Töne dunkler: Für Marlo sind `simple_depth = 1.05` (Fell, `fur_shells.gd`) und `simple_gamma = 0.52` (Ausrüstung, `character_gear.gdshader`) gesetzt; Odette nutzt weiter die Vorgaben (1.42 und 0.72).
 - Noch nicht wie die Vorlage / offen:
-  - Der Mund bewegt sich noch nicht (er steht offen wie gezeichnet). Fürs Sprechen und Fressen braucht er wie Odettes Schnabel einen Formschlüssel für den Kiefer; das ist der nächste Schritt.
-  - Rucksack: kantiger und gröber geflochten als gezeichnet, steht an seiner rechten Seite bis zu 39 px (0,13) weiter heraus.
-  - Hände und Füße sind glatt statt behaart; die Rückansicht der Vorlage zeigt den Hut tiefer im Nacken sitzend (die drei Ansichten der Vorlage widersprechen sich dort, gebaut ist nach der Vorderansicht).
+  - Rucksack: immer noch geometrischer als gezeichnet (Seitentasche mit Klappe statt weichem Beutel).
+  - Die Rückansicht der Vorlage zeigt den Hut tiefer im Nacken sitzend (die drei Ansichten der Vorlage widersprechen sich dort, gebaut ist nach der Vorderansicht).
+  - Im Browser wirkt das helle Fell etwas grünlicher als am PC.
   - `--neutral` (Kopf gerade, fürs Skelett) ist seit dem Umbau nicht neu gebaut und geprüft.
 - Ansehen: https://ercan1987.github.io/cogwild/marlo/ (vereinfachte Browser-Fassung), am PC Startargument `-- --marlo`.
-- Bauen: `python3 tools/blender/marlo/build_marlo.py` (ca. 2 min, `--schnell` 50 s mit kleiner Textur). `body.py` Kopf und Rumpf, `limbs.py` Arme, Hände, Füße, Schweif, `pose.py` Kopfdrehung, `cloth.py` Hut, `flora.py` Seerose, `pack.py` Rucksack, `details.py` Gurte/Seil/Pfeife/Augapfel, `face.py` Zähne/Schnurrhaare/Stirnlocke/Augenränder/Iris, `paint.py` Fellfarben, `bakery.py` gemeinsame Bauschritte (abwickeln, backen, exportieren).
-- Fell: `assets/shaders/fur.gdshader` + `src/visual/fur_shells.gd`. Figur: `scenes/characters/marlo_model.tscn` (Netze `Marlo_Fell`, `_Haut`, `_Augen`, `_Zeug`, `_Hut`, `_Mund`). Bilder: `docs/konzept/marlo_3d/` (`vergleich_vorn.jpg`, `vergleich_kopf.jpg`, `ansichten.jpg`, `ansichten_browser.jpg`, `gesicht.jpg`).
+- Bauen: `python3 tools/blender/marlo/build_marlo.py` (ca. 2 min, `--schnell` 50 s mit kleiner Textur). `body.py` Kopf und Rumpf, `limbs.py` Arme, Hände, Füße, Schweif, `pose.py` Kopfdrehung, `cloth.py` Hut, `flora.py` Seerose, `pack.py` Rucksack, `details.py` Gurte/Seil/Pfeife/Augapfel, `face.py` Zähne/Schnurrhaare/Stirnlocke/Augenränder/Iris, `jaw.py` Kiefer, `paint.py` Fellfarben, `bakery.py` gemeinsame Bauschritte (abwickeln, backen, exportieren).
+- Fell: `assets/shaders/fur.gdshader` + `src/visual/fur_shells.gd`. Figur: `scenes/characters/marlo_model.tscn` (Netze `Marlo_Fell` mit Händen, Füßen und Ohren, `_Haut`, `_Augen`, `_Zeug`, `_Hut`, `_Mund`). Bilder: `docs/konzept/marlo_3d/` (`vergleich_vorn.jpg`, `vergleich_kopf.jpg`, `ansichten.jpg`, `ansichten_browser.jpg`, `gesicht.jpg`, `mund.jpg`).
 
 **Odette in 3D: achte Fassung, am 24.12.2026 freigegeben („Ok perfekt“). Schnabel öffnet sich und ist von beiden Seiten bemalt, Brille ausgemessen (kein Skelett, noch nicht im Spiel)**
 - Rückmeldungen am 24.12.2026: 1. Fassung sah nicht aus wie das 2D-Konzept, 2. Fassung: Gesicht passt nicht, 3. Fassung: Schnabel passt noch nicht, Augen noch nicht ganz, 4. Fassung: Kopfform muss exakt der Vorlage entsprechen, 5. Fassung: Kopfform passt („super“), nur noch der Schnabel soll perfekt werden, 6. Fassung: Schnabel „sieht schon sehr gut aus“, ist so aber nicht benutzbar: er muss beim Sprechen, Picken und Fressen arbeiten; außerdem war die Brille nicht mehr zu sehen, 7. Fassung: „fast geschafft“, aber der Schnabel sah nur von ihrer rechten Seite gut aus, von links war er fast unsichtbar, weil dort die Bemalung fehlte – Ziel ist 1:1 wie die 2D-Vorlage. Danach ist Marlo dran (soll ebenfalls perfektioniert werden).
@@ -88,11 +91,10 @@
 
 **Als Nächstes (erst nach Freigabe des Aussehens)**
 - Skelett und Animationen für Marlo, dann für Odette (Flügel mit Schulter/Ellbogen/Handgelenk), dann Rusty & Pip im Spiel ersetzen.
-- Marlos Mund beweglich machen (Formschlüssel für den Kiefer, Knopf auf der Bühne wie bei Odettes Schnabel).
 - Leichtere Fassung für Browser/Handy: zurzeit Marlo rund 133.000 und Odette rund 135.000 Dreiecke ohne Fellschichten, Budget dort 60.000 für das ganze Bild.
 
 **Offen**
-- Abstand zu Banjo-Kazooie: Vorschlag, dass Odette nie im Rucksack sitzt.
+- Entschieden am 24.12.2026: Odette sitzt im Spiel in Marlos Rucksack (der frühere Vorschlag, sie nie in den Rucksack zu setzen, ist damit vom Tisch).
 - Moves neu zuordnen (bisher auf Rusty & Pip bzw. die Libelle geschrieben), danach Spec und Dialoge anpassen.
 
 **Andere Varianten (Canva):** A `MAHelp2BsaQ`, B `MAHel6JBNAE`, C `MAHel3-QPjQ`.

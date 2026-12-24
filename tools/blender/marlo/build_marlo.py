@@ -13,17 +13,18 @@ import body
 import cloth
 import details
 import face
+import jaw
 import kit
 import limbs
 import pack
 import paint
 import pose
-from bakery import export, fur_textures, image, join, sculpt
+from bakery import export, fur_textures, image, join, sculpt, tag
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.."))
 OUT = os.path.join(ROOT, "assets/models/marlo")
-PACK = (Vector((-0.30, 0.44, 1.12)), math.radians(30), math.radians(9))     # Rucksack: hängt wie gezeichnet an seiner rechten Seite, nach vorn gedreht, oben zum Körper geneigt
-LOOK, TOE = (-0.19, -0.04), -0.17                    # Blick zum Betrachter (der Kopf ist nach links gedreht); die Augen stehen wie gezeichnet leicht zur Nase
+PACK = (Vector((-0.275, 0.44, 1.12)), math.radians(30), math.radians(9))     # Rucksack: hängt wie gezeichnet an seiner rechten Seite, nach vorn gedreht, oben zum Körper geneigt
+LOOK, TOE = (-0.19, -0.04), -0.15                    # Blick zum Betrachter (der Kopf ist nach links gedreht); die Augen stehen wie gezeichnet leicht zur Nase
 
 
 def flatter(objs, front=-0.345, keep=0.6):
@@ -35,6 +36,14 @@ def flatter(objs, front=-0.345, keep=0.6):
         o.data.vertices.foreach_set("co", p.ravel())
         o.data.update()
     return objs
+
+
+def shape(o, move):
+    """Formschlüssel für den geschlossenen Mund: move bekommt die Punkte in Kopfmaßen und gibt sie verschoben zurück."""
+    p = kit.coords(o)[0]
+    o.shape_key_add(name="Basis")
+    o.shape_key_add(name=jaw.KEY).data.foreach_set("co", pose.turn(move(pose.unturn(p))).ravel())
+    return o
 
 
 def turned(objs):
@@ -50,12 +59,14 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     fell = sculpt("Marlo_Fell", body.fur_body(), 13000)
     skin = details.Skin(fell)
-    dark = lambda p, n: kit.speckle(p, "#4F2816", 0.05) * (0.80 + 0.35 * np.clip(n[:, 2:3], 0, 1))
-    haut = [kit.color(sculpt("Pfote", limbs.paw(s), 1500), dark, 0.25) for s in (-1, 1)]
-    o = kit.color(sculpt("Fuss", limbs.foot(), 1300), dark, 0.25)
-    haut += [o, kit.mirrored(o)]
-    o = kit.color(sculpt("Ohr", body.ear(), 600), ear_color, 0.12)
-    kopf = [o, kit.mirrored(o), kit.color(sculpt("Nase", body.nose(), 700), nose_color, 0.40)]
+    tag(fell, limbs.parts(np.array([q.center[:] for q in fell.data.polygons])))
+    # Hände, Füße und Ohren tragen Fell: Sie kommen als eigene Stücke ins Fellnetz (Nummern für die getrennte Abwicklung)
+    furry = [tag(sculpt("Pfote", limbs.paw(s), 1500), 4) for s in (-1, 1)]
+    o = tag(sculpt("Fuss", limbs.foot(), 1300), 5)
+    furry += [o, kit.mirrored(o)]
+    o = tag(sculpt("Ohr", body.ear(), 600), 6)
+    furry += turned([o, kit.mirrored(o)])
+    kopf = [kit.color(sculpt("Nase", body.nose(), 700), nose_color, 0.40)]
     mund = turned([kit.color(sculpt("Zunge", body.tongue(), 400), lambda p, n: kit.flat(p, "#C4605C"), 0.6)] + face.mouth())
     hut = turned(cloth.hat())
     worn = hut + details.harness(skin)
@@ -64,14 +75,16 @@ def main():
         o.data.transform(Matrix.Translation(PACK[0]) @ Matrix.Rotation(PACK[2], 4, "Y") @ Matrix.Rotation(PACK[1], 4, "Z") @ Matrix.Translation(-Vector(pack.C)))
     zeug = worn[len(hut):] + korb
     press = np.vstack([kit.coords(o)[0] for o in worn] + [kit.coords(o)[0] for o in korb if o.name.startswith("Korb_Kern")])
-    haut += turned(kopf + face.whiskers() + face.forelock() + flatter([face.rim(-1), face.rim(1)])) + face.dots(skin)
-    fur_textures(fell, press, paint.body_maps, f"{OUT}/marlo", parts=limbs.parts)
+    haut = turned(kopf + face.whiskers() + face.forelock() + flatter([face.rim(-1), face.rim(1)])) + face.dots(skin)
+    fell = join("Marlo_Fell", [fell] + furry)
+    fur_textures(fell, press, paint.body_maps, f"{OUT}/marlo")
+    shape(fell, jaw.skin)
     image("marlo_auge", face.eye_image(), path=f"{OUT}/marlo_auge.png")
     augen = turned(flatter([details.eyeball(s, look=LOOK, toe=TOE) for s in (-1, 1)]))
     groups = [(fell, "marlo_fell"), (join("Marlo_Haut", haut), "marlo_zeug"), (join("Marlo_Augen", augen), "marlo_auge"), (join("Marlo_Zeug", zeug), "marlo_zeug"),
-              (join("Marlo_Hut", hut), "marlo_zeug"), (join("Marlo_Mund", mund), "marlo_zeug")]     # Hut und Zähne/Zunge als eigene Netze: Sie werfen
+              (join("Marlo_Hut", hut), "marlo_zeug"), (shape(join("Marlo_Mund", mund), jaw.teeth_and_tongue), "marlo_zeug")]     # Hut und Zähne/Zunge als eigene Netze: Sie werfen
     # keinen Schatten (marlo_model.tscn), sonst lägen Gesicht und Zunge im Dunkeln
-    export(f"{OUT}/marlo.glb", groups)
+    export(f"{OUT}/marlo.glb", groups, apply=False)                      # Formschlüssel bleiben nur ohne „apply“ erhalten
     os.makedirs("/tmp/ot", exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath="/tmp/ot/marlo.blend")
 
@@ -80,11 +93,6 @@ def nose_color(p, n):
     """Schokobraune Nase, oben etwas heller, Nasenlöcher dunkel."""
     d = np.linalg.norm((np.column_stack([np.abs(p[:, 0]), p[:, 1], p[:, 2]]) - np.array(body.NOSTRIL)) / np.array((0.024, 0.045, 0.019)), axis=1)
     return kit.mix("#140A07", "#3E2218", np.clip((d - 0.75) / 0.45, 0, 1)) * (0.88 + 0.30 * np.clip(n[:, 2:3], 0, 1))
-
-
-def ear_color(p, n):
-    inner = np.clip(1 - np.linalg.norm((np.abs(p) - np.array((0.500, 0.045, 1.985))) / np.array((0.052, 0.050, 0.062)), axis=1), 0, 1)
-    return kit.mix("#5A3018", "#3A1C11", np.clip(inner * 5, 0, 1))
 
 
 main()

@@ -17,7 +17,7 @@ def loop(u, half, c, z, out=0.0):
     """Punkt auf dem abgerundet-rechteckigen Umfang (u in 0..1), Rucksack oben etwas schmaler."""
     a = u * math.tau
     co, si = math.cos(a), math.sin(a)
-    e = 0.52
+    e = 0.62
     k = 1.0 - 0.10 * max(0.0, (z - c[2]) / half[2]) - 0.05 * max(0.0, -(z - c[2]) / half[2])
     x, y = math.copysign(abs(co) ** e, co), math.copysign(abs(si) ** e, si)
     n = np.array((math.copysign(abs(co) ** 1.4, co), math.copysign(abs(si) ** 1.4, si), 0))
@@ -25,7 +25,7 @@ def loop(u, half, c, z, out=0.0):
     return np.array((c[0] + x * half[0] * k, c[1] + y * half[1] * k, z)) + n * out, n
 
 
-def weave(name, half, c, stakes, rows, sway=0.0085):
+def weave(name, half, c, stakes, rows, sway=0.0070):
     parts = []
     core = [[tuple(loop(j / 48, half, c, c[2] - half[2] + i / 6 * 2 * half[2], -0.012)[0]) for j in range(48)] for i in range(7)]
     v = [p for r in core for p in r]
@@ -98,7 +98,7 @@ def box(name, c, half, h, bev=0.007):
 
 
 def backpack():
-    parts = weave("Korb", HALF, C, 30, 13) + lid()
+    parts = weave("Korb", HALF, C, 34, 16) + lid()
     back = C[1] + HALF[1]
     for x in (-0.135, 0.135):   # zwei Lederriemen mit Metallschnallen
         parts.append(leather(kit.tube("Riemen", [(x, back + 0.026, z) for z in np.linspace(C[2] + 0.18, C[2] - 0.21, 9)], 0.029, False, 8, 0.24, [(0, 1, 0)] * 9)))
@@ -106,10 +106,10 @@ def backpack():
         parts.append(kit.color(kit.tube("Schnalle", ring, 0.0068, True, 6), lambda p, n: kit.flat(p, BRASS), 0.45))
         parts.append(kit.color(kit.tube("Dorn", [(x, back + 0.046, C[2] - 0.085), (x, back + 0.044, C[2] - 0.025)], 0.005, sides=6), lambda p, n: kit.flat(p, BRASS), 0.7))
     for s in (-1, 1):   # Seitentaschen mit Klappe, darin Kartenrollen
-        c = np.array((s * (HALF[0] + 0.040), C[1] + 0.005, C[2] - 0.140))
-        parts += weave("Tasche", (0.058, 0.108, 0.145), c, 12, 5, 0.007)
-        parts.append(box("Klappe", c + np.array((s * 0.012, 0, 0.155)), (0.068, 0.118, 0.020), "#5B5A38", 0.018))
-        parts.append(leather(kit.tube("Lasche", [c + np.array((s * 0.080, 0, z)) for z in (0.15, 0.12, 0.08, 0.03)], 0.022, False, 8, 0.25, [(s, 0, 0)] * 4)))
+        c = np.array((s * (HALF[0] + 0.026), C[1] + 0.005, C[2] - 0.150))
+        parts += weave("Tasche", (0.044, 0.100, 0.130), c, 12, 6, 0.006)
+        parts.append(box("Klappe", c + np.array((s * 0.008, 0, 0.138)), (0.052, 0.108, 0.016), "#5B5A38", 0.012))
+        parts.append(leather(kit.tube("Lasche", [c + np.array((s * 0.062, 0, z)) for z in (0.135, 0.105, 0.07, 0.025)], 0.020, False, 8, 0.25, [(s, 0, 0)] * 4)))
         for k, (dy, lean, ln) in enumerate(((-0.035, 0.05, 0.20), (0.030, 0.09, 0.16)) if s > 0 else ()):      # Karten nur an seiner linken Seite
             a = c + np.array((0, dy, 0.10))
             parts.append(kit.color(kit.tube("Karte", [a, a + np.array((s * lean, 0.012 * k, ln))], 0.026, sides=12), lambda p, n: kit.speckle(p, "#D9CDB4", 0.05)))
