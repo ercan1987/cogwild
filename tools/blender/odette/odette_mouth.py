@@ -32,7 +32,7 @@ def cavity(lips, skin):
         return 0 if i == 0 else 1 if i == n - 1 else 2 + (n - 2) * (0 if k == ROWS else 1 + side * ROWS + k) + i - 1
     v, w = np.zeros((2 + (n - 2) * (1 + 2 * ROWS), 3)), np.zeros(2 + (n - 2) * (1 + 2 * ROWS))
     col = np.tile(kit.lin("#3A1D10"), (len(v), 1))    # an den Lippen dunkel wie der gemalte Strich, nach innen Rot bis fast Schwarz
-    deep = [(kit.lin("#8E3E44"), kit.lin("#3A1418")), (kit.lin("#74303A"), kit.lin("#2C0E12"))]
+    deep = [(kit.lin("#6E2A32"), kit.lin("#260C10")), (kit.lin("#5C222C"), kit.lin("#1E090C"))]
     faces = []
     for side in (0, 1):
         for k in range(ROWS + 1):
@@ -72,5 +72,5 @@ def cavity(lips, skin):
             v[j] = loc - nor * COVER
         worst = max(worst, min(deep, -COVER))
     print(f"Mundhöhle: {len(v)} Punkte, Tiefe an der Spitze {long * 1000:.0f} mm, überall mindestens {-worst * 1000:.0f} mm unter der Haut")
-    o = kit.color(kit.mesh("Odette_Mund", v, faces), lambda _p, _n: col, 0.35)
+    o = kit.color(kit.mesh("Odette_Mund", v, faces), lambda _p, _n: col, 0.5)
     return o, w

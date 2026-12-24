@@ -49,13 +49,14 @@ def upper(ax, z):
 
 
 def smirk(x):
-    """Schiefes Lächeln: an ihrer rechten Seite steht der Oberschnabel deutlich über, an der linken liegt der Mund fast geschlossen."""
-    return 0.75 - 0.25 * np.tanh(x / 0.03)
+    """Schiefes Lächeln: an ihrer rechten Seite steht der Oberschnabel am deutlichsten über, an der linken etwas weniger – aber genug,
+    dass der Schnabel auch von links eine Kante hat. Rechts von der Mitte unverändert (dort ist alles an der Vorlage gemessen)."""
+    return 0.75 - np.where(x < 0, 0.25 * np.tanh(x / 0.03), 0.07 * np.tanh(x / 0.0084))
 
 
 def rim(x):
     """Vorsprung des Unterschnabels direkt unter der Schneide: zur Hakenspitze hin immer weiter zurückgesetzt."""
-    notch = np.exp(-(x / np.where(x < 0, 0.040, 0.024)) ** 2)                      # Kerbe unter der Hakenspitze; auf ihrer linken Seite läuft sie schnell aus
+    notch = np.exp(-(x / np.where(x < 0, 0.040, 0.032)) ** 2)                      # Kerbe unter der Hakenspitze; auf ihrer linken Seite läuft sie etwas früher aus
     back = smirk(x) * (0.10 + 0.55 * notch)
     return np.maximum(upper(np.abs(x), soft_edge(x) + 0.004) * (1 - back) - 0.030 * notch, 0)
 

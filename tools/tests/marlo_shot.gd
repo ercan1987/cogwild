@@ -31,7 +31,7 @@ func _ready() -> void:
 		env.fog_enabled = false
 		(st.get_node(st.camera) as Camera3D).fov = 14.0   # fast ohne Perspektive, wie gezeichnet
 		d *= 2.62
-		views = [["vorn", 0.34, 1.0, 0.02], ["schraeg", 0.80, 1.0, 0.02], ["seite", 1.57, 1.1, 0.02], ["hinten", 2.75, 1.0, 0.04], ["gesicht", 0.30, 0.36, 0.0], ["frontal", 0.0, 0.36, 0.0], ["profil", 1.5, 0.36, 0.0], ["kopf", 0.95, 0.36, 0.0], ["links", -1.1, 0.36, 0.0]]
+		views = [["vorn", 0.34, 1.0, 0.02], ["schraeg", 0.80, 1.0, 0.02], ["seite", 1.57, 1.1, 0.02], ["hinten", 2.75, 1.0, 0.04], ["gesicht", 0.30, 0.36, 0.0], ["frontal", 0.0, 0.36, 0.0], ["profil", 1.5, 0.36, 0.0], ["kopf", 0.95, 0.36, 0.0], ["links", -1.1, 0.36, 0.0], ["halblinks", -0.55, 0.36, 0.0]]
 	print("Renderer ", RenderingServer.get_current_rendering_method())
 	for v: Array in views:
 		st.angle = v[1]; st.distance = d * float(v[2]); st.pitch = v[3]
