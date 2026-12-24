@@ -6,7 +6,14 @@
 - Titelbild mit beiden: Canva-Bild `MAHemRbK5iI`. Konzeptblatt Odette: Canva-Bild `MAHemYHh2tA`.
 - PC steht im Vordergrund, Browser und Handy sind die vereinfachte Fassung.
 
-**Marlo in 3D: Aussehen fertig (kein Skelett, noch nicht im Spiel)**
+**Marlo in 3D: erste Fassung steht, wird als Nächstes komplett an die Vorlage angeglichen (kein Skelett, noch nicht im Spiel)**
+- Entschieden am 24.12.2026: Marlo soll wie Odette 1:1 an die 2D-Vorlage (`docs/konzept/stil_otter_moor_entdecker.png`, Vorderansicht) angeglichen werden, und zwar alles: Fellfarbe und Fell, Gesicht, Hut, Körper und Haltung. Anfangen erst, wenn Odettes Schnabel (6. Fassung) geprüft und freigegeben ist.
+- Erster Blick, noch nicht ausgemessen (Vorlage und Modell auf gleiche Höhe gebracht):
+  - Fell orangerot statt kastanienbraun, gröber als in der Vorlage.
+  - Hut flach mit breiter Krempe und heller; Vorlage: tiefer, dunklerer Schlapphut mit hoher Krone, Krempe fällt steil ab.
+  - Augen größer und bernsteinfarben; Vorlage: klein, rund, dunkelbraun mit kräftigem Rand. Nase zu groß, Lächeln zu schmal (Vorlage: breit, Mundwinkel bis in die Wangen).
+  - Arme stehen ab; Vorlage: Hände an der Hüfte, Schweif und Rucksack von vorn sichtbar, dickeres braungoldenes Seil, nur Rucksackgurte statt Weste.
+- Vorgehen wie bei Odette: zuerst Messwerkzeuge für Marlo (Kamera des Prüfbilds, Umriss, Abgreifen), dann Form, dann Farbe; nie nach Augenmaß.
 - Ansehen: https://ercan1987.github.io/cogwild/marlo/ (vereinfachte Browser-Fassung), am PC Startargument `-- --marlo`.
 - Bauen: `python3 tools/blender/marlo/build_marlo.py` (ca. 2 min). `body.py` Körper, `cloth.py` Hut und Seerosen, `pack.py` Rucksack, `details.py` Gurte/Seil/Zähne/Lider/Augen, `paint.py` Fellfarben, `bakery.py` gemeinsame Bauschritte (backen, exportieren).
 - Fell: `assets/shaders/fur.gdshader` + `src/visual/fur_shells.gd`. Figur: `scenes/characters/marlo_model.tscn`. Bilder: `docs/konzept/marlo_3d/`.
