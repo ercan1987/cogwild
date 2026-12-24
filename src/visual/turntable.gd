@@ -6,6 +6,7 @@ extends Node3D
 @export var camera: NodePath
 @export var look_height: float = 1.28
 @export var distance: float = 5.6
+@export var face_height: float = 1.9   ## Blickhöhe beim Heranzoomen
 @export var auto_speed: float = 0.35
 @export var sun: NodePath
 @export var sun_simple: float = 0.75   ## Sonnenstärke in Browser/Handy (dort addiert sich Licht heller)
@@ -62,6 +63,6 @@ func _process(delta: float) -> void:
 	(get_node(subject) as Node3D).rotation.y = angle
 	var cam: Camera3D = get_node(camera) as Camera3D
 	var near: float = clampf((distance - 1.8) / 3.0, 0.0, 1.0)
-	var look: Vector3 = Vector3(0, lerpf(1.9, look_height, near), 0)
+	var look: Vector3 = Vector3(0, lerpf(face_height, look_height, near), 0)
 	cam.position = look + Vector3(0, sin(pitch), cos(pitch)) * distance
 	cam.look_at(look)

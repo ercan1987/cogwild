@@ -6,18 +6,26 @@
 - Titelbild mit beiden: Canva-Bild `MAHemRbK5iI`. Konzeptblatt Odette: Canva-Bild `MAHemYHh2tA`.
 - PC steht im Vordergrund, Browser und Handy sind die vereinfachte Fassung.
 
-**Marlo in 3D: Aussehen fertig, wartet auf Rückmeldung (kein Skelett, noch nicht im Spiel)**
-- Ansehen: https://ercan1987.github.io/cogwild/marlo/ (vereinfachte Browser-Fassung), auf dem PC Startargument `-- --marlo` oder Szene `scenes/characters/marlo_buehne.tscn`.
-- Bilder der PC-Grafik: `docs/konzept/marlo_3d/`.
-- Figur für andere Szenen: `scenes/characters/marlo_model.tscn` (Modell, Fell, Materialien).
-- Bauen: `python3 tools/blender/marlo/build_marlo.py` (ca. 2 min). Der Körper wird als eine Skulptur modelliert, dann in saubere Vierecke umgerechnet.
-  `body.py` Körper, `cloth.py` Hut, `pack.py` Rucksack, `details.py` Gurte/Seil/Zähne/Lider/Augen, `paint.py` Fellfarben. Bühne: `build_stage.py`.
-- Fell: `assets/shaders/fur.gdshader` + `src/visual/fur_shells.gd` (28 Schichten am PC, 12 in Browser/Handy).
-- Prüfbilder: `tools/tests/marlo_shot.tscn` (Vulkan = PC, opengl3 = Browser).
+**Marlo in 3D: Aussehen fertig (kein Skelett, noch nicht im Spiel)**
+- Ansehen: https://ercan1987.github.io/cogwild/marlo/ (vereinfachte Browser-Fassung), am PC Startargument `-- --marlo`.
+- Bauen: `python3 tools/blender/marlo/build_marlo.py` (ca. 2 min). `body.py` Körper, `cloth.py` Hut und Seerosen, `pack.py` Rucksack, `details.py` Gurte/Seil/Zähne/Lider/Augen, `paint.py` Fellfarben, `bakery.py` gemeinsame Bauschritte (backen, exportieren).
+- Fell: `assets/shaders/fur.gdshader` + `src/visual/fur_shells.gd`. Figur: `scenes/characters/marlo_model.tscn`. Bilder: `docs/konzept/marlo_3d/`.
+
+**Odette in 3D: Aussehen fertig, wartet auf Rückmeldung (kein Skelett, noch nicht im Spiel)**
+- Ansehen: https://ercan1987.github.io/cogwild/odette/ (Knopf „Fliegen/Stehen“), beide zusammen: https://ercan1987.github.io/cogwild/helden/. Am PC `-- --odette` bzw. `-- --helden`.
+- Bauen: `python3 tools/blender/odette/build_odette.py` (ca. 1 min). `odette_body.py` Körper/Schnabel/Füße, `odette_feathers.py` jede Feder als eigene Geometrie (Flügel, Haube, Schwanz, Rücken), `odette_dress.py` Tuch/Broschen/Monokel/Lider, `odette_paint.py` Farben.
+- Zwei Haltungen als fertige Netze: `Odette_Steht` (Flügel auf der Hüfte, der andere präsentiert) und `Odette_Fliegt`; Umschalten über `flying` in `src/visual/bird_look.gd`. Neue Haltung = neue Gelenkpunkte `HIP`/`SHOW`/`FLY` in `build_odette.py`.
+- Federn: `assets/shaders/feather.gdshader`. Figur: `scenes/characters/odette_model.tscn`. Vorlagen: `docs/konzept/odette/`, Bilder: `docs/konzept/odette_3d/`.
+- Größe: rund 1,75 m bis zum Scheitel, Marlo rund 2,3 m (2,6 m mit Hut).
+
+**Gemeinsam**
+- Bühne: `scenes/characters/figuren_buehne.tscn`, davon abgeleitet `marlo_`, `odette_`, `helden_buehne.tscn`. Prüfbilder: `tools/tests/marlo_shot.tscn -- <ordner> <marlo|odette|helden> [fliegt]` (vulkan = PC, opengl3 = Browser).
+- Materialien der Modellteile setzt `src/visual/material_slots.gd`. Nicht als Änderung an den Unterknoten der .glb speichern: das geht beim Export verloren.
+- Browser-Renderer: `discard` an Federn erzeugt helle Pünktchen, deshalb dort abgeschaltet; dunkle Punktfarben werden im Shader aufgehellt.
 
 **Als Nächstes (erst nach Freigabe des Aussehens)**
-- Dreiecke: zurzeit rund 126.000 ohne Fellschichten, davon 76.500 für Hut, Rucksack, Gurte. Für PC in Ordnung, für Browser/Handy über dem Budget: leichtere Fassung nötig.
-- Skelett und Animationen für Marlo, danach Odette in 3D, dann Rusty & Pip im Spiel ersetzen.
+- Skelett und Animationen für Marlo, dann für Odette (Flügel mit Schulter/Ellbogen/Handgelenk), dann Rusty & Pip im Spiel ersetzen.
+- Leichtere Fassung für Browser/Handy: zurzeit Marlo rund 125.000 und Odette rund 135.000 Dreiecke ohne Fellschichten, Budget dort 60.000 für das ganze Bild.
 
 **Offen**
 - Abstand zu Banjo-Kazooie: Vorschlag, dass Odette nie im Rucksack sitzt.

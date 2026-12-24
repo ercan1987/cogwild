@@ -34,7 +34,8 @@ func _layer(shell: float) -> ShaderMaterial:
 	var m: ShaderMaterial = fur.duplicate() as ShaderMaterial
 	m.set_shader_parameter(&"shell", shell)
 	if _simple:   # gröbere Haare, weniger Flimmern ohne Kantenglättung
-		m.set_shader_parameter(&"density", 560.0)
+		var density: Variant = fur.get_shader_parameter(&"density")
+		m.set_shader_parameter(&"density", (float(density) if density != null else 900.0) * 0.62)
 		m.set_shader_parameter(&"root_shade", 0.86)
 		m.set_shader_parameter(&"light_scale", 0.62)
 		m.set_shader_parameter(&"depth_of_color", 1.42)

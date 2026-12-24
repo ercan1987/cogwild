@@ -1,0 +1,102 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/marlo/buehne.glb" id="stage"]
+[ext_resource type="Shader" path="res://assets/shaders/character_gear.gdshader" id="gear"]
+[ext_resource type="Script" path="res://src/visual/turntable.gd" id="turn"]
+[ext_resource type="Script" path="res://src/visual/material_slots.gd" id="slots"]
+
+[sub_resource type="ProceduralSkyMaterial" id="skymat"]
+sky_top_color = Color(0.24, 0.55, 0.86, 1)
+sky_horizon_color = Color(0.98, 0.86, 0.66, 1)
+sky_curve = 0.09
+ground_bottom_color = Color(0.20, 0.42, 0.40, 1)
+ground_horizon_color = Color(0.86, 0.90, 0.86, 1)
+sun_angle_max = 12.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("skymat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.75
+ambient_light_color = Color(0.78, 0.80, 1, 1)
+ambient_light_energy = 0.95
+tonemap_mode = 2
+tonemap_exposure = 1.0
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 1.1
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.04
+fog_enabled = true
+fog_light_color = Color(0.80, 0.88, 0.86, 1)
+fog_density = 0.004
+fog_sky_affect = 0.0
+metadata/eigener_look = true
+
+[sub_resource type="ShaderMaterial" id="m_gear"]
+shader = ExtResource("gear")
+shader_parameter/grain = 0.06
+shader_parameter/grain_scale = 40.0
+
+[sub_resource type="StandardMaterial3D" id="m_glow"]
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(0.25, 0.95, 0.82, 1)
+emission_energy_multiplier = 0.55
+roughness = 0.4
+
+[sub_resource type="PlaneMesh" id="plane"]
+size = Vector2(900, 900)
+
+[sub_resource type="StandardMaterial3D" id="m_water"]
+albedo_color = Color(0.10, 0.36, 0.36, 1)
+roughness = 0.08
+metallic_specular = 0.35
+
+[node name="Figurenbuehne" type="Node3D"]
+script = ExtResource("turn")
+subject = NodePath("Drehteller")
+camera = NodePath("Kamera")
+sun = NodePath("Sonne")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sonne" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766, 0.369, -0.527, 0, 0.819, 0.574, 0.643, -0.44, 0.627, 0, 6, 0)
+light_color = Color(1, 0.90, 0.74, 1)
+light_energy = 1.55
+shadow_enabled = true
+directional_shadow_max_distance = 20.0
+
+[node name="Randlicht" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 3.0, -2.8)
+light_color = Color(1, 0.80, 0.52, 1)
+light_energy = 5.0
+omni_range = 8.0
+
+[node name="Drehteller" type="Node3D" parent="."]
+
+[node name="Buehne" parent="." instance=ExtResource("stage")]
+
+[node name="Wasser" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42, 0)
+mesh = SubResource("plane")
+material_override = SubResource("m_water")
+
+[node name="Kamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 5.6)
+fov = 36.0
+current = true
+
+[node name="Materialien" type="Node" parent="."]
+script = ExtResource("slots")
+model = NodePath("../Buehne")
+slots = Dictionary[String, Material]({
+"Buehne": SubResource("m_gear"),
+"Pilze": SubResource("m_glow")
+})

@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/odette/odette.glb" id="glb"]
+[ext_resource type="Shader" path="res://assets/shaders/fur.gdshader" id="fur"]
+[ext_resource type="Shader" path="res://assets/shaders/character_gear.gdshader" id="gear"]
+[ext_resource type="Shader" path="res://assets/shaders/feather.gdshader" id="feather"]
+[ext_resource type="Texture2D" path="res://assets/models/odette/odette_fell.png" id="fell"]
+[ext_resource type="Texture2D" path="res://assets/models/odette/odette_fellkarte.png" id="karte"]
+[ext_resource type="Texture2D" path="res://assets/models/odette/odette_auge.png" id="auge"]
+[ext_resource type="Script" path="res://src/visual/fur_shells.gd" id="shells"]
+[ext_resource type="Script" path="res://src/visual/bird_look.gd" id="look"]
+[ext_resource type="Script" path="res://src/visual/material_slots.gd" id="slots"]
+
+[sub_resource type="ShaderMaterial" id="m_fur"]
+shader = ExtResource("fur")
+shader_parameter/albedo_tex = ExtResource("fell")
+shader_parameter/fur_map = ExtResource("karte")
+shader_parameter/fur_length = 0.024
+shader_parameter/density = 480.0
+shader_parameter/comb = Vector3(0, -0.8, -0.2)
+shader_parameter/wind = 0.03
+
+[sub_resource type="ShaderMaterial" id="m_gear"]
+shader = ExtResource("gear")
+shader_parameter/grain = 0.05
+
+[sub_resource type="ShaderMaterial" id="m_feather"]
+shader = ExtResource("feather")
+
+[sub_resource type="StandardMaterial3D" id="m_eye"]
+albedo_texture = ExtResource("auge")
+roughness = 0.3
+metallic_specular = 0.3
+clearcoat_enabled = true
+clearcoat = 0.35
+clearcoat_roughness = 0.03
+
+[sub_resource type="StandardMaterial3D" id="m_glass"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0.03)
+roughness = 0.04
+metallic_specular = 0.25
+
+[node name="OdetteModel" type="Node3D"]
+script = ExtResource("look")
+feather = SubResource("m_feather")
+
+[node name="Modell" parent="." instance=ExtResource("glb")]
+
+[node name="Fell" type="Node" parent="."]
+script = ExtResource("shells")
+mesh = NodePath("../Modell/Odette_Fell")
+fur = SubResource("m_fur")
+shells_pc = 24
+
+[node name="Materialien" type="Node" parent="."]
+script = ExtResource("slots")
+model = NodePath("../Modell")
+slots = Dictionary[String, Material]({
+"Odette_Haut": SubResource("m_gear"),
+"Odette_Augen": SubResource("m_eye"),
+"Odette_Zeug": SubResource("m_gear"),
+"Odette_Glas": SubResource("m_glass"),
+"Odette_Federn": SubResource("m_feather"),
+"Odette_Steht": SubResource("m_feather"),
+"Odette_Steht_Arm": SubResource("m_gear"),
+"Odette_Fliegt": SubResource("m_feather"),
+"Odette_Fliegt_Arm": SubResource("m_gear")
+})

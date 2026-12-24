@@ -98,11 +98,16 @@ def veins(p, c, rad):
 
 
 def flower(th, h):
-    """Rosa Seerose: drei Kränze gewölbter, spitzer Blütenblätter, gelbe Staubfäden."""
+    """Rosa Seerose am Hutband."""
     from mathutils import Matrix, Vector
     base = Vector(crown(th, h, -0.022))
     up = Vector((math.sin(th) * 0.75, -math.cos(th) * 0.75, 0.75)).normalized()
-    m = Matrix.Translation(base) @ up.to_track_quat("Z", "Y").to_matrix().to_4x4()
+    return lotus(Matrix.Translation(base) @ up.to_track_quat("Z", "Y").to_matrix().to_4x4())
+
+
+def lotus(m, inner="#D93A78", outer="#F79ABB"):
+    """Seerose: drei Kränze gewölbter, spitzer Blütenblätter, gelbe Staubfäden; m = Lage (auch skaliert)."""
+    from mathutils import Vector
     v, f, t = [], [], []
     for count, lean, length, wid, off in ((9, 1.05, 0.165, 0.046, 0.0), (8, 0.66, 0.152, 0.043, 0.4), (6, 0.32, 0.120, 0.034, 0.1)):
         for k in range(count):
@@ -120,13 +125,13 @@ def flower(th, h):
             f += [(s + i * 5 + j, s + i * 5 + j + 1, s + i * 5 + j + 6, s + i * 5 + j + 5) for i in range(7) for j in range(4)]
     o = kit.mesh("Bluete", v, f)
     t = np.array(t)
-    kit.color(o, lambda p, nr: kit.mix("#D93A78", "#F79ABB", np.clip(t * 1.2, 0, 1)))
-    kit.apply(o, "SOLIDIFY", thickness=0.0035, offset=0)
+    kit.color(o, lambda p, nr: kit.mix(inner, outer, np.clip(t * 1.2, 0, 1)))
+    kit.apply(o, "SOLIDIFY", thickness=0.0035 * m.median_scale, offset=0)
     parts = [o]
     for k in range(16):
         a, r = k * 2.4, 0.006 + 0.0015 * k
         p0, p1 = m @ Vector((r * math.cos(a), r * math.sin(a), 0.0)), m @ Vector((r * 1.7 * math.cos(a), r * 1.7 * math.sin(a), 0.085))
-        s = kit.tube("Staub", [p0, p1], 0.0055, sides=5)
+        s = kit.tube("Staub", [p0, p1], 0.0055 * m.median_scale, sides=5)
         kit.color(s, lambda p, nr: kit.flat(p, "#F2B632"))
         parts.append(s)
     return parts

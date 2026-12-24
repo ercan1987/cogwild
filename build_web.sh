@@ -17,12 +17,14 @@ mkdir -p docs
 "$GODOT" --headless --path . --export-release "Web" docs/index.html
 sed -i 's|</title>|</title>\n<meta name="claude:search" content="Cogwild – Welt 1 Klapperklippen: 3D-Collectathon-Plattformer im Stil der N64-Klassiker. Rusty der Honigdachs und Pip der Spatz sammeln Goldene Zahnräder, tauchen zum Wrack und klettern auf den Leuchtturm.">|' docs/index.html
 rm -f docs/*.import
-mkdir -p docs/trainingsplatz docs/probe docs/marlo
+mkdir -p docs/trainingsplatz docs/probe docs/marlo docs/odette docs/helden
 cp docs/index.* docs/trainingsplatz/
 cp docs/index.* docs/probe/
 cp docs/index.* docs/marlo/
+cp docs/index.* docs/odette/
+cp docs/index.* docs/helden/
 # Web-App-Manifest: auf dem Handy „Zum Startbildschirm“ -> startet im Vollbild und quer (auch iPhone)
-for d in docs docs/trainingsplatz docs/probe docs/marlo; do
+for d in docs docs/trainingsplatz docs/probe docs/marlo docs/odette docs/helden; do
 cat > "$d/manifest.webmanifest" <<'JSON'
 {"name": "Cogwild", "short_name": "Cogwild", "start_url": "./", "display": "fullscreen", "orientation": "landscape",
  "background_color": "#1e1828", "theme_color": "#1e1828",
@@ -30,4 +32,4 @@ cat > "$d/manifest.webmanifest" <<'JSON'
 JSON
 done
 touch docs/.gdignore
-echo "Build $BUILD_ID exportiert (docs/, docs/trainingsplatz/, docs/probe/ und docs/marlo/)."
+echo "Build $BUILD_ID exportiert (docs/, docs/trainingsplatz/, docs/probe/, docs/marlo/, docs/odette/ und docs/helden/)."

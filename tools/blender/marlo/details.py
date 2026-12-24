@@ -120,9 +120,9 @@ def hairs(skin):
     return parts
 
 
-def eyeball(s):
+def eyeball(s, eye=EYE, er=EYE_R, look=(-0.02, 0.0)):
     """Augapfel, dessen Pol in Blickrichtung zeigt; uv = Winkelabstand vom Blick (Iris zeichnet der Shader)."""
-    g = Vector((s * 0.02 - 0.02, -1, 0.0)).normalized()
+    g = Vector((s * 0.02 + look[0], -1, look[1])).normalized()
     x = Vector((1, 0, 0)) - g * g.x
     x.normalize()
     z = g.cross(x)
@@ -133,11 +133,11 @@ def eyeball(s):
         for j in range(seg):
             b = j / seg * math.tau
             d = g * math.cos(a) + (x * math.cos(b) + z * math.sin(b)) * math.sin(a)
-            v.append(tuple(Vector((s * EYE[0], EYE[1], EYE[2])) + d * EYE_R))
+            v.append(tuple(Vector((s * eye[0], eye[1], eye[2])) + d * er))
             uv.append((0.5 + math.sin(a) * math.cos(b) * 0.5, 0.5 + math.sin(a) * math.sin(b) * 0.5))
     f = [(i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j) for i in range(rings) for j in range(seg)]
     o = kit.mesh("Auge", v, f)
-    if o.data.polygons[seg * 3].normal.dot(o.data.polygons[seg * 3].center - Vector((s * EYE[0], EYE[1], EYE[2]))) < 0:
+    if o.data.polygons[seg * 3].normal.dot(o.data.polygons[seg * 3].center - Vector((s * eye[0], eye[1], eye[2]))) < 0:
         o.data.flip_normals()
     lay = o.data.uv_layers.new(name="UVMap")
     for lp in o.data.loops:
@@ -162,7 +162,7 @@ def lid(s):
     return [o, kit.color(edge, lambda p, n: kit.flat(p, "#1E0D07"), 0.3)]
 
 
-def eye_image(size=512):
+def eye_image(size=512, dark="#8A4716", light="#E19A3E"):
     """Iris-Textur (sRGB, 0..1): Augenweiß mit Schatten oben, bernsteinfarbene Iris mit Rand und Strahlen, Pupille, Glanz."""
     g = (np.arange(size * 2) + 0.5) / (size * 2) * 2 - 1
     x, z = np.meshgrid(g * EYE_R, g * EYE_R)      # Zeile 0 = unten (wie Blender-Bilder)
@@ -171,7 +171,7 @@ def eye_image(size=512):
     hexc = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255.0
     col = hexc("#FCF8F1") * (1 - 0.22 * np.clip((z - 0.045) / 0.06, 0, 1))[..., None]
     ray = 0.5 + 0.5 * np.sin(a * 23 + 2 * np.sin(a * 7))
-    iris = hexc("#8A4716") + (hexc("#E19A3E") - hexc("#8A4716")) * np.clip((r - 0.046) / 0.032 * 0.7 + 0.25 * ray - 0.35 * z / 0.08, 0, 1)[..., None]
+    iris = hexc(dark) + (hexc(light) - hexc(dark)) * np.clip((r - 0.046) / 0.032 * 0.7 + 0.25 * ray - 0.35 * z / 0.08, 0, 1)[..., None]
     col = col + (hexc("#2C140A") - col) * s(r - 0.0855)
     col = col + (iris - col) * s(r - 0.0795, 0.004)
     col = col + (hexc("#0C0706") - col) * s(r - 0.0535, 0.003)

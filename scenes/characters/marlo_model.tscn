@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/models/marlo/marlo_fellkarte.png" id="karte"]
 [ext_resource type="Texture2D" path="res://assets/models/marlo/marlo_auge.png" id="auge"]
 [ext_resource type="Script" path="res://src/visual/fur_shells.gd" id="shells"]
+[ext_resource type="Script" path="res://src/visual/material_slots.gd" id="slots"]
 
 [sub_resource type="ShaderMaterial" id="m_fur"]
 shader = ExtResource("fur")
@@ -28,16 +29,16 @@ clearcoat_roughness = 0.03
 
 [node name="Modell" parent="." instance=ExtResource("glb")]
 
-[node name="Marlo_Haut" parent="Modell" index="0"]
-material_override = SubResource("m_gear")
-
-[node name="Marlo_Augen" parent="Modell" index="0"]
-material_override = SubResource("m_eye")
-
-[node name="Marlo_Zeug" parent="Modell" index="0"]
-material_override = SubResource("m_gear")
-
 [node name="Fell" type="Node" parent="."]
 script = ExtResource("shells")
 mesh = NodePath("../Modell/Marlo_Fell")
 fur = SubResource("m_fur")
+
+[node name="Materialien" type="Node" parent="."]
+script = ExtResource("slots")
+model = NodePath("../Modell")
+slots = Dictionary[String, Material]({
+"Marlo_Haut": SubResource("m_gear"),
+"Marlo_Augen": SubResource("m_eye"),
+"Marlo_Zeug": SubResource("m_gear")
+})
