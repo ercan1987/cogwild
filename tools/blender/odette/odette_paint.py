@@ -2,6 +2,7 @@
 import math
 
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 from scipy.spatial import cKDTree
 
 import odette_body as body
@@ -12,21 +13,36 @@ from sdf import spline
 
 PLUM_D, PLUM_L = "#2B1B30", "#55344E"
 CREAM_D, CREAM_L = "#BC8F62", "#DDBB90"
-# Brauen je Seite (-1 = ihre rechte): |x|, Höhe der Mittellinie, halbe Dicke
-BROWS = {-1: ([.046, .056, .075, .105, .150, .185, .200], [1.706, 1.716, 1.732, 1.744, 1.740, 1.726, 1.717], [.0036, .0090, .0112, .0115, .0096, .0060, .0008]),
-         1: ([.114, .124, .150, .195, .225, .246], [1.700, 1.711, 1.727, 1.737, 1.729, 1.716], [.0036, .0086, .0102, .0102, .0066, .0008])}
+# Brauen je Seite (-1 = ihre rechte): |x|, Höhe der Mittellinie, halbe Dicke – an der Vorlage abgegriffen (vorlage_abgreifen.py).
+# Ihre linke ist hochgezogen: innen fällt sie steil ab, außen läuft sie um die Schläfe.
+BROWS = {-1: ([.077, .082, .091, .105, .118, .139, .160, .181, .203, .213, .217], [1.717, 1.720, 1.7265, 1.735, 1.741, 1.748, 1.750, 1.749, 1.7417, 1.729, 1.726], [.001, .007, .009, .0085, .0073, .0078, .008, .008, .0088, .005, .001]),
+         1: ([.109, .116, .125, .135, .145, .160, .178, .192, .208, .218, .224, .229], [1.703, 1.712, 1.723, 1.7325, 1.738, 1.7418, 1.7444, 1.7437, 1.7394, 1.732, 1.723, 1.713], [.002, .011, .0107, .008, .008, .008, .0074, .0075, .0084, .010, .008, .003])}
+# Gesichtsfeld, ebenso abgegriffen (Maße des Gesichtsausschnitts): Oberkante = Rand der Kappe mit der Spitze über der Schnabelwurzel,
+# links läuft sie auf der hochgezogenen Braue; Unterkante = Kiefer. Ihre rechte Seite (x < 0) zeigt die Vorlage ganz: dort fällt das
+# Gefieder schräg über Kieferwinkel und Hals. An der linken reicht das helle Feld bis an den Umriss.
+TOP = PchipInterpolator([-.297, -.286, -.274, -.266, -.252, -.241, -.231, -.219, -.207, -.200, -.185, -.169, -.155, -.133, -.112, -.092, -.072, -.049, -.025, -.001, .011,
+                         .025, .039, .053, .067, .083, .097, .114, .130, .144, .161, .180, .195, .215, .229, .236, .240, .245, .254, .266, .274, .286, .297],
+                        [1.50, 1.545, 1.569, 1.593, 1.640, 1.664, 1.687, 1.711, 1.734, 1.740, 1.754, 1.768, 1.775, 1.776, 1.769, 1.756, 1.737, 1.727, 1.718, 1.707, 1.700,
+                         1.706, 1.715, 1.721, 1.728, 1.734, 1.740, 1.745, 1.748, 1.749, 1.752, 1.754, 1.753, 1.748, 1.736, 1.716, 1.693, 1.668, 1.640, 1.593, 1.569, 1.545, 1.50], extrapolate=False)
+LOW = PchipInterpolator([-.297, -.286, -.278, -.273, -.265, -.256, -.245, -.225, -.200, -.171, -.143, -.122, -.090, -.075, -.058, .120, .131, .150, .189, .203, .218, .235, .244, .255, .266, .273, .276, .279, .286, .297],
+                        [1.60, 1.545, 1.521, 1.497, 1.448, 1.424, 1.399, 1.373, 1.346, 1.317, 1.289, 1.262, 1.230, 1.209, 1.19, 1.19, 1.205, 1.262, 1.283, 1.305, 1.326, 1.345, 1.372, 1.396, 1.425, 1.467, 1.497, 1.521, 1.545, 1.60], extrapolate=False)
+CHEST = ([.31, .36, .44, .58, .74, .92, 1.06, 1.196, 1.23], [.0, .06, .115, .160, .176, .168, .118, .060, .070])       # Brust unter dem Tuch, in Körpermaßen
+
+
+def smax(a, b, k):
+    """Weiches Maximum: rundet die Ecke, an der zwei Grenzen zusammenlaufen."""
+    h = np.maximum(k - np.abs(a - b), 0) / k
+    return np.maximum(a, b) + h * h * k / 4
 
 
 def cream(p):
-    x, y, z = np.abs(p[:, 0]), p[:, 1], p[:, 2]
-    xk = x / np.interp(z, [1.26, 1.36], [1.0, body.WIDE])
-    top = np.interp(xk, [0, .02, .06, .10, .16, .20, .235, .26], [1.694, 1.706, 1.736, 1.758, 1.766, 1.748, 1.694, 1.60])
-    side = np.interp(z, [1.28, 1.34, 1.40, 1.46, 1.54, 1.62, 1.70], [.104, .150, .194, .219, .224, .220, .212])
-    edge = np.interp(z, [1.28, 1.36, 1.46, 1.56, 1.70], [-.05, -.055, -.055, -.050, -.050])
-    face = np.maximum.reduce([z - top, 1.30 - z, y - edge, xk - side])
-    w = np.interp(z, [.31, .36, .44, .58, .74, .92, 1.06, 1.18, 1.34], [.0, .06, .115, .160, .176, .168, .118, .064, .094])
-    front = np.maximum.reduce([x - w, y + 0.01, z - 1.36, 0.31 - z])
-    return np.minimum(face, front)
+    x, y, z = p[:, 0], p[:, 1], p[:, 2]
+    top, low = np.nan_to_num(TOP(x), nan=1.4), np.nan_to_num(LOW(x), nan=1.7)
+    face = smax(smax(z - top, low - z, 0.03), y + 0.05, 0.01)
+    fx, fy, fz, _s = body.settled(x, y, z)
+    chest = np.maximum.reduce([np.abs(fx) - np.interp(fz, *CHEST), fy + 0.01, fz - 1.23, 0.31 - fz])
+    neck = np.maximum.reduce([-fx, fy - 0.045, fz - 1.31, 1.08 - fz])                # ihre linke Halsseite ist in der Vorlage hell bis an den Rand
+    return np.minimum.reduce([face, chest, neck])
 
 
 def blend(col, h, a):
@@ -47,7 +63,8 @@ def body_maps(p, n, gear):
     fur = blend(fur, "#3A3660", side * 0.55)                                         # Seiten blauviolett
     fur = blend(fur, "#3A3038", np.clip((0.40 - z) / 0.12, 0, 1) * 0.6)            # Schenkel dunkler
     inface = np.clip((z - 1.04) / 0.06, 0, 1)
-    c = soft(cream(p) + warp * (0.034 - 0.029 * inface), 0.012 - 0.004 * inface)
+    field = cream(p)
+    c = soft(field + warp * (0.034 - 0.029 * inface), 0.012 - 0.004 * inface)
     skin = lin(CREAM_D) * (1 - st * 0.5 - 0.35)[:, None] + lin(CREAM_L) * (st * 0.5 + 0.35)[:, None]
     skin = blend(skin, "#B98755", np.clip(0.55 - (n[:, 2] * 0.5 + 0.5), 0, 1) * 0.8) * (0.95 + 0.10 * big)[:, None]
     col = fur * (1 - c)[:, None] + skin * c[:, None]
@@ -93,12 +110,13 @@ def body_maps(p, n, gear):
         u, v = body.lid_axes(x, z, s)
         up = np.clip((v + 0.004) / 0.012, 0, 1)
         lid = up * side * np.clip((u + 0.090) / 0.030, 0, 1) * np.clip((0.125 - u) / 0.040, 0, 1)
+        lid = lid * c                                                                 # Lidschatten nur auf der Haut, nicht ins Gefieder der Schläfe
         col = blend(col, "#7C4459", np.clip((0.073 - a) / 0.012, 0, 1) * lid * 0.88)
         col = blend(col, "#35181F", np.clip((u + 0.01) / 0.06, 0, 1) * np.clip((0.062 - a) / 0.03, 0, 1) * lid * 0.80)      # außen rauchig dunkel
         col = blend(col, "#BC8AA0", np.clip(1 - np.abs(a - 0.046) / 0.016, 0, 1) * lid * np.clip(1 - u / 0.03, 0, 1) * 0.22)
         col = blend(col, "#7A4C3E", np.clip(1 - np.abs(a - 0.076) / 0.006, 0, 1) * lid * 0.65)                # Lidfalte
         col = blend(col, "#C39A7A", np.clip(1 - (a - 0.080) / 0.035, 0, 1) * (a > 0.078) * lid * 0.45)
-        col = blend(col, "#B98468", np.clip(1 - a / 0.028, 0, 1) * (1 - up) * side * 0.40)
+        col = blend(col, "#B98468", np.clip(1 - a / 0.028, 0, 1) * (1 - up) * side * c * 0.40)
         liner = np.interp(u, [-0.080, -0.05, 0.0, 0.05, 0.080, 0.12], [0.0060, 0.0170, 0.0260, 0.0280, 0.0270, 0.0200])
         col = blend(col, "#140A0E", soft(a - liner, 0.003) * up * side * (a > -0.0015))
         du = u - LID[0] * 0.8                                                         # Schwung: der Lidstrich läuft außen breit weiter
@@ -118,7 +136,9 @@ def body_maps(p, n, gear):
     # Fell nur am Körper; Gesicht glatt
     ln = np.where(front & (c > 0.5), 0.0, ln)
     ln = np.where((c > 0.5) & (z > 1.05), 0.0, ln)
-    ln *= 1 - 0.45 * np.clip((z - 1.35) / 0.1, 0, 1)
+    ln *= 1 - 0.45 * np.clip((z - 1.22) / 0.1, 0, 1)                                # am Kopf kurzes, glattes Gefieder
+    ln *= np.where(z > 1.25, np.clip(0.35 + field / 0.06, 0.35, 1), 1.0)            # zum Gesichtsfeld hin läuft es dünn aus
+    ln *= body.settled(x, y, z)[3]                                                  # der Kopf wird beim Aufstellen kleiner, sein Gefieder mit
     ln *= np.clip((z - 0.185) / 0.05, 0.1, 1)
     d, _i = cKDTree(gear).query(p, workers=-1)
     ln *= np.clip((d - 0.012) / 0.030, 0.05, 1)

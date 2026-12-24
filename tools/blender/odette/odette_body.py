@@ -1,17 +1,18 @@
-"""Odettes Körper nach docs/konzept/odette/ (234 px = 1): Kopf, Schnabel, Hals, Rumpf und Schenkel als EINE Skulptur.
-Der Schnabel ist ein schmaler Haken wie eine Nase; die Mundlinie ist die Unterkante der Oberlippe (schiefes Lächeln)."""
+"""Odettes Körper nach docs/konzept/odette/: Kopf, Schnabel, Hals, Rumpf und Schenkel als EINE Skulptur. Rumpf in Körpermaßen
+(234 px = 1), Kopf in den Maßen des Gesichtsausschnitts (odette_scale). Die Kopfform folgt dem Umriss der Vorlage
+(vorlage_vorschau.py umriss). Der Schnabel ist ein schmaler Haken wie eine Nase; die Mundlinie ist die Unterkante der Oberlippe."""
 import math
 
 import numpy as np
+from odette_scale import HEAD_PIVOT, HEAD_SCALE, NECK, Settled, settle, settled, unsettle  # noqa: F401 – gehören zur Körperform, stehen aber für sich
 from sdf import Grid, both, cone, cut, ell, spline, tube, union
 
-WIDE = 1.12                                           # Kopf in der Breite gegenüber den ersten Messwerten (Kappe)
 AIM = (0.161, 1.578)                                  # Mitte der Augenöffnung von vorn (x, z) – mit vorlage_messen.py an der Vorlage gemessen
 EYE = (0.148, -0.075, 1.584)                          # Mittelpunkt des Augapfels: liegt vertieft hinter Stirn und Schnabelwurzel
 EYE_R = 0.115
 LID = (0.083, 0.035, 0.058, math.radians(7.4))        # halbe Breite, Höhe oben (flach unter dem Lidstrich), Höhe unten (rund), Neigung (außen höher)
-TOP, LOW = 2.6, 2.0
-POSE, PIVOT = (math.radians(-4), math.radians(2), math.radians(2)), (0, 0.03, 1.27)      # Kopfhaltung: Neigung, Drehung, Nicken um den Halsansatz: oben fast gerade mit runden Ecken, unten ein Halbkreis
+TOP, LOW = 2.6, 2.0                                   # Form der Lidbögen: oben fast gerade mit runden Ecken, unten ein Halbkreis
+POSE, PIVOT = (math.radians(-4), math.radians(2), math.radians(2)), (0, 0.03, 1.27)      # Kopfhaltung: Neigung, Drehung, Nicken um den Halsansatz
 
 
 class Points:
@@ -42,15 +43,32 @@ def almond(g, s, grow=0.0):
     return (r - rim - grow).astype(np.float32)
 
 
+def melt(a, b, k):
+    """Weiche Vereinigung wie sdf.union, aber krümmungsstetig: am Rand des Übergangs bleibt keine sichtbare Kante im glatten Gesicht."""
+    h = np.maximum(k - np.abs(a - b), 0) / k
+    return np.minimum(a, b) - h * h * h * k / 6
+
+
+def dish(a, b, k):
+    """b aus a herausnehmen (Mulde), krümmungsstetig gerundet."""
+    return -melt(-a, b, k)
+
+
 def face(g):
-    """Runder Kopf mit vollen Wangen und weichem Kinn; Augenhöhlen eingedrückt, Lider gewölbt."""
-    k = ell(g, (0, 0.022, 1.600), (0.292, 0.240, 0.200))
-    k = union(k, ell(g, (0, 0.012, 1.466), (0.284, 0.232, 0.172)), 0.06)
-    k = union(k, both(lambda s: ell(g, (s * 0.115, -0.035, 1.555), (0.190, 0.165, 0.158))), 0.07)             # breites Gesicht: Schläfen und Wangen vorn
-    k = cut(k, both(lambda s: ell(g, (s * 0.172, -0.292, 1.594), (0.094, 0.105, 0.078))), 0.055)            # Augenhöhlen
-    k = union(k, both(lambda s: ell(g, (s * EYE[0], EYE[1], EYE[2]), (EYE_R + 0.010,) * 3)), 0.020)           # Lider
-    k = union(k, ell(g, (0, -0.128, 1.362), (0.125, 0.118, 0.066)), 0.050)                                    # Unterschnabel und Kinn
-    return union(k, both(lambda s: ell(g, (s * 0.172, -0.148, 1.462), (0.060, 0.044, 0.046))), 0.050)       # Bäckchen
+    """Kopfform nach dem Umriss der Vorlage: hohe, breite Stirn, breite Gesichtsmaske (Schläfen, Wangen), schmaler Hinterkopf,
+    unten ein voller Kiefer, der in den Hals läuft; Augenhöhlen eingedrückt, Lider gewölbt."""
+    k = ell(g, (0, 0.020, 1.605), (0.236, 0.235, 0.215))                                                      # Hinterkopf und Scheitel
+    k = melt(k, ell(g, (0, -0.005, 1.470), (0.308, 0.215, 0.225)), 0.09)                                      # Wangen- und Kieferpartie
+    k = melt(k, both(lambda s: ell(g, (s * 0.105, -0.070, 1.550), (0.174, 0.135, 0.235))), 0.09)             # Gesichtsmaske
+    k = melt(k, ell(g, (0, -0.103, 1.712), (0.2375, 0.125, 0.118)), 0.075)                                     # hohe, breite Stirn
+    k = melt(k, both(lambda s: ell(g, (s * 0.150, -0.090, 1.402), (0.121, 0.100, 0.072))), 0.045)            # Wangen unten, vorn voll
+    k = melt(k, both(lambda s: ell(g, (s * 0.094, -0.040, 1.300), (0.084, 0.090, 0.054))), 0.0375)           # Kieferwinkel
+    k = melt(k, both(lambda s: ell(g, (s * 0.168, 0.040, 1.475), (0.124, 0.120, 0.150))), 0.06)              # volles Gefieder hinter den Wangen
+    k = melt(k, ell(g, (0, 0.060, 1.276), (0.162, 0.135, 0.064)), 0.045)                                      # Gefiederkragen im Nacken
+    k = dish(k, both(lambda s: ell(g, (s * 0.172, -0.292, 1.594), (0.094, 0.105, 0.078))), 0.0825)           # Augenhöhlen
+    k = melt(k, both(lambda s: ell(g, (s * EYE[0], EYE[1], EYE[2]), (EYE_R + 0.010,) * 3)), 0.030)            # Lider
+    k = melt(k, ell(g, (0, -0.128, 1.362), (0.125, 0.118, 0.066)), 0.075)                                     # Unterschnabel und Kinn
+    return melt(k, both(lambda s: ell(g, (s * 0.172, -0.148, 1.462), (0.060, 0.044, 0.046))), 0.075).astype(np.float32)       # Bäckchen
 
 
 # Schnabel über der Höhe z: Tiefe des Grats, halbe Breite (dort ist die Wand halb so tief wie der Grat), Steilheit der Wände
@@ -76,7 +94,8 @@ def hook(g):
     front, low = (-depth - g.Y) * 0.55, (under - g.Z) * 0.8
     k = 0.007
     m = np.maximum(front, low) + np.maximum(k - np.abs(front - low), 0) ** 2 / (4 * k)
-    return np.maximum(np.maximum(m, g.Y + 0.02), g.Z - 1.76).astype(np.float32)
+    m = np.maximum(np.maximum(m, g.Y + 0.02), g.Z - 1.76)
+    return np.maximum(m, ax - 0.17).astype(np.float32)                        # seitlich endet er: sonst bläht sein Feld die Schläfen auf
 
 
 def beak(g):
@@ -87,7 +106,8 @@ def head(g):
     f = face(g)
     ax = np.abs(g.X)
     rise = 0.013 * np.interp(g.X, [-0.03, 0.03], [1.0, 0.25]) * np.clip((0.152 - ax) / 0.035, 0, 1) * np.clip((1.52 - g.Z) / 0.05, 0, 1)
-    d = union(f, np.maximum(f - rise, (edge(g.X) - g.Z) * 0.75), 0.0025)      # Oberlippe: ihre Unterkante ist das Lächeln (rechts kräftig, links angedeutet)
+    lip = union(f, np.maximum(f - rise, (edge(g.X) - g.Z) * 0.75), 0.0025)    # Oberlippe: ihre Unterkante ist das Lächeln (rechts kräftig, links angedeutet)
+    d = f + (lip - f) * np.clip(rise / 0.003, 0, 1)                           # nur am Mund – sonst liefe die Stufe als feine Kante bis zur Schläfe
     k = 0.014 + 0.036 * np.clip((g.Z - 1.455) / 0.07, 0, 1)                   # Haken wächst weich aus dem Gesicht, an der Wurzel ganz fließend
     return union(d, hook(g), k)
 
@@ -107,12 +127,13 @@ def torso(g):
     b = union(b, ell(g, (0, 0.045, 0.500), (0.190, 0.185, 0.150)), 0.10)
     b = union(b, cone(g, (0, 0.17, 0.50), (0, 0.32, 0.43), 0.100, 0.045), 0.08)
     b = union(b, both(lambda s: tube(g, [(s * 0.105, 0.03, 0.50), (s * 0.135, 0.015, 0.36), (s * 0.150, 0.010, 0.215)], [0.118, 0.090, 0.044], 14)), 0.05)
-    return union(b, tube(g, [(0, 0.025, 1.02), (0, 0.045, 1.14), (0, 0.030, 1.26), (0, 0.00, 1.40)], [0.150, 0.108, 0.098, 0.120], 16), 0.09)
+    return union(b, tube(g, [(0, 0.025, 1.02), (0.008, 0.045, 1.14), (0.014, 0.030, 1.26), (0.010, 0.00, 1.40)], [0.152, 0.126, 0.120, 0.130], 16), 0.09)
 
 
 def fur_body(h=0.0052):
     g = Grid((-0.34, -0.42, 0.12), (0.34, 0.46, 1.86), h)
-    d = union(torso(g), head(g), 0.040)
+    w = Settled(g)
+    d = union(torso(w) / w.s, head(g), 0.040)                                  # Rumpf in Körpermaßen, Kopf in den Maßen des Gesichtsausschnitts
     for s in (-1, 1):                                                          # Augen öffnen
         d = cut(d, np.maximum(almond(g, s), np.maximum(g.Y - EYE[1], 0.02 - g.X * s)), 0.004)
     d = cut(d, both(lambda s: ell(g, (s * 0.031, -0.250, 1.534), (0.006, 0.014, 0.0045))), 0.004)     # Nasenlöcher

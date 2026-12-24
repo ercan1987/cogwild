@@ -15,7 +15,7 @@ import odette_body as body
 import odette_dress as dress
 import odette_paint as paint
 import vorlage_messen as vm
-from sdf import cut
+from sdf import cut, union
 
 WIDE = "weit" in sys.argv                             # ganzer Kopf statt Augen und Schnabel
 BOX, K, SUN = (20, 130, 700, 770) if WIDE else (117, 250, 683, 733), 1.0 if WIDE else 1.4, (0.527, 0.574, 0.627)      # Ausschnitt im 707er-Bild, Vergrößerung, Richtung zur Sonne (Godot)
@@ -33,14 +33,47 @@ def to_model(v, point):
 
 
 def scene(p):
+    """Kopf mit Augenöffnungen und Augäpfeln; darunter Hals und Rumpf, die im Maßstab des Gesichts größer erscheinen."""
     g = body.Points(p)
-    d = body.head(g)
+    w = body.Settled(g)
+    d = union(body.torso(w) / w.s, body.head(g), 0.040)
     ball = None
     for s in (-1, 1):
         d = cut(d, np.maximum(body.almond(g, s), np.maximum(g.Y - body.EYE[1], 0.02 - g.X * s)), 0.004)
         e = np.sqrt((g.X - s * body.EYE[0]) ** 2 + (g.Y - body.EYE[1]) ** 2 + (g.Z - body.EYE[2]) ** 2) - body.EYE_R
         ball = e if ball is None else np.minimum(ball, e)
     return d, ball
+
+
+# Umriss der Vorlage im 707er-Bild, abgelesen in stark vergrößerten Ausschnitten: Außenkante des Gefieders auf ihrer rechten Seite,
+# Gesichtskante auf ihrer linken (im Bild rechts), Grenze zwischen Gesichtsfeld und Gefieder
+NEAR = [(167, 250), (152, 275), (140, 300), (128, 325), (115, 350), (108, 375), (100, 400), (92, 425), (82, 450), (72, 475), (63, 500), (59, 525), (58, 550), (60, 575), (63, 600), (70, 625), (78, 650), (95, 675), (122, 700), (155, 725), (190, 750), (212, 775), (228, 800)]
+FAR = [(613, 285), (615, 300), (617, 320), (622, 340), (650, 430), (653, 470), (656, 500), (660, 540), (661, 570), (657, 600), (647, 625), (630, 650), (610, 670), (590, 690), (565, 712), (545, 735), (525, 760), (512, 790)]
+CROWN = [(450, 187), (475, 193), (500, 202), (525, 210), (550, 221), (575, 236), (590, 248), (600, 258), (608, 270)]      # Oberkante der Kappe rechts vom Schopf: (x, y)
+FIELD = [(198, 300), (185, 325), (172, 350), (160, 375), (150, 400), (138, 450), (128, 475), (120, 500), (135, 550), (150, 600), (178, 650), (220, 700), (270, 750), (310, 800)]
+FUR = 2                                               # so viele Bildpunkte trägt das kurze Kopfgefieder im fertigen Bild zum Umriss bei (gemessen)
+
+
+def outline():
+    """Vergleicht den Umriss des nackten Kopfes mit der Vorlage: Abweichung in Bildpunkten (+ = Modell zu breit bzw. zu hoch)."""
+    rows = sorted({y for _x, y in NEAR + FAR})
+    xs = np.arange(0, 707, 1.5)
+    u, v = np.meshgrid(xs, np.array(rows, float))
+    p = cast(u.ravel(), v.ravel())
+    hit = (np.minimum(*scene(p)) < 0.004).reshape(len(rows), len(xs))
+    edge = {y: (xs[np.argmax(hit[i])], xs[len(xs) - 1 - np.argmax(hit[i][::-1])]) for i, y in enumerate(rows)}
+    print("Zeile  nah: Vorlage Modell+Fell Abw. | fern: Vorlage Modell Abw.")
+    for y in rows:
+        n, f = dict((b, a) for a, b in NEAR).get(y), dict((b, a) for a, b in FAR).get(y)
+        left, right = edge[y][0] - FUR, edge[y][1] + (FUR if y < 290 else 0)
+        print(f"{y:5d}  " + (f"{n:7d} {left:9.0f} {n - left:+5.0f}" if n else " " * 23) + " | " + (f"{f:7d} {right:6.0f} {right - f:+5.0f}" if f else ""))
+    ys = np.arange(120, 330, 1.5)
+    u, v = np.meshgrid(np.array([x for x, _y in CROWN], float), ys, indexing="ij")
+    hit = (np.minimum(*scene(cast(u.ravel(), v.ravel()))) < 0.004).reshape(u.shape)
+    print("Spalte  Oberkante: Vorlage Modell+Fell Abw.")
+    for i, (x, y) in enumerate(CROWN):
+        top = ys[np.argmax(hit[i])] - FUR
+        print(f"{x:5d}  {y:17d} {top:9.0f} {y - top:+5.0f}")
 
 
 def cast(u, v):
@@ -94,6 +127,8 @@ def render():
 
 
 def main():
+    if "umriss" in sys.argv:
+        return outline()
     out = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] != "weit" else "/tmp/od"
     ref = Image.open(os.path.join(HERE, "../../../docs/konzept/odette/gesicht_vorn_gross.png")).convert("RGB").resize((707, 1000), Image.LANCZOS).crop(BOX)
     b = render()

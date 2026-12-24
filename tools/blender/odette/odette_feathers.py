@@ -4,7 +4,9 @@ import math
 import bpy
 import numpy as np
 from mathutils import Vector
+from scipy.spatial import cKDTree
 
+import odette_body as body
 from kit import lin
 
 PLUM, PLUM_D, PLUM_L = lin("#3D2540"), lin("#241729"), lin("#573450")
@@ -167,7 +169,10 @@ def crest(pl):
     """Haube: neun lange, geschwungene Schmuckfedern, die nach hinten rechts überfallen, dazu dunkle Büschel am Ansatz."""
     back, up = unit((-0.72, 0.69, 0)), np.array((0, 0, 1.0))
     flat = np.cross(back, up)
-    crown = lambda q: np.array((-0.012 - 0.050 * q, -0.115 + 0.300 * q, 1.795 - 0.030 * (q - 0.30) ** 2 - 0.150 * max(0, q - 0.35) ** 1.6))
+    line = np.array([(-0.012 - 0.050 * q, -0.115 + 0.300 * q, 2.0) for q in np.linspace(0, 1, 15)])
+    for _ in range(80):                                           # der Ansatz folgt dem Scheitel: von oben auf die Kopfform fallen lassen
+        line[:, 2] -= 0.7 * body.head(body.Points(line))
+    crown = lambda q: np.array((-0.012 - 0.050 * q, -0.115 + 0.300 * q, np.interp(q, np.linspace(0, 1, 15), line[:, 2]) - 0.012 - 0.022 * q))
     for k, (a, ln, turn) in enumerate(((66, 0.30, 80), (82, 0.37, 84), (97, 0.43, 80), (112, 0.47, 74), (127, 0.47, 70), (143, 0.45, 64), (160, 0.42, 58), (178, 0.36, 52), (197, 0.30, 44))):
         q, a = k / 8, math.radians(a)
         d = -back * math.cos(a) + up * math.sin(a)
@@ -241,8 +246,19 @@ def sleeve(pl, s, joints):
     return sp, [rad(q) * 0.96 for q in np.linspace(0, 1, 60)]
 
 
-def cape(pl, s, skin):
+def below(cloth):
+    """Prüfung für Federansätze an der Schulter: frei ist, wo kein Tuch liegt oder das Tuch darüber – sonst stäche die Feder durch den Stoff."""
+    tree = cKDTree(cloth[:, :2])
+
+    def free(p):
+        near = tree.query_ball_point(p[:2], 0.03)
+        return not len(near) or cloth[near, 2].min() > p[2] + 0.012
+    return free
+
+
+def cape(pl, s, skin, cloth):
     """Angelegter Flügel: liegt wie ein Umhang am Körper und läuft nach hinten in die Schleppe aus."""
+    free = below(cloth)
     def shell(a, z):
         c = np.array((0, np.interp(z, [0.45, 0.6, 0.9, 1.1], [0.10, 0.05, 0.02, 0.03]), z))
         r = np.interp(z, [0.35, 0.60, 0.85, 1.00, 1.12], [0.250, 0.285, 0.300, 0.270, 0.185])
@@ -258,7 +274,7 @@ def cape(pl, s, skin):
         for i in range(12):
             a = math.radians(52 + 112 * (i + 0.5 * (row % 2)) / 11.5)
             p, n = shell(a, z + 0.10 * (i / 11.5))
-            if p[2] > 1.14:
+            if p[2] > 1.14 or not free(p + n * 0.045):
                 continue
             m = p[2] + (pl.r.random() - 0.5) * 0.07
             pl.add(p + n * 0.045, flow(i / 11.5) + n * 0.10 + (pl.r.random(3) - 0.5) * 0.10, n, 0.150, 0.036, COVERT if m < 0.98 else (MIXED if m < 1.04 else SMALL), curl=-0.12, seg=6)

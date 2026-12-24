@@ -46,20 +46,22 @@ def wings(name, build, mat):
     return pl.build(name, mat), join(name + "_Arm", arms)
 
 
-def attitude(objs):
-    """Haltung: Kopf leicht geneigt und zur Seite gewandt, sanfter Hüftschwung."""
+def attitude(objs, pose):
+    """Aufstellen: Kopf leicht geneigt und zur Seite gewandt, sanfter Hüftschwung (nur mit pose); danach kommt der Kopf,
+    der in den Maßen des Gesichtsausschnitts gebaut ist, auf seine Größe zum Körper (body.settle)."""
     (roll, yaw, pitch), c = body.POSE, np.array(body.PIVOT)
     rx = np.array([[math.cos(roll), 0, math.sin(roll)], [0, 1, 0], [-math.sin(roll), 0, math.cos(roll)]])
     rz = np.array([[math.cos(yaw), -math.sin(yaw), 0], [math.sin(yaw), math.cos(yaw), 0], [0, 0, 1]])
     rp = np.array([[1, 0, 0], [0, math.cos(pitch), -math.sin(pitch)], [0, math.sin(pitch), math.cos(pitch)]])
     turned = rx @ rz @ rp
     for o in objs:
-        p = kit.coords(o)[0]
-        z = p[:, 2]
-        h = np.clip((z - 1.17) / 0.17, 0, 1)
-        h = (h * h * (3 - 2 * h))[:, None]
-        q = p + ((p - c) @ turned.T + c - p) * h
-        q[:, 0] += 0.018 * np.sin(np.clip((z - 0.25) / 0.80, 0, 1) * math.pi)
+        q = kit.coords(o)[0]
+        if pose:
+            h = np.clip((q[:, 2] - 1.17) / 0.17, 0, 1)
+            q = q + ((q - c) @ turned.T + c - q) * (h * h * (3 - 2 * h))[:, None]
+        q = body.settle(q)
+        if pose:
+            q[:, 0] += 0.018 * np.sin(np.clip((q[:, 2] - 0.25) / 0.80, 0, 1) * math.pi)
         o.data.vertices.foreach_set("co", q.ravel())
         o.data.update()
 
@@ -72,6 +74,9 @@ def main():
     haut = skin_parts()
     wrap = kit.color(sculpt("Tuch", dress.scarf_wrap(), 5200), dress.silk, 0.25)
     zeug = [wrap] + dress.tails() + dress.brooch((-0.165, -0.190, 1.098), (-0.55, -0.80, 0.30), 0.40) + dress.brooch((0.086, -0.256, 1.052), (0.22, -0.97, 0.16), 0.38)
+    cloth = kit.coords(wrap)[0].copy()
+    for o in zeug:                                                # Tuch und Broschen sind in Körpermaßen entworfen: dorthin legen, wo sie gebaut sein müssen
+        o.data.vertices.foreach_set("co", body.unsettle(kit.coords(o)[0]).ravel())
     for s in (-1, 1):
         zeug += dress.eyeglass(s, skin)
     mat = kit.material("odette_federn", "#ffffff")
@@ -81,16 +86,16 @@ def main():
     feathers.crest(pl)
     federn = pl.build("Odette_Federn", mat)
     stand = wings("Odette_Steht", lambda p, s: feathers.sleeve(p, s, HIP), mat)
-    show = wings("Odette_Zeigt", lambda p, s: feathers.cape(p, s, skin) if s < 0 else feathers.wing(p, s, **SHOW), mat)
+    show = wings("Odette_Zeigt", lambda p, s: feathers.cape(p, s, skin, cloth) if s < 0 else feathers.wing(p, s, **SHOW), mat)
     fly = wings("Odette_Fliegt", lambda p, s: feathers.wing(p, s, **FLY), mat)
     fur_textures(fell, press, paint.body_maps, f"{OUT}/odette", 0.80)
     image("auge", dress.eye_image(), path=f"{OUT}/odette_auge.png")
     augen = join("Odette_Augen", [details.eyeball(s, body.EYE, body.EYE_R, (dress.LOOK, 0.0), dress.TOE) for s in (-1, 1)])
     haut, zeug = join("Odette_Haut", haut), join("Odette_Zeug", zeug)
-    if "--neutral" not in sys.argv:
-        attitude([fell, haut, augen, zeug, federn])
+    attitude([fell, haut, augen, zeug, federn], "--neutral" not in sys.argv)
     export(f"{OUT}/odette.glb", [(fell, "odette_fell"), (haut, "odette_zeug"), (augen, "odette_auge"), (zeug, "odette_zeug"), (federn, None)]
            + [(o, m) for pair in (stand, show, fly) for o, m in zip(pair, (None, "odette_zeug"))])
+    os.makedirs("/tmp/od", exist_ok=True)                         # Arbeitsstand zum Nachmessen
     bpy.ops.wm.save_as_mainfile(filepath="/tmp/od/odette.blend")
 
 

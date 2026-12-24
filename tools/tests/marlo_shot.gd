@@ -29,13 +29,17 @@ func _ready() -> void:
 		env.fog_enabled = false
 		(st.get_node(st.camera) as Camera3D).fov = 14.0   # fast ohne Perspektive, wie gezeichnet
 		d *= 2.62
-		views = [["vorn", 0.34, 1.0, 0.02], ["schraeg", 0.80, 1.0, 0.02], ["seite", 1.57, 1.1, 0.02], ["hinten", 2.75, 1.0, 0.04], ["gesicht", 0.30, 0.36, 0.0], ["frontal", 0.0, 0.36, 0.0], ["profil", 1.5, 0.36, 0.0]]
+		views = [["vorn", 0.34, 1.0, 0.02], ["schraeg", 0.80, 1.0, 0.02], ["seite", 1.57, 1.1, 0.02], ["hinten", 2.75, 1.0, 0.04], ["gesicht", 0.30, 0.36, 0.0], ["frontal", 0.0, 0.36, 0.0], ["profil", 1.5, 0.36, 0.0], ["kopf", 0.95, 0.36, 0.0], ["links", -1.1, 0.36, 0.0]]
 	print("Renderer ", RenderingServer.get_current_rendering_method())
 	for v: Array in views:
 		st.angle = v[1]; st.distance = d * float(v[2]); st.pitch = v[3]
 		if args.has("konzept") and float(v[2]) < 0.5:
 			st.look_height = 1.52
 			st.face_height = 1.52
+			if who == "odette":   # ihr Kopf ist in den Maßen des Gesichtsausschnitts gebaut und steht um HEAD_SCALE kleiner (odette_scale.py)
+				st.distance *= 0.8633
+				st.look_height = 1.30 + 0.22 * 0.8633
+				st.face_height = st.look_height
 		for i: int in 4:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw

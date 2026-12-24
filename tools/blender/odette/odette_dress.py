@@ -22,18 +22,18 @@ def silk(p, n):
 
 
 def scarf_wrap(h=0.0048):
-    """Weiche Stoffbahnen vom Nacken über die Schultern, vorn laufen alle im Knoten zusammen (V-Ausschnitt)."""
-    g = Grid((-0.36, -0.36, 0.90), (0.36, 0.32, 1.33), h)
-    d, m, ak = None, 9, math.atan2(KNOT[0], 0.22)
+    """Weiche Stoffbahnen, die locker um den Hals und breit über die Schultern liegen; nur vorn laufen sie im Knoten zusammen
+    (V-Ausschnitt). Oberkante wie in der Vorlage: seitlich bei 1.21, darüber bleibt unter dem Kiefer ein Stück Hals frei."""
+    g = Grid((-0.36, -0.36, 0.90), (0.36, 0.34, 1.30), h)
+    d, m, ak = None, 9, math.atan2(KNOT[0] - 0.011, 0.038 - KNOT[1])
     for i in range(m):
         q = i / (m - 1)
-        r, zb = 0.122 + 0.150 * q ** 0.9 + 0.010 * (-1) ** i, 1.262 - 0.175 * q ** 1.25
+        r, zb = 0.136 + 0.136 * q ** 0.9 + 0.010 * (-1) ** i, 1.186 - 0.099 * q ** 1.25
         pts = []
         for a in np.linspace(0, math.tau, 30):
-            f = (0.5 + 0.5 * math.cos(a - ak))
-            pull = f ** (2.2 + 3.0 * q)
-            x, y = r * 1.06 * math.sin(a), 0.028 - r * 0.88 * math.cos(a)
-            z = zb - 0.020 * q * (1 - abs(math.cos(a))) + 0.006 * math.sin(3 * a + i * 1.7) * (1 - pull)
+            pull = max(0.0, (math.cos(a - ak) - 0.3) / 0.7) ** (1.2 + 1.2 * q)   # hinten und seitlich liegt das Tuch am Hals, vorn zieht der Knoten
+            x, y = 0.011 + r * math.sin(a), 0.038 - r * (1 - 0.19 * q) * math.cos(a)
+            z = zb - 0.035 * x * (1 - q) - 0.020 * q * (1 - abs(math.cos(a))) + 0.006 * math.sin(3 * a + i * 1.7) * (1 - pull)
             k = np.array(KNOT) + np.array((0, 0.012, 0.020 - 0.040 * q))
             pts.append(tuple(np.array((x, y, z)) * (1 - pull) + k * pull))
         e = tube(g, pts, [0.021 + 0.004 * math.sin(2 * a + i * 2.3) for a in np.linspace(0, math.tau, 30)], 70)

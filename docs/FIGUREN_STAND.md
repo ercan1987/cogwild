@@ -11,25 +11,36 @@
 - Bauen: `python3 tools/blender/marlo/build_marlo.py` (ca. 2 min). `body.py` Körper, `cloth.py` Hut und Seerosen, `pack.py` Rucksack, `details.py` Gurte/Seil/Zähne/Lider/Augen, `paint.py` Fellfarben, `bakery.py` gemeinsame Bauschritte (backen, exportieren).
 - Fell: `assets/shaders/fur.gdshader` + `src/visual/fur_shells.gd`. Figur: `scenes/characters/marlo_model.tscn`. Bilder: `docs/konzept/marlo_3d/`.
 
-**Odette in 3D: vierte Fassung, Augen und Schnabel deckungsgleich zur Vorlage ausgemessen, wartet auf Rückmeldung (kein Skelett, noch nicht im Spiel)**
-- Rückmeldungen am 24.12.2026: 1. Fassung sah nicht aus wie das 2D-Konzept, 2. Fassung: Gesicht passt nicht, 3. Fassung: Schnabel passt noch nicht, Augen noch nicht ganz – Ziel ist 1:1 wie die 2D-Vorlage.
-- Arbeitsweise seit der 4. Fassung (bitte beibehalten): nicht nach Augenmaß, sondern messen.
-  - `python3 tools/blender/odette/vorlage_vorschau.py [ordner] [weit]` zeichnet Kopfform + Bemalung in 13 s ohne Blender/Godot aus der Kamera des Prüfbilds und legt sie über die Vorlage (`vorschau.png`: Vorlage | Vorschau | halb/halb). `pick()` darin rechnet Bildpunkte der Vorlage in Modellkoordinaten um.
+**Odette in 3D: fünfte Fassung, Kopfform am Umriss der Vorlage ausgemessen, wartet auf Rückmeldung (kein Skelett, noch nicht im Spiel)**
+- Rückmeldungen am 24.12.2026: 1. Fassung sah nicht aus wie das 2D-Konzept, 2. Fassung: Gesicht passt nicht, 3. Fassung: Schnabel passt noch nicht, Augen noch nicht ganz, 4. Fassung: Kopfform muss exakt der Vorlage entsprechen – Ziel ist 1:1 wie die 2D-Vorlage.
+- Arbeitsweise seit der 4. Fassung (bitte beibehalten): nicht nach Augenmaß, sondern messen. Maße nie aus großen Bildern ohne Zahlenraster ablesen.
+  - `python3 tools/blender/odette/vorlage_vorschau.py [ordner] [weit]` zeichnet Kopfform + Bemalung in 13 s ohne Blender/Godot aus der Kamera des Prüfbilds und legt sie über die Vorlage (`vorschau.png`: Vorlage | Vorschau | halb/halb).
+  - `python3 tools/blender/odette/vorlage_vorschau.py umriss` gibt je Bildzeile aus, wie weit der Kopfumriss von der Vorlage abweicht (Tabellen `NEAR`, `FAR`, `CROWN` = in starken Vergrößerungen abgelesener Umriss der Vorlage).
+  - `python3 tools/blender/odette/vorlage_abgreifen.py` wirft Linien der Vorlage (Kappenrand, Rand des Gesichtsfelds, Brauen) auf die Kopfform und gibt sie als Modellmaße aus: daraus stammen `BROWS`, `TOP`, `LOW` in `odette_paint.py`. Nach jeder Änderung der Kopfform neu abgreifen.
   - `python3 tools/blender/odette/vorlage_messen.py` legt die Vorlage von vorn auf die Kopfform (`frontal.png`); `project()` rechnet Modellpunkte ins Vergleichsbild.
-  - Echtes Prüfbild: `marlo_shot.tscn -- <ordner> odette konzept`, Vergleich `docs/konzept/odette_3d/vergleich_gesicht.jpg` und `vergleich_raster.jpg` (mit Raster, rechts halb/halb), von vorn und von der Seite `gesicht_vorn_seite.jpg`.
-- Was die Messung ergeben hat (steht als Werte oben in `odette_body.py`, `odette_paint.py`, `odette_dress.py`):
-  - Kopf 4° geneigt (`POSE`), Gesicht vorn breiter (Schläfen/Wangen), Kiefer läuft zum Kinn schmaler zu.
+  - Echtes Prüfbild: `marlo_shot.tscn -- <ordner> odette konzept`. Vergleiche in `docs/konzept/odette_3d/`: `vergleich_umriss.jpg` (Umriss des Modells rot, Rand des Gesichtsfelds gelb auf der Vorlage), `vergleich_gesicht.jpg`, `vergleich_raster.jpg` (mit Raster, rechts halb/halb), `gesicht_vorn_seite.jpg`, `vergleich_konzept.jpg` (ganze Figur).
+- Was die Messung der Kopfform ergeben hat (5. Fassung):
+  - Der Kopf war im Verhältnis zum Körper um den Faktor 1,158 zu groß. Er ist in den Maßen des Gesichtsausschnitts gebaut (dort gelten alle Messwerkzeuge) und wird beim Aufstellen auf 0,8633 verkleinert (`odette_scale.py`, `attitude()` in `build_odette.py`). Das Prüfbild gleicht das mit der Kamera aus (`marlo_shot.gd`), damit Vorlage und Bild deckungsgleich bleiben.
+  - Form: hohe, breite Stirn, die vorn sitzt (dadurch läuft der Scheitel auf ihrer rechten Seite schräg, auf der linken rund aus), volle Wangen, Kiefer läuft schmal zum Kinn, darunter ein Stück freier Hals, im Nacken ein Gefiederkragen. Werte in `face()` in `odette_body.py`.
+  - Fehler gefunden: Das Rechenfeld des Schnabels reichte unsichtbar bis an die Schläfen und blähte dort den Kopf um bis zu 2 cm auf (`hook()` endet jetzt seitlich). Die Lippenstufe lief als feine Kante bis zur Schläfe (`head()`).
+  - Übergänge im Gesicht sind krümmungsstetig (`melt`, `dish`), damit im glatten Gesicht keine Kanten stehen.
+  - Gesichtsfeld: Kappenrand mit Spitze, über ihrer rechten Braue ein heller Streifen, die linke (hochgezogene) Braue liegt direkt am Kappenrand und reicht bis zum Umriss. Ihre rechte Seite: Gefieder fällt schräg über Kieferwinkel und Hals. Ihre linke Seite: hell bis an den Umriss (die Vorlage zeigt es so).
+  - Tuch sitzt tiefer (Oberkante seitlich bei 1,21) und liegt hinten am Hals an; Federn des Umhangs weichen dem Tuch aus (`below()` in `odette_feathers.py`).
+  - Erreichte Deckung im Prüfbild (Vorlage 424 px breit, verglichen bei 707 px): Umriss im Mittel 2 bis 3 Bildpunkte, höchstens 6 daneben.
+- Was die Messung von Augen und Schnabel ergeben hat (4. Fassung, steht als Werte oben in `odette_body.py`, `odette_paint.py`, `odette_dress.py`):
+  - Kopf 4° geneigt (`POSE`).
   - Augen: groß und rund, oben vom schweren Lid gerade abgeschnitten (`LID`, `TOP`/`LOW`), Iris füllt die Öffnung fast aus, Seitenblick zur Kamera (`TOE`, `LOOK`), breiter Lidstrich mit Schwung, malvenfarbenes Lid bis zur Lidfalte.
   - Schnabel: schmaler Haken wie eine Nase mit steilen Wänden (`RIDGE`, `HOOK`, `STEEP`), unten stumpf; gleiche Farbe wie das Gesicht. Die Mundlinie ist nicht der Schnabelrand, sondern die Unterkante der Oberlippe (`edge`, `head`).
-  - Schiefes Lächeln: ihr rechter Mundwinkel höher und kräftig gezeichnet, links nur ein Grübchen; Brauen ungleich (`BROWS`).
+  - Schiefes Lächeln: ihr rechter Mundwinkel höher und kräftig gezeichnet, links nur ein Grübchen.
   - Die Mundlinie wird beim Bemalen auf das tatsächliche Netz gelegt, sonst reißt sie ab oder verschmiert von der Seite.
+- Noch nicht an der Vorlage ausgemessen: die Haube (Federschopf). In der Vorlage setzt sie weiter vorn an und fällt mit langen Federn an ihrer rechten Kopfseite herab.
 - Bühnenlicht kommt jetzt wie auf dem Konzeptblatt von rechts oben (`figuren_buehne.tscn`, gilt auch für Marlo).
 - Ansehen: https://ercan1987.github.io/cogwild/odette/ (Knopf wechselt die Haltung), beide zusammen: https://ercan1987.github.io/cogwild/helden/. Am PC `-- --odette` bzw. `-- --helden`.
-- Bauen: `python3 tools/blender/odette/build_odette.py` (ca. 2,5 min, `--schnell` 1,5 min; `--neutral` ohne Kopfneigung fürs Skelett). `odette_body.py` Kopf/Schnabel/Rumpf aus einem Guss, `odette_paint.py` Gesicht (Lidschatten, Brauen, Lächeln), `odette_feathers.py` Haube, Ärmel, Umhang, Flügel, Schleppe, `odette_dress.py` Schaltuch, Broschen, Augenglas, Wimpern.
+- Bauen: `python3 tools/blender/odette/build_odette.py` (ca. 2,5 min, `--schnell` 1,5 min; `--neutral` ohne Kopfneigung fürs Skelett). `odette_body.py` Kopf/Schnabel/Rumpf aus einem Guss, `odette_scale.py` Maßstab Kopf/Körper, `odette_paint.py` Gesicht (Lidschatten, Brauen, Lächeln), `odette_feathers.py` Haube, Ärmel, Umhang, Flügel, Schleppe, `odette_dress.py` Schaltuch, Broschen, Augenglas, Wimpern.
 - Merkmale, die stimmen müssen: glattes Gesicht, kleiner Hakenschnabel wie eine Nase, schiefes geschlossenes Lächeln, große runde Augen unter schwerem Lid mit Seitenblick, pflaumenfarbene Kappe mit Spitze, Haube fällt nach hinten rechts, Farben gedeckt.
 - Drei Haltungen als fertige Netze: `Odette_Steht` (Hüfte), `Odette_Zeigt` (Umhang + erhobener Flügel), `Odette_Fliegt`; Umschalten über `pose` in `src/visual/bird_look.gd`.
 - Federn: `assets/shaders/feather.gdshader`. Figur: `scenes/characters/odette_model.tscn`. Vorlagen: `docs/konzept/odette/`, Bilder: `docs/konzept/odette_3d/`.
-- Größe: rund 1,8 m bis zum Scheitel, Marlo rund 2,3 m (2,6 m mit Hut).
+- Größe: rund 1,76 m bis zum Scheitel, Marlo rund 2,3 m (2,6 m mit Hut).
 
 **Gemeinsam**
 - Bühne: `scenes/characters/figuren_buehne.tscn`, davon abgeleitet `marlo_`, `odette_`, `helden_buehne.tscn`. Prüfbilder: `tools/tests/marlo_shot.tscn -- <ordner> <marlo|odette|helden> [zeigt|fliegt] [konzept]` (`konzept` = heller Hintergrund und Blickwinkel des Konzeptblatts) (vulkan = PC, opengl3 = Browser).
