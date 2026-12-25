@@ -12,7 +12,7 @@ BRASS0, BRASS1 = lin("#9a6a12"), lin("#f0c04a")
 GOLD0, GOLD1 = lin("#e09a10"), lin("#ffe066")
 ROPE, CLOTH_A, CLOTH_B = lin("#c8a56a"), lin("#e8674a"), lin("#f7ead0")
 BOAT, LANTERN = (-5.9, -13.3), (-8.1, -11.9)
-TOWER_COGS = [(-70.8, 13.2, 1.75, 12, -0.45), (-44.0, 11.2, 1.15, 9, 0.30), (-101.0, 15.4, 0.85, 8, 0.30)]   # Winkel am Turm, Höhe, Radius, Zähne, Abstand zur Wand
+TOWER_COGS = [(-70.8, 13.2, 1.75, 12, -0.45), (-44.0, 12.9, 1.15, 9, 0.30), (-101.0, 15.6, 0.85, 8, 0.30)]   # Winkel am Turm, Höhe, Radius, Zähne, Abstand zur Wand
 ISLANDS = [(-78, 86, 17, 15), (58, 128, 24, 22), (118, 34, 13, 10), (-128, 14, 15, 9), (14, 176, 30, 27), (-34, 120, 9, 13)]
 
 
@@ -156,6 +156,18 @@ def fence(b):
             if last is not None and np.linalg.norm(top - last) < 4.2:
                 b.tube([last + (top - last) * t - [0, 0, 0.14 + 0.30 * np.sin(np.pi * t)] for t in np.linspace(0, 1, 6)], [0.022] * 6, 4, ROPE * 0.8, ROPE)
             last = top
+    last = None                                                          # Geländer an der Außenkante des Wendelpfads
+    for x, y in plan.spiral_line(plan.TIER_R - 0.45, 19.0):
+        z = plan.height(x, y)
+        if abs(np.degrees(np.arctan2(y - plan.TOWER[1], x - plan.TOWER[0]))) < 16 or z < plan.TIER - 0.3:      # wo die Rampe ankommt, bleibt es offen
+            last = None
+            continue
+        top = np.array([x, y, z + rng.uniform(0.85, 1.0)])
+        b.tube([(x, y, z - 0.3), top], [0.10, 0.085], 6, WOOD0, WOOD1)
+        b.lathe([(0.11, 0.0), (0.12, 0.06), (0.0, 0.12)], 6, WOOD1, WOOD2, 0.0, top - [0, 0, 0.02])
+        if last is not None and np.linalg.norm(top - last) < 4.6:
+            b.tube([last + (top - last) * t - [0, 0, 0.14 + 0.26 * np.sin(np.pi * t)] for t in np.linspace(0, 1, 6)], [0.022] * 6, 4, ROPE * 0.8, ROPE)
+        last = top
 
 
 def hut(b):
@@ -203,7 +215,7 @@ def tower_cogs():
     return out
 
 
-def path_cogs(spacing=3.4):
+def path_cogs(spacing=4.4):
     """Schwebende Gold-Zahnräder entlang des Wegs."""
     b = Build()
     b.push(roll=np.pi / 2)

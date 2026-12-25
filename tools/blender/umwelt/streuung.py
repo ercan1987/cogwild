@@ -97,7 +97,7 @@ def scatter(light=False):
     p = np.array(PALMS)
     palms = np.column_stack([p[:, 0], p[:, 1], plan.ground(p[:, 0], p[:, 1]), p[:, 2], p[:, 3], rng.uniform(0, 1, len(p))])
     out["Palme"], out["PalmeB"] = palms[p[:, 4] == 0], palms[p[:, 4] == 1]
-    out["Ranke"] = vines(rng, 2.4 if light else 0.95)
+    out["Ranke"] = vines(rng, 3.2 if light else 0.95)
     # Kiesel: lose über den Strand, am Wasser dichter
     x, y = jitter(rng, 2.0 if light else 1.3)
     sand = plan.sand(x, y)
@@ -108,6 +108,9 @@ def scatter(light=False):
     # Blumen vorn am Strand, die den Blick einrahmen
     front = np.array([(-2.9, -16.6), (-1.7, -16.4), (-3.3, -17.4), (3.7, -16.4), (5.0, -16.8), (4.6, -15.8), (3.2, -17.6)])
     out["BlumeRosa"] = np.vstack([out["BlumeRosa"], rows(front[:, 0], front[:, 1], plan.sand(front[:, 0], front[:, 1]), rng, (1.6, 2.4))])
+    for kind, rows_ in out.items():                                       # an den gebauten Orten wächst nichts
+        if len(rows_):
+            out[kind] = rows_[plan.places(rows_[:, 0], rows_[:, 1]) > 0]
     return out
 
 

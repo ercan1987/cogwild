@@ -26,5 +26,5 @@ func _ready() -> void:
 	if sun:
 		sun.light_energy = simple_sun_energy
 		sun.shadow_enabled = not Device.mobile
-		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 		sun.directional_shadow_max_distance = simple_shadow_distance

@@ -11,6 +11,8 @@ extends Node3D
 @export var material: Material
 ## Arten, die Schatten werfen (große Pflanzen); alles andere nicht – tausende Halme im Schattenbild kosten nur Zeit.
 @export var shadow_casters: Array[String] = ["Palme", "PalmeB", "Farn", "Grossblatt", "Kiesel", "KieselB", "Schilf"]
+## Dasselbe für die vereinfachte Fassung (Browser, Handy): nur die größten.
+@export var shadow_casters_simple: Array[String] = ["Palme", "PalmeB"]
 ## Arten mit eigenem Material (z. B. ohne Wind).
 @export var materials: Dictionary[String, Material] = {}
 ## Sichtweite kleiner Pflanzen in Metern (0 = unbegrenzt), je Art.
@@ -21,6 +23,8 @@ func _ready() -> void:
 	var simple: bool = RenderingServer.get_current_rendering_method() != "forward_plus"
 	var plants: Node = (load(plants_simple if simple and not plants_simple.is_empty() else plants_pc) as PackedScene).instantiate()
 	var spots: Node = (load(spots_simple if simple and not spots_simple.is_empty() else spots_pc) as PackedScene).instantiate()
+	if simple:
+		shadow_casters = shadow_casters_simple
 	for spot: Node in spots.find_children("*", "MeshInstance3D", true, false):
 		var plant: MeshInstance3D = plants.find_child(String(spot.name), true, false) as MeshInstance3D
 		if plant:

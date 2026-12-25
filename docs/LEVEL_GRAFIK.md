@@ -28,25 +28,30 @@ Zu Beginn eines Chats zur Level-Grafik zuerst lesen. Figuren: `docs/FIGUREN_STAN
 
 **Entschieden (25.12.2026): Vorlage A „Heller Bilderbuch-Tag“** („A bitte“).
 
-**Grafikprobe (25.12.2026, wartet auf seine Freigabe)**
-- Szene `scenes/levels/grafikprobe.tscn`: Ankunftsstrand mit Boot und Laterne, Landbrücke mit Steinplattenweg, zwei Grasterrassen, Rampe, Teich mit Wasserfall, Hügel, Felsnadel, Fuß des Klapperfelsens mit Messingrädern und Ausguck, ferne Inseln; rund 52 × 44 m Land. Marlo und Odette laufen und schwimmen darin (Lauffläche, Meer als Schwimmbereich, Meeresboden und Rand bei 70 m).
+**Grafikprobe (25.12.2026, zweite Fassung nach „Bitte alles, was fehlt, ergänzen“ – wartet auf seine Freigabe)**
+- Szene `scenes/levels/grafikprobe.tscn`, rund 52 × 44 m Land. Marlo und Odette laufen und schwimmen darin.
+- Orte: Ankunftsstrand mit Boot und Laterne; Landbrücke mit Steinplattenweg; zwei Grasterrassen mit Teich und Wasserfall; Hügel mit Windmühle (Flügel drehen sich); Felsnadel; Riesenbaum mit Baumhaus und Strickleiter; Hafensteg auf Pfählen mit Kran, Kisten, Fässern und festgemachtem Boot; Leuchtturm auf einem Felssockel an der Ostspitze; drei schwebende Inseln an Seilen über der Lagune; Felsturm mit drehenden Messingrädern, Ausguck und dem Wendelpfad; ferne Inseln.
+- Weg: 99 m vom Strand über Landbrücke, Rampe, obere Terrasse und zweite Rampe auf den Absatz am Turm, dann im Uhrzeigersinn den Wendelpfad hinauf bis zur Turmspitze (19 m). Platten, Stufen, Geländer und schwebende Gold-Zahnräder folgen dem Weg.
 - Aufruf: im Browser `/grafik/` (https://ercan1987.github.io/cogwild/grafik/), am PC mit dem Startargument `--grafik`. Die Seite heißt nicht „grafikprobe“, weil `boot.gd` bei „probe“ in der Adresse die Moorprobe startet.
-- Bilder: `docs/konzept/level/grafikprobe_vergleich.jpg` (Vorlage A über der PC-Fassung, gleicher Blick), `grafikprobe_pc.jpg`, `grafikprobe_browser.jpg`.
+- Bilder in `docs/konzept/level/`: `grafikprobe_vergleich.jpg` (Vorlage A über der PC-Fassung, gleicher Blick), `grafikprobe_pc.jpg`, `grafikprobe_orte.jpg`, `grafikprobe_browser.jpg`.
 - An den Level-Dateien (`klapperklippen.tscn`, `kurbelhain.tscn`) wurde nichts geändert.
 
 **So wird sie gebaut (alles aus Skripten, nichts von Hand)**
-- `python3 tools/blender/umwelt/build_grafikprobe.py [gelaende] [pflanzen] [dinge]` schreibt nach `assets/models/grafikprobe/`: `gelaende.glb` / `gelaende_leicht.glb`, `pflanzen.glb` / `pflanzen_leicht.glb`, `streuung.glb` / `streuung_leicht.glb`, `dinge.glb`. Dauer: Gelände etwa eine Minute, der Rest wenige Sekunden.
-- `probe_plan.py`: Grundriss als Funktionen von (x, y) – Küste, Sand, Graskörper mit Höhen, Weg, Turm, Teich. `gelaende.py`: daraus Fels (3D-Skulptur mit zurückgesetzter Wand) und eine eigene, überhängende Grasdecke, Sand, Wasser, Wegplatten, Brocken und die Lauffläche (`Boden-colonly`). `pflanzen.py`: 15 Pflanzen und Kiesel. `streuung.py`: wo was wächst (Gras dichter am Weg und an Kanten, Blumen in Gruppen, Ranken an den Kanten). `dinge.py`: Boot, Laterne, Pfosten mit Seil, Zahnräder, Hütte, Wasserfall, Teich, Inseln. `texturen.py` und `himmel.py`: gemalte Kacheltexturen und das Wolkenband nach `assets/textures/umwelt/`.
+- `python3 tools/blender/umwelt/build_grafikprobe.py [gelaende] [pflanzen] [dinge]` schreibt nach `assets/models/grafikprobe/`: `gelaende.glb` / `gelaende_leicht.glb`, `pflanzen.glb` / `pflanzen_leicht.glb`, `streuung.glb` / `streuung_leicht.glb`, `dinge.glb`. Dauer: alles zusammen knapp eine Minute.
+- `probe_plan.py`: Grundriss als Funktionen von (x, y) – Küste, Sand, Graskörper mit Höhen, beide Rampen, Wendelpfad (`spiral`, `spiral_line`), Weg, Turm, Teich und die Lage aller Orte (`MILL`, `TREE`, `JETTY_A/B`, `LIGHT`, `FLOATERS`). Wer einen Ort verschiebt, ändert ihn nur hier.
+- `gelaende.py`: Fels (3D-Skulptur mit zurückgesetzter Wand) und eine eigene, überhängende Grasdecke, Sand, Wasser, Wegplatten, Brocken und die Lauffläche (`Boden-colonly`). `pflanzen.py`: 15 Pflanzen und Kiesel. `streuung.py`: wo was wächst; an den gebauten Orten bleibt es frei (`plan.places`). `dinge.py`: Boot, Laterne, Pfosten mit Seil, Geländer am Wendelpfad, Zahnräder, Hütte, Wasserfall, Teich, ferne Inseln. `orte.py`: Windmühle, Riesenbaum, Hafen, Leuchtturm, schwebende Inseln und ihre Stoß- und Laufflächen (`Stoss-colonly`). `texturen.py` und `himmel.py`: gemalte Kacheltexturen und das Wolkenband nach `assets/textures/umwelt/`.
 - Masken stehen als Punktfarbe in den Netzen (Fels: Helligkeit, Moos, Nässe; Wasser: Tiefe und Ufernähe; Pflanzen: gemalte Farbe + Windstärke; Requisiten: Farbe + Metall). Dadurch läuft alles in beiden Renderern gleich, ohne Tiefenbild.
 - Shader in `assets/shaders/`: `cliff_rock`, `grass_cap`, `beach_sand`, `shore_water`, `painted_sky`, `foliage`, `painted_prop`, `fall_band`. Der vorhandene `waterfall.gdshader` der Level bleibt, wie er ist.
-- Skripte: `src/visual/renderer_model.gd` (volles oder sparsames Modell je Renderer), `src/visual/scatter.gd` (Bewuchs als MultiMesh aus den Streu-Punkten), `src/visual/spin_group.gd` (drehende Zahnräder), `src/world/level_look.gd` (Licht der vereinfachten Fassung). `src/core/device_profile.gd` lässt Umgebungen mit dem Merkmal `fertiger_look` unangetastet.
-- Prüfen: `tools/tests/grafik_views.tscn` (feste Ansichten als Bilder, zählt Dreiecke und Zeichenaufrufe; „vorlage“ = Blick des Konzeptbilds), `tools/tests/grafik_walk.tscn` (setzt die Figur an Stellen ab und meldet Höhe und Zustand).
+- Skripte: `src/visual/renderer_model.gd` (volles oder sparsames Modell je Renderer), `src/visual/scatter.gd` (Bewuchs als MultiMesh aus den Streu-Punkten), `src/visual/spin_group.gd` (drehende Zahnräder und Mühlenflügel), `src/world/level_look.gd` (Licht der vereinfachten Fassung). `src/core/device_profile.gd` lässt Umgebungen mit dem Merkmal `fertiger_look` unangetastet.
+- Prüfen: `tools/tests/grafik_views.tscn` (feste Ansichten als Bilder, zählt Dreiecke und Zeichenaufrufe; „vorlage“ = Blick des Konzeptbilds), `tools/tests/grafik_lauf.tscn` (steuert die Figur über die Eingabe den ganzen Weg entlang und meldet Hänger), `tools/tests/grafik_walk.tscn` (setzt die Figur an Stellen ab und meldet Höhe und Zustand).
 
-**Gemessen (25.12.2026)**
-- PC (Forward+): 0,8 bis 2,1 Mio. Dreiecke im Bild ohne Figur (Gelände rund 550.000, Bewuchs rund 520.000, dazu Schattenbilder), 78 bis 104 Zeichenaufrufe; mit Figur 6,8 Mio. (das Fell). Bildrate nicht gemessen: hier gibt es keine Grafikkarte.
-- Browser/Handy (Kompatibilität): 113.000 bis 149.000 Dreiecke im Bild ohne Figur, 66 bis 70 Zeichenaufrufe; mit Figur 283.000 und 103 Aufrufe. Das Budget aus `CLAUDE.md` (60.000 Dreiecke) ist damit nicht eingehalten; die Aufrufe liegen unter 120.
-- Web-Paket: `index.pck` 55 MB statt 44 MB (die PC-Modelle der Probe sind vom Web-Export ausgenommen, `export_presets.cfg`).
-- Licht: Der Kompatibilitäts-Renderer zeigt dieselben Lichtwerte deutlich heller. `LevelLook` setzt dort Sonne 0,68 und Umgebungslicht 0,40 (PC: 1,35 und 0,85) und schaltet Glühen ab; damit liegen Sand, Fels und Gras in beiden Fassungen nah beieinander.
+**Gemessen (25.12.2026, zweite Fassung)**
+- Lauftest: Die Figur läuft den ganzen Weg (99 m) in 14,0 s ohne Hänger bis auf die Turmspitze. Steg (Höhe 0,83), Felssockel des Leuchtturms (2,81) und schwebende Insel (7,30) tragen die Figur. Schwimmen im tiefen Wasser geht.
+- PC (Forward+): 1,3 bis 2,3 Mio. Dreiecke im Bild ohne Figur, 62 bis 143 Zeichenaufrufe; mit Figur 7,1 Mio. (das Fell). Bildrate nicht gemessen: hier gibt es keine Grafikkarte.
+- Browser/Handy (Kompatibilität): 113.000 bis 122.000 Dreiecke im Bild ohne Figur, 37 bis 67 Zeichenaufrufe; mit Figur 288.000 und 102 Aufrufe (der Unterschied von rund 165.000 geht fast ganz auf die Figur und ihren Schatten). Das Budget aus `CLAUDE.md` (60.000 Dreiecke) ist damit nicht eingehalten; die Aufrufe liegen unter 120. Auf dem Handy entfällt das Schattenbild, dort sind es weniger – nicht gemessen.
+- Web-Paket: `index.pck` 56 MB (vor der Grafikprobe 44 MB; die PC-Modelle der Probe sind vom Web-Export ausgenommen, `export_presets.cfg`).
+- Licht: Der Kompatibilitäts-Renderer zeigt dieselben Lichtwerte deutlich heller. `LevelLook` setzt dort Sonne 0,68 und Umgebungslicht 0,40 (PC: 1,35 und 0,85), schaltet Glühen ab und nimmt nur ein Schattenbild; Schatten werfen dort nur Gelände, Requisiten, Palmen und die Turmräder.
+- Web-Build 20261225063444 lokal im Browser geladen: `/grafik/` und Welt 1 ohne Konsolenfehler.
 
 **Als Nächstes**
 1. Seine Rückmeldung zur Grafikprobe abwarten: Trifft sie Vorlage A? Was soll anders?
@@ -54,10 +59,10 @@ Zu Beginn eines Chats zur Level-Grafik zuerst lesen. Figuren: `docs/FIGUREN_STAN
 3. Erst nach seiner Freigabe Welt 1 umstellen, über die Generatoren. An `klapperklippen.tscn` und `kurbelhain.tscn` wird vorher nichts geändert.
 
 **Offen an der Grafikprobe**
-- Weniger reich als die Vorlage: Es fehlen Windmühle, Riesenbaum, Hafen mit Kran, Leuchtturm, schwebende Inseln mit Seil und der Wendelpfad am Felsturm.
-- Fels: Der Turm ist dunkler und gleichmäßiger als im Bild; die Steine wirken wie gemauert. Wegplatten heben sich zu wenig vom Erdboden ab.
-- Palmen wirken von nahem wie Farne (schmale Fiederblätter); Großblattpflanzen und Kiesel sind einfarbig und kantig.
-- Meer: In der Ansicht von oben ist die Grenze des feinen Wassernetzes als gerade Kante zu sehen (rund 34 m vor der Küste).
-- Browser-Fassung: Dreiecke über dem Budget (siehe oben). Nötig wären Gelände in Stücken, die außer Sicht entfallen, und noch sparsamerer Bewuchs.
-- Nicht geprüft: Bildrate auf PC und Handy, Wind und Wasserbewegung im laufenden Bild (nur Standbilder angesehen), Ton, Kamera an den Klippen, ob man überall hinkommt (Lauffläche an 16 Stellen geprüft).
+- Baumhaus und schwebende Inseln sind Kulisse: Man kommt nicht hinauf (Strickleiter ohne Kletterfunktion, kein Seilweg). Mühle und Leuchtturm haben keine Innenräume.
+- Die neuen Orte sind schlichter gebaut als das Gelände: glatte Flächen mit gemalter Farbe, die Baumkrone aus runden Ballen, die Fels-Unterseiten der schwebenden Inseln ohne Skulptur.
+- Fels: Steine wirken weiter wie gemauert; der Turm ist nach dem Umbau heller, aber gleichmäßig.
+- Meer: Die Grenze des feinen Wassernetzes ist von oben noch schwach zu sehen.
+- Browser-Fassung: Dreiecke über dem Budget (siehe oben). Nötig wären Gelände in Stücken, die außer Sicht entfallen, noch sparsamerer Bewuchs und eine sparsamere Figur.
+- Nicht geprüft: Bildrate auf PC und Handy; Wind, Wasser, Mühlenflügel und Zahnräder in Bewegung (nur Standbilder angesehen); Ton; Kamera am Wendelpfad und unter dem Baum; die Fassung auf einem echten Handy.
 - Ob sich beim Umstellen von Welt 1 die Form des Geländes ändern darf (rundere Klippen bei gleichen Wegen) oder nur Oberflächen, Bewuchs und Licht.

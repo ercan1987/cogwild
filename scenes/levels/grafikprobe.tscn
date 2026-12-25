@@ -82,6 +82,30 @@ shader_parameter/grain_tex = ExtResource("t_fels")
 shader_parameter/grain_size = 14.0
 shader_parameter/grain_level = 0.42
 
+[sub_resource type="ShaderMaterial" id="m_canopy"]
+shader = ExtResource("sh_leaf")
+shader_parameter/up_normal = 0.15
+shader_parameter/wind_strength = 0.05
+shader_parameter/glow_through = 0.15
+
+[sub_resource type="ShaderMaterial" id="m_bigleaf"]
+shader = ExtResource("sh_leaf")
+shader_parameter/up_normal = 0.25
+shader_parameter/wind_strength = 0.06
+
+[sub_resource type="ShaderMaterial" id="m_pebble"]
+shader = ExtResource("sh_prop")
+shader_parameter/grain_tex = ExtResource("t_fels")
+shader_parameter/grain_size = 0.9
+shader_parameter/grain_level = 0.42
+
+[sub_resource type="ShaderMaterial" id="m_rockprop"]
+shader = ExtResource("sh_prop")
+shader_parameter/grain_tex = ExtResource("t_fels")
+shader_parameter/grain_size = 3.4
+shader_parameter/grain_level = 0.42
+shader_parameter/grain_amount = 0.75
+
 [sub_resource type="ShaderMaterial" id="m_fall"]
 shader = ExtResource("sh_fall")
 shader_parameter/streak_tex = ExtResource("t_schaum")
@@ -162,6 +186,11 @@ plants_simple = "res://assets/models/grafikprobe/pflanzen_leicht.glb"
 spots_pc = "res://assets/models/grafikprobe/streuung.glb"
 spots_simple = "res://assets/models/grafikprobe/streuung_leicht.glb"
 material = SubResource("m_leaf")
+materials = Dictionary[String, Material]({
+"Grossblatt": SubResource("m_bigleaf"),
+"Kiesel": SubResource("m_pebble"),
+"KieselB": SubResource("m_pebble")
+})
 
 [node name="Dinge" type="Node3D" parent="."]
 script = ExtResource("s_model")
@@ -172,6 +201,9 @@ script = ExtResource("s_slots")
 model = NodePath("../Dinge/Modell")
 slots = Dictionary[String, Material]({
 "Dinge": SubResource("m_prop"),
+"Orte": SubResource("m_prop"),
+"Laub": SubResource("m_canopy"),
+"Felsen": SubResource("m_rockprop"),
 "Inseln": SubResource("m_far"),
 "Wasserfall": SubResource("m_fall"),
 "Teich": SubResource("m_water")
@@ -193,6 +225,7 @@ prefix = "Turmrad"
 material = SubResource("m_prop")
 turns_per_second = 0.06
 alternate = true
+shadows_simple = true
 
 [node name="Meer" type="Area3D" parent="."]
 script = ExtResource("s_water")
@@ -237,3 +270,10 @@ shape = SubResource("floor_shape")
 [node name="Rand4" type="CollisionShape3D" parent="Grenzen"]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 70)
 shape = SubResource("floor_shape")
+
+[node name="Muehlenfluegel" type="Node" parent="."]
+script = ExtResource("s_spin")
+model = NodePath("../Dinge/Modell")
+prefix = "Muehle"
+material = SubResource("m_prop")
+turns_per_second = 0.07

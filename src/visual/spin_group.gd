@@ -14,6 +14,9 @@ extends Node
 @export var bob_height: float = 0.0
 @export var bob_seconds: float = 2.4
 
+## Wirft in der vereinfachten Fassung (Browser, Handy) Schatten.
+@export var shadows_simple: bool = false
+
 var _parts: Array[Node3D] = []
 var _base: PackedFloat32Array = []
 var _time: float = 0.0
@@ -23,9 +26,12 @@ func _ready() -> void:
 	var root: Node = get_node_or_null(model)
 	if root == null:
 		return
+	var simple: bool = RenderingServer.get_current_rendering_method() != "forward_plus"
 	for child: Node in root.get_children():
 		if child is MeshInstance3D and String(child.name).begins_with(prefix):
 			(child as MeshInstance3D).material_override = material
+			if simple and not shadows_simple:
+				(child as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			_parts.append(child as Node3D)
 			_base.append((child as Node3D).position.y)
 

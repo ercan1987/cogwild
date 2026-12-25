@@ -245,7 +245,7 @@ def palm(seed, height=6.2, fronds=11, lean=0.18, simple=False):
             p = np.array(rib[k // 2]) * (1 - (k % 2) * 0.5) + np.array(rib[min(k // 2 + 1, seg)]) * ((k % 2) * 0.5)
             for sgn in (1, -1):
                 ln = 0.95 * np.sin(np.pi * min(q * 1.15 + 0.08, 1)) ** 0.7 + 0.15
-                s.blade(p, yaw + sgn * (1.25 - 0.5 * q), ln, 0.085, 70, 118, 3, lin("#2f7a2a"), lin("#9fd044") * rng.uniform(0.9, 1.1), taper=0.9, fold=0.0, wind=0.0)
+                s.blade(p, yaw + sgn * (1.2 - 0.55 * q), ln * 1.1, 0.15, 58, 104, 3, lin("#2f7a2a"), lin("#9fd044") * rng.uniform(0.9, 1.1), taper=0.9, fold=0.0, wind=0.0)
                 s.c[-8:] = [tuple(np.append(np.array(c[:3]), 0.3 + 0.7 * q)) for c in s.c[-8:]]
     for i in range(0 if simple else 4):                                   # Kokosnüsse unter der Krone
         a = side + i * 1.6
@@ -257,7 +257,7 @@ def palm(seed, height=6.2, fronds=11, lean=0.18, simple=False):
 def pebble(seed, rings=4, seg=7):
     """Kiesel für den Strand: flacher, kantiger Stein, oben hell."""
     rng, s = np.random.default_rng(seed), Shape()
-    base = lin("#8f8576") * rng.uniform(0.85, 1.1)
+    base = lin("#a89a86") * rng.uniform(0.85, 1.1)
     pts, cols = [], []
     for i in range(rings + 1):
         lat = np.pi * i / rings
@@ -277,7 +277,7 @@ def kit(light=False):
         "Hochgras": tall_grass(3, 5 if light else 8, 3 if light else 5),
         "BlumeWeiss": flower(4, lin("#fffdf2"), lin("#ffc932"), 1 if light else 3, 5 if light else 9, 2 if light else 3),
         "BlumeRosa": flower(5, lin("#ff9cc0"), lin("#ffe07a"), 1 if light else 3, 5 if light else 8, 2 if light else 3),
-        "BlumeGelb": flower(6, lin("#ffd83a"), lin("#e07a1a"), 1 if light else 3, 5 if light else 8, 2 if light else 3), "Farn": fern(7, 6 if light else 15, 3 if light else 9),
+        "BlumeGelb": flower(6, lin("#ffd83a"), lin("#e07a1a"), 1 if light else 3, 5 if light else 8, 2 if light else 3), "Farn": fern(7, 5 if light else 15, 2 if light else 9),
         "Grossblatt": big_leaf(8, 5 if light else 6, 5 if light else 8), "Schilf": reeds(9, 4 if light else 7, 1 if light else 3), "Ranke": vine(10, 1.3, 3 if light else 9),
-        "Seerose": water_lily(11), "Kiesel": pebble(14, 2 if light else 4, 5 if light else 7), "KieselB": pebble(15, 2 if light else 3, 5 if light else 6), "Palme": palm(12, 6.4, 8 if light else 11, 0.16, light), "PalmeB": palm(13, 5.2, 8 if light else 10, 0.30, light),
+        "Seerose": water_lily(11), "Kiesel": pebble(14, 2 if light else 5, 5 if light else 9), "KieselB": pebble(15, 2 if light else 4, 5 if light else 8), "Palme": palm(12, 6.4, 8 if light else 11, 0.16, light), "PalmeB": palm(13, 5.2, 8 if light else 10, 0.30, light),
     }

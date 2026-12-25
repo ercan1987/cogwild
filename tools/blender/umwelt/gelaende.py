@@ -8,7 +8,7 @@ import probe_plan as plan
 from felder import polyline, smax, smin, step, wobble, wobble3
 
 CELL = 0.12
-LO, HI = (-27.0, -12.5, -2.7), (27.0, 30.0, 19.6)
+LO, HI = (-27.0, -12.5, -2.7), (27.0, 31.4, 19.6)
 LIP = 0.30                                              # so weit steht die Grasdecke über die Felswand hinaus
 
 
@@ -85,7 +85,7 @@ def sand(cell=0.25, half=30.0):
     return v, np.column_stack([i, i + n, i + n + 1, i + 1]).astype(np.int32)
 
 
-def walk(cell=0.3, half=30.0):
+def walk(cell=0.3, half=31.5):
     """Lauffläche für die Kollision: Höhenfeld der begehbaren Flächen, Felsbrocken eingeschlossen."""
     ax = np.arange(-half, half + cell * 0.5, cell, dtype=np.float32)
     x, y = np.meshgrid(ax, ax, indexing="ij")
@@ -105,10 +105,13 @@ def water(cell=0.4, half=34.0, far=(42.0, 56.0, 80.0, 130.0, 220.0, 420.0)):
     ax = np.arange(-half, half + cell * 0.5, cell)
     ax = np.concatenate([-np.array(far[::-1]), ax, np.array(far)]).astype(np.float32)
     x, y = np.meshgrid(ax, ax, indexing="ij")
-    depth = np.clip(-plan.sand(np.clip(x, -40, 40), np.clip(y, -40, 40)), 0, 3.0) + 2.0 * (np.maximum(np.abs(x), np.abs(y)) > 40)
+    depth = np.clip(-plan.sand(np.clip(x, -40, 40), np.clip(y, -40, 40)), 0, 3.0)
+    edge = np.maximum(np.abs(x), np.abs(y))
+    depth = np.maximum(depth, -plan.SEA_FLOOR * step(24.0, half - 1.0, edge))      # zum Rand des feinen Netzes hin überall volle Tiefe: keine Kante im Meer
     shore = depth * 3.4
     for foot, _top, _seed in plan.bodies(x, y):
         shore = np.minimum(shore, np.maximum(foot + LIP, 0))
+    shore = np.minimum(shore, np.maximum(np.hypot(x - plan.LIGHT[0], y - plan.LIGHT[1]) - plan.LIGHT_R, 0))      # Felssockel des Leuchtturms
     for (cx, cy, cz), (rx, ry, rz) in plan.BOULDERS:
         if abs(cz) < rz:                                          # ragt aus dem Wasser
             k = np.sqrt(max(1 - (cz / rz) ** 2, 0.0))             # Querschnitt auf Meereshöhe
@@ -159,15 +162,16 @@ def slabs():
     at = 0
     while at < len(line) - 1:
         slope = abs(h[min(at + 20, len(line) - 1)] - h[at]) / 1.0
-        depth = 0.62 if slope > 0.25 else 1.12                              # am Hang kurze Stufen
+        depth = 0.62 if slope > 0.17 else 1.12                              # am Hang kurze Stufen
+        narrow = float(plan.tower(np.array([line[at][0]]), np.array([line[at][1]]))[1][0]) < 0.3 and h[at] > plan.TIER - 0.2      # auf dem Wendelpfad ist wenig Platz
         mid = min(at + int(depth / 0.05 / 2), len(line) - 1)
         c, d = line[mid], dirs[mid]
-        size = np.array([depth * 0.5 * rng.uniform(0.86, 0.98), rng.uniform(1.15, 1.5), 0.20])
+        size = np.array([depth * 0.5 * rng.uniform(0.86, 0.98), rng.uniform(0.78, 0.95) if narrow else rng.uniform(1.15, 1.5), 0.20])
         v, f = blob(8, 16, 5.0)
         v = v * (1 + 0.035 * wobble3(v[:, 0] * 3 + at, v[:, 1] * 3, v[:, 2] * 3, 1.0, at)[:, None]) * size
         yaw = np.arctan2(d[1], d[0]) + rng.uniform(-0.09, 0.09)
         cs, sn = np.cos(yaw), np.sin(yaw)
-        top = h[mid] + 0.07 + rng.uniform(-0.02, 0.03) + (0.05 if slope > 0.25 else 0.0)
+        top = h[mid] + 0.07 + rng.uniform(-0.02, 0.03) + (0.05 if slope > 0.17 else 0.0)
         world = np.column_stack([c[0] + v[:, 0] * cs - v[:, 1] * sn + rng.uniform(-0.12, 0.12), c[1] + v[:, 0] * sn + v[:, 1] * cs, top - 0.20 + v[:, 2]])
         vs.append(world)
         fs.append(f + n)

@@ -11,6 +11,7 @@ import numpy as np
 
 import dinge
 import gelaende
+import orte
 import pflanzen
 import probe_plan as plan
 import streuung
@@ -72,15 +73,15 @@ def covered(p):
 def terrain(light=False):
     g = gelaende.Grid()
     rock_field, grass_field = gelaende.fields(g)
-    rock = make("Fels", *g.mesh(rock_field), smooth=4, ratio=0.034 if light else 0.42)
-    grass = make("Gras", *g.mesh(grass_field), smooth=5, ratio=0.017 if light else 0.26)
+    rock = make("Fels", *g.mesh(rock_field), smooth=4, ratio=0.026 if light else 0.42)
+    grass = make("Gras", *g.mesh(grass_field), smooth=5, ratio=0.013 if light else 0.26)
     del rock_field, grass_field
     lumps = make("Brocken", *gelaende.boulders(), ratio=0.35 if light else 1.0)
-    sand = make("Sand", *gelaende.sand(1.0 if light else 0.25))
+    sand = make("Sand", *gelaende.sand(1.25 if light else 0.25))
     sv, sf, _mids = gelaende.slabs()
-    slab = make("Platten", sv, sf, ratio=0.5 if light else 1.0)
+    slab = make("Platten", sv, sf, ratio=0.12 if light else 1.0)
     floor = make("Boden-colonly", *gelaende.walk())
-    wv, wf, depth, shore = gelaende.water(1.2 if light else 0.4)
+    wv, wf, depth, shore = gelaende.water(1.5 if light else 0.4)
     sea = make("Wasser", wv, wf)
     colour(sea, np.column_stack([depth / 3.0, 1 - np.clip(shore / 2.4, 0, 1), np.zeros(len(depth))]))   # R = Tiefe, G = Ufernähe
     # Fels: R = Helligkeit (Sockel und Stellen unter der Grasdecke dunkler), G = Moos, B = Nässe an der Wasserlinie
@@ -89,8 +90,8 @@ def terrain(light=False):
         under = covered(p)
         cave = 0.5 + 0.5 * wobble3(p[:, 0], p[:, 1], p[:, 2], 0.5, 2.0)                 # zurückspringende Stellen dunkler
         shade = np.clip(0.80 + 0.22 * n[:, 2] + 0.22 * (0.5 - cave) - 0.30 * under ** 2, 0, 1)
-        ledge = np.clip(n[:, 2] - 0.74, 0, 1) * (wobble3(p[:, 0], p[:, 1], p[:, 2], 0.9, 5.0) > -0.15)      # Moos nur auf Simsen und direkt unter der Grasdecke
-        moss = np.clip(step(0.82, 1.0, under) * 0.85 + 0.9 * ledge, 0, 1)
+        ledge = np.clip(n[:, 2] - 0.74, 0, 1) * (wobble3(p[:, 0], p[:, 1], p[:, 2], 0.9, 5.0) > 0.12)       # Moos nur fleckweise auf Simsen und direkt unter der Grasdecke
+        moss = np.clip(step(0.82, 1.0, under) * 0.85 + (0.0 if light else 0.6) * ledge, 0, 1)      # im groben Netz würden Moosflecken zu Flächen verlaufen
         colour(o, np.column_stack([shade, moss, step(0.55, -0.15, p[:, 2])]))
     # Gras: R = Helligkeit (Unterseite und Lappen dunkler), G = Erde (unter dem Weg), B = Farbwechsel in großen Flecken
     p, n = points(grass)
@@ -101,7 +102,7 @@ def terrain(light=False):
     colour(sand, np.column_stack([step(0.32, -0.05, p[:, 2]), 0.5 + 0.5 * wobble(p[:, 0], p[:, 1], 0.25, 13.0), np.clip(-p[:, 2] / 2.6, 0, 1)]))
     # Platten: R = Helligkeit (Oberseite hell), G = Farbwechsel je Platte
     p, n = points(slab)
-    colour(slab, np.column_stack([np.clip(0.5 + 0.5 * n[:, 2], 0, 1), 0.5 + 0.5 * wobble(p[:, 0] * 0.6, p[:, 1] * 0.6, 0.5, 3.0), np.zeros(len(p))]))
+    colour(slab, np.column_stack([np.clip(0.5 + 0.5 * n[:, 2], 0, 1), 0.10 + 0.10 * wobble(p[:, 0] * 0.6, p[:, 1] * 0.6, 0.5, 3.0), np.zeros(len(p))]))      # G = wenig Moos: die Platten bleiben hell
     return [rock, lumps, grass, sand, slab, floor, sea]
 
 
@@ -159,6 +160,8 @@ def props():
     """Requisiten: ein Netz für alles Feste, eigene Knoten für alles, was sich dreht oder ein eigenes Material hat."""
     objs = [raw("Dinge", dinge.static()), raw("Wasserfall", dinge.waterfall()), raw("Teich", dinge.pond()), raw("Inseln", dinge.islands())]
     objs += [raw(*cog) for cog in dinge.tower_cogs() + dinge.path_cogs()]
+    places, sails = orte.build()
+    objs += [raw(name, data) for name, data in places.items()] + [raw(*sails), raw("Stoss-colonly", orte.collision())]
     for o in objs:
         o.data.calc_loop_triangles()
     print("Dinge:", sum(len(o.data.loop_triangles) for o in objs), "Dreiecke in", len(objs), "Netzen")
