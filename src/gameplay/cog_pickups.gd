@@ -11,6 +11,9 @@ extends Node3D
 @export var glow: Material
 @export var size: float = 1.6
 @export var glow_size: float = 2.6
+## Vereinfachte Fassung: Die dunkle Kontur wird nur bis zu dieser Entfernung gezeichnet (weiter weg ist sie kleiner als ein
+## Bildpunkt und kostet nur einen Zeichenaufruf je Rad).
+@export var outline_range: float = 26.0
 
 
 func _ready() -> void:
@@ -20,6 +23,12 @@ func _ready() -> void:
 	var simple: bool = RenderingServer.get_current_rendering_method() != "forward_plus"
 	var disc: QuadMesh = QuadMesh.new()
 	disc.size = Vector2(glow_size, glow_size)
+	var body: Material = material
+	var line: Material = null
+	if simple and material and material.next_pass:      # Kontur als eigenes Netz mit Sichtweite statt als zweite Lage des Materials
+		line = material.next_pass
+		body = material.duplicate() as Material
+		body.next_pass = null
 	for child: Node in root.get_children():
 		if not (child is MeshInstance3D and String(child.name).begins_with(prefix)):
 			continue
@@ -29,10 +38,18 @@ func _ready() -> void:
 			old.free()
 		var cog: MeshInstance3D = MeshInstance3D.new()
 		cog.mesh = (child as MeshInstance3D).mesh
-		cog.material_override = material
+		cog.material_override = body
 		cog.scale = Vector3.ONE * size
 		cog.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		visual.add_child(cog)
+		if line:
+			var rim: MeshInstance3D = MeshInstance3D.new()
+			rim.mesh = cog.mesh
+			rim.material_override = line
+			rim.scale = cog.scale
+			rim.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			rim.visibility_range_end = outline_range
+			visual.add_child(rim)
 		if not simple:      # der Strahlenschein braucht das Glühen des PC-Renderers; im Browser spart er einen Zeichenaufruf je Rad
 			var halo: MeshInstance3D = MeshInstance3D.new()
 			halo.mesh = disc

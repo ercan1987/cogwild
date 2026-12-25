@@ -17,6 +17,6 @@ func _attach() -> void:
 	found[0].add_child(_mod)
 
 
-func pump(names: Array, peak: float, seconds: float) -> void:
+func pump(names: Array, peak: float, seconds: float, delay: float = 0.0) -> void:
 	if _mod:
-		_mod.pump(names, peak, seconds)
+		_mod.pump(names, peak, seconds, delay)

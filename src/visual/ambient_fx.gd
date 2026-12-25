@@ -6,6 +6,9 @@ extends Node3D
 ## Fußpunkte der Wasserfälle (Spielkoordinaten).
 @export var mist_at: Array[Vector3] = []
 @export var mist_color: Color = Color(1.0, 1.0, 1.0, 0.5)
+## Feuerstellen (Spielkoordinaten): dort steigt Rauch auf.
+@export var smoke_at: Array[Vector3] = []
+@export var smoke_color: Color = Color(0.86, 0.84, 0.8, 0.34)
 @export var mote_color: Color = Color(1.0, 0.98, 0.78, 0.8)
 @export var motes: int = 36
 
@@ -20,6 +23,9 @@ func _ready() -> void:
 		mist.position = at
 		mist.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
 		mist.emission_sphere_radius = 0.5
+	for at: Vector3 in smoke_at:
+		var smoke: CPUParticles3D = FxKit.particles(self, dot, 9, 3.2, Vector2(0.5, 0.9), 12.0, 0.0, -0.12, Vector2(0.35, 0.9), smoke_color, true)
+		smoke.position = at
 	_player = get_node_or_null(player_path) as Node3D
 	if _player and motes > 0:
 		_motes = FxKit.particles(self, dot, motes, 6.0, Vector2(0.1, 0.35), 180.0, 0.0, -0.05, Vector2(0.05, 0.11), mote_color, true)

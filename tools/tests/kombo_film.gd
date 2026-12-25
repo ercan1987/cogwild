@@ -4,8 +4,8 @@ extends Node
 
 const SCENE: String = "res://scenes/levels/grafikprobe.tscn"
 ## Zeitplan: Sekunde -> Aktion ("attack", "jump", "+jump" = halten, "-jump" = loslassen).
-const PLAN: Array = [[1.2, "attack"], [1.46, "attack"], [1.72, "attack"], [1.98, "attack"], [3.2, "jump"], [3.45, "attack"], [4.6, "+jump"], [4.95, "-jump"], [5.0, "+jump"], [6.3, "-jump"],
-		[7.0, "jump"], [7.3, "+crouch"], [8.0, "-crouch"]]
+const PLAN: Array = [[1.2, "attack"], [1.6, "attack"], [2.0, "attack"], [2.4, "attack"], [4.4, "jump"], [4.65, "attack"], [5.8, "+jump"], [6.15, "-jump"], [6.2, "+jump"],
+		[7.5, "-jump"], [8.2, "jump"], [8.5, "+crouch"], [9.2, "-crouch"]]
 
 var _t: float = 0.0
 var _next: int = 0
@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 	_release.clear()
 	var front: Vector3 = _player.motor.forward()
 	var side: Vector3 = front.cross(Vector3.UP).normalized()
-	var ahead: float = 3.4 if _t < 2.9 else -3.6      # Schlagfolge von vorn, Odettes Auftritte von hinten (wie die Spielkamera)
+	var ahead: float = 3.4 if _t < 3.9 else -3.6      # Schlagfolge von vorn, Odettes Auftritte von hinten (wie die Spielkamera)
 	_cam.global_position = _player.global_position + front * ahead + side * 3.0 + Vector3.UP * 1.7
 	_cam.look_at(_player.global_position + Vector3.UP * 1.1)
 	var now: String = "%s / %s" % [_player.state_machine.current.name, _player.anim.current()]
@@ -50,5 +50,5 @@ func _physics_process(delta: float) -> void:
 			_release.append(StringName(what))
 		print("%.2f %s -> %s / %s" % [_t, what, _player.state_machine.current.name, _player.anim.current()])
 		_next += 1
-	if _t > 8.6:
+	if _t > 9.8:
 		get_tree().quit()

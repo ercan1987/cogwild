@@ -15,6 +15,7 @@ import orte
 import pflanzen
 import probe_plan as plan
 import streuung
+import szenen
 from felder import step, wobble, wobble3
 
 OUT = os.path.abspath(os.path.join(HERE, "../../../assets/models/grafikprobe"))
@@ -87,21 +88,38 @@ def shadowed(casters, p, n):
     return out
 
 
+def shade_casters():
+    """Was außer dem Gelände Schatten wirft, als einfache Netze: Requisiten, Orte, Baumkrone, schwebende Inseln und Palmen. Nur für
+    die gemalten Schatten der sparsamen Fassung (wird nicht exportiert)."""
+    dinge.LIGHT, dinge.HARD = True, dinge.Build()
+    objs = [raw("Schatten_Dinge", dinge.static())] + [raw("Schatten_" + name, data) for name, data in orte.build()[0].items()]
+    dinge.LIGHT, dinge.HARD = False, None
+    kit = pflanzen.kit(True)
+    palm_rows, kinds = streuung.palm_rows()
+    for i, ((x, y, z, yaw, size, _hue), kind) in enumerate(zip(palm_rows, kinds)):
+        v, f, c = kit["PalmeB" if kind else "Palme"]
+        cs, sn = np.cos(yaw), np.sin(yaw)
+        v = np.asarray(v) * size
+        objs.append(raw(f"Schatten_Palme{i}", (np.column_stack([x + v[:, 0] * cs - v[:, 1] * sn, y + v[:, 0] * sn + v[:, 1] * cs, z + v[:, 2]]), f, c)))
+    return objs
+
+
 def terrain(light=False):
     g = gelaende.Grid()
     rock_field, grass_field = gelaende.fields(g)
-    rock = make("Fels", *g.mesh(rock_field), smooth=4, ratio=0.0155 if light else 0.42)
-    grass = make("Gras", *g.mesh(grass_field), smooth=5, ratio=0.0095 if light else 0.26)
+    rock = make("Fels", *g.mesh(rock_field), smooth=4, ratio=0.034 if light else 0.42)
+    grass = make("Gras", *g.mesh(grass_field), smooth=5, ratio=0.021 if light else 0.26)
     del rock_field, grass_field
     lumps = make("Brocken", *gelaende.boulders(light))
-    sand = make("Sand", *gelaende.sand(1.7 if light else 0.25))
+    sand = make("Sand", *gelaende.sand(1.0 if light else 0.25))
     sv, sf, _mids = gelaende.slabs(light)
     slab = make("Platten", sv, sf)
     floor = make("Boden-colonly", *gelaende.walk())
-    wv, wf, depth, shore = gelaende.water(2.7 if light else 0.4)
+    wv, wf, depth, shore = gelaende.water(1.9 if light else 0.4)
     sea = make("Wasser", wv, wf)
     colour(sea, np.column_stack([depth / -plan.SEA_FLOOR, 1 - np.clip(shore / 2.4, 0, 1), np.zeros(len(depth))]))   # R = Tiefe, G = Ufernähe
-    cast = (lambda o: shadowed([rock, grass, lumps], *points(o))) if light else (lambda o: 0.0)      # nur die vereinfachte Fassung braucht gemalte Schatten
+    extra = shade_casters() if light else []
+    cast = (lambda o: shadowed([rock, grass, lumps] + extra, *points(o))) if light else (lambda o: 0.0)      # nur die vereinfachte Fassung braucht gemalte Schatten
     # Fels: R = Helligkeit (Sockel und Stellen unter der Grasdecke dunkler), G = Moos, B = Nässe an der Wasserlinie
     for o in (rock, lumps):
         p, n = points(o)
@@ -182,6 +200,11 @@ def props(light=False):
     objs += [raw(*cog) for cog in dinge.tower_cogs() + dinge.path_cogs()]
     places, sails = orte.build()
     objs += [raw(name, data) for name, data in places.items()] + [raw(*sails), raw("Stoss-colonly", orte.collision())] + [raw(*cog) for cog in orte.extra_cogs()]
+    objs.append(raw(*szenen.wheel()))
+    spots_ = streuung.scatter(light)                                     # Schmetterlinge fliegen über Blumen: jede siebte Staude bekommt einen
+    at = np.vstack([spots_[k][:, :3] for k in ("BlumeGelb", "BlumeRosa", "BlumeWeiss") if len(spots_[k])])[::7][:30]
+    tri = np.array([[0.02, 0, 0], [-0.01, 0.0173, 0], [-0.01, -0.0173, 0]])
+    objs.append(raw("Falter", ((at[:, None, :] + tri[None]).reshape(-1, 3), np.arange(len(at) * 3).reshape(-1, 3).tolist(), np.ones((len(at) * 3, 4)))))
     objs.append(raw("Hart-colonly", dinge.HARD.data()))                 # alles, was beim Bauen als fest markiert wurde
     for o in objs:
         o.data.calc_loop_triangles()

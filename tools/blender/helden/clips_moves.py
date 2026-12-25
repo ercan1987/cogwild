@@ -1,6 +1,6 @@
 """Aktionen: Krallenhieb, Rolle, Ramm-Faust, Aufprall nach dem Stampfer, Jubel. Jede hat Ausholen, Schlag und Nachschwingen."""
 from anims import clip
-from motion import Keyed, P, add, both, bounce, mirrored, pulse, swing, wave
+from motion import Keyed, P, add, both, bounce, mirrored, pulse, retimed, swing, wave
 from parts import breath, crest, ears, foot, stretch, tail, tuck, wings
 
 CLAW = Keyed([    # Krallenhieb (0,35 s): ausholen nach hinten rechts, quer durchziehen mit Ausfallschritt, überschwingen, fangen
@@ -18,15 +18,18 @@ CLAW = Keyed([    # Krallenhieb (0,35 s): ausholen nach hinten rechts, quer durc
                ik=1, mouth=0.5), foot("r", 0.08, 0, 0), foot("l", -0.02, 0, -6), tail(side=-8)), "io")], lag=0.7)
 
 
-@clip("Claw", 11, loop=False)
+HIT_NEW = (0, 5, 8, 12, 17)      # Zeitleiste der Hiebe in der Schlagfolge (0,57 s): 5 Bilder ausholen, 3 zuschlagen, 4 nachhalten, 5 fangen
+
+
+@clip("Claw", 17, loop=False)
 def claw(f):
-    return CLAW.at(f)
+    return CLAW.at(retimed(f, HIT_NEW, (0, 2, 5, 7, 11)))
 
 
-@clip("ClawL", 11, loop=False)
+@clip("ClawL", 17, loop=False)
 def claw_l(f):
     """Zweiter Hieb der Schlagfolge: derselbe Prankenhieb mit der linken Hand."""
-    return mirrored(CLAW.at(f))
+    return mirrored(CLAW.at(retimed(f, HIT_NEW, (0, 2, 5, 7, 11))))
 
 
 KICK = Keyed([    # Tritt (0,33 s, Treffer bei 0,13 s): Knie hoch, das Bein schnellt gestreckt nach vorn, Oberkörper lehnt zurück, absetzen
@@ -41,9 +44,9 @@ KICK = Keyed([    # Tritt (0,33 s, Treffer bei 0,13 s): Knie hoch, das Bein schn
     (10, add(P(ik=0, thigh_r=(14, 0, 0), shin_r=(-18, 0, 0), mouth=0.4), tail(lift=4)), "io")], lag=0.7)
 
 
-@clip("Kick", 10, loop=False)
+@clip("Kick", 17, loop=False)
 def kick(f):
-    return KICK.at(f)
+    return KICK.at(retimed(f, HIT_NEW, (0, 2, 4, 6, 10)))
 
 
 @clip("Roll", 8)
@@ -72,6 +75,12 @@ RAM = Keyed([     # Ramm-Faust (0,45 s, Treffer bei 0,18 s): tief ausholen, mit 
 @clip("Ram", 14, loop=False)
 def ram(f):
     return RAM.at(f)
+
+
+@clip("Punch", 24, loop=False)
+def punch(f):
+    """Vierter Hieb der Schlagfolge: die Ramm-Faust mit langem Ausholen (0,27 s) und langem Nachhalten – der schwere Schlussschlag."""
+    return RAM.at(retimed(f, (0, 8, 12, 17, 24), (0, 3, 6, 9, 14)))
 
 
 POUND_LAND = Keyed([   # Aufprall nach dem Stampfer: flach zusammengestaucht, Fäuste am Boden, Odette hüpft aus dem Korb, dann hoch

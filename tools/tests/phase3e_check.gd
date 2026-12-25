@@ -45,7 +45,7 @@ func _hit_near(node: Node3D, kind: StringName = &"attack") -> void:
 	if kind == &"ram":
 		_act(&"crouch", true); await _wait(0.05); await _tap(&"attack"); await _wait(0.45); _act(&"crouch", false)
 	else:
-		await _tap(&"attack"); await _wait(0.35)
+		await _tap(&"attack"); await _wait(0.65)      # ein Hieb der Schlagfolge dauert 0,57 s (vorher 0,35 s)
 
 func _grab(gear: Node3D) -> void:
 	if gear == null or not is_instance_valid(gear):

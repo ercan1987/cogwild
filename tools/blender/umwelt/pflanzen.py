@@ -225,7 +225,12 @@ def palm(seed, height=6.2, fronds=11, lean=0.18, simple=False, leaf_step=1):
         off = lean * height * t ** 1.8
         line.append((off * np.cos(side), off * np.sin(side), -0.3 + (height + 0.3) * t))
         radii.append((0.37 - 0.20 * t) * (1 + 0.12 * (i % 2)) * (1.45 if i == 0 else 1))      # Ringe am Stamm
-    s.tube(line, radii, 6 if lite else 9, lin("#8b6a3a"), lin("#b9995a"), wind=0.15)
+    sides = 6 if lite else 9
+    s.tube(line, radii, sides, lin("#8b6a3a"), lin("#b9995a"), wind=0.15)
+    for k in range(len(s.c) - (n + 1) * sides, len(s.c)):                    # Ringe am Stamm: jeder zweite dunkler
+        ring = (k - (len(s.c) - (n + 1) * sides)) // sides
+        if ring % 2:
+            s.c[k] = tuple(np.append(np.array(s.c[k][:3]) * 0.66, s.c[k][3]))
     top = np.array(line[-1])
     for i in range(fronds):
         yaw = 2 * np.pi * i / fronds + rng.uniform(-0.2, 0.2)
@@ -332,11 +337,11 @@ def starfish(seed):
 def kit(light=False):
     """Alle Pflanzen: name -> (Punkte, Flächen, Farben). light = sparsame Fassung für Browser und Handy."""
     return {
-        "Gras": grass_tuft(1, 3 if light else 9, 2 if light else 4, light=light), "GrasB": grass_tuft(2, 3 if light else 8, 2 if light else 4, 0.38, light=light),
+        "Gras": grass_tuft(1, 4 if light else 9, 2 if light else 4, light=light), "GrasB": grass_tuft(2, 4 if light else 8, 2 if light else 4, 0.38, light=light),
         "Hochgras": tall_grass(3, 5 if light else 8, 3 if light else 5),
-        "BlumeWeiss": flower(4, lin("#fffdf2"), lin("#ffc932"), 1 if light else 3, 5 if light else 9, 2 if light else 3),
-        "BlumeRosa": flower(5, lin("#ff9cc0"), lin("#ffe07a"), 1 if light else 3, 5 if light else 8, 2 if light else 3),
-        "BlumeGelb": flower(6, lin("#ffd83a"), lin("#e07a1a"), 1 if light else 3, 5 if light else 8, 2 if light else 3), "Farn": fern(7, 5 if light else 15, 2 if light else 9),
+        "BlumeWeiss": flower(4, lin("#fffdf2"), lin("#ffc932"), 2 if light else 3, 6 if light else 9, 2 if light else 3),
+        "BlumeRosa": flower(5, lin("#ff9cc0"), lin("#ffe07a"), 2 if light else 3, 6 if light else 8, 2 if light else 3),
+        "BlumeGelb": flower(6, lin("#ffd83a"), lin("#e07a1a"), 2 if light else 3, 6 if light else 8, 2 if light else 3), "Farn": fern(7, 7 if light else 15, 3 if light else 9),
         "Grossblatt": big_leaf(8, 4 if light else 6, 4 if light else 8), "Schilf": reeds(9, 4 if light else 7, 1 if light else 3), "Ranke": vine(10, 1.3, 3 if light else 9),
         "Seerose": water_lily(11, 2 if light else 3, light), "Kiesel": pebble(14, 2 if light else 5, 5 if light else 9), "KieselB": pebble(15, 2 if light else 4, 5 if light else 8), "Palme": palm(12, 6.4, 6 if light else 11, 0.16, False, 3 if light else 1), "PalmeB": palm(13, 5.2, 6 if light else 10, 0.30, False, 3 if light else 1),
         "Pilz": mushroom(16, light), "Busch": bush(17, light), "Seestern": starfish(18),

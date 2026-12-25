@@ -33,6 +33,8 @@
 [ext_resource type="Shader" path="res://assets/shaders/ripple_ring.gdshader" id="sh_ring"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/screw.tscn" id="p_screw"]
 [ext_resource type="Script" path="res://src/visual/spin_group.gd" id="s_spin"]
+[ext_resource type="Script" path="res://src/visual/flock.gd" id="s_flock"]
+[ext_resource type="Shader" path="res://assets/shaders/flock.gdshader" id="sh_flock"]
 [ext_resource type="Script" path="res://src/core/level_info.gd" id="s_info"]
 [ext_resource type="Script" path="res://src/gameplay/water_volume.gd" id="s_water"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="p_player"]
@@ -132,6 +134,16 @@ shader_parameter/grain_tex = ExtResource("t_fels")
 shader_parameter/grain_size = 3.4
 shader_parameter/grain_level = 0.42
 shader_parameter/grain_amount = 0.75
+
+[sub_resource type="ShaderMaterial" id="m_butterfly"]
+shader = ExtResource("sh_flock")
+
+[sub_resource type="ShaderMaterial" id="m_gull"]
+shader = ExtResource("sh_flock")
+shader_parameter/flap_speed = 5.0
+shader_parameter/flap_angle = 0.55
+shader_parameter/roam_speed = 0.32
+shader_parameter/circle = 7.0
 
 [sub_resource type="ShaderMaterial" id="m_fall"]
 shader = ExtResource("sh_fall")
@@ -236,6 +248,7 @@ slots = Dictionary[String, Material]({
 "Orte": SubResource("m_prop"),
 "Laub": SubResource("m_canopy"),
 "Felsen": SubResource("m_rockprop"),
+"Inselgras": SubResource("m_grass"),
 "Inseln": SubResource("m_far"),
 "Wasserfall": SubResource("m_fall"),
 "Teich": SubResource("m_water")
@@ -310,6 +323,29 @@ prefix = "Muehle"
 material = SubResource("m_prop")
 turns_per_second = 0.07
 
+[node name="Wasserraeder" type="Node" parent="."]
+script = ExtResource("s_spin")
+model = NodePath("../Dinge/Modell")
+prefix = "Wasserrad"
+material = SubResource("m_prop")
+turns_per_second = 0.16
+shadows_simple = true
+
+[node name="Schmetterlinge" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("s_flock")
+model = NodePath("../Dinge/Modell")
+marker = "Falter"
+shader_material = SubResource("m_butterfly")
+
+[node name="Moewen" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("s_flock")
+points = PackedVector3Array(23.8, 17, -8.5, 12, 13, 8, -5.5, 27, -20.5, -14, 15, 2)
+per_point = 2
+span = 1.5
+palette = PackedColorArray(1, 1, 1, 1, 0.92, 0.94, 0.98, 1)
+shader_material = SubResource("m_gull")
+reach = 10.0
+
 [node name="Teichwasser" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2.18, -6.4)
 script = ExtResource("s_water")
@@ -328,3 +364,4 @@ ring_shader = ExtResource("sh_ring")
 script = ExtResource("s_ambient")
 player_path = NodePath("../Player")
 mist_at = Array[Vector3]([Vector3(-3.6, 2.5, -7.6)])
+smoke_at = Array[Vector3]([Vector3(-12.2, 1.3, 13.4)])

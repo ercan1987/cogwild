@@ -237,11 +237,13 @@ def chest(b, at, yaw=0.0):
 
 
 def extra_cogs():
-    """Gold-Zahnräder abseits des Wegs: über der Treppe, im Baumhaus, auf den Brücken und Inseln."""
+    """Gold-Zahnräder abseits des Wegs: über der Treppe, im Baumhaus, auf den Brücken und Inseln, dazu auf den Kuppen (jede
+    zweite Stufe und jede zweite einzelne Kuppe) – wer hinaufspringt, wird belohnt."""
     spots = [tuple(stair_points()[k] + [0, 0, 1.3]) for k in (6, 13, 20)]
     spots.append((plan.TREE[0] + HOUSE_AT[0] + 1.5, plan.TREE[1] + HOUSE_AT[1] - 0.9, plan.height(*plan.TREE) - 0.4 + TREE_HOUSE + 1.5))
     spots += [tuple(bridge_point(p, q, 0.5) + [0, 0, 1.4]) for p, q in bridge_lines()]
     spots += [(x, y, z + 1.6) for x, y, z, _r in plan.FLOATERS[1:]]
+    spots += [(m[0], m[1], plan.height(m[0], m[1]) + 1.3) for k, m in enumerate(plan.MESAS) if m[5] >= 100 or k % 2 == 0]
     return [(f"Zahnrad{60 + i}", dinge.gold_cog(), at, (0, 0, 0)) for i, at in enumerate(spots)]
 
 
@@ -337,8 +339,9 @@ def lighthouse(b, rock):
     b.lean = None
 
 
-def floaters(b, leaf, rock):
-    """Schwebende Inseln: Grasdecke, darunter ein nach unten spitzer Fels; mit Seilen aneinander und am Strand festgemacht."""
+def floaters(b, leaf, rock, turf):
+    """Schwebende Inseln: Grasdecke (eigenes Netz turf mit dem Gras-Material des Geländes: R = Helligkeit, G = Erde, B = Farbwechsel),
+    darunter ein nach unten spitzer Fels; mit Seilen aneinander und am Strand festgemacht."""
     hang = []
     for i, (x, y, z, r) in enumerate(plan.FLOATERS):
         rock.lathe([(0.05, -2.1 * r), (0.22 * r, -1.7 * r), (0.30 * r, -1.62 * r), (0.46 * r, -1.22 * r), (0.56 * r, -1.12 * r), (0.78 * r, -0.62 * r), (0.90 * r, -0.50 * r),
@@ -348,9 +351,8 @@ def floaters(b, leaf, rock):
             q, k = rng.uniform(0, 2 * np.pi), rng.uniform(0.45, 0.85)
             top = np.array([x + k * r * np.cos(q), y + k * r * np.sin(q), z - (1.1 - k) * r * 1.2])
             b.tube([top, top + [0.1, 0.05, -0.5], top + [0.02, 0.12, -rng.uniform(0.9, 1.7)]], [0.04, 0.03, 0.012], 3, BARK0, BARK1)
-        b.push((x, y, z))
-        b.lathe([(0.97 * r, -0.16 * r), (1.08 * r, -0.02), (0.96 * r, 0.14), (0.5 * r, 0.26), (0.0, 0.30)], 12, GRASS0, GRASS1, dinge.CLOTH, wob=0.16, seed=i * 3.1)
-        b.pop()
+        turf.lathe([(0.90 * r, -0.30 * r), (1.02 * r, -0.16 * r), (1.09 * r, -0.02), (0.97 * r, 0.14), (0.5 * r, 0.26), (0.0, 0.30)], 14, np.array([0.30, 0.0, 0.35]),
+                   np.array([1.15, 0.0, 0.75]), 1.0, (x, y, z), 0.16, i * 3.1)
         hang.append(np.array([x, y, z - 0.75 * r]))
     x, y, z, r = plan.FLOATERS[1]                                         # Bäumchen auf der mittleren Insel
     b.tube([(x + 0.3, y, z + 0.2), (x + 0.45, y + 0.1, z + 1.6), (x + 0.3, y + 0.2, z + 2.6)], [0.22, 0.16, 0.10], 6, BARK0, BARK1)
@@ -427,20 +429,55 @@ def palm_trunks():
         dinge.HARD.tube(line, [0.42 * size] * 2 + [0.30 * size] * 4, 6, grey, grey)
 
 
+def drum(b, r0, r1, z0, z1, col, sides=10):
+    """Säulentrommel mit Rillen (Kanneluren): jede zweite Kante springt zurück und ist dunkler; oben ein Deckel."""
+    n = 2 * (6 if dinge.LIGHT else sides)
+    pts, cols = [], []
+    for z, r in ((z0, r0), (z1, r1)):
+        for k in range(n):
+            q, back = 2 * np.pi * k / n, k % 2
+            pts.append((r * (1 - 0.09 * back) * np.cos(q), r * (1 - 0.09 * back) * np.sin(q), z))
+            cols.append(np.append(col * (0.66 if back else 1.0) * (0.84 + 0.16 * np.cos(q - 0.8)) * (0.86 if z == z0 else 1.0), dinge.STONE))
+    b.add(pts, [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)], cols)
+    b.add([(0, 0, z1)] + pts[n:], [(0, 1 + k, 1 + (k + 1) % n) for k in range(n)], [np.append(col * 1.06, dinge.STONE)] * (n + 1))
+
+
+def column(b, at, yaw, tilt, drums, whole, rng):
+    """Säule einer alten Anlage: Sockel, Trommeln mit Rillen (leicht gegeneinander verrutscht, unten bemoost), bei ganzen Säulen
+    ein Kapitell; bei zerbrochenen liegt eine Trommel daneben im Gras."""
+    stone, moss = lin("#dccba6") * rng.uniform(0.86, 1.0), lin("#8fa458")
+    b.push((at[0], at[1], plan.height(*at) - 0.25), yaw=yaw, pitch=tilt)
+    b.box((0, 0, 0.16), (1.15, 1.15, 0.34), stone * 0.82, dinge.STONE)
+    z, r = 0.33, 0.44
+    for k in range(drums):
+        h = rng.uniform(0.55, 0.75)
+        b.push((rng.uniform(-0.04, 0.04), rng.uniform(-0.04, 0.04), 0), yaw=rng.uniform(0, 0.5))
+        drum(b, r, r - 0.012, z, z + h, stone * rng.uniform(0.9, 1.04) * (1 - 0.45 * (k == 0)) + moss * 0.45 * (k == 0))
+        b.pop()
+        z, r = z + h + 0.015, r - 0.012
+    if whole:
+        b.lathe([(r, z), (r + 0.16, z + 0.14), (r + 0.16, z + 0.2)], 12, stone * 0.85, stone, dinge.STONE)
+        b.box((0, 0, z + 0.29), (1.12, 1.12, 0.18), stone * 0.95, dinge.STONE)
+    b.pop()
+    if not whole:                                                         # abgebrochene Trommel liegt daneben
+        q = rng.uniform(0, 2 * np.pi)
+        lie = (at[0] + 1.25 * np.cos(q), at[1] + 1.25 * np.sin(q))
+        b.push((lie[0], lie[1], plan.height(*lie) + 0.36), yaw=q + 0.7, pitch=np.pi / 2 + rng.uniform(-0.15, 0.15))
+        drum(b, 0.42, 0.40, -0.35, 0.35, stone * 0.92)
+        b.pop()
+
+
 def clutter(b):
     """Durcheinander, wie es in so einer Welt herumliegt: Treibholz und schiefe Kisten am Strand, stehende und umgestürzte Steinsäulen
     einer alten Anlage im Gras."""
     rng = np.random.default_rng(55)
     b.solid = True
-    for x, y, yaw, length in ((-12.5, -12.8, 0.4, 2.6), (6.5, -14.6, 2.1, 3.2), (14.5, -11.8, 1.2, 2.2), (-2.5, -15.6, 2.8, 1.8), (-15.5, -7.5, 0.9, 2.4)):
+    for x, y, yaw, length in ((-7.5, -15.9, 0.4, 2.6), (6.5, -14.6, 2.1, 3.2), (14.5, -11.8, 1.2, 2.2), (-2.5, -15.6, 2.8, 1.8), (-15.5, -7.5, 0.9, 2.4)):
         at, d = np.array([x, y, plan.height(x, y) + 0.14]), np.array([np.cos(yaw), np.sin(yaw), 0.0]) * length / 2
         b.tube([at - d, at + [0, 0, 0.06], at + d + [0, 0, rng.uniform(0.0, 0.25)]], [0.17, 0.15, 0.11], 6, lin("#8a7458"), lin("#cdb897"))
-    for x, y, yaw, tilt, size in ((-6.5, 3.2, 0.3, 0.12, (0.9, 0.9, 2.2)), (-7.6, 4.3, 1.1, 1.35, (0.8, 0.8, 2.6)), (7.5, 3.4, 0.6, 0.2, (1.0, 0.9, 1.5)), (2.5, 14.6, 0.2, 0.1, (1.1, 1.0, 2.8)),
-                                 (4.2, 15.6, 2.0, 1.45, (0.9, 0.9, 2.4)), (-10.5, 17.5, 0.9, 0.18, (1.0, 1.0, 1.9)), (13.6, 13.8, 0.5, 0.3, (0.9, 0.8, 1.6))):
-        b.push((x, y, plan.height(x, y) - 0.2), yaw=yaw, pitch=tilt)
-        b.box((0, 0, size[2] / 2), size, lin("#d8ccb2") * rng.uniform(0.85, 1.0), dinge.STONE)
-        b.box((0, 0, size[2] + 0.12), (size[0] + 0.25, size[1] + 0.25, 0.24), lin("#9a8f7c"), dinge.STONE)
-        b.pop()
+    for x, y, yaw, tilt, drums, whole in ((-6.5, 3.2, 0.3, 0.07, 4, True), (-8.4, 4.6, 1.1, -0.10, 2, False), (7.9, 4.6, 0.6, 0.12, 3, False), (2.5, 14.6, 0.2, 0.06, 5, True),
+                                          (3.9, 16.4, 2.0, -0.09, 2, False), (-10.5, 17.5, 0.9, 0.10, 3, False), (13.6, 13.8, 0.5, 0.14, 3, True)):
+        column(b, (x, y), yaw, tilt, drums, whole, rng)
     for x, y, yaw, tilt in ((-9.5, -11.6, 0.7, 0.3), (12.2, -13.6, 2.2, -0.25), (-13.6, -9.4, 1.6, 0.5)):
         b.push((x, y, plan.height(x, y) + 0.2), yaw=yaw, roll=tilt)
         crate(b, (0, 0, 0.15), 0.7)
@@ -463,16 +500,18 @@ def clutter(b):
 
 def build():
     """Alle Netze der Orte: {"Orte": festes Netz, "Laub": Kronen, "Felsen": Felssockel}, dazu das Flügelkreuz der Mühle."""
-    b, leaf, rock = Build(), Build(), Build()
+    import szenen                                                         # erst hier: szenen nutzt die Bausteine aus diesem Modul
+    b, leaf, rock, turf = Build(), Build(), Build(), Build()
     mill(b)
     tree(b, leaf)
     harbour(b)
     lighthouse(b, rock)
-    floaters(b, leaf, rock)
+    floaters(b, leaf, rock, turf)
     decor(b)
     clutter(b)
+    szenen.build(b)
     palm_trunks()
-    return {"Orte": b.data(), "Laub": leaf.data(), "Felsen": rock.data()}, mill_sails()
+    return {"Orte": b.data(), "Laub": leaf.data(), "Felsen": rock.data(), "Inselgras": turf.data()}, mill_sails()
 
 
 def collision():

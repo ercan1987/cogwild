@@ -8,7 +8,7 @@ import probe_plan as plan
 from felder import polyline, smax, smin, step, wobble, wobble3
 
 CELL = 0.12
-LO, HI = (-29.5, -12.5, -2.7), (29.5, 31.4, 19.6)
+LO, HI = (-29.5, -18.8, -2.7), (29.5, 31.4, 19.6)
 LIP = plan.LIP                                          # so weit steht die Grasdecke über die Felswand hinaus
 
 
@@ -58,12 +58,18 @@ def fields(g):
     trench = 0.14 * step(1.75, 1.2, path)                # unter dem Weg liegt die Grasdecke tiefer: die Platten stehen heraus
     up = plan.tower(x2, y2)[0].astype(np.float32)[:, :, None]
     trench = trench.astype(np.float32)[:, :, None]
-    rock = grass = None
+    size = (g.x.shape[0], g.y.shape[1], g.z.shape[2])
+    rock, grass = np.full(size, 9.0, np.float32), np.full(size, 9.0, np.float32)
     for foot, top, seed, flare in plan.bodies(x2, y2):
-        foot, top, flare = foot.astype(np.float32)[:, :, None], np.asarray(top, np.float32)[:, :, None], np.asarray(flare, np.float32)[:, :, None]
-        piece, lid = body(g, foot, top, shape, flare), cap(g, foot, top - trench, x2, y2, seed)
-        rock = piece if rock is None else smin(rock, piece, 0.3)
-        grass = lid if grass is None else np.minimum(grass, lid)
+        near = foot < 7.5                                    # nur der Ausschnitt um den Körper wird gerechnet (Kuppen sind klein)
+        ix, iy = np.flatnonzero(near.any(axis=1)), np.flatnonzero(near.any(axis=0))
+        a, b = slice(max(ix[0] - 2, 0), ix[-1] + 3), slice(max(iy[0] - 2, 0), iy[-1] + 3)
+        part = Grid.__new__(Grid)
+        part.x, part.y, part.z = g.x[a], g.y[:, b], g.z
+        foot, top, flare = foot.astype(np.float32)[a, b, None], np.asarray(top, np.float32)[a, b, None], np.asarray(flare, np.float32)[a, b, None]
+        piece, lid = body(part, foot, top, shape[a, b], flare), cap(part, foot, top - trench[a, b], x2[a, b], y2[a, b], seed)
+        rock[a, b] = smin(rock[a, b], piece, 0.3)
+        grass[a, b] = np.minimum(grass[a, b], lid)
     rock = smin(rock, smax(up + 1.3 * shape - 0.05 * np.clip(13.0 - g.z, 0, 6), g.z - plan.TOWER_TOP, 0.3), 0.5)
     pond = np.sqrt(((g.x - plan.POND[0]) / plan.POND_R) ** 2 + ((g.y - plan.POND[1]) / plan.POND_R) ** 2 + ((g.z - plan.T1 - 0.05) / 0.62) ** 2) - 1.0
     ax, ay, az = plan.ALCOVE
@@ -140,7 +146,7 @@ def boulders(light=False):
     """Felsbrocken: runde, leicht kantige Klumpen mit Buckeln. light = sparsame Fassung mit wenigen Flächen je Brocken."""
     vs, fs, n = [], [], 0
     for i, (c, r) in enumerate(plan.BOULDERS):
-        v, f = blob(5, 8, 3.4) if light else blob(12, 18, 3.4)  # kantig-rund wie ein abgeschliffener Klotz
+        v, f = blob(7, 11, 3.4) if light else blob(12, 18, 3.4) # kantig-rund wie ein abgeschliffener Klotz
         rng = np.random.default_rng(100 + i)
         for _ in range(4):                                      # ein paar schräge Flächen abschleifen
             face = rng.normal(size=3)
@@ -175,7 +181,7 @@ def slabs(light=False):
         mid = min(at + int(depth / 0.05 / 2), len(line) - 1)
         c, d = line[mid], dirs[mid]
         size = np.array([depth * 0.5 * rng.uniform(0.86, 0.98), rng.uniform(0.78, 0.95) if narrow else rng.uniform(1.15, 1.5), 0.20])
-        v, f = blob(3, 6, 5.0) if light else blob(8, 16, 5.0)
+        v, f = blob(4, 8, 5.0) if light else blob(8, 16, 5.0)
         v = v * (1 + 0.035 * wobble3(v[:, 0] * 3 + at, v[:, 1] * 3, v[:, 2] * 3, 1.0, at)[:, None]) * size
         yaw = np.arctan2(d[1], d[0]) + rng.uniform(-0.24, 0.24)             # schief verlegt
         cs, sn = np.cos(yaw), np.sin(yaw)

@@ -45,7 +45,7 @@ def scatter(light=False):
     rng = np.random.default_rng(12)
     out = {}
     # Gras: Dichte nach Lage – am Weg und an der Kante voll, in der Fläche lichter
-    x, y = jitter(rng, 1.1 if light else 0.36)
+    x, y = jitter(rng, 0.8 if light else 0.36)
     ok, edge, top = grassland(x, y)
     path = plan.path_distance(x, y)
     keep = ok & (path > 1.55) & (rng.uniform(0, 1, len(x)) < 0.50 + 0.5 * np.maximum(step(4.0, 1.6, path), step(1.6, 0.2, edge)))
@@ -64,15 +64,21 @@ def scatter(light=False):
     x, y = jitter(rng, 2.3)
     ok, edge, top = grassland(x, y)
     path = plan.path_distance(x, y)
-    centres = np.flatnonzero(ok & (path > 1.8) & (rng.uniform(0, 1, len(x)) < (0.5 if light else 1.0) * (0.30 + 0.6 * step(7.0, 2.0, path))))
+    centres = np.flatnonzero(ok & (path > 1.8) & (rng.uniform(0, 1, len(x)) < (0.8 if light else 1.0) * (0.30 + 0.6 * step(7.0, 2.0, path))))
     groups = {"BlumeWeiss": [], "BlumeRosa": [], "BlumeGelb": []}
     for i in centres:
         kind = rng.choice(list(groups), p=(0.45, 0.3, 0.25))
-        k = int(rng.integers(3, 6) if light else rng.integers(5, 11))
+        k = int(rng.integers(4, 8) if light else rng.integers(5, 11))
         gx, gy = x[i] + rng.normal(0, 0.55, k), y[i] + rng.normal(0, 0.55, k)
         gok, _e, gtop = grassland(gx, gy)
         gok &= plan.path_distance(gx, gy) > 1.5
         groups[kind].append(rows(gx[gok], gy[gok], gtop[gok] - 0.02, rng, (0.8, 1.3)))
+    for i, (fx, fy, fz, fr) in enumerate(plan.FLOATERS):                 # auch auf den schwebenden Inseln wächst etwas
+        k = 5 if light else 14
+        q, d = rng.uniform(0, 2 * np.pi, k), fr * np.sqrt(rng.uniform(0.02, 0.6, k))
+        top = fz + 0.30 - 0.16 * (d / fr) ** 2
+        out["Gras"] = np.vstack([out["Gras"], rows(fx + d * np.cos(q), fy + d * np.sin(q), top - 0.03, rng, (0.8, 1.3))])
+        groups[list(groups)[i % 3]].append(rows(fx + 0.7 * d[:3] * np.cos(q[:3] + 1.0), fy + 0.7 * d[:3] * np.sin(q[:3] + 1.0), fz + 0.30 - 0.16 * (0.7 * d[:3] / fr) ** 2 - 0.02, rng, (0.8, 1.2)))
     for kind, parts in groups.items():
         out[kind] = np.vstack(parts) if parts else np.zeros((0, 6))
     # Farne: beidseits des Wegs und am Fuß der Klippen
@@ -121,6 +127,11 @@ def scatter(light=False):
     sand = plan.sand(x, y)
     keep = (sand > -0.25) & (plan.ground(x, y) - sand < 0.01) & (rng.uniform(0, 1, len(x)) < 0.10 + 0.5 * step(0.5, 0.0, sand))
     stones = rows(x[keep], y[keep], sand[keep] - 0.02, rng, (0.5, 1.9))
+    x, y = jitter(rng, 1.4 if light else 1.0)                              # Kiesel auch am Wegrand im Gras
+    ok, edge, top = grassland(x, y)
+    path = plan.path_distance(x, y)
+    keep = ok & (path > 0.95) & (path < 1.9) & (rng.uniform(0, 1, len(x)) < 0.4)
+    stones = np.vstack([stones, rows(x[keep], y[keep], top[keep] - 0.05, rng, (0.5, 1.3))])
     pick = rng.uniform(0, 1, len(stones)) < 0.5
     out["Kiesel"], out["KieselB"] = stones[pick], stones[~pick]
     # Blumen vorn am Strand, die den Blick einrahmen

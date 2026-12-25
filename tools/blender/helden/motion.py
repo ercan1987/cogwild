@@ -69,6 +69,12 @@ def mirrored(pose):
     return out
 
 
+def retimed(f, new, old):
+    """Zeit umrechnen: Bild f einer neuen, längeren Zeitleiste -> Bild der alten (stückweise gerade zwischen den Stützstellen).
+    So bekommt eine Bewegung mehr Ausholen und Nachhalten, ohne dass ihre Posen neu gesetzt werden."""
+    return float(np.interp(f, new, old))
+
+
 def scaled(pose, k):
     return {c: (v ** k if c.endswith(".s") else v * k) for c, v in pose.items()}
 

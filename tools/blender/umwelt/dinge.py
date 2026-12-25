@@ -79,10 +79,11 @@ class Build(Shape):
                 cols.append(np.append((col0 + (col1 - col0) * i / (len(prof) - 1)) * (0.84 + 0.16 * np.cos(q - 0.8)), metal))
         self.add(pts, [(i * w + s, i * w + s + 1, (i + 1) * w + s + 1, (i + 1) * w + s) for i in range(len(prof) - 1) for s in range(sides)], cols)
 
-    def cog(self, radius, teeth, thick, col0, col1, metal=1.0, spokes=5, simple=False, open_back=False):
+    def cog(self, radius, teeth, thick, col0, col1, metal=1.0, spokes=5, simple=False, open_back=False, full=False):
         """Zahnrad flach in der xy-Ebene (Achse z): Zahnkranz, Speichen, Nabe. simple = spitze Zähne aus je zwei Punkten;
-        open_back = sparsam, aber mit richtigen Zähnen: ohne Rückseite, Innenwand und Nabe (für die kleinen Sammelräder)."""
-        if LIGHT and not open_back:
+        open_back = sparsam, aber mit richtigen Zähnen: der Kranz ist eine Scheibe in der Mitte der Dicke (von beiden Seiten zu
+        sehen, das Material zeichnet beide Seiten), dazu Speichen und eine einfache Nabe (für die kleinen Sammelräder)."""
+        if LIGHT and not open_back and not full:             # full = auch in der sparsamen Fassung alle Zähne und Speichen (Sammelräder)
             teeth, spokes = max(6, teeth - 3), 3
         tooth = ((0.0, 0.86), (0.3, 1.0)) if simple else ((0.0, 0.86), (0.14, 1.0), (0.46, 1.0), (0.60, 0.86))
         ang, rad = [], []
@@ -95,7 +96,7 @@ class Build(Shape):
         inner = np.column_stack([np.cos(ang), np.sin(ang)]) * radius * 0.64
         ring = [(i, m + i, m + (i + 1) % m, (i + 1) % m) for i in range(m)]
         up = lambda xy, z: np.column_stack([xy, np.full(len(xy), z)])
-        self.add(np.vstack([up(inner, h), up(outer, h)]), ring, [np.append(col1, metal)] * (2 * m))
+        self.add(np.vstack([up(inner, 0.0 if open_back else h), up(outer, 0.0 if open_back else h)]), ring, [np.append(col1, metal)] * (2 * m))
         if not open_back:
             self.add(np.vstack([up(outer, -h), up(inner, -h)]), ring, [np.append(col0 * 0.8, metal)] * (2 * m))
         wall = [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)]
@@ -103,7 +104,9 @@ class Build(Shape):
         if not open_back:
             self.add(np.vstack([up(inner, h), up(inner, -h)]), wall, [np.append(col0 * 0.7, metal)] * (2 * m))
         hub = radius * 0.22
-        if not open_back:
+        if open_back:
+            self.lathe([(0, -h * 1.5), (hub * 1.2, -h * 1.5), (hub * 1.2, h * 1.5), (0, h * 1.5)], 12, col0, col1, metal)
+        else:
             self.lathe([(0, -h * 1.5), (hub, -h * 1.5), (hub, h * 1.5), (hub * 0.55, h * 2.1), (0, h * 2.1)], 12, col0, col1, metal)
         for s in range(spokes):
             self.push(yaw=2 * np.pi * s / spokes)
@@ -261,7 +264,7 @@ def gold_cog():
     """Ein schwebendes Gold-Zahnrad (steht aufrecht, dreht sich im Spiel um die Hochachse)."""
     b = Build()
     b.push(roll=np.pi / 2)
-    b.cog(0.33, 8, 0.10, GOLD0, GOLD1, spokes=4, open_back=LIGHT)
+    b.cog(0.33, 8, 0.10, GOLD0, GOLD1, spokes=4, full=True)
     b.pop()
     return b.data()
 

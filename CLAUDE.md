@@ -8,7 +8,7 @@ Vollständige Design-Referenz: `docs/COGWILD_SPEC_V2.md`.
 - **Engine:** Godot 4 (exakte Version aus `project.godot` beachten — keine APIs aus fremden Versionen raten).
 - **Plattformen (Entscheidung Dez. 2026):** PC-Spiel steht im Vordergrund (Renderer `forward_plus`: Schatten, SSAO, SSIL, Glow, MSAA 4×, später Fell-Shader). Browser und Handy sind eine vereinfachte Fassung mit `gl_compatibility` (`rendering_method.web`/`.mobile`). Level bleiben für alle Fassungen gleich; die PC-Aufwertung macht das Autoload `Device`.
 - **Sprache:** Strikt typisiertes GDScript (`var x: float = 0.0`, `func foo() -> void:`). Keine GDExtensions, kein C#, keine externen Plugins mit nativem Code.
-- **Performance-Budget (Browser/Handy, vereinfachte Fassung):** Max. 60.000 Dreiecke, max. 120 Draw Calls pro Frame, 1 DirectionalLight, Vertex-Colors + 128px-Texturen, farbiger Distanznebel.
+- **Performance-Budget (Browser/Handy, vereinfachte Fassung):** Max. 120.000 Dreiecke für die Umgebung (am 25.12.2026 von 60.000 angehoben), max. 120 Draw Calls pro Frame, 1 DirectionalLight, Vertex-Colors + 128px-Texturen, farbiger Distanznebel.
 - **Audio (Web-Export):** Keine riskanten Multi-Track-Sync-Hacks ohne Browser-Test. Zonen-Musik nutzt sauberes Crossfading (`AudioStreamPlayer` A/B-Deck) oder im Browser verifiziertes `AudioStreamSynchronized`.
 
 ## Goldene Regeln für Claude (Anti-Chaos-Protokoll)
@@ -62,7 +62,7 @@ Alle Werte als `@export` in `MovementConfig` (`Resource`):
 - **Moveset (Rusty & Pip):**
   - **Flattern (Air + Jump halten):** `1.0 s` Dauer, steigt `0.6 m`, sinkt danach mit `1.5 m/s`, 1x pro Sprung (Reset bei Bodenkontakt).
   - **Salto-Sprung (Ducken + Sprung):** `5.0 m` Höhe (`v_y ≈ 18.43 m/s`), `1.5 m` Vorwärtsimpuls.
-  - **Krallenhieb (Angriff am Boden):** `0.35 s`, Reichweite `1.6 m`, `0.04 s` Hitstop bei Treffer.
+  - **Schlagfolge (Angriff am Boden, seit 25.12.2026):** bis zu vier Hiebe, wenn rechtzeitig wieder gedrückt wird – Pranke rechts, Pranke links, Tritt, Riesenfaust; je `0.57 s` (Schlusshieb `0.80 s`), Reichweite `1.6 m` bis `2.3 m`, `0.04 s` Hitstop bei Treffer; der schlagende Arm oder das Bein schwillt an. Werte: `combo_*` in `MovementConfig`. Der erste Hieb ist der frühere Krallenhieb (`0.35 s`), auf seinen Wunsch langsamer.
   - **Rolle (Angriff beim Rennen):** `0.60 s` bei `11.0 m/s`, jederzeit durch Sprung abbrechbar (Schwung mitnehmen).
   - **Picken (Angriff in der Luft):** `0.30 s` Luftstopp, Hitbox nach vorn & unten (verlängert Sprünge leicht).
   - **Bohrer-Stampfer (Ducken in der Luft):** `0.30 s` Drehung in der Luft, dann `30.0 m/s` gerade nach unten, Druckwelle Radius `2.5 m` + Mini-Screenshake.
