@@ -25,6 +25,7 @@ func _ready() -> void:
 		_pool.append(_player(config.sfx_db))
 	EventBus.player_state_changed.connect(_on_state)
 	EventBus.player_landed.connect(func(h: float) -> void: if h > 1.2: sfx("land"))
+	EventBus.player_pounded.connect(func(_w: Vector3, _n: Vector3) -> void: sfx("pound_land"))
 	EventBus.collectible_picked.connect(func(k: StringName, _w: Vector3) -> void: sfx(str(config.pickup_sfx.get(k, ""))))
 	EventBus.gear_celebration_started.connect(func(_g: Node3D) -> void: jingle("jingle_gear"))
 	EventBus.ability_unlocked.connect(func(_a: StringName) -> void: jingle("jingle_learn"))

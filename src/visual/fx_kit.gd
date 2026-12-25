@@ -1,6 +1,7 @@
 class_name FxKit
 extends RefCounted
 ## Baukasten für kleine Effekte: weiche runde Teilchen als einmaliger Stoß oder stetiger Strom und flache Ringe, die sich ausbreiten.
+## Alle Effekt-Knoten laufen ohne Physik-Zwischenbilder: Sie springen an ihre Stelle und würden sonst ein Bild lang am alten Ort stehen.
 
 
 static func dot_material() -> StandardMaterial3D:
@@ -22,6 +23,25 @@ static func dot_material() -> StandardMaterial3D:
 	m.vertex_color_use_as_albedo = true
 	m.albedo_texture = t
 	return m
+
+
+## Scharf umrissener heller Punkt mit farbigem Saum. Mit blauem Saum liest er sich als Wassertropfen, auch vor hellem Schaum
+## und hellem Fels; mit dunklem Saum als Brocken.
+static func blob_material(rim: Color = Color(0.36, 0.7, 0.95, 1.0)) -> StandardMaterial3D:
+	var m: StandardMaterial3D = dot_material()
+	var g: Gradient = Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.3, 0.74, 0.9, 0.97])
+	g.colors = PackedColorArray([Color(1, 1, 1, 1), Color(1, 1, 1, 1), rim.lerp(Color.WHITE, 0.6), rim, Color(rim.r, rim.g, rim.b, 0.0)])
+	(m.albedo_texture as GradientTexture2D).gradient = g
+	return m
+
+
+## Teilchen bleiben bis zum Anteil "until" ihrer Lebenszeit deckend und verblassen erst dann.
+static func hold(p: CPUParticles3D, color: Color, until: float = 0.75) -> void:
+	var ramp: Gradient = Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0, until, 1.0])
+	ramp.colors = PackedColorArray([color, color, Color(color.r, color.g, color.b, 0.0)])
+	p.color_ramp = ramp
 
 
 ## Teilchen: speed = Tempo von..bis, spread = Streuwinkel um die Senkrechte, flat = wie flach die Streuung ist (1 = Scheibe),
@@ -56,6 +76,7 @@ static func particles(parent: Node, material: Material, amount: int, life: float
 	ramp.set_color(1, Color(color.r, color.g, color.b, 0.0))
 	p.color_ramp = ramp
 	p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	p.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	parent.add_child(p)
 	return p
 
@@ -75,11 +96,13 @@ static func ring(parent: Node, shader: Shader, color: Color) -> MeshInstance3D:
 	node.material_override = m
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.visible = false
+	node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	parent.add_child(node)
 	return node
 
 
-## Lässt einen Ring an einer Stelle von einem Durchmesser zum anderen wachsen und dabei verblassen.
+## Lässt einen Ring an einer Stelle von einem Halbmesser zum anderen wachsen und dabei verblassen (from/to = Halbmesser der Scheibe
+## in Metern; der sichtbare Ring liegt je nach Shader bei 80 bis 95 % davon).
 static func spread_ring(node: MeshInstance3D, at: Vector3, from: float, to: float, seconds: float, delay: float = 0.0) -> void:
 	node.global_position = at
 	node.scale = Vector3(from, 1.0, from)

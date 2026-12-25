@@ -37,6 +37,7 @@
 [ext_resource type="Script" path="res://src/player/states/air_peck.gd" id="st_air_peck"]
 [ext_resource type="Script" path="res://src/player/states/ground_pound.gd" id="st_ground_pound"]
 [ext_resource type="Script" path="res://src/player/player_pump.gd" id="s_pump"]
+[ext_resource type="Script" path="res://src/visual/pound_fx.gd" id="s_pound_fx"]
 
 [sub_resource type="CapsuleShape3D" id="shape"]
 radius = 0.45
@@ -249,3 +250,6 @@ vertical_alignment = 1
 
 [node name="Pump" type="Node" parent="."]
 script = ExtResource("s_pump")
+
+[node name="PoundFx" type="Node3D" parent="."]
+script = ExtResource("s_pound_fx")

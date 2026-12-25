@@ -100,6 +100,15 @@
 - Geprüft: Film aus `tools/tests/kombo_film.tscn` (vier Hiebe von vorn, dann Picken, Flattern und Stampfer von hinten) Bild für Bild angesehen, Bild `docs/konzept/helden_3d/schlagfolge.jpg`; `phase1_check` („Krallenhieb – Dummy getroffen“) und `phase3b_check` („Krallenhieb sprengt Felsen nicht“) ohne Fehlschlag.
 - Offen: Gegen Gegner ist nur der erste Hieb geprüft, die Folge nicht. Kein Ton, keine Treffer-Effekte je Hieb. Ob sich das Zeitfenster am Handy gut anfühlt, kann nur er sagen. Der Unterwasser-Torpedo zeigt Odette nicht größer. `CLAUDE.md` nennt weiter nur den einzelnen Krallenhieb.
 
+**Ducken und Stampfer-Landung (25.12.2026, abends)**
+- Seine Rückmeldung: „Duckanimation ist kein richtiges Ducken, das Stampfen hat beim Einschlag viel zu wenig Wumms.“
+- `Crouch` (`tools/blender/helden/clips_ground.py`) neu gebaut: tiefe Hocke, Gesäß nach hinten unten, Rumpf gestaucht nach vorn geklappt, beide Hände stützen vorn am Boden (Hand-IK über `grip`), Kopf zwischen den Schultern, Hut tief im Gesicht, Ohren angelegt, Schweif flach am Boden; Odette duckt sich in den Rucksack und äugt über den Rand. Die Figur ist geduckt etwa halb so hoch wie stehend und wippt leicht (sprungbereit). Vorher war es nur eine leicht gebeugte Haltung.
+- `Sneak` (Schleichen) passend tiefer und weiter vorgebeugt, Hut herabgezogen, Hände vor der Brust, Odette tiefer im Korb.
+- `PoundLand` (Landung nach dem Bohrer-Stampfer, `clips_moves.py`): 13 statt 9 Bilder; tiefer gestaucht, Fäuste in den Boden, verharrt vier Bilder (Gewicht), erst dann hüpft Odette aus dem Korb und Marlo kommt hoch. Dazu `pound_recover_time` 0,42 s (vorher 0,30), `pound_hitstop` 0,08 s (die Figur steht beim Einschlag kurz wie eingefroren) und `pound_shake` 0,65 (vorher 0,25) in `MovementConfig`; das Stauchen im Spiel geht jetzt bis auf 45 % der Höhe.
+- Der Einschlag selbst (Ringe, Staub, Brocken, Risse, Ton) steht in `docs/LEVEL_GRAFIK.md` unter der siebten Rückmeldung.
+- Geprüft: Standbilder von vorn und von der Seite (`tools/tests/duo_film.tscn`); im Level gefilmt mit `tools/tests/wucht_film.tscn`: Stampfer, danach Ducken → Schleichen → Salto aus der Hocke (der Salto löst weiter aus). `phase1_check` („Bohrer-Stampfer“) besteht.
+- Offen: Ducken ist nur von hinten und von der Seite im Level angesehen, nicht an Hängen. Ob 0,42 s Erholung sich am Handy zu träge anfühlt, kann nur er sagen (Wert `pound_recover_time`).
+
 **Animationen: dritte Runde (25.12.2026) – die offenen Bewegungen, alle im Level geprüft**
 - Rückmeldung zur zweiten Fassung (25.12.2026): „Schon sehr viel besser. Jetzt die anderen offenen Animationen bauen. Danach müssen wir uns um die Level-Grafik kümmern.“
 - Jetzt 38 Animationen. Neu (`clips_extra.py`, `clips_talk.py`, `clips_water.py`):

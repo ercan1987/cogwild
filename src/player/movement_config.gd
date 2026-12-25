@@ -86,7 +86,10 @@ extends Resource
 @export var pound_spin_time: float = 0.30
 @export var pound_speed: float = 30.0
 @export var pound_radius: float = 2.5
-@export var pound_recover_time: float = 0.30
+@export var pound_recover_time: float = 0.42
+## Einschlag: so lange steht die Figur wie eingefroren (Wucht), so stark wackelt die Kamera.
+@export var pound_hitstop: float = 0.08
+@export var pound_shake: float = 0.65
 
 @export_group("Schwimmen & Tauchen")
 @export var swim_depth: float = 1.1          ## ab dieser Wassertiefe (Füße unter Oberfläche) wird geschwommen

@@ -5,6 +5,9 @@ extends Node
 signal player_state_changed(state_name: StringName)
 ## Landung: Höhe des letzten Sprungs über dem Absprungpunkt in Metern.
 signal player_landed(jump_height: float)
+## Der Bohrer-Stampfer schlägt ein (Ort der Figur, Neigung des Bodens dort).
+@warning_ignore("unused_signal")
+signal player_pounded(where: Vector3, normal: Vector3)
 ## Der Spieler betritt / verlässt eine Kamerazone.
 signal camera_zone_entered(zone: Node)
 signal camera_zone_exited(zone: Node)

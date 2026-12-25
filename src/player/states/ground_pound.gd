@@ -31,9 +31,11 @@ func physics_update(_delta: float) -> void:
 				_phase = Phase.RECOVER
 				_land_time = time
 				p.on_landed()
-				p.anim.squash(Vector3(1.5, 0.55, 1.5))
+				p.anim.squash(Vector3(1.7, 0.45, 1.7))
 				p.anim.play_override(&"PoundLand", c.pound_recover_time, 0.03)
 				p.combat.pound_shockwave()
+				p.hitstop_t = c.pound_hitstop
+				EventBus.player_pounded.emit(p.global_position, p.get_floor_normal())
 		Phase.RECOVER:
 			p.velocity = Vector3.ZERO
 			if time - _land_time >= c.pound_recover_time:

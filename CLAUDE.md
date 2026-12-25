@@ -65,7 +65,7 @@ Alle Werte als `@export` in `MovementConfig` (`Resource`):
   - **Schlagfolge (Angriff am Boden, seit 25.12.2026):** bis zu vier Hiebe, wenn rechtzeitig wieder gedrückt wird – Pranke rechts, Pranke links, Tritt, Riesenfaust; je `0.57 s` (Schlusshieb `0.80 s`), Reichweite `1.6 m` bis `2.3 m`, `0.04 s` Hitstop bei Treffer; der schlagende Arm oder das Bein schwillt an. Werte: `combo_*` in `MovementConfig`. Der erste Hieb ist der frühere Krallenhieb (`0.35 s`), auf seinen Wunsch langsamer.
   - **Rolle (Angriff beim Rennen):** `0.60 s` bei `11.0 m/s`, jederzeit durch Sprung abbrechbar (Schwung mitnehmen).
   - **Picken (Angriff in der Luft):** `0.30 s` Luftstopp, Hitbox nach vorn & unten (verlängert Sprünge leicht).
-  - **Bohrer-Stampfer (Ducken in der Luft):** `0.30 s` Drehung in der Luft, dann `30.0 m/s` gerade nach unten, Druckwelle Radius `2.5 m` + Mini-Screenshake.
+  - **Bohrer-Stampfer (Ducken in der Luft):** `0.30 s` Drehung in der Luft, dann `30.0 m/s` gerade nach unten, Druckwelle Radius `2.5 m`. Einschlag mit Wucht (seit 25.12.2026, auf seinen Wunsch statt Mini-Screenshake): `0.08 s` Hitstop, kräftiges Kamerawackeln (`0.65`), Druckwellen-Ringe, Staub, Brocken und Risse am Boden (`PoundFx`), `0.42 s` Erholung. Werte: `pound_*` in `MovementConfig`.
   - **Unterwasser-Torpedo (Angriff/Ducken im Wasser):** Kurzer Vorwärtsstoß zum Öffnen von Unterwasser-Truhen & Besiegen von Wassergegnern.
 - **Drop Shadow:** Immer ein dunkler, klar sichtbarer Blob-Schatten per vertikalem RayCast direkt unter Rusty auf dem Boden (unabhängig vom Sonnenwinkel).
 

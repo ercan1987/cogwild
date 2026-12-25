@@ -83,19 +83,22 @@ def punch(f):
     return RAM.at(retimed(f, (0, 8, 12, 17, 24), (0, 3, 6, 9, 14)))
 
 
-POUND_LAND = Keyed([   # Aufprall nach dem Stampfer: flach zusammengestaucht, Fäuste am Boden, Odette hüpft aus dem Korb, dann hoch
-    (0, add(P(hips={"p": (0, 0, -0.23), "r": (-10, 0, 0)}, spine=(-16, 0, 0), chest=(-12, 0, 0), neck=(10, 0, 0), head=(16, 0, 0), hat={"p": (0, 0, -0.04), "r": (-12, 0, 0)},
-              od_body={"p": (0, 0, -0.10)}, ik=1, mouth=0.9, lid=0.7), stretch(0.78), both("arm", (30, -30, 0)), both("fore", (20, 0, 0)), foot("r", x=0.06, rz=-14),
-            foot("l", x=-0.06, rz=14), tail(lift=-16, curl=-5), ears(up=-18), wings(0.6, 30), crest(-30, -14))),
-    (3, add(P(hips={"p": (0, 0, -0.20), "r": (-8, 0, 0)}, spine=(-12, 0, 0), chest=(-8, 0, 0), neck=(8, 0, 0), head=(10, 0, 0), hat={"p": (0, 0, 0.05), "r": (6, 0, 0)},
+POUND_LAND = Keyed([   # Aufprall nach dem Stampfer: tief zusammengestaucht, Fäuste in den Boden gerammt, kurz so verharren (Wucht), Odette hüpft
+    (0, add(P(hips={"p": (0, 0, -0.28), "r": (-12, 0, 0)}, spine=(-20, 0, 0), chest=(-14, 0, 0), neck=(12, 0, 0), head=(20, 0, 0), hat={"p": (0, 0, -0.08), "r": (-15, 0, 0)},
+              od_body={"p": (0, 0, -0.14)}, ik=1, mouth=0.9, lid=0.7), stretch(0.68), both("arm", (30, -36, 0)), both("fore", (24, 0, 0)), foot("r", x=0.11, rz=-24),
+            foot("l", x=-0.11, rz=24), tail(lift=-18, curl=-5), ears(up=-22), wings(0.6, 30), crest(-34, -14))),
+    (4, add(P(hips={"p": (0, 0, -0.25), "r": (-11, 0, 0)}, spine=(-18, 0, 0), chest=(-13, 0, 0), neck=(11, 0, 0), head=(18, 0, 0), hat={"p": (0, 0, -0.05), "r": (-12, 0, 0)},
+              od_body={"p": (0, 0, -0.10)}, ik=1, mouth=0.8, lid=0.6), stretch(0.74), both("arm", (30, -32, 0)), both("fore", (22, 0, 0)), foot("r", x=0.10, rz=-22),
+            foot("l", x=-0.10, rz=22), tail(lift=-14, curl=-4), ears(up=-18), wings(0.6, 30), crest(-30, -14)), "io"),
+    (7, add(P(hips={"p": (0, 0, -0.20), "r": (-8, 0, 0)}, spine=(-12, 0, 0), chest=(-8, 0, 0), neck=(8, 0, 0), head=(10, 0, 0), hat={"p": (0, 0, 0.05), "r": (6, 0, 0)},
               od_body={"p": (0, 0, 0.26), "r": (6, 0, 0)}, ik=1, mouth=0.6, beak=0.8, lid=0.2), stretch(0.86), both("arm", (24, -24, 0)), foot("r", x=0.06, rz=-14),
             foot("l", x=-0.06, rz=14), tail(lift=20, curl=6), ears(up=10), wings(0.9, 44, 10), crest(20, 14)), "out"),
-    (6, add(P(hips={"p": (0, 0, -0.06)}, chest=(2, 0, 0), od_body={"p": (0, 0, 0.04)}, ik=1, mouth=0.4), stretch(1.05), both("arm", (4, -14, 0)), foot("r", x=0.03), foot("l", x=-0.03),
-            tail(lift=6), wings(0.3, -8)), "io"),
-    (9, P(ik=1), "io")])
+    (10, add(P(hips={"p": (0, 0, -0.06)}, chest=(2, 0, 0), od_body={"p": (0, 0, 0.04)}, ik=1, mouth=0.4), stretch(1.05), both("arm", (4, -14, 0)), foot("r", x=0.03), foot("l", x=-0.03),
+             tail(lift=6), wings(0.3, -8)), "io"),
+    (13, P(ik=1), "io")])
 
 
-@clip("PoundLand", 9, loop=False)
+@clip("PoundLand", 13, loop=False)
 def pound_land(f):
     return POUND_LAND.at(f)
 

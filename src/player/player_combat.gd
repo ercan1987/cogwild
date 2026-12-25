@@ -35,7 +35,7 @@ func pound_shockwave() -> void:
 			n.call("on_pound", player)
 	hit_targets(player.global_position + Vector3.UP * 0.5, Vector3.ZERO, radius)
 	player.dust.restart()
-	EventBus.camera_shake.emit(0.25)
+	EventBus.camera_shake.emit(player.movement.pound_shake)
 
 
 ## Welche Art Angriff traf? "nut" (Muttern-Spucker), "ram" (Ramm-Faust), "torpedo",

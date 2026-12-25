@@ -3,7 +3,7 @@ import math
 
 from anims import clip
 from motion import Keyed, P, add, both, bounce, pulse, swing, wave
-from parts import breath, crest, ears, foot, legs, stretch, tail, wings
+from parts import breath, crest, ears, foot, grip, legs, stretch, tail, wings
 
 SHIFT = Keyed([   # Gewicht wandert vom rechten aufs linke Bein und zurück: Becken schiebt und kippt, der Oberkörper gleicht aus
     (0, P(hips={"p": (0.07, 0, -0.014), "r": (0, -6, 4)}, spine=(0, 5, -3), chest=(0, 4, -3), neck=(0, -2, 0), head=(0, -3, 4), arm_r=(4, 4, 0), arm_l=(-3, 4, 0))),
@@ -79,20 +79,26 @@ def tiptoe(u):
 def sneak(f):
     a, b = swing(f, 28, 0.25), bounce(f, 14, -0.05, 0.9)
     feet = add(*(foot(n, y, z, rx, 0, -sx * 8, down) for n, sx, (y, z, rx, down) in (("r", 1, tiptoe((f / 28) % 1.0)), ("l", -1, tiptoe((f / 28 + 0.5) % 1.0)))))
-    body = P(hips={"p": (0.04 * swing(f, 28, 0.05), 0, -0.14 + 0.045 * b), "r": (-10, -5 * swing(f, 28, 0.05), 10 * a)}, spine=(-13, 3 * swing(f, 28), -6 * a), chest=(-10, 0, -8 * a),
-             neck=(14, 0, 0), head=(21 + 3 * swing(f, 14, 0.3), 0, 20 * swing(f, 28, 0.1)), arm_r=(38 + 8 * a, 16, 0), arm_l=(38 - 8 * a, -16, 0),
+    body = P(hips={"p": (0.04 * swing(f, 28, 0.05), -0.10, -0.20 + 0.035 * b), "r": (-20, -5 * swing(f, 28, 0.05), 10 * a)}, spine=(-20, 3 * swing(f, 28), -6 * a), chest=(-14, 0, -8 * a),
+             neck=(24, 0, 0), head=(26 + 3 * swing(f, 14, 0.3), 0, 20 * swing(f, 28, 0.1)), hat={"p": (0, 0, -0.05), "r": (-7, 0, 0)}, arm_r=(58 + 8 * a, 16, 0), arm_l=(58 - 8 * a, -16, 0),
              fore_r=(92 - 8 * a, 0, 12), fore_l=(92 + 8 * a, 0, -12), hand_r=(-46 + 14 * swing(f, 14, 0.2), 0, 0), hand_l=(-46 - 14 * swing(f, 14, 0.2), 0, 0),
              tail6=(0, 0, 24 * swing(f, 7)), tail5=(0, 0, 10 * swing(f, 7, 0.2)), ear_r=(0, -10, 14 * swing(f, 14)), ear_l=(0, 10, 14 * swing(f, 14)),
-             od_body={"p": (0, 0, -0.10 + 0.02 * b), "r": (-8, 0, 0)}, od_head=(4, 0, 28 - 34 * swing(f, 28, 0.35)), ik=1, mouth=0.05, lid=0.25)
-    return add(body, feet, stretch(0.93 + 0.03 * b), tail(lift=28, curl=7), wave("tail", 4, f, 28, 3.0, grow=1.2), crest(30))
+             od_body={"p": (0, 0, -0.13 + 0.02 * b), "r": (-12, 0, 0)}, od_head=(10, 0, 28 - 34 * swing(f, 28, 0.35)), ik=1, mouth=0.05, lid=0.3)
+    return add(body, feet, stretch(0.80 + 0.03 * b), tail(lift=20, curl=7), wave("tail", 4, f, 28, 3.0, grow=1.2), ears(back=18), crest(30))
 
 
 @clip("Crouch", 60)
 def crouch(f):
-    body = P(hips={"p": (0, -0.03, -0.21), "r": (-8, 0, 0)}, spine=(-16, 0, 0), chest=(-12, 0, 0), neck=(14, 0, 0), head=(20, 0, 14 * swing(f, 60)),
-             od_body={"p": (0, 0, 0.09), "r": (-6, 0, 0)}, od_neck=(-6, 0, 0), od_head=(0, 0, 28 - 40 * swing(f, 60, 0.25)), ik=1, mouth=0.12)
-    return add(body, breath(f, 30, 1.4), stretch(0.9), both("arm", (22, 14, 0)), both("fore", (40, 0, 8)), both("hand", (-20 + 6 * swing(f, 30), 0, 0)),
-               foot("r", x=0.04, rz=-12), foot("l", x=-0.04, rz=12), tail(lift=-3, side=20), wave("tail", 6, f, 60, 3.5, grow=1.3), ears(up=9 + 3 * swing(f, 30)))
+    """Ducken: tief in die Hocke, das Gesäß nach hinten unten, der Rumpf klappt gestaucht nach vorn, die Hände stützen vorn am
+    Boden, der Kopf zieht sich zwischen die Schultern und der Hut rutscht tief ins Gesicht, Ohren angelegt, Schweif flach am Boden.
+    Odette duckt sich in den Rucksack und äugt nur noch über den Rand. Die Figur wippt leicht – sprungbereit."""
+    bob = swing(f, 30)
+    body = P(hips={"p": (0, -0.26, -0.255 + 0.012 * bob), "r": (-24, 0, 0)}, spine=(-18 - 2 * bob, 0, 0), chest=(-12, 0, 0), neck=(20, 0, 0),
+             head=(20 + 2 * bob, 0, 12 * swing(f, 60)), hat={"p": (0, 0, -0.07), "r": (-9, 0, 0)}, pack={"p": (0, 0, -0.03)},
+             od_body={"p": (0, 0, -0.15), "r": (-18, 0, 0)}, od_neck=(-24, 0, 0), od_head=(26, 0, 28 - 44 * swing(f, 60, 0.25)), ik=1, ik_arm=1, mouth=0.06, lid=0.3)
+    return add(body, stretch(0.74), grip("r", 0.34, 0.50 + 0.01 * bob, 0.09), grip("l", 0.34, 0.50 + 0.01 * bob, 0.09), both("hand", (-30, 0, 0)),
+               foot("r", x=0.13, rz=-30), foot("l", x=-0.13, rz=30), tail(lift=-14, side=38, curl=3), wave("tail", 6, f, 60, 3.0, grow=1.3),
+               ears(back=26 + 3 * swing(f, 30)), crest(-34))
 
 
 SKID = Keyed([    # Wende-Rutscher: Fersen in den Boden, Körper nach hinten, Arme rudern, Odette fliegt nach vorn gegen seinen Kopf
