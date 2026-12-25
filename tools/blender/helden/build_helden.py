@@ -1,7 +1,7 @@
 """Marlo mit Odette im Rucksack als Spielfigur mit Skelett und Animationen.
 Aufruf: python3 tools/blender/helden/build_helden.py   (vorher: build_marlo.py --spiel und build_odette.py)
 Lädt assets/models/marlo/marlo_spiel.glb und assets/models/odette/odette.glb, setzt Odette verkleinert in den Rucksack (Oberkörper, Kopf,
-Flügel in Flughaltung; alles darunter entfällt), baut das Skelett (rig.py), rechnet die Gewichte und schreibt assets/models/helden/helden.glb
+Flügel in Flughaltung; alles darunter entfällt), baut das Skelett (rig.py), rechnet die Gewichte (skin.py) und schreibt assets/models/helden/helden.glb
 mit den Animationen aus anims.py, dazu helden_leicht.glb (light.py: ausgedünnt für Browser und Handy). Am Ende blickt die Figur nach +y
 (im Spiel -Z), rechts ist +x: wie beim alten Modell rusty_pip.glb."""
 import os
@@ -18,6 +18,7 @@ from mathutils import Matrix, Vector
 import anims
 import light
 import rig
+import skin
 
 ROOT = os.path.abspath(os.path.join(HERE, "../../.."))
 OUT = os.path.join(ROOT, "assets/models/helden")
@@ -84,16 +85,16 @@ def main():
     for o in [o for o in bpy.data.objects if o.type == "MESH"]:
         if o.name.startswith("Odette_"):
             trim(o, rig.OD_CUT)
-            bind(o, rig.odette_part(o.name, coords(o)))
+            bind(o, skin.odette_part(o.name, coords(o)))
             o.data.transform(place, shape_keys=True)
         else:
-            bind(o, rig.marlo_fur(coords(o)) if o.name == "Marlo_Fell" else rig.marlo_part(o.name, coords(o)))
+            bind(o, skin.marlo_fur(coords(o)) if o.name == "Marlo_Fell" else skin.marlo_part(o.name, coords(o)))
         o.data.transform(FLIP, shape_keys=True)
         o.data.update()
         o.parent = arm
         o.modifiers.new("Armature", "ARMATURE").object = arm
         print(o.name, "Punkte:", len(o.data.vertices), "Gruppen:", [g.name for g in o.vertex_groups])
-    anims.build(arm)
+    anims.build(arm, [a for a in sys.argv if a in anims.CLIPS] or None)
     os.makedirs(OUT, exist_ok=True)
     export("helden")
     print("Aktionen:", sorted(a.name for a in bpy.data.actions))

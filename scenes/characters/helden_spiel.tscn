@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://src/visual/fur_shells.gd" id="shells"]
 [ext_resource type="Script" path="res://src/visual/material_slots.gd" id="slots"]
 [ext_resource type="Script" path="res://src/visual/duo_look.gd" id="look"]
+[ext_resource type="Script" path="res://src/visual/bone_wobble.gd" id="wobble"]
 
 [sub_resource type="ShaderMaterial" id="marlo_fur"]
 shader = ExtResource("fur")
@@ -86,6 +87,7 @@ slots = Dictionary[String, Material]({
 "Marlo_Zeug": SubResource("marlo_gear"),
 "Marlo_Hut": SubResource("marlo_gear"),
 "Marlo_Mund": SubResource("marlo_gear"),
+"Marlo_Lider": SubResource("marlo_gear"),
 "Odette_Haut": SubResource("odette_gear"),
 "Odette_Mund": SubResource("odette_gear"),
 "Odette_Augen": SubResource("odette_eye"),
@@ -94,4 +96,56 @@ slots = Dictionary[String, Material]({
 "Odette_Fliegt": SubResource("odette_feather"),
 "Odette_Fliegt_Arm": SubResource("odette_gear")
 })
-no_shadow = Array[String](["Marlo_Hut", "Marlo_Mund"])
+no_shadow = Array[String](["Marlo_Hut", "Marlo_Mund", "Marlo_Lider"])
+
+[node name="SchwingSchweif" type="SkeletonModifier3D" parent="."]
+script = ExtResource("wobble")
+bones = PackedStringArray("tail2", "tail3", "tail4", "tail5", "tail6")
+stiffness = 90.0
+damping = 8.0
+max_angle_deg = 20.0
+drag = 0.012
+
+[node name="SchwingOhren" type="SkeletonModifier3D" parent="."]
+script = ExtResource("wobble")
+bones = PackedStringArray("ear_r", "ear_l")
+stiffness = 240.0
+damping = 12.0
+max_angle_deg = 22.0
+drag = 0.006
+
+[node name="SchwingHut" type="SkeletonModifier3D" parent="."]
+script = ExtResource("wobble")
+bones = PackedStringArray("hat")
+stiffness = 260.0
+damping = 14.0
+max_angle_deg = 9.0
+
+[node name="SchwingRucksack" type="SkeletonModifier3D" parent="."]
+script = ExtResource("wobble")
+bones = PackedStringArray("pack")
+stiffness = 320.0
+damping = 18.0
+max_angle_deg = 5.0
+
+[node name="SchwingOdette" type="SkeletonModifier3D" parent="."]
+script = ExtResource("wobble")
+bones = PackedStringArray("od_neck", "od_head")
+stiffness = 200.0
+damping = 14.0
+max_angle_deg = 10.0
+
+[node name="SchwingSchopf" type="SkeletonModifier3D" parent="."]
+script = ExtResource("wobble")
+bones = PackedStringArray("od_crest1", "od_crest2")
+stiffness = 110.0
+damping = 8.0
+max_angle_deg = 34.0
+drag = 0.014
+
+[node name="SchwingHaende" type="SkeletonModifier3D" parent="."]
+script = ExtResource("wobble")
+bones = PackedStringArray("hand_r", "hand_l")
+stiffness = 200.0
+damping = 12.0
+max_angle_deg = 16.0

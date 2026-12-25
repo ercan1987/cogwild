@@ -16,6 +16,7 @@ import details
 import face
 import jaw
 import kit
+import lids
 import limbs
 import pack
 import paint
@@ -31,13 +32,17 @@ if pose.GAME:                                         # Spielhaltung fürs Skele
     PACK, NAME, LOOK, TOE = (Vector(pack.GAME_AT), 0.0, 0.0), "marlo_spiel", (0.0, -0.04), -0.08       # geradeaus schielt er sonst sichtbar
 
 
-def flatter(objs, front=-0.345, keep=0.6):
+def flat_points(p, front=-0.345, keep=0.6):
+    p = np.array(p, float)
+    p[:, 1] = np.where(p[:, 1] < front, front + (p[:, 1] - front) * keep, p[:, 1])
+    return p
+
+
+def flatter(objs):
     """Augen flacher machen: Was vor der Augenöffnung liegt (Kopfmaße, y < front), rückt auf keep zusammen. Von vorn sieht das Auge
     gleich aus, von der Seite steht es weniger hervor."""
     for o in objs:
-        p = kit.coords(o)[0]
-        p[:, 1] = np.where(p[:, 1] < front, front + (p[:, 1] - front) * keep, p[:, 1])
-        o.data.vertices.foreach_set("co", p.ravel())
+        o.data.vertices.foreach_set("co", flat_points(kit.coords(o)[0]).ravel())
         o.data.update()
     return objs
 
@@ -91,6 +96,8 @@ def main():
     groups = [(fell, "marlo_fell"), (join("Marlo_Haut", haut), "marlo_zeug"), (join("Marlo_Augen", augen), "marlo_auge"), (join("Marlo_Zeug", zeug), "marlo_zeug"),
               (join("Marlo_Hut", hut), "marlo_zeug"), (shape(join("Marlo_Mund", mund), jaw.teeth_and_tongue), "marlo_zeug")]     # Hut und Zähne/Zunge als eigene Netze: Sie werfen
     # keinen Schatten (marlo_model.tscn), sonst lägen Gesicht und Zunge im Dunkeln
+    if pose.GAME:                                     # Lider nur für die Spielfigur (blinzeln, zukneifen); die Bühnenfigur bleibt, wie sie freigegeben ist
+        groups.append((lids.build(lambda p: pose.turn(flat_points(p))), "marlo_zeug"))
     export(f"{OUT}/{NAME}.glb", groups, apply=False)                      # Formschlüssel bleiben nur ohne „apply“ erhalten
     os.makedirs("/tmp/ot", exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=f"/tmp/ot/{NAME}.blend")

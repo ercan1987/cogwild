@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/player/drop_shadow.tscn" id="shadow"]
 [ext_resource type="PackedScene" path="res://scenes/characters/helden_spiel.tscn" id="model"]
 [ext_resource type="Script" path="res://src/player/player_animator.gd" id="animator"]
+[ext_resource type="Script" path="res://src/player/player_lean.gd" id="lean"]
 [ext_resource type="Script" path="res://src/player/states/hurt.gd" id="st_hurt"]
 [ext_resource type="Script" path="res://src/player/player_locks.gd" id="locks"]
 [ext_resource type="Script" path="res://src/player/player_damage.gd" id="damage"]
@@ -157,6 +158,9 @@ script = ExtResource("combat")
 
 [node name="Animator" type="Node" parent="."]
 script = ExtResource("animator")
+
+[node name="Lean" type="Node" parent="."]
+script = ExtResource("lean")
 
 [node name="Locks" type="Node" parent="."]
 script = ExtResource("locks")

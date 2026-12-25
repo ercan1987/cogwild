@@ -26,6 +26,7 @@ func physics_update(delta: float) -> void:
 			_skid_t = c.skid_time
 			p.dust.restart()
 			p.anim.squash(Vector3(1.2, 0.85, 1.2))
+			p.anim.play_override(&"Skid", c.skid_time, 0.05)
 		else:
 			var speed: float = c.speed_for_input(amount)
 			if p.held(&"crouch"):
