@@ -1,10 +1,11 @@
 extends Node
 ## Startszene: wählt das Level. Im Browser entscheidet die Adresse (/trainingsplatz/ = Trainingsplatz),
-## /probe/ = Moorprobe (Meilenstein M0), /marlo/, /odette/, /helden/ = Figurenbühnen, sonst startet Welt 1. Mit dem Startargument "--trainingsplatz" geht es auf dem PC direkt zum Übungsplatz.
+## /probe/ = Moorprobe (Meilenstein M0), /grafik/ = Grafikprobe, /marlo/, /odette/, /helden/ = Figurenbühnen, sonst startet Welt 1. Mit dem Startargument "--trainingsplatz" geht es auf dem PC direkt zum Übungsplatz.
 
 const WORLD_1: String = "res://scenes/levels/klapperklippen.tscn"
 const TRAINING: String = "res://scenes/levels/trainingsplatz.tscn"
 const PROBE: String = "res://scenes/levels/moorprobe.tscn"
+const LOOK: String = "res://scenes/levels/grafikprobe.tscn"     ## /grafik/ = Grafikprobe (neuer Look der Klapperklippen)
 const FIGURE: String = "res://scenes/characters/%s_buehne.tscn"   ## /marlo/, /odette/, /helden/
 
 
@@ -14,6 +15,8 @@ func _ready() -> void:
 		var path: Variant = JavaScriptBridge.eval("window.location.pathname", true)
 		if path is String and (path as String).contains("trainingsplatz"):
 			target = TRAINING
+		elif path is String and (path as String).contains("grafik"):
+			target = LOOK
 		elif path is String and (path as String).contains("probe"):
 			target = PROBE
 		for who: String in ["marlo", "odette", "helden"]:
@@ -21,6 +24,8 @@ func _ready() -> void:
 				target = FIGURE % who
 	elif "--trainingsplatz" in OS.get_cmdline_user_args():
 		target = TRAINING
+	elif "--grafik" in OS.get_cmdline_user_args():
+		target = LOOK
 	elif "--probe" in OS.get_cmdline_user_args():
 		target = PROBE
 	else:

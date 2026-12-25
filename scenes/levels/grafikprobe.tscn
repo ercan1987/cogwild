@@ -1,0 +1,239 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/fels_farbe.png" id="t_fels"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/fels_normal.png" id="t_fels_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/gras_farbe.png" id="t_gras"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/sand_farbe.png" id="t_sand"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/sand_normal.png" id="t_sand_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/stein_farbe.png" id="t_stein"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/stein_normal.png" id="t_stein_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/wasser_normal.png" id="t_wasser_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/schaum_muster.png" id="t_schaum"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/wolken_band.png" id="t_wolken"]
+[ext_resource type="Shader" path="res://assets/shaders/cliff_rock.gdshader" id="sh_rock"]
+[ext_resource type="Shader" path="res://assets/shaders/grass_cap.gdshader" id="sh_grass"]
+[ext_resource type="Shader" path="res://assets/shaders/beach_sand.gdshader" id="sh_sand"]
+[ext_resource type="Shader" path="res://assets/shaders/shore_water.gdshader" id="sh_water"]
+[ext_resource type="Shader" path="res://assets/shaders/painted_sky.gdshader" id="sh_sky"]
+[ext_resource type="Script" path="res://src/visual/renderer_model.gd" id="s_model"]
+[ext_resource type="Script" path="res://src/visual/material_slots.gd" id="s_slots"]
+[ext_resource type="Script" path="res://src/world/level_look.gd" id="s_look"]
+[ext_resource type="Script" path="res://src/visual/scatter.gd" id="s_scatter"]
+[ext_resource type="Shader" path="res://assets/shaders/foliage.gdshader" id="sh_leaf"]
+[ext_resource type="Shader" path="res://assets/shaders/painted_prop.gdshader" id="sh_prop"]
+[ext_resource type="Shader" path="res://assets/shaders/fall_band.gdshader" id="sh_fall"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/holz_farbe.png" id="t_holz"]
+[ext_resource type="Script" path="res://src/visual/spin_group.gd" id="s_spin"]
+[ext_resource type="Script" path="res://src/core/level_info.gd" id="s_info"]
+[ext_resource type="Script" path="res://src/gameplay/water_volume.gd" id="s_water"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="p_player"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="p_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="p_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="p_dialogue"]
+
+[sub_resource type="ShaderMaterial" id="m_rock"]
+shader = ExtResource("sh_rock")
+shader_parameter/albedo_tex = ExtResource("t_fels")
+shader_parameter/normal_tex = ExtResource("t_fels_n")
+shader_parameter/moss_tex = ExtResource("t_gras")
+shader_parameter/tile_size = 4.2
+
+[sub_resource type="ShaderMaterial" id="m_slab"]
+shader = ExtResource("sh_rock")
+shader_parameter/albedo_tex = ExtResource("t_stein")
+shader_parameter/normal_tex = ExtResource("t_stein_n")
+shader_parameter/moss_tex = ExtResource("t_gras")
+shader_parameter/tile_size = 3.0
+shader_parameter/moss_amount = 0.0
+shader_parameter/normal_strength = 0.7
+shader_parameter/dark_tint = Color(0.74, 0.62, 0.56, 1)
+shader_parameter/tint = Color(1.0, 1.0, 1.12, 1)
+
+[sub_resource type="ShaderMaterial" id="m_grass"]
+shader = ExtResource("sh_grass")
+shader_parameter/grass_tex = ExtResource("t_gras")
+shader_parameter/dirt_tex = ExtResource("t_sand")
+
+[sub_resource type="ShaderMaterial" id="m_sand"]
+shader = ExtResource("sh_sand")
+shader_parameter/albedo_tex = ExtResource("t_sand")
+shader_parameter/normal_tex = ExtResource("t_sand_n")
+shader_parameter/light_net = ExtResource("t_schaum")
+
+[sub_resource type="ShaderMaterial" id="m_water"]
+shader = ExtResource("sh_water")
+shader_parameter/normal_tex = ExtResource("t_wasser_n")
+shader_parameter/foam_tex = ExtResource("t_schaum")
+
+[sub_resource type="ShaderMaterial" id="m_sky"]
+shader = ExtResource("sh_sky")
+shader_parameter/clouds = ExtResource("t_wolken")
+
+[sub_resource type="ShaderMaterial" id="m_leaf"]
+shader = ExtResource("sh_leaf")
+
+[sub_resource type="ShaderMaterial" id="m_prop"]
+shader = ExtResource("sh_prop")
+shader_parameter/grain_tex = ExtResource("t_holz")
+
+[sub_resource type="ShaderMaterial" id="m_far"]
+shader = ExtResource("sh_prop")
+shader_parameter/grain_tex = ExtResource("t_fels")
+shader_parameter/grain_size = 14.0
+shader_parameter/grain_level = 0.42
+
+[sub_resource type="ShaderMaterial" id="m_fall"]
+shader = ExtResource("sh_fall")
+shader_parameter/streak_tex = ExtResource("t_schaum")
+
+[sub_resource type="BoxShape3D" id="sea_shape"]
+size = Vector3(400, 6, 400)
+
+[sub_resource type="WorldBoundaryShape3D" id="floor_shape"]
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("m_sky")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.84, 0.84, 0.92, 1)
+ambient_light_energy = 0.85
+reflected_light_source = 2
+tonemap_mode = 0
+ssao_enabled = true
+ssao_radius = 1.6
+ssao_intensity = 1.7
+ssil_enabled = true
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.04
+fog_enabled = true
+fog_light_color = Color(0.74, 0.88, 0.98, 1)
+fog_density = 0.0016
+fog_aerial_perspective = 0.5
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_saturation = 1.12
+metadata/fertiger_look = true
+
+[node name="Grafikprobe" type="Node3D"]
+
+[node name="Stimmung" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sonne" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766, -0.4924, 0.4132, 0, 0.6428, 0.766, -0.6428, -0.5868, 0.4924, 0, 30, 0)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 1.35
+light_angular_distance = 1.2
+shadow_enabled = true
+shadow_blur = 1.3
+directional_shadow_max_distance = 90.0
+
+[node name="Look" type="Node" parent="." node_paths=PackedStringArray("environment", "sun")]
+script = ExtResource("s_look")
+environment = NodePath("../Stimmung")
+sun = NodePath("../Sonne")
+
+[node name="Gelaende" type="Node3D" parent="."]
+script = ExtResource("s_model")
+model_pc = "res://assets/models/grafikprobe/gelaende.glb"
+model_simple = "res://assets/models/grafikprobe/gelaende_leicht.glb"
+
+[node name="GelaendeMaterial" type="Node" parent="."]
+script = ExtResource("s_slots")
+model = NodePath("../Gelaende/Modell")
+slots = Dictionary[String, Material]({
+"Fels": SubResource("m_rock"),
+"Brocken": SubResource("m_rock"),
+"Gras": SubResource("m_grass"),
+"Sand": SubResource("m_sand"),
+"Platten": SubResource("m_slab"),
+"Wasser": SubResource("m_water")
+})
+no_shadow = Array[String](["Wasser", "Sand"])
+
+[node name="Bewuchs" type="Node3D" parent="."]
+script = ExtResource("s_scatter")
+plants_pc = "res://assets/models/grafikprobe/pflanzen.glb"
+plants_simple = "res://assets/models/grafikprobe/pflanzen_leicht.glb"
+spots_pc = "res://assets/models/grafikprobe/streuung.glb"
+spots_simple = "res://assets/models/grafikprobe/streuung_leicht.glb"
+material = SubResource("m_leaf")
+
+[node name="Dinge" type="Node3D" parent="."]
+script = ExtResource("s_model")
+model_pc = "res://assets/models/grafikprobe/dinge.glb"
+
+[node name="DingeMaterial" type="Node" parent="."]
+script = ExtResource("s_slots")
+model = NodePath("../Dinge/Modell")
+slots = Dictionary[String, Material]({
+"Dinge": SubResource("m_prop"),
+"Inseln": SubResource("m_far"),
+"Wasserfall": SubResource("m_fall"),
+"Teich": SubResource("m_water")
+})
+no_shadow = Array[String](["Wasserfall", "Teich", "Inseln"])
+
+[node name="Goldraeder" type="Node" parent="."]
+script = ExtResource("s_spin")
+model = NodePath("../Dinge/Modell")
+prefix = "Zahnrad"
+material = SubResource("m_prop")
+turns_per_second = 0.4
+bob_height = 0.12
+
+[node name="Turmraeder" type="Node" parent="."]
+script = ExtResource("s_spin")
+model = NodePath("../Dinge/Modell")
+prefix = "Turmrad"
+material = SubResource("m_prop")
+turns_per_second = 0.06
+alternate = true
+
+[node name="Meer" type="Area3D" parent="."]
+script = ExtResource("s_water")
+size = Vector3(400, 6, 400)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Meer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+shape = SubResource("sea_shape")
+
+[node name="LevelInfo" type="Node" parent="."]
+script = ExtResource("s_info")
+world_id = &"grafikprobe"
+
+[node name="Player" parent="." instance=ExtResource("p_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.4, 15.2)
+
+[node name="CameraRig" parent="." instance=ExtResource("p_cam")]
+target_path = NodePath("../Player")
+
+[node name="Hud" parent="." instance=ExtResource("p_hud")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("p_dialogue")]
+
+[node name="Grenzen" type="StaticBody3D" parent="."]
+
+[node name="Meeresboden" type="CollisionShape3D" parent="Grenzen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.62, 0)
+shape = SubResource("floor_shape")
+
+[node name="Rand1" type="CollisionShape3D" parent="Grenzen"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -70, 0, 0)
+shape = SubResource("floor_shape")
+
+[node name="Rand2" type="CollisionShape3D" parent="Grenzen"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 70, 0, 0)
+shape = SubResource("floor_shape")
+
+[node name="Rand3" type="CollisionShape3D" parent="Grenzen"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, -70)
+shape = SubResource("floor_shape")
+
+[node name="Rand4" type="CollisionShape3D" parent="Grenzen"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 70)
+shape = SubResource("floor_shape")

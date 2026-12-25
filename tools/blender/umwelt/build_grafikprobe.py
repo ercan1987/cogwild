@@ -1,0 +1,200 @@
+"""Grafikprobe (Klapperklippen, Vorlage A) bauen. Aufruf: python3 tools/blender/umwelt/build_grafikprobe.py [gelaende] [pflanzen] [dinge]
+Ohne Angabe wird alles gebaut. Ergebnis in assets/models/grafikprobe/: gelaende.glb (Fels, Gras, Sand, Platten, Wasser, Lauffläche),
+pflanzen.glb, streuung.glb (Orte des Bewuchses) – je mit einer ausgedünnten Fassung *_leicht.glb für Browser und Handy – und dinge.glb."""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, "../marlo")]
+import bpy  # zuerst: bmesh und mathutils kommen mit bpy
+import numpy as np
+
+import dinge
+import gelaende
+import pflanzen
+import probe_plan as plan
+import streuung
+from felder import step, wobble, wobble3
+
+OUT = os.path.abspath(os.path.join(HERE, "../../../assets/models/grafikprobe"))
+
+
+def make(name, v, f, smooth=0, ratio=1.0):
+    """Netz anlegen, Treppchen der Skulptur glätten, ausdünnen, weich schattieren."""
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(v.tolist(), [], f.tolist())
+    me.validate()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    if smooth:
+        m = o.modifiers.new("glatt", "SMOOTH")
+        m.factor, m.iterations = 0.5, smooth
+        bpy.ops.object.modifier_apply(modifier=m.name)
+    if ratio < 1.0:
+        m = o.modifiers.new("duenn", "DECIMATE")
+        m.ratio = ratio
+        bpy.ops.object.modifier_apply(modifier=m.name)
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    me.calc_loop_triangles()
+    print(f"{name}: {len(me.loop_triangles)} Dreiecke")
+    return o
+
+
+def points(o):
+    p = np.empty(len(o.data.vertices) * 3)
+    o.data.vertices.foreach_get("co", p)
+    n = np.empty_like(p)
+    o.data.vertices.foreach_get("normal", n)
+    return p.reshape(-1, 3), n.reshape(-1, 3)
+
+
+def colour(o, rgb):
+    """Masken als Punktfarbe (linear, 0..1) ablegen: Was die Kanäle bedeuten, steht beim jeweiligen Netz."""
+    c = np.ones((len(o.data.vertices), 4))
+    c[:, :3] = np.clip(rgb, 0, 1)
+    at = o.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+    at.data.foreach_set("color", c.ravel())
+    return o
+
+
+def covered(p):
+    """Wie dicht ein Punkt unter einer Grasdecke liegt (1 = direkt darunter, 0 = ab 1,6 m tiefer): dort ist der Fels schattig und bemoost."""
+    x, y, z = p.T
+    best = np.zeros(len(p))
+    for foot, top, _seed in plan.bodies(x, y):
+        best = np.maximum(best, np.where(foot < 0.6, 1 - np.clip((top - z) / 1.6, 0, 1), 0))
+    return best
+
+
+def terrain(light=False):
+    g = gelaende.Grid()
+    rock_field, grass_field = gelaende.fields(g)
+    rock = make("Fels", *g.mesh(rock_field), smooth=4, ratio=0.034 if light else 0.42)
+    grass = make("Gras", *g.mesh(grass_field), smooth=5, ratio=0.017 if light else 0.26)
+    del rock_field, grass_field
+    lumps = make("Brocken", *gelaende.boulders(), ratio=0.35 if light else 1.0)
+    sand = make("Sand", *gelaende.sand(1.0 if light else 0.25))
+    sv, sf, _mids = gelaende.slabs()
+    slab = make("Platten", sv, sf, ratio=0.5 if light else 1.0)
+    floor = make("Boden-colonly", *gelaende.walk())
+    wv, wf, depth, shore = gelaende.water(1.2 if light else 0.4)
+    sea = make("Wasser", wv, wf)
+    colour(sea, np.column_stack([depth / 3.0, 1 - np.clip(shore / 2.4, 0, 1), np.zeros(len(depth))]))   # R = Tiefe, G = Ufernähe
+    # Fels: R = Helligkeit (Sockel und Stellen unter der Grasdecke dunkler), G = Moos, B = Nässe an der Wasserlinie
+    for o in (rock, lumps):
+        p, n = points(o)
+        under = covered(p)
+        cave = 0.5 + 0.5 * wobble3(p[:, 0], p[:, 1], p[:, 2], 0.5, 2.0)                 # zurückspringende Stellen dunkler
+        shade = np.clip(0.80 + 0.22 * n[:, 2] + 0.22 * (0.5 - cave) - 0.30 * under ** 2, 0, 1)
+        ledge = np.clip(n[:, 2] - 0.74, 0, 1) * (wobble3(p[:, 0], p[:, 1], p[:, 2], 0.9, 5.0) > -0.15)      # Moos nur auf Simsen und direkt unter der Grasdecke
+        moss = np.clip(step(0.82, 1.0, under) * 0.85 + 0.9 * ledge, 0, 1)
+        colour(o, np.column_stack([shade, moss, step(0.55, -0.15, p[:, 2])]))
+    # Gras: R = Helligkeit (Unterseite und Lappen dunkler), G = Erde (unter dem Weg), B = Farbwechsel in großen Flecken
+    p, n = points(grass)
+    colour(grass, np.column_stack([np.clip(0.55 + 0.45 * n[:, 2], 0, 1), step(1.7, 1.1, plan.path_distance(p[:, 0], p[:, 1])) * (n[:, 2] > 0.5),
+                                   0.5 + 0.5 * wobble(p[:, 0], p[:, 1], 0.18, 31.0)]))
+    # Sand: R = Nässe (am Wasser und darunter), G = Farbwechsel, B = Tiefe unter Wasser
+    p, n = points(sand)
+    colour(sand, np.column_stack([step(0.32, -0.05, p[:, 2]), 0.5 + 0.5 * wobble(p[:, 0], p[:, 1], 0.25, 13.0), np.clip(-p[:, 2] / 2.6, 0, 1)]))
+    # Platten: R = Helligkeit (Oberseite hell), G = Farbwechsel je Platte
+    p, n = points(slab)
+    colour(slab, np.column_stack([np.clip(0.5 + 0.5 * n[:, 2], 0, 1), 0.5 + 0.5 * wobble(p[:, 0] * 0.6, p[:, 1] * 0.6, 0.5, 3.0), np.zeros(len(p))]))
+    return [rock, lumps, grass, sand, slab, floor, sea]
+
+
+def plants(light=False):
+    """Jede Pflanzenart als eigenes Netz; die Farbe ist gemalt, im vierten Kanal steht die Windstärke."""
+    objs = []
+    for name, (v, f, c) in pflanzen.kit(light).items():
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(v.tolist(), [], f)
+        o = bpy.data.objects.new(name, me)
+        bpy.context.collection.objects.link(o)
+        at = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+        at.data.foreach_set("color", np.clip(c, 0, 1).ravel())
+        me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+        objs.append(o)
+    return objs
+
+
+def spots(light=False):
+    """Standorte des Bewuchses als winzige Dreiecke je Pflanze: Mitte = Ort, Farbe = (Größe / 3, Drehung / 2π, Farbton, 1).
+    Das Spiel liest sie mit src/visual/scatter.gd und setzt dort die Pflanzen hin."""
+    objs = []
+    tri = np.array([[0.02, 0, 0], [-0.01, 0.0173, 0], [-0.01, -0.0173, 0]])
+    for name, rows in streuung.scatter(light).items():
+        if not len(rows):
+            continue
+        v = (rows[:, None, :3] + tri[None]).reshape(-1, 3)
+        me = bpy.data.meshes.new(name)
+        me.from_pydata(v.tolist(), [], np.arange(len(v)).reshape(-1, 3).tolist())
+        o = bpy.data.objects.new(name, me)
+        bpy.context.collection.objects.link(o)
+        c = np.repeat(np.column_stack([rows[:, 4] / 3.0, (rows[:, 3] % (2 * np.pi)) / (2 * np.pi), rows[:, 5], np.ones(len(rows))]), 3, axis=0)
+        at = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+        at.data.foreach_set("color", np.clip(c, 0, 1).ravel())
+        print(f"{name}: {len(rows)} Stück")
+        objs.append(o)
+    return objs
+
+
+def raw(name, data, at=(0, 0, 0), turn=(0, 0, 0)):
+    """Fertiges Netz (Punkte, Flächen, Farben RGBA) als Objekt mit eigener Lage."""
+    v, f, c = data
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(np.asarray(v).tolist(), [], [tuple(int(i) for i in q) for q in f])
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    o.location, o.rotation_euler = at, turn
+    at_ = me.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+    at_.data.foreach_set("color", np.asarray(c, np.float32).ravel())
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    return o
+
+
+def props():
+    """Requisiten: ein Netz für alles Feste, eigene Knoten für alles, was sich dreht oder ein eigenes Material hat."""
+    objs = [raw("Dinge", dinge.static()), raw("Wasserfall", dinge.waterfall()), raw("Teich", dinge.pond()), raw("Inseln", dinge.islands())]
+    objs += [raw(*cog) for cog in dinge.tower_cogs() + dinge.path_cogs()]
+    for o in objs:
+        o.data.calc_loop_triangles()
+    print("Dinge:", sum(len(o.data.loop_triangles) for o in objs), "Dreiecke in", len(objs), "Netzen")
+    return objs
+
+
+def export(name, objs):
+    os.makedirs(OUT, exist_ok=True)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=f"{OUT}/{name}.glb", export_format="GLB", use_selection=True, export_yup=True, export_apply=True,
+                              export_vertex_color="ACTIVE", export_all_vertex_colors=True, export_materials="NONE", export_animations=False)
+    print("geschrieben:", name)
+
+
+def fresh():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def main():
+    parts = [a for a in sys.argv[1:] if a in ("gelaende", "pflanzen", "dinge")] or ["gelaende", "pflanzen", "dinge"]
+    if "gelaende" in parts:
+        fresh()
+        export("gelaende", terrain())
+        fresh()
+        export("gelaende_leicht", terrain(light=True))
+    if "pflanzen" in parts:
+        for light, tail in ((False, ""), (True, "_leicht")):
+            fresh()
+            export("pflanzen" + tail, plants(light))
+            fresh()
+            export("streuung" + tail, spots(light))
+    if "dinge" in parts:
+        fresh()
+        export("dinge", props())
+
+
+main()

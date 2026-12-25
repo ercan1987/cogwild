@@ -39,7 +39,7 @@ func _ready() -> void:
 func _upgrade(n: Node) -> void:
 	if n is WorldEnvironment:
 		var env: Environment = (n as WorldEnvironment).environment
-		if env:
+		if env and not env.has_meta(&"fertiger_look"):   # Szenen mit fertig abgestimmtem Bild (LevelLook) bleiben, wie sie sind
 			env.ssao_enabled = true
 			env.ssao_radius = 1.2
 			env.ssao_intensity = 1.6

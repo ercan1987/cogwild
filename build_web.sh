@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Exportiert den Web-Build nach docs/ (GitHub Pages) und zusätzlich nach docs/trainingsplatz/ und docs/probe/ (Moorprobe M0).
+# Exportiert den Web-Build nach docs/ (GitHub Pages) und zusätzlich nach docs/trainingsplatz/, docs/probe/ (Moorprobe M0), die Figurenbühnen und docs/grafik/ (Grafikprobe).
 # Der alte Prototyp liegt unverändert unter docs/prototyp/.
 # Eine Versionsnummer am index.pck verhindert, dass Browser nach einem Update die alte Version laden.
 set -e
@@ -18,14 +18,15 @@ rm -rf .godot/exported   # sonst landen veraltete, zwischengespeicherte Szenen i
 "$GODOT" --headless --path . --export-release "Web" docs/index.html
 sed -i 's|</title>|</title>\n<meta name="claude:search" content="Cogwild – Welt 1 Klapperklippen: 3D-Collectathon-Plattformer im Stil der N64-Klassiker. Marlo der Otter und Odette die Papageiendame sammeln Goldene Zahnräder, tauchen zum Wrack und klettern auf den Leuchtturm.">|' docs/index.html
 rm -f docs/*.import
-mkdir -p docs/trainingsplatz docs/probe docs/marlo docs/odette docs/helden
+mkdir -p docs/trainingsplatz docs/probe docs/marlo docs/odette docs/helden docs/grafik
 cp docs/index.* docs/trainingsplatz/
 cp docs/index.* docs/probe/
 cp docs/index.* docs/marlo/
 cp docs/index.* docs/odette/
 cp docs/index.* docs/helden/
+cp docs/index.* docs/grafik/
 # Web-App-Manifest: auf dem Handy „Zum Startbildschirm“ -> startet im Vollbild und quer (auch iPhone)
-for d in docs docs/trainingsplatz docs/probe docs/marlo docs/odette docs/helden; do
+for d in docs docs/trainingsplatz docs/probe docs/marlo docs/odette docs/helden docs/grafik; do
 cat > "$d/manifest.webmanifest" <<'JSON'
 {"name": "Cogwild", "short_name": "Cogwild", "start_url": "./", "display": "fullscreen", "orientation": "landscape",
  "background_color": "#1e1828", "theme_color": "#1e1828",
@@ -33,4 +34,4 @@ cat > "$d/manifest.webmanifest" <<'JSON'
 JSON
 done
 touch docs/.gdignore
-echo "Build $BUILD_ID exportiert (docs/, docs/trainingsplatz/, docs/probe/, docs/marlo/, docs/odette/ und docs/helden/)."
+echo "Build $BUILD_ID exportiert (docs/, docs/trainingsplatz/, docs/probe/, docs/marlo/, docs/odette/, docs/helden/ und docs/grafik/)."
