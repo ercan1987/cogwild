@@ -20,7 +20,7 @@ LILIES = [(-7.8, -6.6), (-9.6, -4.0), (-6.0, -4.8), (8.2, -8.6), (10.0, -6.0), (
 def grassland(x, y):
     """(liegt auf einer Grasdecke, Abstand zur Kante nach innen, Höhe der Oberseite)."""
     inside, edge, top = np.zeros(np.shape(x), bool), np.full(np.shape(x), 9.0), np.zeros(np.shape(x))
-    for foot, height, _seed in plan.bodies(x, y):
+    for foot, height, _seed, _flare in plan.bodies(x, y):
         better = (foot < -0.12) & (height + 0.07 >= top - 1e-6)
         top = np.where(better, height + 0.07, top)
         edge = np.where(better, -foot, edge)
@@ -92,7 +92,8 @@ def scatter(light=False):
     for name, places, size in (("Grossblatt", BIG_LEAVES, (0.85, 1.3)), ("Schilf", REEDS, (0.8, 1.2)), ("Seerose", LILIES, (0.9, 1.5))):
         p = np.array(places)
         z = np.zeros(len(p)) if name == "Seerose" else np.maximum(plan.ground(p[:, 0], p[:, 1]), -0.05)
-        out[name] = rows(p[:, 0], p[:, 1], z, rng, size)
+        row = rows(p[:, 0], p[:, 1], z, rng, size)
+        out[name] = row if name == "Grossblatt" else row[plan.ground(p[:, 0], p[:, 1]) - plan.sand(p[:, 0], p[:, 1]) < 0.02]      # Schilf und Seerosen nicht auf Geröll
     out["Seerose"] = np.vstack([out["Seerose"], [[plan.POND[0] + 0.5, plan.POND[1] - 0.3, plan.T1 - 0.12, 1.0, 0.9, 0.5]]])
     p = np.array(PALMS)
     palms, kinds = palm_rows()
@@ -143,7 +144,7 @@ def vines(rng, spacing):
     x, y = jitter(rng, 0.2)
     found = []
     for index in range(len(plan.bodies(x[:1], y[:1]))):
-        foot, top, _seed = plan.bodies(x, y)[index]
+        foot, top, _seed, _flare = plan.bodies(x, y)[index]
         e = 0.05
         gx = (plan.bodies(x + e, y)[index][0] - foot) / e
         gy = (plan.bodies(x, y + e)[index][0] - foot) / e

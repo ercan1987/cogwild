@@ -1,6 +1,6 @@
 """Aktionen: Krallenhieb, Rolle, Ramm-Faust, Aufprall nach dem Stampfer, Jubel. Jede hat Ausholen, Schlag und Nachschwingen."""
 from anims import clip
-from motion import Keyed, P, add, both, bounce, pulse, swing, wave
+from motion import Keyed, P, add, both, bounce, mirrored, pulse, swing, wave
 from parts import breath, crest, ears, foot, stretch, tail, tuck, wings
 
 CLAW = Keyed([    # Krallenhieb (0,35 s): ausholen nach hinten rechts, quer durchziehen mit Ausfallschritt, überschwingen, fangen
@@ -21,6 +21,29 @@ CLAW = Keyed([    # Krallenhieb (0,35 s): ausholen nach hinten rechts, quer durc
 @clip("Claw", 11, loop=False)
 def claw(f):
     return CLAW.at(f)
+
+
+@clip("ClawL", 11, loop=False)
+def claw_l(f):
+    """Zweiter Hieb der Schlagfolge: derselbe Prankenhieb mit der linken Hand."""
+    return mirrored(CLAW.at(f))
+
+
+KICK = Keyed([    # Tritt (0,33 s, Treffer bei 0,13 s): Knie hoch, das Bein schnellt gestreckt nach vorn, Oberkörper lehnt zurück, absetzen
+    (0, P(ik=0, mouth=0.3)),
+    (2, add(P(ik=0, hips={"p": (0, -0.04, 0.0), "r": (6, 0, 6)}, spine=(8, 0, 4), chest=(6, 0, 6), head=(-6, 0, -6), thigh_r=(78, 0, -8), shin_r=(-100, 0, 0), thigh_l=(-4, 0, 4),
+              shin_l=(-8, 0, 0), mouth=0.2, lid=0.5), both("arm", (20, -52, 0)), both("fore", (40, 0, 0)), tail(lift=-10), ears(back=16)), "out"),
+    (4, add(P(ik=0, hips={"p": (0, 0.10, 0.02), "r": (14, 0, 8)}, spine=(14, 0, 4), chest=(10, 0, 6), neck=(-8, 0, 0), head=(-12, 0, -6), thigh_r=(96, 0, -4), shin_r=(-4, 0, 0),
+              foot_r=(-24, 0, 0), thigh_l=(-12, 0, 4), shin_l=(-6, 0, 0), od_body={"p": (0, 0, 0.03), "r": (-10, 0, 0)}, mouth=1.0, beak=0.8),
+            both("arm", (-30, -40, 0)), both("fore", (30, 0, 0)), tail(lift=24), ears(back=-8), crest(-20)), "snap"),
+    (6, add(P(ik=0, hips={"p": (0, 0.10, 0.02), "r": (12, 0, 8)}, spine=(12, 0, 4), chest=(8, 0, 6), head=(-10, 0, -6), thigh_r=(90, 0, -4), shin_r=(-10, 0, 0), foot_r=(-16, 0, 0),
+              thigh_l=(-10, 0, 4), mouth=0.8), both("arm", (-24, -36, 0)), both("fore", (34, 0, 0)), tail(lift=18)), "out"),
+    (10, add(P(ik=0, thigh_r=(14, 0, 0), shin_r=(-18, 0, 0), mouth=0.4), tail(lift=4)), "io")], lag=0.7)
+
+
+@clip("Kick", 10, loop=False)
+def kick(f):
+    return KICK.at(f)
 
 
 @clip("Roll", 8)

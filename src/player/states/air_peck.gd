@@ -6,6 +6,7 @@ var _hit: Array[Node] = []
 
 
 func enter(_msg: Dictionary) -> void:
+	player.pump.pump([&"od_body"], cfg().odette_peck_scale, cfg().peck_duration)      # Odette kommt groß zum Vorschein
 	_hit.clear()
 	player.peck_used = true
 	player.velocity.y = 0.0

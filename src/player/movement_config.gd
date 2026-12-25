@@ -55,6 +55,19 @@ extends Resource
 @export_group("Krallenhieb")
 @export var claw_duration: float = 0.35
 @export var claw_range: float = 1.6
+## Schlagfolge: Wer rechtzeitig wieder drückt, hängt den nächsten Hieb an – Pranke rechts, Pranke links, Tritt, Riesenfaust.
+## Je Hieb: Dauer (s), Reichweite (m), Schwung nach vorn (m/s) und wie stark der schlagende Arm oder das Bein anschwillt. Der
+## Wert gilt je Knochen und wirkt dreimal hintereinander (Oberarm, Unterarm, Hand): 1,35 heißt Hand etwa 2,5-fach.
+@export var combo_durations: Array[float] = [0.35, 0.30, 0.33, 0.46]
+@export var combo_ranges: Array[float] = [1.6, 1.6, 1.9, 2.3]
+@export var combo_lunge: Array[float] = [1.5, 1.5, 2.6, 4.2]
+@export var combo_swell: Array[float] = [1.35, 1.35, 1.38, 1.46]
+## Ab diesem Anteil der Dauer darf der nächste Hieb beginnen.
+@export_range(0.3, 1.0) var combo_chain_at: float = 0.62
+## So groß wird Odette, wenn sie zuschlägt (Picken, Bohrer-Stampfer) oder trägt (Flattern).
+@export var odette_peck_scale: float = 2.1
+@export var odette_pound_scale: float = 1.9
+@export var odette_flutter_scale: float = 1.7
 @export var hitstop_time: float = 0.04
 
 @export_group("Rolle")

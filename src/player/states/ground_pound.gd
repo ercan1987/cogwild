@@ -11,6 +11,7 @@ var _land_time: float = 0.0
 func enter(_msg: Dictionary) -> void:
 	_phase = Phase.SPIN
 	player.velocity = Vector3.ZERO
+	player.pump.pump([&"od_body"], cfg().odette_pound_scale, cfg().pound_spin_time + 0.45)      # Odette bohrt groß voran
 
 
 func physics_update(_delta: float) -> void:

@@ -65,7 +65,7 @@ def covered(p):
     """Wie dicht ein Punkt unter einer Grasdecke liegt (1 = direkt darunter, 0 = ab 1,6 m tiefer): dort ist der Fels schattig und bemoost."""
     x, y, z = p.T
     best = np.zeros(len(p))
-    for foot, top, _seed in plan.bodies(x, y):
+    for foot, top, _seed, _flare in plan.bodies(x, y):
         best = np.maximum(best, np.where(foot < 0.6, 1 - np.clip((top - z) / 1.6, 0, 1), 0))
     return best
 
@@ -90,15 +90,15 @@ def shadowed(casters, p, n):
 def terrain(light=False):
     g = gelaende.Grid()
     rock_field, grass_field = gelaende.fields(g)
-    rock = make("Fels", *g.mesh(rock_field), smooth=4, ratio=0.018 if light else 0.42)
-    grass = make("Gras", *g.mesh(grass_field), smooth=5, ratio=0.010 if light else 0.26)
+    rock = make("Fels", *g.mesh(rock_field), smooth=4, ratio=0.0155 if light else 0.42)
+    grass = make("Gras", *g.mesh(grass_field), smooth=5, ratio=0.0095 if light else 0.26)
     del rock_field, grass_field
-    lumps = make("Brocken", *gelaende.boulders(), ratio=0.25 if light else 1.0)
-    sand = make("Sand", *gelaende.sand(1.5 if light else 0.25))
+    lumps = make("Brocken", *gelaende.boulders(light))
+    sand = make("Sand", *gelaende.sand(1.7 if light else 0.25))
     sv, sf, _mids = gelaende.slabs(light)
     slab = make("Platten", sv, sf)
     floor = make("Boden-colonly", *gelaende.walk())
-    wv, wf, depth, shore = gelaende.water(2.4 if light else 0.4)
+    wv, wf, depth, shore = gelaende.water(2.7 if light else 0.4)
     sea = make("Wasser", wv, wf)
     colour(sea, np.column_stack([depth / -plan.SEA_FLOOR, 1 - np.clip(shore / 2.4, 0, 1), np.zeros(len(depth))]))   # R = Tiefe, G = Ufernähe
     cast = (lambda o: shadowed([rock, grass, lumps], *points(o))) if light else (lambda o: 0.0)      # nur die vereinfachte Fassung braucht gemalte Schatten

@@ -33,10 +33,11 @@ def capsule(x, y, a, b, r):
     return np.hypot(x - a[0] - ax * t, y - a[1] - ay * t) - r, t
 
 
-def wobble(x, y, freq, seed=0.0):
-    """Glattes Rauschen in der Ebene aus überlagerten, gegeneinander verdrehten Wellen (-1..1, deterministisch)."""
+def wobble(x, y, freq, seed=0.0, octaves=4):
+    """Glattes Rauschen in der Ebene aus überlagerten, gegeneinander verdrehten Wellen (-1..1, deterministisch). freq in rad/m:
+    die längste Welle misst 6,28 / freq Meter. Weniger Oktaven = nur die großen Formen, ohne Kleingewelle."""
     out, amp, f, total = 0.0, 1.0, freq, 0.0
-    for i in range(4):
+    for i in range(octaves):
         a, b = seed * 1.7 + i * 2.31, seed * 0.9 + i * 1.13
         c, s = np.cos(0.9 * i + seed), np.sin(0.9 * i + seed)
         u, v = (x * c - y * s) * f, (x * s + y * c) * f

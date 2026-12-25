@@ -59,6 +59,16 @@ def add(a, *more):
     return out
 
 
+def mirrored(pose):
+    """Pose spiegeln: rechts und links tauschen, Drehungen um Längs- und Hochachse und der seitliche Versatz wechseln das Vorzeichen."""
+    out = {}
+    for c, v in pose.items():
+        name, dot, kind = c.partition(".")
+        name = name[:-2] + "_l" if name.endswith("_r") else (name[:-2] + "_r" if name.endswith("_l") else name)
+        out[name + dot + kind] = v * [1, -1, -1] if kind == "r" else (v * [-1, 1, 1] if kind == "p" else v)
+    return out
+
+
 def scaled(pose, k):
     return {c: (v ** k if c.endswith(".s") else v * k) for c, v in pose.items()}
 

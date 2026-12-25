@@ -4,6 +4,7 @@ extends PlayerState
 
 
 func enter(_msg: Dictionary) -> void:
+	player.pump.pump([&"od_body"], cfg().odette_flutter_scale, cfg().flutter_duration)      # Odette kommt groß zum Vorschein
 	player.flutter_used = true
 	player.anim.squash(Vector3(1.15, 0.9, 1.15))
 

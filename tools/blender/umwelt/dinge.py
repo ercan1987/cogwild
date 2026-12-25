@@ -177,7 +177,7 @@ def fence(b):
             if not on_grass or rng.uniform() < 0.12:
                 last = None
                 continue
-            top = np.array([px + rng.uniform(-0.05, 0.05), py + rng.uniform(-0.05, 0.05), z + rng.uniform(0.85, 1.05)])
+            top = np.array([px + rng.uniform(-0.2, 0.2), py + rng.uniform(-0.2, 0.2), z + rng.uniform(0.75, 1.15)])      # schiefe Pfosten
             b.solid = True
             b.tube([(px, py, z - 0.3), top], [0.10, 0.085], 6, WOOD0, WOOD1)
             b.lathe([(0.11, 0.0), (0.12, 0.06), (0.0, 0.12)], 6, WOOD1, WOOD2, 0.0, top - [0, 0, 0.02])

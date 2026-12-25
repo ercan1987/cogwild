@@ -8,8 +8,8 @@ import probe_plan as plan
 from felder import polyline, smax, smin, step, wobble, wobble3
 
 CELL = 0.12
-LO, HI = (-27.0, -12.5, -2.7), (27.0, 31.4, 19.6)
-LIP = 0.30                                              # so weit steht die Grasdecke über die Felswand hinaus
+LO, HI = (-29.5, -12.5, -2.7), (29.5, 31.4, 19.6)
+LIP = plan.LIP                                          # so weit steht die Grasdecke über die Felswand hinaus
 
 
 class Grid:
@@ -32,10 +32,12 @@ def walls(g):
     return bulge + bands
 
 
-def body(g, foot, top, shape, flare=0.09):
-    """Felskörper unter einem Grundriss: Wand um LIP zurückgesetzt, nach unten breiter werdend, oben flach unter der Grasdecke."""
+def body(g, foot, top, shape, flare):
+    """Felskörper unter einem Grundriss: Wand um LIP zurückgesetzt, nach unten breiter werdend (flare je Meter; an Geröllhängen so
+    viel, dass ein begehbarer Hang entsteht – dort sind die Buckel der Wand flacher), oben unter der Grasdecke."""
     depth = np.clip(top - g.z, 0, 4.0)
-    return smax(foot + LIP + shape - flare * depth, g.z - (top - 0.16), 0.16)
+    rough = 1.0 - 0.6 * np.clip((flare - plan.WALL) / plan.SCREE, 0, 1)
+    return smax(foot + LIP + shape * rough - flare * depth, g.z - (top - 0.16), 0.16)
 
 
 def cap(g, foot, top, x2, y2, seed):
@@ -57,9 +59,9 @@ def fields(g):
     up = plan.tower(x2, y2)[0].astype(np.float32)[:, :, None]
     trench = trench.astype(np.float32)[:, :, None]
     rock = grass = None
-    for foot, top, seed in plan.bodies(x2, y2):
-        foot, top = foot.astype(np.float32)[:, :, None], np.asarray(top, np.float32)[:, :, None]
-        piece, lid = body(g, foot, top, shape), cap(g, foot, top - trench, x2, y2, seed)
+    for foot, top, seed, flare in plan.bodies(x2, y2):
+        foot, top, flare = foot.astype(np.float32)[:, :, None], np.asarray(top, np.float32)[:, :, None], np.asarray(flare, np.float32)[:, :, None]
+        piece, lid = body(g, foot, top, shape, flare), cap(g, foot, top - trench, x2, y2, seed)
         rock = piece if rock is None else smin(rock, piece, 0.3)
         grass = lid if grass is None else np.minimum(grass, lid)
     rock = smin(rock, smax(up + 1.3 * shape - 0.05 * np.clip(13.0 - g.z, 0, 6), g.z - plan.TOWER_TOP, 0.3), 0.5)
@@ -111,8 +113,8 @@ def water(cell=0.4, half=34.0, far=(42.0, 56.0, 80.0, 130.0, 220.0, 420.0)):
     edge = np.maximum(np.abs(x), np.abs(y))
     depth = np.maximum(depth, -plan.SEA_FLOOR * step(24.0, half - 1.0, edge))      # zum Rand des feinen Netzes hin überall volle Tiefe: keine Kante im Meer
     shore = depth * 3.4
-    for foot, _top, _seed in plan.bodies(x, y):
-        shore = np.minimum(shore, np.maximum(foot + LIP, 0))
+    for foot, top, _seed, flare in plan.bodies(x, y):
+        shore = np.minimum(shore, np.maximum(foot + LIP - flare * np.clip(top, 0, 4.0), 0))      # Fuß der Wand oder des Geröllhangs auf Meereshöhe
     shore = np.minimum(shore, np.maximum(np.hypot(x - plan.LIGHT[0], y - plan.LIGHT[1]) - plan.LIGHT_R, 0))      # Felssockel des Leuchtturms
     for (cx, cy, cz), (rx, ry, rz) in plan.BOULDERS:
         if abs(cz) < rz:                                          # ragt aus dem Wasser
@@ -134,11 +136,11 @@ def blob(rings=14, seg=22, power=2.0):
     return v.astype(np.float32), np.array(f, np.int32)
 
 
-def boulders():
-    """Felsbrocken: runde, leicht kantige Klumpen mit Buckeln."""
+def boulders(light=False):
+    """Felsbrocken: runde, leicht kantige Klumpen mit Buckeln. light = sparsame Fassung mit wenigen Flächen je Brocken."""
     vs, fs, n = [], [], 0
     for i, (c, r) in enumerate(plan.BOULDERS):
-        v, f = blob(12, 18, 3.4)                                # kantig-rund wie ein abgeschliffener Klotz
+        v, f = blob(5, 8, 3.4) if light else blob(12, 18, 3.4)  # kantig-rund wie ein abgeschliffener Klotz
         rng = np.random.default_rng(100 + i)
         for _ in range(4):                                      # ein paar schräge Flächen abschleifen
             face = rng.normal(size=3)
@@ -149,6 +151,9 @@ def boulders():
         yaw = rng.uniform(0, 6.283)
         v = v @ np.array([[np.cos(yaw), -np.sin(yaw), 0], [np.sin(yaw), np.cos(yaw), 0], [0, 0, 1]]).T
         v = v * (1 + 0.10 * wobble3(v[:, 0] * 2 + i, v[:, 1] * 2, v[:, 2] * 2, 1.1, i)[:, None]) * np.array(r) + np.array(c)
+        if r[2] > 1.7 * max(r[0], r[1]):                        # Felszahn: steht schief
+            up = (v[:, 2] - (c[2] - r[2]))[:, None]
+            v = v + np.array([rng.uniform(-0.15, 0.15), rng.uniform(-0.15, 0.15), 0.0]) * up
         vs.append(v)
         fs.append(f + n)
         n += len(v)
@@ -172,10 +177,10 @@ def slabs(light=False):
         size = np.array([depth * 0.5 * rng.uniform(0.86, 0.98), rng.uniform(0.78, 0.95) if narrow else rng.uniform(1.15, 1.5), 0.20])
         v, f = blob(3, 6, 5.0) if light else blob(8, 16, 5.0)
         v = v * (1 + 0.035 * wobble3(v[:, 0] * 3 + at, v[:, 1] * 3, v[:, 2] * 3, 1.0, at)[:, None]) * size
-        yaw = np.arctan2(d[1], d[0]) + rng.uniform(-0.09, 0.09)
+        yaw = np.arctan2(d[1], d[0]) + rng.uniform(-0.24, 0.24)             # schief verlegt
         cs, sn = np.cos(yaw), np.sin(yaw)
         top = h[mid] + 0.07 + rng.uniform(-0.02, 0.03) + (0.05 if slope > 0.17 else 0.0)
-        world = np.column_stack([c[0] + v[:, 0] * cs - v[:, 1] * sn + rng.uniform(-0.12, 0.12), c[1] + v[:, 0] * sn + v[:, 1] * cs, top - 0.20 + v[:, 2]])
+        world = np.column_stack([c[0] + v[:, 0] * cs - v[:, 1] * sn + rng.uniform(-0.2, 0.2), c[1] + v[:, 0] * sn + v[:, 1] * cs, top - 0.20 + v[:, 2] + v[:, 1] * rng.uniform(-0.09, 0.09)])      # verrutscht und leicht gekippt
         vs.append(world)
         fs.append(f + n)
         mids.append((c[0], c[1], top))

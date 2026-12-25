@@ -89,6 +89,16 @@
 - Materialien der Modellteile setzt `src/visual/material_slots.gd`; dort auch `no_shadow` für Netze, die keinen Schatten werfen sollen. Nicht als Änderung an den Unterknoten der .glb speichern: das geht beim Export verloren (Textlisten in abgeleiteten Szenen ebenso). Den Web-Build immer im Browser testen.
 - Browser-Renderer: `discard` an Federn erzeugt helle Pünktchen, deshalb dort abgeschaltet; dunkle Punktfarben werden im Shader aufgehellt.
 
+**Schlagfolge und Odettes große Auftritte (25.12.2026)**
+- Sein Wunsch: Standard-Attacke des Otters als Drei- oder Vierfach-Kombo wie bei Donkey Kong, Arme und Beine beim Schlagen vergrößert; bei Odettes Attacken soll sie richtig zum Vorschein kommen und deutlich größer sein.
+- Schlagfolge (`src/player/states/claw_attack.gd`): Wer am Boden rechtzeitig wieder Angriff drückt, hängt den nächsten Hieb an – Pranke rechts (`Claw`), Pranke links (`ClawL`, gespiegelt), Tritt (`Kick`, neu), Riesenfaust (`Ram`). Jeder Hieb trifft neu, schiebt Marlo ein Stück vor und richtet ihn nach dem Stick aus; beim vierten wackelt die Kamera. Der erste Hieb ist unverändert der Krallenhieb aus `CLAUDE.md` (0,35 s, 1,6 m).
+- Werte in `MovementConfig`: `combo_durations` 0,35 / 0,30 / 0,33 / 0,46 s, `combo_ranges` 1,6 / 1,6 / 1,9 / 2,3 m, `combo_lunge`, `combo_swell`, `combo_chain_at` 0,62 (ab diesem Anteil der Dauer beginnt der nächste Hieb; gedrückt werden darf ab 0,2).
+- Anschwellen: `src/visual/limb_pump.gd` (ein `SkeletonModifier3D`, hängt sich über `src/player/player_pump.gd` ans Skelett) streckt Knochen nach der Animation kurz und lässt sie wieder abklingen. Beim Hieb Oberarm, Unterarm und Hand bzw. Oberschenkel, Unterschenkel und Fuß je mit 1,35 bis 1,46 – die Hand wird damit etwa 2,5-fach, die Riesenfaust etwa 3-fach.
+- Odette: Beim Picken wächst sie auf das 2,1-Fache (`odette_peck_scale`), beim Bohrer-Stampfer auf das 1,9-Fache (`odette_pound_scale`), beim Flattern auf das 1,7-Fache (`odette_flutter_scale`) – jeweils der Knochen `od_body` mit allem, was daran hängt.
+- Neu in der Figuren-Pipeline: `motion.mirrored(pose)` spiegelt eine Pose (rechts/links); Clips `ClawL` und `Kick` in `clips_moves.py`.
+- Geprüft: Film aus `tools/tests/kombo_film.tscn` (vier Hiebe von vorn, dann Picken, Flattern und Stampfer von hinten) Bild für Bild angesehen, Bild `docs/konzept/helden_3d/schlagfolge.jpg`; `phase1_check` („Krallenhieb – Dummy getroffen“) und `phase3b_check` („Krallenhieb sprengt Felsen nicht“) ohne Fehlschlag.
+- Offen: Gegen Gegner ist nur der erste Hieb geprüft, die Folge nicht. Kein Ton, keine Treffer-Effekte je Hieb. Ob sich das Zeitfenster am Handy gut anfühlt, kann nur er sagen. Der Unterwasser-Torpedo zeigt Odette nicht größer. `CLAUDE.md` nennt weiter nur den einzelnen Krallenhieb.
+
 **Animationen: dritte Runde (25.12.2026) – die offenen Bewegungen, alle im Level geprüft**
 - Rückmeldung zur zweiten Fassung (25.12.2026): „Schon sehr viel besser. Jetzt die anderen offenen Animationen bauen. Danach müssen wir uns um die Level-Grafik kümmern.“
 - Jetzt 38 Animationen. Neu (`clips_extra.py`, `clips_talk.py`, `clips_water.py`):

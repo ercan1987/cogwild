@@ -427,6 +427,40 @@ def palm_trunks():
         dinge.HARD.tube(line, [0.42 * size] * 2 + [0.30 * size] * 4, 6, grey, grey)
 
 
+def clutter(b):
+    """Durcheinander, wie es in so einer Welt herumliegt: Treibholz und schiefe Kisten am Strand, stehende und umgestürzte Steinsäulen
+    einer alten Anlage im Gras."""
+    rng = np.random.default_rng(55)
+    b.solid = True
+    for x, y, yaw, length in ((-12.5, -12.8, 0.4, 2.6), (6.5, -14.6, 2.1, 3.2), (14.5, -11.8, 1.2, 2.2), (-2.5, -15.6, 2.8, 1.8), (-15.5, -7.5, 0.9, 2.4)):
+        at, d = np.array([x, y, plan.height(x, y) + 0.14]), np.array([np.cos(yaw), np.sin(yaw), 0.0]) * length / 2
+        b.tube([at - d, at + [0, 0, 0.06], at + d + [0, 0, rng.uniform(0.0, 0.25)]], [0.17, 0.15, 0.11], 6, lin("#8a7458"), lin("#cdb897"))
+    for x, y, yaw, tilt, size in ((-6.5, 3.2, 0.3, 0.12, (0.9, 0.9, 2.2)), (-7.6, 4.3, 1.1, 1.35, (0.8, 0.8, 2.6)), (7.5, 3.4, 0.6, 0.2, (1.0, 0.9, 1.5)), (2.5, 14.6, 0.2, 0.1, (1.1, 1.0, 2.8)),
+                                 (4.2, 15.6, 2.0, 1.45, (0.9, 0.9, 2.4)), (-10.5, 17.5, 0.9, 0.18, (1.0, 1.0, 1.9)), (13.6, 13.8, 0.5, 0.3, (0.9, 0.8, 1.6))):
+        b.push((x, y, plan.height(x, y) - 0.2), yaw=yaw, pitch=tilt)
+        b.box((0, 0, size[2] / 2), size, lin("#d8ccb2") * rng.uniform(0.85, 1.0), dinge.STONE)
+        b.box((0, 0, size[2] + 0.12), (size[0] + 0.25, size[1] + 0.25, 0.24), lin("#9a8f7c"), dinge.STONE)
+        b.pop()
+    for x, y, yaw, tilt in ((-9.5, -11.6, 0.7, 0.3), (12.2, -13.6, 2.2, -0.25), (-13.6, -9.4, 1.6, 0.5)):
+        b.push((x, y, plan.height(x, y) + 0.2), yaw=yaw, roll=tilt)
+        crate(b, (0, 0, 0.15), 0.7)
+        b.pop()
+    placed = []
+    for _ in range(400):                                                  # alte Zahnräder der Klapperklippen: halb im Boden versunken, schief
+        x, y, radius = rng.uniform(-20, 20), rng.uniform(-16, 25), rng.uniform(0.9, 1.9)
+        px, py = np.array([x]), np.array([y])
+        free = min(float(plan.path_distance(px, py)[0]) - 2.6, float(plan.places(px, py)[0]) - 1.5, float(plan.tower(px, py)[1][0]) - 1.0,
+                   np.hypot(x - plan.POND[0], y - plan.POND[1]) - plan.POND_R - 2.0)
+        rocks = any(np.hypot(x - c[0], y - c[1]) < radius + max(r[0], r[1]) + 0.3 for c, r in plan.BOULDERS)
+        if len(placed) >= 7 or free < radius or rocks or plan.height(x, y) < 0.4 or any(np.hypot(x - p[0], y - p[1]) < 7.0 for p in placed):
+            continue
+        placed.append((x, y))
+        b.push((x, y, plan.height(x, y) + radius * rng.uniform(-0.15, 0.3)), yaw=rng.uniform(0, 6.28), pitch=rng.uniform(0.75, 1.35))
+        b.cog(radius, 9, radius * 0.2, lin("#7a4f36") * rng.uniform(0.8, 1.0), lin("#c8894a"), spokes=4)
+        b.pop()
+    b.solid = False
+
+
 def build():
     """Alle Netze der Orte: {"Orte": festes Netz, "Laub": Kronen, "Felsen": Felssockel}, dazu das Flügelkreuz der Mühle."""
     b, leaf, rock = Build(), Build(), Build()
@@ -436,6 +470,7 @@ def build():
     lighthouse(b, rock)
     floaters(b, leaf, rock)
     decor(b)
+    clutter(b)
     palm_trunks()
     return {"Orte": b.data(), "Laub": leaf.data(), "Felsen": rock.data()}, mill_sails()
 
