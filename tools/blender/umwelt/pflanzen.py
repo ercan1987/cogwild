@@ -195,7 +195,7 @@ def vine(seed, length=1.3, leaves=9):
     return s.data()
 
 
-def water_lily(seed, pads=3):
+def water_lily(seed, pads=3, light=False):
     rng, s = np.random.default_rng(seed), Shape()
     for i in range(pads):
         a = 2 * np.pi * i / pads + rng.uniform(-0.4, 0.4)
@@ -205,7 +205,7 @@ def water_lily(seed, pads=3):
         ang = cut + np.linspace(0.22, 2 * np.pi - 0.22, 11)
         pts = [c] + [c + [r * np.cos(q), r * np.sin(q), 0.01] for q in ang]
         s.add(pts, [(0, 1 + k, 2 + k) for k in range(10)], [np.append(lin("#2f8a3a"), 0)] + [np.append(lin("#63b548"), 0)] * 11)
-    for ring, (n, lean, size) in enumerate(((7, 68, 0.13), (6, 40, 0.11), (4, 15, 0.08))):
+    for ring, (n, lean, size) in enumerate(((7, 68, 0.13), (6, 40, 0.11), (4, 15, 0.08))[:1 if light else 3]):
         for j in range(n):
             s.blade((0, 0, 0.03), 2 * np.pi * (j + 0.5 * ring) / n, size, size * 0.42, lean - 25, lean, 3, lin("#f08fb4"), lin("#ffd7e6"), round_tip=0.5, fold=0.3, wind=0.0)
     s.disc((0, 0, 0.07), 0.03, 6, lin("#ffcf3a"))
@@ -273,11 +273,11 @@ def pebble(seed, rings=4, seg=7):
 def kit(light=False):
     """Alle Pflanzen: name -> (Punkte, Flächen, Farben). light = sparsame Fassung für Browser und Handy."""
     return {
-        "Gras": grass_tuft(1, 4 if light else 9, 2 if light else 4, light=light), "GrasB": grass_tuft(2, 4 if light else 8, 2 if light else 4, 0.38, light=light),
+        "Gras": grass_tuft(1, 3 if light else 9, 2 if light else 4, light=light), "GrasB": grass_tuft(2, 3 if light else 8, 2 if light else 4, 0.38, light=light),
         "Hochgras": tall_grass(3, 5 if light else 8, 3 if light else 5),
         "BlumeWeiss": flower(4, lin("#fffdf2"), lin("#ffc932"), 1 if light else 3, 5 if light else 9, 2 if light else 3),
         "BlumeRosa": flower(5, lin("#ff9cc0"), lin("#ffe07a"), 1 if light else 3, 5 if light else 8, 2 if light else 3),
         "BlumeGelb": flower(6, lin("#ffd83a"), lin("#e07a1a"), 1 if light else 3, 5 if light else 8, 2 if light else 3), "Farn": fern(7, 5 if light else 15, 2 if light else 9),
-        "Grossblatt": big_leaf(8, 5 if light else 6, 5 if light else 8), "Schilf": reeds(9, 4 if light else 7, 1 if light else 3), "Ranke": vine(10, 1.3, 3 if light else 9),
-        "Seerose": water_lily(11), "Kiesel": pebble(14, 2 if light else 5, 5 if light else 9), "KieselB": pebble(15, 2 if light else 4, 5 if light else 8), "Palme": palm(12, 6.4, 8 if light else 11, 0.16, light), "PalmeB": palm(13, 5.2, 8 if light else 10, 0.30, light),
+        "Grossblatt": big_leaf(8, 4 if light else 6, 4 if light else 8), "Schilf": reeds(9, 4 if light else 7, 1 if light else 3), "Ranke": vine(10, 1.3, 3 if light else 9),
+        "Seerose": water_lily(11, 2 if light else 3, light), "Kiesel": pebble(14, 2 if light else 5, 5 if light else 9), "KieselB": pebble(15, 2 if light else 4, 5 if light else 8), "Palme": palm(12, 6.4, 8 if light else 11, 0.16, light), "PalmeB": palm(13, 5.2, 8 if light else 10, 0.30, light),
     }

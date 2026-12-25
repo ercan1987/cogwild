@@ -12,6 +12,7 @@ BRASS0, BRASS1 = lin("#9a6a12"), lin("#f0c04a")
 GOLD0, GOLD1 = lin("#e09a10"), lin("#ffe066")
 ROPE, CLOTH_A, CLOTH_B = lin("#c8a56a"), lin("#e8674a"), lin("#f7ead0")
 BOAT, LANTERN = (-5.9, -13.3), (-8.1, -11.9)
+LIGHT = False                                             # sparsame Fassung für Browser und Handy: weniger Seiten und Segmente (setzt das Bauskript)
 TOWER_COGS = [(-70.8, 13.2, 1.75, 12, -0.45), (-44.0, 12.9, 1.15, 9, 0.30), (-101.0, 15.6, 0.85, 8, 0.30)]   # Winkel am Turm, Höhe, Radius, Zähne, Abstand zur Wand
 ISLANDS = [(-78, 86, 17, 15), (58, 128, 24, 22), (118, 34, 13, 10), (-128, 14, 15, 9), (14, 176, 30, 27), (-34, 120, 9, 13)]
 
@@ -38,6 +39,9 @@ class Build(Shape):
     def add(self, v, f, c):
         super().add(np.asarray(v, float) @ self.r.T + self.p, f, c)
 
+    def tube(self, line, radii, sides, col0, col1, wind=0.0):
+        super().tube(line, radii, min(sides, 4) if LIGHT else sides, col0, col1, wind)
+
     def box(self, centre, size, col, metal=0.0, yaw=0.0):
         half, turn = np.array(size) / 2.0, rot(yaw)
         for normal, shade in (((1, 0, 0), 0.86), ((-1, 0, 0), 0.74), ((0, 1, 0), 0.80), ((0, -1, 0), 0.94), ((0, 0, 1), 1.08), ((0, 0, -1), 0.55)):
@@ -49,6 +53,7 @@ class Build(Shape):
 
     def lathe(self, profile, sides, col0, col1, metal=0.0, centre=(0, 0, 0), wob=0.0, seed=0.0):
         """Drehkörper um die z-Achse aus einem Profil (Radius, Höhe); wob beult ihn unregelmäßig aus."""
+        sides = max(5, int(sides * 0.55)) if LIGHT else sides
         prof, w = np.array(profile, float), sides + 1
         pts, cols = [], []
         for i, (r, z) in enumerate(prof):
@@ -59,14 +64,17 @@ class Build(Shape):
                 cols.append(np.append((col0 + (col1 - col0) * i / (len(prof) - 1)) * (0.84 + 0.16 * np.cos(q - 0.8)), metal))
         self.add(pts, [(i * w + s, i * w + s + 1, (i + 1) * w + s + 1, (i + 1) * w + s) for i in range(len(prof) - 1) for s in range(sides)], cols)
 
-    def cog(self, radius, teeth, thick, col0, col1, metal=1.0, spokes=5):
-        """Zahnrad flach in der xy-Ebene (Achse z): Zahnkranz, Speichen, Nabe."""
+    def cog(self, radius, teeth, thick, col0, col1, metal=1.0, spokes=5, simple=False):
+        """Zahnrad flach in der xy-Ebene (Achse z): Zahnkranz, Speichen, Nabe. simple = spitze Zähne aus je zwei Punkten."""
+        if LIGHT:
+            teeth, spokes = max(6, teeth - 3), 3
+        tooth = ((0.0, 0.86), (0.3, 1.0)) if simple else ((0.0, 0.86), (0.14, 1.0), (0.46, 1.0), (0.60, 0.86))
         ang, rad = [], []
         for t in range(teeth):
-            for frac, r in ((0.0, 0.86), (0.14, 1.0), (0.46, 1.0), (0.60, 0.86)):
+            for frac, r in tooth:
                 ang.append(2 * np.pi * (t + frac) / teeth)
                 rad.append(r * radius)
-        ang, rad, m, h = np.array(ang), np.array(rad), teeth * 4, thick / 2
+        ang, rad, m, h = np.array(ang), np.array(rad), teeth * len(tooth), thick / 2
         outer = np.column_stack([rad * np.cos(ang), rad * np.sin(ang)])
         inner = np.column_stack([np.cos(ang), np.sin(ang)]) * radius * 0.64
         ring = [(i, m + i, m + (i + 1) % m, (i + 1) % m) for i in range(m)]
@@ -86,7 +94,7 @@ class Build(Shape):
 
 def boat(b):
     """Ruderboot mit Mast, gestreiftem Segel und Messingrad, liegt schräg auf dem Strand."""
-    length, width, deep, n, k = 4.6, 0.98, 0.78, 16, 9
+    length, width, deep, n, k = (4.6, 0.98, 0.78, 9, 5) if LIGHT else (4.6, 0.98, 0.78, 16, 9)
     us, ss = np.linspace(-1, 1, n + 1), np.linspace(-1, 1, 2 * k + 1)
     half = lambda u: width * max(1 - abs(u) ** 2.6, 0) ** 0.55
     sheer = lambda u: 0.42 * u * u + 0.10 * max(u, 0) ** 3
@@ -105,7 +113,7 @@ def boat(b):
         b.box((u * length / 2, 0, sheer(u) - 0.20), (0.30, 2 * half(u) * 0.93, 0.05), WOOD2 * 0.9)
     b.tube([(0.35, 0, -deep + 0.1), (0.35, 0, 1.6), (0.37, 0.02, 3.3)], [0.075, 0.062, 0.045], 7, WOOD0 * 1.2, WOOD1)                       # Mast
     b.tube([(0.35, -1.05, 2.80), (0.35, 0, 2.86), (0.35, 1.05, 2.80)], [0.035, 0.045, 0.035], 5, WOOD1, WOOD1)                              # Rah
-    rows, cols_n = 8, 12                                                 # Segel: hängt von der Rah, bauscht sich, senkrechte Streifen
+    rows, cols_n = (4, 6) if LIGHT else (8, 12)                          # Segel: hängt von der Rah, bauscht sich, senkrechte Streifen
     pts, cols = [], []
     for i in range(rows + 1):
         t = i / rows
@@ -217,13 +225,18 @@ def tower_cogs():
 
 def path_cogs(spacing=4.4):
     """Schwebende Gold-Zahnräder entlang des Wegs."""
+    line = polyline(plan.PATH, 6.6 if LIGHT else spacing)[0][1:]
+    z = plan.ground(line[:, 0], line[:, 1])
+    return [(f"Zahnrad{i + 1:02d}", gold_cog(), (x, y, h + 1.25), (0, 0, 0)) for i, ((x, y), h) in enumerate(zip(line, z))]
+
+
+def gold_cog():
+    """Ein schwebendes Gold-Zahnrad (steht aufrecht, dreht sich im Spiel um die Hochachse)."""
     b = Build()
     b.push(roll=np.pi / 2)
-    b.cog(0.33, 8, 0.10, GOLD0, GOLD1, spokes=4)
+    b.cog(0.33, 8, 0.10, GOLD0, GOLD1, spokes=4, simple=LIGHT)
     b.pop()
-    line = polyline(plan.PATH, spacing)[0][1:]
-    z = plan.ground(line[:, 0], line[:, 1])
-    return [(f"Zahnrad{i + 1:02d}", b.data(), (x, y, h + 1.25), (0, 0, 0)) for i, ((x, y), h) in enumerate(zip(line, z))]
+    return b.data()
 
 
 def waterfall():

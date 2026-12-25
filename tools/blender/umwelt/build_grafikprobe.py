@@ -70,20 +70,38 @@ def covered(p):
     return best
 
 
+SUN = np.array([0.4132, -0.4924, 0.766])                  # Richtung zur Sonne wie der Knoten „Sonne“ der Szene (hier in Blender-Achsen)
+
+
+def shadowed(casters, p, n):
+    """Liegt ein Punkt im Schlagschatten des Geländes (1) oder in der Sonne (0)? Für die vereinfachte Fassung, die im Spiel keine
+    Schatten rechnet: Der Schatten wird in die Punktfarbe gemalt. Flächen, die von der Sonne wegzeigen, bleiben unberührt."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    deps = bpy.context.evaluated_depsgraph_get()
+    trees = [BVHTree.FromObject(o, deps) for o in casters]
+    sun, out = Vector(SUN), np.zeros(len(p))
+    for i in np.flatnonzero(n @ SUN > 0.05):
+        start = Vector(p[i] + n[i] * 0.12 + SUN * 0.15)
+        out[i] = float(any(t.ray_cast(start, sun, 90.0)[0] is not None for t in trees))
+    return out
+
+
 def terrain(light=False):
     g = gelaende.Grid()
     rock_field, grass_field = gelaende.fields(g)
-    rock = make("Fels", *g.mesh(rock_field), smooth=4, ratio=0.026 if light else 0.42)
-    grass = make("Gras", *g.mesh(grass_field), smooth=5, ratio=0.013 if light else 0.26)
+    rock = make("Fels", *g.mesh(rock_field), smooth=4, ratio=0.018 if light else 0.42)
+    grass = make("Gras", *g.mesh(grass_field), smooth=5, ratio=0.010 if light else 0.26)
     del rock_field, grass_field
-    lumps = make("Brocken", *gelaende.boulders(), ratio=0.35 if light else 1.0)
-    sand = make("Sand", *gelaende.sand(1.25 if light else 0.25))
-    sv, sf, _mids = gelaende.slabs()
-    slab = make("Platten", sv, sf, ratio=0.12 if light else 1.0)
+    lumps = make("Brocken", *gelaende.boulders(), ratio=0.25 if light else 1.0)
+    sand = make("Sand", *gelaende.sand(1.5 if light else 0.25))
+    sv, sf, _mids = gelaende.slabs(light)
+    slab = make("Platten", sv, sf)
     floor = make("Boden-colonly", *gelaende.walk())
-    wv, wf, depth, shore = gelaende.water(1.5 if light else 0.4)
+    wv, wf, depth, shore = gelaende.water(2.4 if light else 0.4)
     sea = make("Wasser", wv, wf)
-    colour(sea, np.column_stack([depth / 3.0, 1 - np.clip(shore / 2.4, 0, 1), np.zeros(len(depth))]))   # R = Tiefe, G = Ufernähe
+    colour(sea, np.column_stack([depth / -plan.SEA_FLOOR, 1 - np.clip(shore / 2.4, 0, 1), np.zeros(len(depth))]))   # R = Tiefe, G = Ufernähe
+    cast = (lambda o: shadowed([rock, grass, lumps], *points(o))) if light else (lambda o: 0.0)      # nur die vereinfachte Fassung braucht gemalte Schatten
     # Fels: R = Helligkeit (Sockel und Stellen unter der Grasdecke dunkler), G = Moos, B = Nässe an der Wasserlinie
     for o in (rock, lumps):
         p, n = points(o)
@@ -92,17 +110,17 @@ def terrain(light=False):
         shade = np.clip(0.80 + 0.22 * n[:, 2] + 0.22 * (0.5 - cave) - 0.30 * under ** 2, 0, 1)
         ledge = np.clip(n[:, 2] - 0.74, 0, 1) * (wobble3(p[:, 0], p[:, 1], p[:, 2], 0.9, 5.0) > 0.12)       # Moos nur fleckweise auf Simsen und direkt unter der Grasdecke
         moss = np.clip(step(0.82, 1.0, under) * 0.85 + (0.0 if light else 0.6) * ledge, 0, 1)      # im groben Netz würden Moosflecken zu Flächen verlaufen
-        colour(o, np.column_stack([shade, moss, step(0.55, -0.15, p[:, 2])]))
+        colour(o, np.column_stack([shade * (1 - 0.40 * cast(o)), moss, step(0.55, -0.15, p[:, 2])]))
     # Gras: R = Helligkeit (Unterseite und Lappen dunkler), G = Erde (unter dem Weg), B = Farbwechsel in großen Flecken
     p, n = points(grass)
-    colour(grass, np.column_stack([np.clip(0.55 + 0.45 * n[:, 2], 0, 1), step(1.7, 1.1, plan.path_distance(p[:, 0], p[:, 1])) * (n[:, 2] > 0.5),
+    colour(grass, np.column_stack([np.clip(0.55 + 0.45 * n[:, 2], 0, 1) * (1 - 0.42 * cast(grass)), step(1.7, 1.1, plan.path_distance(p[:, 0], p[:, 1])) * (n[:, 2] > 0.5),
                                    0.5 + 0.5 * wobble(p[:, 0], p[:, 1], 0.18, 31.0)]))
     # Sand: R = Nässe (am Wasser und darunter), G = Farbwechsel, B = Tiefe unter Wasser
     p, n = points(sand)
-    colour(sand, np.column_stack([step(0.32, -0.05, p[:, 2]), 0.5 + 0.5 * wobble(p[:, 0], p[:, 1], 0.25, 13.0), np.clip(-p[:, 2] / 2.6, 0, 1)]))
+    colour(sand, np.column_stack([step(0.32, -0.05, p[:, 2]), (0.5 + 0.5 * wobble(p[:, 0], p[:, 1], 0.25, 13.0)) * (1 - 0.9 * cast(sand)), np.clip(-p[:, 2] / 2.6, 0, 1)]))
     # Platten: R = Helligkeit (Oberseite hell), G = Farbwechsel je Platte
     p, n = points(slab)
-    colour(slab, np.column_stack([np.clip(0.5 + 0.5 * n[:, 2], 0, 1), 0.10 + 0.10 * wobble(p[:, 0] * 0.6, p[:, 1] * 0.6, 0.5, 3.0), np.zeros(len(p))]))      # G = wenig Moos: die Platten bleiben hell
+    colour(slab, np.column_stack([np.clip(0.5 + 0.5 * n[:, 2], 0, 1) * (1 - 0.40 * cast(slab)), 0.10 + 0.10 * wobble(p[:, 0] * 0.6, p[:, 1] * 0.6, 0.5, 3.0), np.zeros(len(p))]))      # G = wenig Moos: die Platten bleiben hell
     return [rock, lumps, grass, sand, slab, floor, sea]
 
 
@@ -156,15 +174,18 @@ def raw(name, data, at=(0, 0, 0), turn=(0, 0, 0)):
     return o
 
 
-def props():
-    """Requisiten: ein Netz für alles Feste, eigene Knoten für alles, was sich dreht oder ein eigenes Material hat."""
+def props(light=False):
+    """Requisiten: ein Netz für alles Feste, eigene Knoten für alles, was sich dreht oder ein eigenes Material hat.
+    light = sparsame Fassung (weniger Seiten und Segmente, weniger Gold-Zahnräder)."""
+    dinge.LIGHT = light
     objs = [raw("Dinge", dinge.static()), raw("Wasserfall", dinge.waterfall()), raw("Teich", dinge.pond()), raw("Inseln", dinge.islands())]
     objs += [raw(*cog) for cog in dinge.tower_cogs() + dinge.path_cogs()]
     places, sails = orte.build()
-    objs += [raw(name, data) for name, data in places.items()] + [raw(*sails), raw("Stoss-colonly", orte.collision())]
+    objs += [raw(name, data) for name, data in places.items()] + [raw(*sails), raw("Stoss-colonly", orte.collision())] + [raw(*cog) for cog in orte.extra_cogs()]
     for o in objs:
         o.data.calc_loop_triangles()
-    print("Dinge:", sum(len(o.data.loop_triangles) for o in objs), "Dreiecke in", len(objs), "Netzen")
+    print("Dinge:", sum(len(o.data.loop_triangles) for o in objs if "colonly" not in o.name), "Dreiecke in", len(objs), "Netzen")
+    dinge.LIGHT = False
     return objs
 
 
@@ -198,6 +219,8 @@ def main():
     if "dinge" in parts:
         fresh()
         export("dinge", props())
+        fresh()
+        export("dinge_leicht", props(light=True))
 
 
 main()

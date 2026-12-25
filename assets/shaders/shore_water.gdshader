@@ -42,7 +42,8 @@ void fragment() {
 	// Lichtnetz auf der Oberfläche in den flachen Zonen
 	float glint = smoothstep(0.55, 0.9, pattern) * (1.0 - depth) * sparkle * 0.25;
 	ALBEDO = mix(col + glint, foam_color.rgb, foam);
-	ALPHA = mix(mix(shore_alpha, deep_alpha, smoothstep(0.0, 0.40, depth)), 1.0, foam);
+	float deep = mix(deep_alpha, 1.0, smoothstep(0.85, 1.0, depth));      // ganz draußen deckt das Wasser: dort liegt kein Meeresboden mehr
+	ALPHA = mix(mix(shore_alpha, deep, smoothstep(0.0, 0.40, depth)), 1.0, foam);
 	ROUGHNESS = mix(0.30, 0.7, foam);
 	SPECULAR = 0.25;
 	EMISSION = ALBEDO * 0.10;

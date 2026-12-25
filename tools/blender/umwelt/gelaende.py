@@ -153,8 +153,9 @@ def boulders():
     return np.vstack(vs).astype(np.float32), np.vstack(fs)
 
 
-def slabs():
-    """Steinplatten des Wegs: breite, abgerundete Tritte; am Hang als Stufen. Gibt (Punkte, Vierecke, Mitten) zurück."""
+def slabs(light=False):
+    """Steinplatten des Wegs: breite, abgerundete Tritte; am Hang als Stufen. Gibt (Punkte, Vierecke, Mitten) zurück.
+    light = sparsame Fassung mit wenigen Flächen je Platte."""
     rng = np.random.default_rng(5)
     vs, fs, mids, n = [], [], [], 0
     line, dirs = polyline(plan.PATH, 0.05)
@@ -167,7 +168,7 @@ def slabs():
         mid = min(at + int(depth / 0.05 / 2), len(line) - 1)
         c, d = line[mid], dirs[mid]
         size = np.array([depth * 0.5 * rng.uniform(0.86, 0.98), rng.uniform(0.78, 0.95) if narrow else rng.uniform(1.15, 1.5), 0.20])
-        v, f = blob(8, 16, 5.0)
+        v, f = blob(3, 6, 5.0) if light else blob(8, 16, 5.0)
         v = v * (1 + 0.035 * wobble3(v[:, 0] * 3 + at, v[:, 1] * 3, v[:, 2] * 3, 1.0, at)[:, None]) * size
         yaw = np.arctan2(d[1], d[0]) + rng.uniform(-0.09, 0.09)
         cs, sn = np.cos(yaw), np.sin(yaw)

@@ -1,6 +1,6 @@
 extends Node
 ## Läuft den Weg der Grafikprobe wirklich ab: steuert die Figur über die Eingabe von Punkt zu Punkt und meldet, wo sie hängen
-## bleibt. Punkte als "x,höhe,z" in Spielkoordinaten:
+## bleibt. Die Figur wird zuerst auf den ersten Punkt gesetzt. Punkte als "x,höhe,z" in Spielkoordinaten:
 ## godot --headless --path . res://tools/tests/grafik_lauf.tscn -- 0,1,12 1,2,5 ...
 
 const SCENE: String = "res://scenes/levels/grafikprobe.tscn"
@@ -28,6 +28,9 @@ func _start() -> void:
 	add_child(level)
 	await get_tree().create_timer(1.0).timeout
 	_player = level.get_node(^"Player") as Player
+	if not _points.is_empty():      # am ersten Punkt beginnen: so lassen sich auch Wege abseits des Startplatzes prüfen
+		_player.global_position = _points[0] + Vector3(0.0, 0.6, 0.0)
+		_player.velocity = Vector3.ZERO
 
 
 func _physics_process(delta: float) -> void:

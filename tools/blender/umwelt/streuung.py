@@ -45,7 +45,7 @@ def scatter(light=False):
     rng = np.random.default_rng(12)
     out = {}
     # Gras: Dichte nach Lage – am Weg und an der Kante voll, in der Fläche lichter
-    x, y = jitter(rng, 0.95 if light else 0.36)
+    x, y = jitter(rng, 1.1 if light else 0.36)
     ok, edge, top = grassland(x, y)
     path = plan.path_distance(x, y)
     keep = ok & (path > 1.55) & (rng.uniform(0, 1, len(x)) < 0.50 + 0.5 * np.maximum(step(4.0, 1.6, path), step(1.6, 0.2, edge)))
@@ -97,7 +97,7 @@ def scatter(light=False):
     p = np.array(PALMS)
     palms = np.column_stack([p[:, 0], p[:, 1], plan.ground(p[:, 0], p[:, 1]), p[:, 2], p[:, 3], rng.uniform(0, 1, len(p))])
     out["Palme"], out["PalmeB"] = palms[p[:, 4] == 0], palms[p[:, 4] == 1]
-    out["Ranke"] = vines(rng, 3.2 if light else 0.95)
+    out["Ranke"] = vines(rng, 4.5 if light else 0.95)
     # Kiesel: lose über den Strand, am Wasser dichter
     x, y = jitter(rng, 2.0 if light else 1.3)
     sand = plan.sand(x, y)

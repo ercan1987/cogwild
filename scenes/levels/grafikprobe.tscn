@@ -160,6 +160,7 @@ directional_shadow_max_distance = 90.0
 script = ExtResource("s_look")
 environment = NodePath("../Stimmung")
 sun = NodePath("../Sonne")
+simple_shadows = false
 
 [node name="Gelaende" type="Node3D" parent="."]
 script = ExtResource("s_model")
@@ -195,6 +196,7 @@ materials = Dictionary[String, Material]({
 [node name="Dinge" type="Node3D" parent="."]
 script = ExtResource("s_model")
 model_pc = "res://assets/models/grafikprobe/dinge.glb"
+model_simple = "res://assets/models/grafikprobe/dinge_leicht.glb"
 
 [node name="DingeMaterial" type="Node" parent="."]
 script = ExtResource("s_slots")

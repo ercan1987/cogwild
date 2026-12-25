@@ -20,7 +20,7 @@ MILL, MILL_FACE = HILL, -62.0                            # Windmühle auf dem H�
 TREE = (14.8, 21.2)                                      # Riesenbaum mit Baumhaus auf der oberen Terrasse
 JETTY_A, JETTY_B, DECK = (9.0, -10.2), (16.6, -4.8), 0.78    # Hafensteg vom Strand in die Bucht: Anfang, Ende vor dem Kopf, Höhe der Bohlen
 LIGHT, LIGHT_R = (23.8, 8.5), 3.9                        # Leuchtturm auf einem Felssockel an der Ostspitze
-FLOATERS = [(-8.0, -5.5, 4.4, 1.5), (-11.5, -1.0, 7.0, 2.5), (-17.5, 3.5, 10.5, 2.0)]     # schwebende Inseln: x, y, Höhe, Radius
+FLOATERS = [(-8.0, -5.5, 6.6, 1.5), (-11.5, -1.0, 7.4, 2.5), (-17.5, 3.5, 8.6, 2.0)]      # schwebende Inseln: x, y, Höhe, Radius (Höhen so, dass Brücken sie verbinden)
 ANCHOR = (-9.6, -9.2)                                    # Pfosten am Strand, an dem die unterste Insel hängt
 PATH_LOW = [(-0.6, -11.6), (0.2, -8.6), (1.9, -5.2), (1.5, -1.6), (0.4, 1.6), (1.4, 4.6), (5.4, 6.6), (7.6, 9.4), (9.6, 12.6), (10.9, 14.9), (11.8, 16.4), (7.6, 18.6),
             (3.6, 20.6)]                                 # Mittellinie des Wegs vom Strand bis auf den Absatz am Turm

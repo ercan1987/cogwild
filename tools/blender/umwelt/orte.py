@@ -3,18 +3,23 @@ Leuchtturm auf seinem Felssockel und schwebende Inseln an Seilen. Lage aus probe
 Punktfarbe, vierter Kanal = Metall; beim Laub = Windstärke). build() liefert alle Netze, collision() die Stoß- und Laufflächen."""
 import numpy as np
 
+import dinge
 import probe_plan as plan
-from dinge import BRASS0, BRASS1, CLOTH_B, ROPE, WOOD0, WOOD1, WOOD2, Build, boat, lantern
+from dinge import BRASS0, BRASS1, CLOTH_A, CLOTH_B, ROPE, WOOD0, WOOD1, WOOD2, Build, boat, lantern
 from pflanzen import lin
 
 STONE0, STONE1, RED0, RED1 = lin("#cfc3a8"), lin("#f6eedc"), lin("#9c4630"), lin("#dc6a4a")
 ROCK0, ROCK1, GRASS0, GRASS1 = lin("#9c8160"), lin("#dcbb82"), lin("#5f9a2c"), lin("#a6cc48")
 BARK0, BARK1, LEAF0, LEAF1, GLOW = lin("#5d4024"), lin("#a98252"), lin("#2f6f24"), lin("#a4d24a"), lin("#ffe08a") * 1.7
-TREE_HOUSE = 5.6                                          # Höhe der Plattform des Baumhauses über dem Boden
+TREE_HOUSE = 5.6                                          # Höhe der Plattform des Baumhauses über dem Fuß des Stamms
+HOUSE_AT = np.array([-0.7, -2.2, 0.0])                    # Mitte der Plattform, vom Stamm aus
+STAIR = (2.55, 3.85, 182.0, -58.0, 26)                    # Wendeltreppe am Baum: Radius innen, außen, Winkel unten und oben (Grad), Stufen
 
 
 def ball(b, centre, radius, col0, col1, rings=7, seg=12, wob=0.18, seed=0.0, alpha=0.0, squash=0.8):
     """Bucklige Kugel (Baumkrone): unten dunkel, oben hell."""
+    if dinge.LIGHT:
+        rings, seg = max(4, rings - 3), max(7, seg - 6)
     pts, cols, w = [], [], seg + 1
     for i in range(rings + 1):
         lat = np.pi * i / rings
@@ -44,12 +49,20 @@ def barrel(b, at):
 
 
 def mill(b):
-    """Windmühle: gekalkter Rumpf auf Feldsteinsockel, rote Haube, Tür, Fenster und die Achse der Flügel."""
+    """Windmühle: gekalkter Rumpf auf Feldsteinsockel, Umgang, rote Schindelhaube mit Wetterfahne, Tür, Fenster, Achse der Flügel."""
     a = np.radians(plan.MILL_FACE)
     b.push((plan.MILL[0], plan.MILL[1], plan.height(*plan.MILL) - 0.3))
     b.lathe([(2.4, 0.0), (2.34, 0.55), (2.1, 0.62)], 14, lin("#8f7f68"), lin("#b8a88c"), wob=0.03)
     b.lathe([(2.1, 0.55), (1.88, 2.6), (1.64, 5.0), (1.55, 5.9)], 14, STONE0, STONE1, wob=0.02)
-    b.lathe([(1.98, 5.7), (1.78, 6.3), (0.95, 7.4), (0.0, 7.9)], 14, RED0, RED1, wob=0.03)
+    b.lathe([(2.0, 5.7), (1.80, 6.12), (1.88, 6.14), (1.42, 6.82), (1.50, 6.84), (0.92, 7.42), (0.98, 7.44), (0.0, 7.95)], 14, RED0, RED1, wob=0.03)      # Schindelhaube in Stufen
+    b.lathe([(1.84, 2.78), (2.75, 2.82), (2.75, 2.94), (1.84, 2.94)], 14, WOOD0, WOOD1)                                                                  # Umgang
+    for q in np.linspace(0, 2 * np.pi, 13)[:-1]:
+        b.tube([(2.66 * np.cos(q), 2.66 * np.sin(q), 2.9), (2.66 * np.cos(q), 2.66 * np.sin(q), 3.7)], [0.05, 0.04], 4, WOOD0, WOOD1)
+        if not dinge.LIGHT:
+            b.tube([(1.95 * np.cos(q), 1.95 * np.sin(q), 2.05), (2.6 * np.cos(q), 2.6 * np.sin(q), 2.8)], [0.05, 0.05], 4, WOOD0, WOOD1)
+    b.tube([(2.66 * np.cos(q), 2.66 * np.sin(q), 3.68) for q in np.linspace(0, 2 * np.pi, 25)], [0.035] * 25, 4, WOOD1, WOOD1)
+    b.tube([(0, 0, 7.9), (0, 0, 8.9)], [0.04, 0.025], 4, BRASS0, BRASS1)
+    b.add([(0, 0, 8.85), (0, 0, 8.45), (0.8, 0.05, 8.65)], [(0, 1, 2)], [np.append(CLOTH_A, 0)] * 3)
     b.push(yaw=a + 1.0)
     b.box((2.04, 0, 1.45), (0.22, 0.95, 1.9), lin("#5a3518"))
     b.box((2.02, 0, 2.48), (0.26, 1.15, 0.16), WOOD1)
@@ -87,7 +100,7 @@ def tree(b, leaf):
     for start, end in (((0.6, 0.2, 8.3), (3.6, 1.2, 11.6)), ((-0.4, 0.5, 8.3), (-3.2, 2.4, 11.9)), ((0.0, -0.5, 8.3), (0.6, -3.5, 11.3)), ((0.1, 0.1, 8.5), (-0.3, 0.6, 13.2))):
         s, e = np.array(start), np.array(end)
         b.tube([s, (s + e) / 2 + [0, 0, 0.5], e], [0.78, 0.56, 0.34], 7, BARK0, BARK1)
-    h, c = TREE_HOUSE, np.array([-0.7, -2.2, 0.0])                        # Baumhaus auf der Seite zum Strand
+    h, c = TREE_HOUSE, HOUSE_AT                                           # Baumhaus auf der Seite zum Strand
     b.lathe([(0.0, h), (2.35, h), (2.35, h + 0.16), (0.0, h + 0.16)], 12, WOOD0, WOOD1, 0.0, c)
     for q in (-2.2, -1.2, -0.2):
         b.tube([(1.2 * np.cos(q), 1.2 * np.sin(q), h - 2.4), c + [1.7 * np.cos(q), 1.7 * np.sin(q), h]], [0.12, 0.10], 5, WOOD0, WOOD1)
@@ -99,20 +112,114 @@ def tree(b, leaf):
     b.lathe([(1.85, 1.62), (0.0, 2.9)], 4, RED0, RED1)
     b.pop()
     b.pop()
-    for q in np.linspace(-3.4, -0.3, 7):                                  # Geländer am offenen Rand
+    for q in np.linspace(-3.4, -0.8, 7):                                  # Geländer am offenen Rand; wo die Treppe ankommt, bleibt es offen
         p = c + [2.25 * np.cos(q), 2.25 * np.sin(q), h + 0.1]
         b.tube([p, p + [0, 0, 0.85]], [0.055, 0.045], 4, WOOD0, WOOD1)
-    b.tube([c + [2.25 * np.cos(q), 2.25 * np.sin(q), h + 0.9] for q in np.linspace(-3.4, -0.3, 13)], [0.03] * 13, 4, ROPE * 0.8, ROPE)
-    foot = c + [1.3, -2.1, 0.5]                                           # Strickleiter
-    for side in (-0.28, 0.28):
-        b.tube([c + [1.3 + side, -2.2, h + 0.1], foot + [side, -0.25, 0]], [0.025, 0.025], 3, ROPE * 0.8, ROPE)
-    for k in range(11):
-        t = (k + 0.5) / 11
-        b.box(c + [1.3, -2.2 - 0.15 * t, h + 0.1 - (h - 0.4) * t], (0.66, 0.07, 0.05), WOOD2)
+    b.tube([c + [2.25 * np.cos(q), 2.25 * np.sin(q), h + 0.9] for q in np.linspace(-3.4, -0.8, 13)], [0.03] * 13, 4, ROPE * 0.8, ROPE)
     b.pop()
+    stairs(b)
     crown = [((3.9, 1.3, 12.7), 3.6), ((-3.5, 2.6, 13.0), 3.4), ((0.7, -3.9, 12.3), 3.3), ((-0.3, 0.6, 14.8), 4.0), ((1.6, 3.6, 13.3), 2.9), ((-2.7, -2.2, 12.5), 2.8), ((3.0, -2.5, 13.5), 2.6)]
+    if not dinge.LIGHT:                                                   # mehr und kleinere Ballen: die Krone wird buckliger
+        crown += [((5.6, -0.6, 11.6), 2.0), ((-5.2, 0.6, 11.9), 2.1), ((-1.8, 4.6, 12.2), 2.2), ((2.2, -5.4, 11.4), 1.9), ((1.2, 1.2, 16.6), 2.6), ((-3.6, -0.6, 15.0), 2.3)]
+    rng = np.random.default_rng(21)
     for i, (p, r) in enumerate(crown):
-        ball(leaf, (plan.TREE[0] + p[0], plan.TREE[1] + p[1], z + p[2]), r, LEAF0, LEAF1, 8, 14, 0.16, i * 1.7, 0.25, 0.78)
+        centre = np.array([plan.TREE[0] + p[0], plan.TREE[1] + p[1], z + p[2]])
+        ball(leaf, centre, r, LEAF0, LEAF1, 8, 14, 0.16, i * 1.7, 0.25, 0.78)
+        for _ in range(0 if dinge.LIGHT else 14):                         # Blattbüschel auf der Oberfläche: gezackter Umriss statt glatter Kugel
+            d = rng.normal(size=3)
+            d[2] = abs(d[2]) * 0.8 - 0.15
+            d /= np.linalg.norm(d)
+            at, yaw = centre + d * r * np.array([0.93, 0.93, 0.72]), np.arctan2(d[1], d[0])
+            for turn in (-0.5, 0.0, 0.5):
+                leaf.blade(at, yaw + turn + rng.uniform(-0.2, 0.2), rng.uniform(0.7, 1.1), 0.24, 90 - 70 * d[2], 105 - 40 * d[2], 3, LEAF0 * 1.1, LEAF1 * rng.uniform(0.95, 1.2),
+                           round_tip=0.6, fold=0.18, wind=0.7)
+
+
+def stair_points(radius=None):
+    """Wendeltreppe um den Riesenbaum: Punkte (x, y, z) der Stufenkanten vom Boden bis auf die Plattform des Baumhauses."""
+    inner, outer, a0, a1, steps = STAIR
+    radius = (inner + outer) / 2 if radius is None else radius
+    ang = np.radians(np.linspace(a0, a1, steps + 1))
+    x, y = plan.TREE[0] + radius * np.cos(ang), plan.TREE[1] + radius * np.sin(ang)
+    low, high = plan.height(plan.TREE[0] + 3.2 * np.cos(ang[0]), plan.TREE[1] + 3.2 * np.sin(ang[0])) + 0.04, plan.height(*plan.TREE) - 0.4 + TREE_HOUSE + 0.16
+    return np.column_stack([x, y, np.linspace(low, high, steps + 1)])
+
+
+def stairs(b):
+    """Stufen der Wendeltreppe mit Wangen, Stützen und Seilgeländer an der Außenseite."""
+    rng = np.random.default_rng(31)
+    inner, outer, a0, a1, steps = STAIR
+    mid, rim, core = stair_points(), stair_points(outer), stair_points(inner)
+    ang = np.radians(np.linspace(a0, a1, steps + 1))
+    for i in range(steps):
+        c = (mid[i] + mid[i + 1]) / 2
+        b.box((c[0], c[1], mid[i + 1][2] - 0.045), (outer - inner, 0.58, 0.09), WOOD1 + (WOOD2 - WOOD1) * rng.uniform(0.1, 0.9), yaw=(ang[i] + ang[i + 1]) / 2)
+    b.tube(rim - [0, 0, 0.14], [0.07] * len(rim), 5, WOOD0, WOOD0 * 1.3)
+    b.tube(core - [0, 0, 0.14], [0.07] * len(core), 5, WOOD0, WOOD0 * 1.3)
+    tops = []
+    for i in range(0, steps + 1, 3):
+        p = rim[i]
+        b.tube([(p[0], p[1], plan.height(p[0], p[1]) - 0.3), p + [0, 0, 0.95]], [0.09, 0.07], 5, WOOD0, WOOD1)
+        tops.append(p + [0, 0, 0.9])
+    for p, q in zip(tops[:-1], tops[1:]):
+        rope(b, p, q, 0.06, 0.025)
+
+
+def bridge_lines():
+    """Hängebrücken: vom Hügel auf die oberste schwebende Insel, dann von Insel zu Insel abwärts. Je (Anfang, Ende) als (x, y, z)."""
+    f = [np.array(q, float) for q in plan.FLOATERS]
+    start = np.array([plan.HILL[0] - 0.1, plan.HILL[1] - 3.1])
+    end = f[2][:2] + np.array([0.0, 1.0]) * (f[2][3] - 0.3)
+    lines = [(np.array([start[0], start[1], plan.height(*start)]), np.array([end[0], end[1], f[2][2] + 0.2]))]
+    for a, c in ((f[2], f[1]), (f[1], f[0])):
+        d = (c[:2] - a[:2]) / np.linalg.norm(c[:2] - a[:2])
+        p, q = a[:2] + d * (a[3] - 0.3), c[:2] - d * (c[3] - 0.3)
+        lines.append((np.array([p[0], p[1], a[2] + 0.2]), np.array([q[0], q[1], c[2] + 0.2])))
+    return lines
+
+
+def bridge_point(p, q, t):
+    return p + (q - p) * t - np.array([0, 0, 0.04 * np.linalg.norm(q - p) * np.sin(np.pi * t)])
+
+
+def bridge(b, p, q, width=1.25):
+    """Hängebrücke: Bohlen auf zwei Tragseilen, Pfosten an den Enden, Handseile."""
+    rng = np.random.default_rng(int(abs(p[0]) * 10))
+    d = q - p
+    yaw, n = np.arctan2(d[1], d[0]), max(4, int(np.linalg.norm(d[:2]) / 0.42))
+    for i in range(n):
+        b.box(bridge_point(p, q, (i + 0.5) / n), (0.34, width + rng.uniform(-0.08, 0.08), 0.06), WOOD1 + (WOOD2 - WOOD1) * rng.uniform(0.1, 0.9), yaw=yaw + rng.uniform(-0.05, 0.05))
+    for s in (-1, 1):
+        edge = np.array([-np.sin(yaw), np.cos(yaw), 0]) * s * (width / 2 - 0.05)
+        b.tube([bridge_point(p, q, t) + edge - [0, 0, 0.05] for t in np.linspace(0, 1, 7)], [0.03] * 7, 4, ROPE * 0.8, ROPE)
+        for end in (p, q):
+            b.tube([end + edge - [0, 0, 0.35], end + edge + [0, 0, 1.0]], [0.085, 0.07], 5, WOOD0, WOOD1)
+        hand = [bridge_point(p, q, t) + edge + [0, 0, 0.95 - 0.22 * np.sin(np.pi * t)] for t in np.linspace(0, 1, 7)]
+        b.tube(hand, [0.022] * 7, 4, ROPE * 0.8, ROPE)
+        for k in (2, 3, 4):
+            b.tube([hand[k], bridge_point(p, q, k / 6) + edge], [0.012, 0.012], 3, ROPE * 0.8, ROPE)
+
+
+def chest(b, at, yaw=0.0):
+    """Schatzkiste mit gewölbtem Deckel und Messingbändern."""
+    b.push(at, yaw=yaw)
+    b.box((0, 0, 0.26), (0.9, 0.58, 0.52), WOOD1)
+    b.box((0, 0, 0.60), (0.94, 0.62, 0.20), WOOD2 * 0.9)
+    b.box((0, 0, 0.72), (0.86, 0.46, 0.10), WOOD2)
+    for x in (-0.3, 0.3):
+        b.box((x, 0, 0.37), (0.09, 0.64, 0.76), BRASS0, 1.0)
+    b.box((0, -0.31, 0.50), (0.14, 0.05, 0.16), BRASS1, 1.0)
+    b.pop()
+
+
+def extra_cogs():
+    """Gold-Zahnräder abseits des Wegs: über der Treppe, im Baumhaus, auf den Brücken und Inseln."""
+    spots = [tuple(stair_points()[k] + [0, 0, 1.3]) for k in (6, 13, 20)]
+    spots.append((plan.TREE[0] + HOUSE_AT[0] + 1.5, plan.TREE[1] + HOUSE_AT[1] - 0.9, plan.height(*plan.TREE) - 0.4 + TREE_HOUSE + 1.5))
+    spots += [tuple(bridge_point(p, q, 0.5) + [0, 0, 1.4]) for p, q in bridge_lines()]
+    spots += [(x, y, z + 1.6) for x, y, z, _r in plan.FLOATERS[1:]]
+    return [(f"Zahnrad{60 + i}", dinge.gold_cog(), at, (0, 0, 0)) for i, at in enumerate(spots)]
+
 
 
 def jetty_frame():
@@ -178,7 +285,16 @@ def lighthouse(b, rock):
         col = lin("#f3ede0") if k % 2 == 0 else lin("#d9503a")
         b.lathe([(r0, base + tall * k / bands), (r1, base + tall * (k + 1) / bands)], 14, col * 0.92, col)
     top = base + tall
+    b.lathe([(2.08, base - 0.05), (2.02, base + 0.5), (1.82, base + 0.56)], 14, lin("#8f7f68"), lin("#b8a88c"))           # Sockelring aus Feldstein
     b.lathe([(1.2, top - 0.1), (1.85, top), (1.85, top + 0.16), (1.0, top + 0.16)], 14, lin("#5b4b40"), lin("#8a7260"))
+    for q in np.linspace(0, 2 * np.pi, 9)[:-1] if not dinge.LIGHT else []:                                                # Konsolen unter dem Umgang
+        b.push(yaw=q)
+        b.box((1.5, 0, top - 0.3), (0.6, 0.12, 0.3), lin("#5b4b40"))
+        b.pop()
+    for turn, h in ((-60.0, 6.6), (160.0, 3.0), (70.0, 5.4)):
+        b.push(yaw=np.radians(turn))
+        b.box((1.8 - 0.6 * (h - base) / tall - 0.08, 0, h), (0.2, 0.42, 0.62), lin("#39465e"))
+        b.pop()
     for q in np.linspace(0, 2 * np.pi, 11)[:-1]:
         b.tube([(1.75 * np.cos(q), 1.75 * np.sin(q), top + 0.1), (1.75 * np.cos(q), 1.75 * np.sin(q), top + 0.75)], [0.04, 0.035], 4, BRASS0, BRASS1, wind=0.0)
     b.tube([(1.75 * np.cos(q), 1.75 * np.sin(q), top + 0.75) for q in np.linspace(0, 2 * np.pi, 21)], [0.03] * 21, 4, BRASS0, BRASS1)
@@ -196,7 +312,13 @@ def floaters(b, leaf, rock):
     """Schwebende Inseln: Grasdecke, darunter ein nach unten spitzer Fels; mit Seilen aneinander und am Strand festgemacht."""
     hang = []
     for i, (x, y, z, r) in enumerate(plan.FLOATERS):
-        rock.lathe([(0.05, -2.1 * r), (0.42 * r, -1.25 * r), (0.84 * r, -0.5 * r), (0.98 * r, -0.08 * r)], 12, ROCK0 * 0.75, ROCK1, 0.0, (x, y, z), 0.16, i * 3.1)
+        rock.lathe([(0.05, -2.1 * r), (0.22 * r, -1.7 * r), (0.30 * r, -1.62 * r), (0.46 * r, -1.22 * r), (0.56 * r, -1.12 * r), (0.78 * r, -0.62 * r), (0.90 * r, -0.50 * r),
+                    (0.98 * r, -0.08 * r)], 12, ROCK0 * 0.7, ROCK1, 0.0, (x, y, z), 0.18, i * 3.1)                     # Fels in Stufen, nach unten spitz
+        rng = np.random.default_rng(40 + i)
+        for _ in range(0 if dinge.LIGHT else 6):                           # Wurzeln hängen heraus
+            q, k = rng.uniform(0, 2 * np.pi), rng.uniform(0.45, 0.85)
+            top = np.array([x + k * r * np.cos(q), y + k * r * np.sin(q), z - (1.1 - k) * r * 1.2])
+            b.tube([top, top + [0.1, 0.05, -0.5], top + [0.02, 0.12, -rng.uniform(0.9, 1.7)]], [0.04, 0.03, 0.012], 3, BARK0, BARK1)
         b.push((x, y, z))
         b.lathe([(0.97 * r, -0.16 * r), (1.08 * r, -0.02), (0.96 * r, 0.14), (0.5 * r, 0.26), (0.0, 0.30)], 12, GRASS0, GRASS1, wob=0.16, seed=i * 3.1)
         b.pop()
@@ -204,10 +326,10 @@ def floaters(b, leaf, rock):
     x, y, z, r = plan.FLOATERS[1]                                         # Bäumchen auf der mittleren Insel
     b.tube([(x + 0.3, y, z + 0.2), (x + 0.45, y + 0.1, z + 1.6), (x + 0.3, y + 0.2, z + 2.6)], [0.22, 0.16, 0.10], 6, BARK0, BARK1)
     ball(leaf, (x + 0.3, y + 0.2, z + 3.3), 1.5, LEAF0, LEAF1, 6, 10, 0.16, 5.0, 0.3, 0.8)
-    x, y, z, r = plan.FLOATERS[2]
-    b.box((x, y, z + 0.6), (0.5, 0.5, 0.5), WOOD2 * 0.92, yaw=0.4)         # Kiste auf der obersten Insel
-    for p, q in zip(hang[:-1], hang[1:]):
-        rope(b, p, q, 0.10)
+    x, y, z, r = plan.FLOATERS[0]
+    chest(b, (x + 0.25, y - 0.35, z + 0.22), 0.6)                          # Schatzkiste auf der letzten Insel
+    for p, q in bridge_lines():
+        bridge(b, p, q)
     ground = np.array([plan.ANCHOR[0], plan.ANCHOR[1], plan.height(*plan.ANCHOR)])
     b.tube([ground - [0, 0, 0.4], ground + [0, 0, 1.1]], [0.14, 0.11], 6, WOOD0, WOOD1)
     rope(b, ground + [0, 0, 1.0], hang[0], 0.05)
@@ -239,5 +361,17 @@ def collision():
     c.lathe([(2.1, -0.4), (1.4, 2.0), (1.35, 8.6), (0.0, 8.6)], 10, grey, grey, 0.0, (plan.TREE[0], plan.TREE[1], z))
     c.lathe([(0.0, TREE_HOUSE - 0.4), (2.35, TREE_HOUSE - 0.4), (2.35, TREE_HOUSE - 0.24), (0.0, TREE_HOUSE - 0.24)], 10, grey, grey, 0.0, (plan.TREE[0] - 0.7, plan.TREE[1] - 2.2, z))
     for x, y, h, r in plan.FLOATERS:
-        c.lathe([(0.05, -2.1 * r), (r, -0.1 * r), (r, 0.2), (0.0, 0.3)], 10, grey, grey, 0.0, (x, y, h))
+        c.lathe([(0.05, -2.1 * r), (r, -0.1 * r), (r, 0.0), (r - 0.4, 0.2), (0.0, 0.3)], 10, grey, grey, 0.0, (x, y, h))      # Rand abgeschrägt: die Brücken laufen ohne Kante auf
+    c.push((plan.TREE[0] + HOUSE_AT[0] - 0.2, plan.TREE[1] + HOUSE_AT[1] - 0.3, z - 0.4 + TREE_HOUSE + 0.16), yaw=0.25)
+    c.box((0, 0, 0.85), (2.1, 1.9, 1.7), grey)                             # Hütte des Baumhauses
+    c.pop()
+    strips = [(stair_points(STAIR[0]), stair_points(STAIR[1]))]            # Treppe und Brücken als glatte Rampen
+    for p, q in bridge_lines():
+        side = np.array([-(q - p)[1], (q - p)[0], 0.0]) / np.linalg.norm((q - p)[:2]) * 0.62
+        mid = [bridge_point(p, q, t) for t in np.linspace(0, 1, 9)]
+        strips.append((np.array([m - side for m in mid]), np.array([m + side for m in mid])))
+    for left, right in strips:
+        n = len(left)
+        quads = [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]
+        c.add(np.vstack([left, right]), quads + [q[::-1] for q in quads], [np.append(grey, 0)] * (2 * n))      # beide Seiten: von oben wie von unten fest
     return c.data()
