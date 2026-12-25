@@ -24,12 +24,15 @@ def clip(name, frames, loop=True):
 
 
 def setup_ik(arm):
-    """Füße folgen beim Backen den Hilfsknochen ik_foot_*: Unterschenkel per IK über zwei Glieder, Fuß übernimmt die Drehung."""
+    """Füße folgen beim Backen den Hilfsknochen ik_foot_*: Unterschenkel per IK über zwei Glieder, Fuß übernimmt die Drehung.
+    Hände können genauso einem Ziel folgen (ik_hand_*, Kanal "ik_arm"): zum Greifen an Stange oder Stamm."""
     for n in ("r", "l"):
         c = arm.pose.bones[f"shin_{n}"].constraints.new("IK")
         c.target, c.subtarget, c.chain_count, c.use_stretch = arm, f"ik_foot_{n}", 2, False
         c = arm.pose.bones[f"foot_{n}"].constraints.new("COPY_ROTATION")
         c.target, c.subtarget = arm, f"ik_foot_{n}"
+        c = arm.pose.bones[f"fore_{n}"].constraints.new("IK")
+        c.target, c.subtarget, c.chain_count, c.use_stretch = arm, f"ik_hand_{n}", 2, False
 
 
 def strip_ik(arm):
@@ -44,12 +47,13 @@ def strip_ik(arm):
 
 
 def apply(arm, pose):
-    ik = float(np.clip(pose.get("ik", base("ik"))[0], 0, 1))
+    ik, ik_arm = (float(np.clip(pose.get(k, base(k))[0], 0, 1)) for k in ("ik", "ik_arm"))
     for pb in arm.pose.bones:
         n = pb.name
         pb.rotation_mode = "QUATERNION"
-        if n in rig.CONTROLS:
-            pb.location = (0, float(np.clip(pose.get(n[4:], base(n[4:]))[0], 0, 1)) * CTL_PATH, 0)
+        if n in rig.CONTROLS:                         # Odettes Lider folgen Marlos, solange die Animation für sie nichts Eigenes vorgibt
+            key = n[4:] if n[4:] in pose or n != "ctl_olid" else "lid"
+            pb.location = (0, float(np.clip(pose.get(key, base(key))[0], 0, 1)) * CTL_PATH, 0)
             continue
         b = pb.bone.matrix_local.to_3x3()
         r, p, s = (pose.get(f"{n}.{k}", base(f"{n}.{k}")) for k in "rps")
@@ -57,7 +61,7 @@ def apply(arm, pose):
         pb.location = b.inverted() @ Vector(p)
         pb.scale = (s[1], s[0], s[1])
         for c in pb.constraints:
-            c.influence = ik
+            c.influence = ik_arm if n.startswith("fore_") else ik
 
 
 def capture(arm, names):
@@ -105,7 +109,7 @@ def write(arm, name, data):
 
 
 def build(arm, only=None):
-    import clips_air, clips_ground, clips_moves, clips_water  # noqa: F401  (melden ihre Animationen an)
+    import clips_air, clips_extra, clips_ground, clips_moves, clips_talk, clips_water  # noqa: F401  (melden ihre Animationen an)
     bpy.context.scene.render.fps = FPS
     names = [b.name for b in arm.data.bones if b.name not in rig.IK]
     setup_ik(arm)

@@ -9,6 +9,7 @@ import numpy as np
 from motion import P, add, both, swing
 
 BALL, HEEL = (0.22, -0.10), (-0.10, -0.10)            # Zehenballen und Ferse vom Knöchel aus: (vor, hoch)
+WRIST = (0.60, 0.03, 0.74)                            # Handgelenk in der Grundhaltung (rechte Seite; links gespiegelt)
 
 
 def pivot(rx):
@@ -22,6 +23,12 @@ def foot(n, y=0.0, z=0.0, rx=0.0, x=0.0, rz=0.0, grounded=True):
     """Ziel eines Fußes: Versatz (seitlich, vor, hoch) und Drehung. grounded: Beim Abrollen bleibt der Ballen bzw. die Ferse am Boden."""
     dy, dz = pivot(rx) if grounded else (0.0, 0.0)
     return P(**{f"ik_foot_{n}": {"p": (x, y + dy, z + dz), "r": (rx, 0, rz)}})
+
+
+def grip(n, x, y, z):
+    """Ziel einer Hand (wirkt mit ik_arm = 1): Ort des Handgelenks in Körpermaßen (x seitlich zur eigenen Seite hin positiv, y vor, z hoch)."""
+    s = 1 if n == "r" else -1
+    return P(**{f"ik_hand_{n}": {"p": (s * (x - WRIST[0]), y - WRIST[1], z - WRIST[2])}})
 
 
 def step_path(u, stride, lift):
@@ -51,14 +58,18 @@ def tuck(k=1.0, apart=24.0, fold=52.0, kick=0.0):
                  shin_r=(-fold * k - 0.5 * kick, 0, 0), shin_l=(-fold * k + 0.5 * kick, 0, 0)), both("foot", (30 * k, 0, 0)))
 
 
+def wing(n, open_=0.0, flap=0.0, tip=0.0, sweep=0.0):
+    """Ein Flügel von Odette ("r" oder "l"): open_ 0 = klein gefaltet im Rucksack .. 1 = ausgebreitet; flap hebt (Grad), tip knickt die
+    Spitze nach, sweep zieht nach hinten."""
+    s = 1 if n == "r" else -1
+    r = np.array((90.0 * (1 - open_), s * 80.0 * (1 - open_), 0.0)) + np.array((0.0, -s * flap, -s * sweep))
+    k = 0.3 + 0.7 * open_
+    return P(**{f"od_wing_{n}": {"r": r, "s": (k, k)}, f"od_tip_{n}": (0, -s * tip, 0)})
+
+
 def wings(open_=0.0, flap=0.0, tip=0.0, sweep=0.0):
-    """Odettes Flügel: open_ 0 = klein gefaltet im Rucksack .. 1 = ausgebreitet; flap hebt (Grad), tip knickt die Spitzen nach, sweep zieht nach hinten."""
-    out = {}
-    for n, s in (("r", 1), ("l", -1)):
-        r = np.array((90.0 * (1 - open_), s * 80.0 * (1 - open_), 0.0)) + np.array((0.0, -s * flap, -s * sweep))
-        k = 0.3 + 0.7 * open_
-        out |= P(**{f"od_wing_{n}": {"r": r, "s": (k, k)}, f"od_tip_{n}": (0, -s * tip, 0)})
-    return out
+    """Beide Flügel gleich (siehe wing)."""
+    return wing("r", open_, flap, tip, sweep) | wing("l", open_, flap, tip, sweep)
 
 
 def stretch(k):

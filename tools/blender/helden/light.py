@@ -5,7 +5,7 @@ import bpy
 
 # Anteil der Dreiecke, der bleibt. Feines (Schnurrhaare, Brillenringe, Augen, Zähne) wird geschont, Flächiges (Fell, Korb, Hut) stark gekürzt.
 RATIO = {"Marlo_Fell": 0.26, "Marlo_Zeug": 0.20, "Marlo_Hut": 0.15, "Marlo_Haut": 0.6, "Marlo_Augen": 0.5, "Marlo_Lider": 1.0,
-         "Odette_Fell": 0.22, "Odette_Federn": 0.30, "Odette_Fliegt": 0.20, "Odette_Fliegt_Arm": 0.4, "Odette_Haut": 0.6, "Odette_Augen": 0.5, "Odette_Zeug": 0.20}
+         "Odette_Fell": 0.22, "Odette_Federn": 0.30, "Odette_Fliegt": 0.20, "Odette_Fliegt_Arm": 0.4, "Odette_Haut": 0.6, "Odette_Augen": 0.5, "Odette_Lider": 1.0, "Odette_Zeug": 0.20}
 
 
 def triangles(o):

@@ -22,7 +22,7 @@ import skin
 
 ROOT = os.path.abspath(os.path.join(HERE, "../../.."))
 OUT = os.path.join(ROOT, "assets/models/helden")
-OD_PARTS = ("Odette_Fell", "Odette_Federn", "Odette_Fliegt", "Odette_Fliegt_Arm", "Odette_Haut", "Odette_Mund", "Odette_Augen", "Odette_Zeug")
+OD_PARTS = ("Odette_Fell", "Odette_Federn", "Odette_Fliegt", "Odette_Fliegt_Arm", "Odette_Haut", "Odette_Mund", "Odette_Augen", "Odette_Lider", "Odette_Zeug")
 FLIP = Matrix.Rotation(np.pi, 4, "Z")
 
 

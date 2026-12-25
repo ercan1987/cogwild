@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/helden_spiel.tscn" id="model"]
 [ext_resource type="Script" path="res://src/player/player_animator.gd" id="animator"]
 [ext_resource type="Script" path="res://src/player/player_lean.gd" id="lean"]
+[ext_resource type="Script" path="res://src/player/player_idle_life.gd" id="idle_life"]
+[ext_resource type="Script" path="res://src/player/player_steps.gd" id="steps"]
 [ext_resource type="Script" path="res://src/player/states/hurt.gd" id="st_hurt"]
 [ext_resource type="Script" path="res://src/player/player_locks.gd" id="locks"]
 [ext_resource type="Script" path="res://src/player/player_damage.gd" id="damage"]
@@ -54,6 +56,13 @@ rings = 4
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="SphereMesh" id="step_mesh"]
+material = SubResource("mat_dust")
+radius = 0.07
+height = 0.14
+radial_segments = 6
+rings = 3
+
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
 collision_mask = 1
@@ -71,6 +80,39 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 
 [node name="Model" parent="Visual/Body" instance=ExtResource("model")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, -0.8, 0)
+
+[node name="Steps" type="Node3D" parent="Visual"]
+script = ExtResource("steps")
+
+[node name="Rechts" type="CPUParticles3D" parent="Visual/Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.06, 0.1)
+emitting = false
+amount = 4
+lifetime = 0.38
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("step_mesh")
+direction = Vector3(0, 1, 0.6)
+spread = 50.0
+gravity = Vector3(0, -1.5, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.4
+scale_amount_curve = SubResource("dust_curve")
+
+[node name="Links" type="CPUParticles3D" parent="Visual/Steps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.06, 0.1)
+emitting = false
+amount = 4
+lifetime = 0.38
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("step_mesh")
+direction = Vector3(0, 1, 0.6)
+spread = 50.0
+gravity = Vector3(0, -1.5, 0)
+initial_velocity_min = 0.6
+initial_velocity_max = 1.4
+scale_amount_curve = SubResource("dust_curve")
 
 [node name="Dust" type="CPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
@@ -161,6 +203,9 @@ script = ExtResource("animator")
 
 [node name="Lean" type="Node" parent="."]
 script = ExtResource("lean")
+
+[node name="IdleLife" type="Node" parent="."]
+script = ExtResource("idle_life")
 
 [node name="Locks" type="Node" parent="."]
 script = ExtResource("locks")

@@ -22,7 +22,7 @@ func physics_update(_delta: float) -> void:
 	var p: Player = player
 	var c: MovementConfig = cfg()
 	p.velocity = _dir * c.torpedo_speed
-	p.anim.set_body_spin(-1.35, time * 25.0)
+	p.anim.set_body_spin(asin(clampf(_dir.y, -1.0, 1.0)) - deg_to_rad(c.torpedo_pitch_deg), 0.0, time * c.torpedo_spin)   # Kopf voran, wie ein Bohrer
 	p.combat.hit_targets(p.global_position + Vector3.UP * 0.6, _dir, 1.3, _hit)
 	if time >= c.torpedo_duration or p.swim.water == null:
 		p.velocity *= 0.3

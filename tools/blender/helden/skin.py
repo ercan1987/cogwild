@@ -86,7 +86,7 @@ def marlo_part(name, p):
 def odette_part(name, q):
     """Odettes Netze (q in ihren eigenen Maßen): Kopf ab dem Hals, Schopf in zwei Gliedern, Flügel ab der Schulter, sonst Körper."""
     one = np.ones(len(q))
-    if name in ("Odette_Augen", "Odette_Mund"):
+    if name in ("Odette_Augen", "Odette_Mund", "Odette_Lider"):
         return {"od_head": one}
     if name.startswith("Odette_Fliegt"):
         ax = np.abs(q[:, 0])

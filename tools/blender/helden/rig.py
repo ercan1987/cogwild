@@ -15,8 +15,9 @@ TORSO = (0.42, 0.70, 1.02, 1.42)                      # Höhen der Rumpfgelenke:
 HIP, KNEE, ANKLE, TOE = (0.26, 0.03, 0.42), (0.285, -0.03, 0.29), (0.30, 0.0, 0.15), (0.32, -0.27, 0.05)       # Bein (x gespiegelt); das Knie steht vor
 TAIL_AT = (0, 1, 2, 3, 4, 5, 7)                       # Stützpunkte des Schweifs (limbs.TAIL), an denen ein Glied beginnt
 CREST = ((-0.06, 0.02, 1.68), (-0.17, 0.10, 1.90), (-0.30, 0.27, 1.72))      # Odettes Schopf (ihre Maße): Ansatz, Bogen, Spitze
-CONTROLS = ("ctl_mouth", "ctl_beak", "ctl_lid")       # Steuerknochen ohne Gewichte: Ihr Weg entlang der eigenen Achse (0..0,1) stellt Mund, Schnabel, Lider
-IK = ("ik_foot_r", "ik_foot_l")                       # Hilfsknochen nur beim Backen: Ziel der Füße (anims.py), kommen nicht ins Modell
+CONTROLS = ("ctl_mouth", "ctl_beak", "ctl_lid", "ctl_olid")   # Steuerknochen ohne Gewichte: Ihr Weg entlang der eigenen Achse (0..0,1) stellt Marlos Mund,
+# Odettes Schnabel, Marlos Lider und Odettes Lider
+IK = ("ik_foot_r", "ik_foot_l", "ik_hand_r", "ik_hand_l")      # Hilfsknochen nur beim Backen: Ziele der Füße und Hände (anims.py), kommen nicht ins Modell
 
 
 def od(q):
@@ -44,6 +45,7 @@ def bones():
         b |= {f"arm_{n}": (a[0], a[2], "chest"), f"fore_{n}": (a[2], a[4], f"arm_{n}"), f"hand_{n}": (a[4], tuple(tip), f"fore_{n}"),
               f"thigh_{n}": (side(HIP, s), side(KNEE, s), "hips"), f"shin_{n}": (side(KNEE, s), side(ANKLE, s), f"thigh_{n}"),
               f"foot_{n}": (side(ANKLE, s), side(TOE, s), f"shin_{n}"), f"ik_foot_{n}": (side(ANKLE, s), side(TOE, s), "root"),
+              f"ik_hand_{n}": (a[4], tuple(tip), "root"),
               f"ear_{n}": ((s * 0.44, 0.02, 1.93), (s * 0.57, 0.02, 2.07), "head")}
     o = lambda *p: tuple(od(np.array(p)))
     b |= {"od_body": (o(0, 0.03, 0.70), o(0, 0.03, 1.13), "pack"), "od_neck": (o(0, 0.03, 1.13), o(0, 0.03, 1.27), "od_body"),

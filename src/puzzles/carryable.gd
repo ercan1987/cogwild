@@ -1,11 +1,11 @@
 class_name Carryable
 extends Interactable
-## Tragbarer Gegenstand (Hemmung, Sicherung, Ventilrad …). Rusty hebt ihn mit F über den Kopf und
+## Tragbarer Gegenstand (Hemmung, Sicherung, Ventilrad …). Marlo hebt ihn mit F auf seinen Hut (Odette stützt von hinten) und
 ## legt ihn mit F wieder ab (vor sich auf den Boden). Fällt er ins Wasser oder in die Tiefe,
 ## kehrt er an den letzten Ablageplatz zurück. Eine ItemSocket nimmt ihn passend auf.
 
 @export var item_id: StringName = &"hemmung"
-@export var carry_height: float = 2.3
+@export var carry_lift: float = 0.0   ## so hoch liegt der Ursprung des Gegenstands über der Hutkrone (0 = seine Unterseite ist sein Ursprung)
 @export var start_hidden: bool = false
 
 var carrier: Player = null
@@ -50,7 +50,7 @@ func _interact(by: Node3D) -> void:
 func _physics_process(_delta: float) -> void:
 	if carrier == null:
 		return
-	global_position = carrier.global_position + Vector3.UP * carry_height
+	global_position = carrier.anim.carry_point() + Vector3.UP * carry_lift
 	rotation.y = carrier.visual.rotation.y
 	if carrier.global_position.y < carrier.kill_height + 2.0:
 		drop_home()

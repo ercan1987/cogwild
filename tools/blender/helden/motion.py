@@ -1,6 +1,6 @@
 """Bausteine für lebendige Bewegung. Eine Pose ist ein flaches Wörterbuch Kanal -> Zahlen:
 "<knochen>.r" Drehung in Grad um die Welt-Achsen (Figur blickt nach +y, rechts = +x, oben = z), "<knochen>.p" Versatz,
-"<knochen>.s" Streckung (längs, quer), dazu "ik" (Füße am Boden 0..1), "mouth", "beak", "lid" (0..1).
+"<knochen>.s" Streckung (längs, quer), dazu "ik" (Füße am Boden 0..1), "ik_arm" (Hände am Griff), "mouth", "beak", "lid", "olid" (0..1).
 Posen werden nie hart nacheinander abgespielt: Keyed zieht weiche Bögen durch die Schlüsselposen und lässt jedes Körperteil ein
 paar Bilder später folgen als das, an dem es hängt (LAG) – so entstehen Nachschwingen und Peitscheneffekt von allein."""
 import math

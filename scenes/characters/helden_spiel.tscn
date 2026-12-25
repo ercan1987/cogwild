@@ -91,12 +91,13 @@ slots = Dictionary[String, Material]({
 "Odette_Haut": SubResource("odette_gear"),
 "Odette_Mund": SubResource("odette_gear"),
 "Odette_Augen": SubResource("odette_eye"),
+"Odette_Lider": SubResource("odette_gear"),
 "Odette_Zeug": SubResource("odette_gear"),
 "Odette_Federn": SubResource("odette_feather"),
 "Odette_Fliegt": SubResource("odette_feather"),
 "Odette_Fliegt_Arm": SubResource("odette_gear")
 })
-no_shadow = Array[String](["Marlo_Hut", "Marlo_Mund", "Marlo_Lider"])
+no_shadow = Array[String](["Marlo_Hut", "Marlo_Mund", "Marlo_Lider", "Odette_Lider"])
 
 [node name="SchwingSchweif" type="SkeletonModifier3D" parent="."]
 script = ExtResource("wobble")

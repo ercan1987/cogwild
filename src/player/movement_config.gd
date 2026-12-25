@@ -76,6 +76,8 @@ extends Resource
 @export var swim_jump_out: float = 11.0      ## Absprung aus dem Wasser (m/s nach oben)
 @export var torpedo_duration: float = 0.45
 @export var torpedo_speed: float = 12.0
+@export var torpedo_pitch_deg: float = 77.0       ## so weit kippt der Körper nach vorn (90 = waagerecht)
+@export var torpedo_spin: float = 25.0            ## Drehung um die Längsachse (rad/s)
 @export var air_time: float = 12.0           ## Luftvorrat unter Wasser in Sekunden
 @export var drown_interval: float = 2.0      ## ohne Luft: alle x Sekunden 1 Segment Abzug
 

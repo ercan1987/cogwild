@@ -89,6 +89,29 @@
 - Materialien der Modellteile setzt `src/visual/material_slots.gd`; dort auch `no_shadow` für Netze, die keinen Schatten werfen sollen. Nicht als Änderung an den Unterknoten der .glb speichern: das geht beim Export verloren (Textlisten in abgeleiteten Szenen ebenso). Den Web-Build immer im Browser testen.
 - Browser-Renderer: `discard` an Federn erzeugt helle Pünktchen, deshalb dort abgeschaltet; dunkle Punktfarben werden im Shader aufgehellt.
 
+**Animationen: dritte Runde (25.12.2026) – die offenen Bewegungen, alle im Level geprüft**
+- Rückmeldung zur zweiten Fassung (25.12.2026): „Schon sehr viel besser. Jetzt die anderen offenen Animationen bauen. Danach müssen wir uns um die Level-Grafik kümmern.“
+- Jetzt 38 Animationen. Neu (`clips_extra.py`, `clips_talk.py`, `clips_water.py`):
+  - Torpedo (lang gestreckt, Odettes Flügel stehen wie Flossen ab; das Spiel rollt die Figur jetzt um ihre Längsachse und richtet sie in Stoßrichtung aus – vorher kreiselte sie um die Hochachse), Launch (Flug aus der Kanone, solange die Steuerung gesperrt ist).
+  - Defeat (1,7 s: zurückgerissen, taumeln, hinplumpsen, zusammensacken) und Recover (am Rücksetzpunkt: Kopf schütteln, aufspringen). Ablauf in `src/player/player_damage.gd`: Der letzte Treffer am Boden sperrt die Eingabe für `collapse_time` (1,9 s), erst danach wird geheilt und zurückgesetzt. Sturz aus der Welt, Ertrinken und Treffer in der Luft setzen wie bisher sofort zurück.
+  - CarryIdle, CarryWalk, CarryRun: Marlo trägt den Gegenstand auf dem Hut und stützt ihn mit beiden Händen, Odette hält mit den Flügeln dagegen. Der Gegenstand liegt jetzt wirklich auf der Hutkrone (`PlayerAnimator.carry_point()`, in `carryable.gd` ersetzt `carry_lift` die frühere feste Höhe von 2,3 m – er schwebte einen halben Meter über dem Hut).
+  - Talk und TalkOdette: Gesten, solange einer der beiden eine Dialogzeile spricht (Odette lehnt sich links an Marlos Kopf vorbei, Marlo hört zu). IdleStretch und IdleScratch: Einlagen nach 9 bis 15 s Stehen (`src/player/player_idle_life.gd`).
+  - SwimIdle, DiveIdle, ClimbIdle: Ruhe-Fassungen, wenn die Figur im Wasser bzw. am Stamm stillhält (vorher fror die Kletter-Animation ein, im Wasser schwamm sie auf der Stelle).
+- Hände greifen: `rig.IK` hat Ziele für die Hände (`ik_hand_r/l`, Kanal `ik_arm`, `parts.grip`). Beim Klettern bleiben die Hände am Stamm, während der Körper federt. An der Seilbahn hält Odette das Seil mit beiden Flügeln und trägt Marlo am Rucksack – seine Arme reichen nicht über den Kopf.
+- Odette hat Lider und blinzelt in ihrem eigenen Takt (`tools/blender/odette/odette_lids.py`, Netz `Odette_Lider`, Steuerknochen `ctl_olid`; ohne eigene Angabe folgen ihre Lider Marlos). Bild: `docs/konzept/helden_3d/lider_odette.jpg`.
+- Schritte: Beim Laufen stiebt bei jedem Aufsetzen Staub auf (`src/player/player_steps.gd`, Knoten `Visual/Steps`). Das bindet die Füße sichtbar an den Boden; die Füße selbst gleiten weiterhin etwas (kurze Beine, hohes Tempo).
+- Aufteilung im Spiel: `src/player/anim_rules.gd` entscheidet, welche Animation zur Lage passt (Zustand, Tempo, Tragen, Reden, Kanonenflug); `player_animator.gd` spielt sie ab. Zwei Arten von Einlagen: `play_override` (Pflicht, z. B. Jubel, Niederlage) und `play_soft` (bricht ab, sobald etwas anderes dran ist: Langeweile, Aufrappeln).
+- Prüfwerkzeug: `tools/tests/duo_moves.tscn -- [Abschnitt ...]` mit `--write-movie`: Rundgang über den Übungsplatz mit fest eingespielten Eingaben (wasser, klettern, wand, seilbahn, treffer, tragen, reden, langeweile, angriffe, rutsche, kanone). Schreibt alle 0,2 s Abschnitt, Zustand und laufende Animation ins Protokoll. `duo_film` hat die neue Ansicht `odette` (nah an ihrem Gesicht).
+- Geprüft: Rundgang im Browser-Renderer vollständig gefilmt und durchgesehen – in jedem Abschnitt läuft die vorgesehene Animation, keine Skriptfehler; Abschnitt Treffer/Niederlage zusätzlich im PC-Renderer; der frühere Ablauf (`duo_demo`) unverändert; `compile_check` 0 Fehler; `phase3a_check` (Leben, Niederlage) und `phase3b_check` (Wasser) ohne Fehler; Web-Build im Browser ohne Bildschirm: Übungsplatz, `/odette/` und `/helden/` ohne Fehlermeldung, Laufen und Springen gehen. Bild: `docs/konzept/helden_3d/sonderbewegungen.jpg`.
+- Nicht geprüft / offen:
+  - `m0_check` (Moorprobe) schlägt an vier Stellen fehl, die mit der Figur nichts zu tun haben (Tipp-Taste, Schleuse); der Test ist seit dem Umbau des Moorprobe-Spielflusses veraltet und hängt vom Speicherstand ab (auf dem Stand davor schlug er an noch mehr Stellen fehl).
+  - Spucken braucht keine Animation: Im Ego-Blick ist die Figur ausgeblendet.
+  - Odette allein (Pip-Solo) ist im Spiel derzeit nicht eingebaut (kommt erst in Welt 3) und hat noch kein eigenes Skelett.
+  - Dialogtexte nennen weiter Rusty und Pip („Tschiep!“); Spec und CLAUDE.md ebenso.
+  - Bildrate auf einem echten Handy nicht gemessen (das Duo allein liegt mit rund 68.000 Dreiecken plus drei Fellschichten über dem Budget von 60.000 fürs ganze Bild).
+  - Beim Springen und Fallen mit Gegenstand laufen die normalen Sprung-Animationen (Arme oben passen zufällig).
+  - Im PC-Renderer ist nur der Abschnitt Treffer/Niederlage gefilmt; die übrigen Abschnitte liefen dort nicht.
+
 **Animationen: zweite Fassung (25.12.2026) – federnd, mit Mimik und Nachschwingen**
 - Rückmeldung zur ersten Fassung (25.12.2026): „Wir brauchen sehr viel ausgeprägtere Animationen. Diese wirken wie ein Roboter … also sehr schlecht.“
 - Ursache: je Animation nur zwei, drei Posen, dazwischen gerade Übergänge, alle Körperteile bewegten sich gleichzeitig, es gab weder Knie noch Taille, nichts schwang nach, das Gesicht war starr.
@@ -107,18 +130,13 @@
   - Streckung des Rumpfs (`spine.s`) wird an `neck` und `pack` zurückgenommen, damit Kopf und Rucksack ihre Form behalten. Alle Streckungen laufen deshalb mit demselben Nachlauf (`motion.lag_of`), sonst wachsen Kopf und Hut für ein, zwei Bilder.
   - Drehungen von Becken, Bauch und Brust addieren sich. Mehr als rund 50° Drehung des Oberkörpers insgesamt sieht aus, als stünde die Figur quer.
   - Arme nicht nach vorn oben reißen (verdecken das Gesicht): hoch heißt hier schräg nach außen (`ry` rund -95, `rx` höchstens 20).
-- Bauen: `python3 tools/blender/marlo/build_marlo.py --spiel` (ca. 3 min, nur nötig, wenn sich Marlo oder die Lider ändern), dann `python3 tools/blender/helden/build_helden.py` (ca. 10 s, backt alle Animationen und schreibt `helden.glb` und `helden_leicht.glb`).
+- Bauen: `python3 tools/blender/marlo/build_marlo.py --spiel` (ca. 3 min, nur nötig, wenn sich Marlo oder seine Lider ändern) bzw. `python3 tools/blender/odette/build_odette.py` (ca. 2 min, nur wenn sich Odette oder ihre Lider ändern), dann `python3 tools/blender/helden/build_helden.py` (ca. 45 s, backt alle Animationen und schreibt `helden.glb` und `helden_leicht.glb`).
 - Prüfwerkzeuge:
   - `tools/tests/duo_film.tscn -- <ordner> <vorn|seite|hinten|spiel|kopf> <schritt> <Animation ...>`: Bildfolge je Animation (das Nachschwingen rechnet dabei mit festem Zeitschritt).
   - `tools/tests/duo_demo.tscn` mit `--write-movie <datei.avi> --fixed-fps 30`: spielt im Level einen festen Ablauf ein (stehen, gehen, laufen, Sprung mit Flattern, Wende-Rutscher, ducken, schleichen, Salto, Krallenhieb, Stampfer, Jubel) und schreibt einen Film. Vorher den Speicherstand löschen (`~/.local/share/godot/app_userdata/Cogwild/cogwild_save.json`), sonst startet die Figur woanders.
   - `tools/tests/duo_level_shots.tscn`: meldet im Level die laufende Animation je Zustand.
 - Geprüft: jede der 24 Animationen als Bildfolge angesehen; Ablauf im Level als Film (Übungsplatz, Browser-Renderer) Bild für Bild durchgesehen, die Zustände wechseln wie geplant; `compile_check` 0 Fehler; Level-Test mit PC-Renderer (Übungsplatz) und Browser-Renderer (Welt 1); Web-Build im Browser ohne Bildschirm: Welt 1 lädt ohne Fehlermeldung, Laufen und Springen gehen.
-- Nicht geprüft / offen:
-  - Schwimmen, Tauchen, Klettern, Rutschen, Seilbahn, Treffer, Ramm-Faust, Picken und Rolle sind nur als Bildfolge geprüft, nicht im Level.
-  - Sprechen im Dialog ist eingebaut, aber nicht im Spiel ausgelöst und angesehen.
-  - Bildrate auf einem echten Handy nicht gemessen (Budget dort 60.000 Dreiecke fürs ganze Bild, das Duo allein braucht rund 67.000 plus drei Fellschichten).
-  - Füße rutschen beim Laufen über den Boden (die Beine sind sehr kurz, das Tempo hoch); Odette blinzelt nicht; Hände greifen beim Klettern und an der Seilbahn nicht genau (keine IK für die Arme).
-  - Odette hat allein (Bühne) weiterhin kein Skelett. Dialogtexte, Spec und CLAUDE.md nennen noch Rusty und Pip.
+- Was damals offen war (Sonderbewegungen nur als Bildfolge geprüft, Sprechen nicht angesehen, Odette blinzelt nicht, Hände greifen nicht), ist in der dritten Runde oben erledigt; der Rest steht dort unter „offen“.
 - Bilder: `docs/konzept/helden_3d/` (`bewegungen.jpg` zwölf Bewegungen, `bildfolgen.jpg` Gehen, Sprung, Landen Bild für Bild, `lider.jpg`, `im_level.jpg` Ablauf im Level, `gesicht_spiel.jpg`, `leicht_browser.jpg`).
 
 **Skelett und Einbau ins Level (24.12.2026)**
@@ -130,7 +148,7 @@
 - Fehler unterwegs, behoben: Neben Marlos linkem Auge lag in Spielhaltung ein dunkler Fleck (die Augenhöhle fiel beim Abwickeln auf dieselbe Stelle der Textur wie die Schläfe). Die Augenhöhlen werden jetzt getrennt abgewickelt (`face.socket`, Nummer 7 in `build_marlo.py`); der Bau meldet 0 Flächen mit falscher Texturstelle, auch für die Bühnen-Haltung (dort nur gebaut und geprüft, das freigegebene `marlo.glb` ist unverändert).
 
 **Als Nächstes**
-- Rückmeldung zu den neuen Animationen abwarten, dann gezielt nachbessern.
+- Level-Grafik (sein Auftrag vom 25.12.2026 nach den Animationen): erst Bestandsaufnahme und Vorschlag, dann auf seine Freigabe warten.
 - Sparsames Modell für Browser/Handy, das ins Budget passt.
 - Moves neu zuordnen (bisher auf Rusty & Pip bzw. die Libelle geschrieben), danach Spec, CLAUDE.md und Dialoge anpassen.
 

@@ -72,6 +72,7 @@ func _run() -> void:
 	# Niederlage
 	GameState.health = 1
 	await _put(p, se.to_global(Vector3(-4, 0.3, 3.0)))
+	await _wait(p.damage.collapse_time + 0.5)   # erst der Zusammenbruch, dann der Rücksetzpunkt
 	_ok("Niederlage: volle Segmente, zurück zum Start", events.player_defeated == 1 and GameState.health == GameState.max_health and p.global_position.distance_to(Vector3(0, 0.15, 6)) < 1.5,
 		"Leben %d, Position %s" % [GameState.health, p.global_position])
 	print("==== PHASE 3a ====")

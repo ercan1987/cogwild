@@ -1,9 +1,10 @@
 extends Node3D
 ## Bildfolgen der Duo-Animationen: godot ... duo_film.tscn -- <ordner> <ansicht> <schritt> <Animation> [Animation ...]
-## ansicht: vorn | seite | hinten | spiel | kopf (nah am Gesicht); schritt: jedes wievielte Bild (bei 30 Bildern je Sekunde). Dateien <Animation>_<nr>.png.
+## ansicht: vorn | seite | hinten | spiel | kopf (nah an Marlos Gesicht) | odette (nah an ihrem Gesicht); schritt: jedes wievielte Bild (bei 30 Bildern je Sekunde). Dateien <Animation>_<nr>.png.
 ## Das Nachschwingen (BoneWobble) rechnet dabei mit festem Zeitschritt, damit die Bilder unabhängig vom Rechner sind.
 
-const VIEWS: Dictionary[String, Vector3] = {"vorn": Vector3(2.6, 1.5, -5.6), "seite": Vector3(6.4, 1.3, 0.3), "hinten": Vector3(-2.4, 2.0, 5.6), "spiel": Vector3(0.0, 4.6, 8.6), "kopf": Vector3(0.7, 2.0, -3.0)}
+const VIEWS: Dictionary[String, Vector3] = {"vorn": Vector3(2.6, 1.5, -5.6), "seite": Vector3(6.4, 1.3, 0.3), "hinten": Vector3(-2.4, 2.0, 5.6), "spiel": Vector3(0.0, 4.6, 8.6), "kopf": Vector3(0.7, 2.0, -3.0), "odette": Vector3(-1.5, 2.0, -0.1)}
+const LOOK_AT: Dictionary[String, Vector3] = {"kopf": Vector3(0.0, 1.95, 0.0), "odette": Vector3(0.0, 1.72, 0.62)}
 const FPS: float = 30.0
 
 
@@ -36,7 +37,9 @@ func _ready() -> void:
 	cam.fov = 32.0
 	add_child(cam)
 	cam.position = VIEWS[args[1]]
-	cam.look_at(Vector3(0.0, 1.95 if args[1] == "kopf" else 1.25, 0.0))
+	cam.look_at(LOOK_AT.get(args[1], Vector3(0.0, 1.25, 0.0)))
+	if args[1] == "odette":
+		cam.fov = 22.0
 	var player: AnimationPlayer = duo.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	(duo as DuoLook).freeze_time(float(step) / FPS)
 	for anim: String in args.slice(3):

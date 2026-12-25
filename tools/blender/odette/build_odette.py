@@ -16,6 +16,7 @@ import odette_dress as dress
 import odette_feathers as feathers
 import odette_glasses as glasses
 import odette_jaw as jaw
+import odette_lids as lids
 import odette_mouth as mouth
 import odette_paint as paint
 from bakery import export, fur_textures, image, join, sculpt
@@ -68,8 +69,8 @@ def attitude(objs, pose, shapes):
         return q
     for o in objs:
         rest = kit.coords(o)[0]
-        if o in shapes:
-            shapes[o] = stand(shapes[o], rest)
+        if o in shapes:                                           # eine Lage oder (Lider) mehrere Stufen
+            shapes[o] = [stand(q, rest) for q in shapes[o]] if isinstance(shapes[o], list) else stand(shapes[o], rest)
         o.data.vertices.foreach_set("co", stand(rest, rest).ravel())
         o.data.update()
 
@@ -103,9 +104,11 @@ def main():
     augen = join("Odette_Augen", [details.eyeball(s, body.EYE, body.EYE_R, (dress.LOOK, 0.0), dress.TOE) for s in (-1, 1)])
     haut, zeug = join("Odette_Haut", haut), join("Odette_Zeug", zeug)
     shapes = jaw.opened(fell, mund, lips, share)
-    attitude([fell, mund, haut, augen, zeug, federn], "--neutral" not in sys.argv, shapes)
+    lider, shapes[lider] = lids.build()
+    attitude([fell, mund, haut, augen, zeug, federn, lider], "--neutral" not in sys.argv, shapes)
+    lids.keys(lider, shapes.pop(lider))
     jaw.keys(shapes)
-    export(f"{OUT}/odette.glb", [(fell, "odette_fell"), (mund, "odette_zeug"), (haut, "odette_zeug"), (augen, "odette_auge"), (zeug, "odette_zeug"), (federn, None)]
+    export(f"{OUT}/odette.glb", [(fell, "odette_fell"), (mund, "odette_zeug"), (haut, "odette_zeug"), (augen, "odette_auge"), (zeug, "odette_zeug"), (lider, "odette_zeug"), (federn, None)]
            + [(o, m) for pair in (stand, show, fly) for o, m in zip(pair, (None, "odette_zeug"))], apply=False)
     os.makedirs("/tmp/od", exist_ok=True)                         # Arbeitsstand zum Nachmessen
     bpy.ops.wm.save_as_mainfile(filepath="/tmp/od/odette.blend")
