@@ -95,8 +95,25 @@ def scatter(light=False):
         out[name] = rows(p[:, 0], p[:, 1], z, rng, size)
     out["Seerose"] = np.vstack([out["Seerose"], [[plan.POND[0] + 0.5, plan.POND[1] - 0.3, plan.T1 - 0.12, 1.0, 0.9, 0.5]]])
     p = np.array(PALMS)
-    palms = np.column_stack([p[:, 0], p[:, 1], plan.ground(p[:, 0], p[:, 1]), p[:, 2], p[:, 3], rng.uniform(0, 1, len(p))])
-    out["Palme"], out["PalmeB"] = palms[p[:, 4] == 0], palms[p[:, 4] == 1]
+    palms, kinds = palm_rows()
+    out["Palme"], out["PalmeB"] = palms[kinds == 0], palms[kinds == 1]
+    # Pilze: verstreut im Gras, gehäuft unter dem Riesenbaum
+    x, y = jitter(rng, 2.6 if light else 1.6)
+    ok, edge, top = grassland(x, y)
+    tree = np.hypot(x - plan.TREE[0], y - plan.TREE[1])
+    keep = ok & (plan.path_distance(x, y) > 2.2) & (((wobble(x, y, 0.3, 77.0) > 0.2) & (rng.uniform(0, 1, len(x)) < 0.5)) | ((tree > 3.4) & (tree < 7.5) & (rng.uniform(0, 1, len(x)) < 0.8)))
+    out["Pilz"] = rows(x[keep], y[keep], top[keep] - 0.02, rng, (0.8, 2.0))
+    # Büsche: an den Kanten der Terrassen und am Fuß der Felswände
+    x, y = jitter(rng, 2.6 if light else 1.5)
+    ok, edge, top = grassland(x, y)
+    foot_up = plan.upper(x, y)[0]
+    keep = ok & (plan.path_distance(x, y) > 2.6) & (((edge < 1.2) & (rng.uniform(0, 1, len(x)) < 0.35)) | ((foot_up > 0.6) & (foot_up < 2.0) & (rng.uniform(0, 1, len(x)) < 0.5)))
+    out["Busch"] = rows(x[keep], y[keep], top[keep] - 0.05, rng, (0.8, 1.6))
+    # Seesterne: am Spülsaum
+    x, y = jitter(rng, 1.7)
+    sand = plan.sand(x, y)
+    keep = (sand > 0.0) & (sand < 0.45) & (plan.ground(x, y) - sand < 0.01) & (rng.uniform(0, 1, len(x)) < 0.3)
+    out["Seestern"] = rows(x[keep], y[keep], sand[keep] + 0.01, rng, (0.7, 1.5))
     out["Ranke"] = vines(rng, 4.5 if light else 0.95)
     # Kiesel: lose über den Strand, am Wasser dichter
     x, y = jitter(rng, 2.0 if light else 1.3)
@@ -112,6 +129,13 @@ def scatter(light=False):
         if len(rows_):
             out[kind] = rows_[plan.places(rows_[:, 0], rows_[:, 1]) > 0]
     return out
+
+
+def palm_rows():
+    """Die Palmen mit fester Drehung, Größe und Farbton (Reihen wie bei scatter) und ihre Art (0 = hoch, 1 = geneigt). Fest, damit
+    PC- und Browser-Fassung dieselben Palmen zeigen und die Stoßflächen der Stämme passen."""
+    p = np.array(PALMS)
+    return np.column_stack([p[:, 0], p[:, 1], plan.ground(p[:, 0], p[:, 1]), p[:, 2], p[:, 3], (np.arange(len(p)) * 0.37) % 1.0]), p[:, 4]
 
 
 def vines(rng, spacing):

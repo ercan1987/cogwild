@@ -23,6 +23,12 @@
 [ext_resource type="Shader" path="res://assets/shaders/painted_prop.gdshader" id="sh_prop"]
 [ext_resource type="Shader" path="res://assets/shaders/fall_band.gdshader" id="sh_fall"]
 [ext_resource type="Texture2D" path="res://assets/textures/umwelt/holz_farbe.png" id="t_holz"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/schindel_farbe.png" id="t_schindel"]
+[ext_resource type="Shader" path="res://assets/shaders/pickup.gdshader" id="sh_pick"]
+[ext_resource type="Shader" path="res://assets/shaders/pickup_outline.gdshader" id="sh_pick_line"]
+[ext_resource type="Shader" path="res://assets/shaders/pickup_glow.gdshader" id="sh_pick_glow"]
+[ext_resource type="Script" path="res://src/gameplay/cog_pickups.gd" id="s_pickups"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/screw.tscn" id="p_screw"]
 [ext_resource type="Script" path="res://src/visual/spin_group.gd" id="s_spin"]
 [ext_resource type="Script" path="res://src/core/level_info.gd" id="s_info"]
 [ext_resource type="Script" path="res://src/gameplay/water_volume.gd" id="s_water"]
@@ -71,10 +77,24 @@ shader_parameter/clouds = ExtResource("t_wolken")
 
 [sub_resource type="ShaderMaterial" id="m_leaf"]
 shader = ExtResource("sh_leaf")
+shader_parameter/toon_wrap = 0.5
+shader_parameter/rim_strength = 0.18
 
 [sub_resource type="ShaderMaterial" id="m_prop"]
 shader = ExtResource("sh_prop")
 shader_parameter/grain_tex = ExtResource("t_holz")
+shader_parameter/stone_tex = ExtResource("t_stein")
+shader_parameter/roof_tex = ExtResource("t_schindel")
+
+[sub_resource type="ShaderMaterial" id="m_pick_line"]
+shader = ExtResource("sh_pick_line")
+
+[sub_resource type="ShaderMaterial" id="m_pick"]
+next_pass = SubResource("m_pick_line")
+shader = ExtResource("sh_pick")
+
+[sub_resource type="ShaderMaterial" id="m_pick_glow"]
+shader = ExtResource("sh_pick_glow")
 
 [sub_resource type="ShaderMaterial" id="m_far"]
 shader = ExtResource("sh_prop")
@@ -85,12 +105,16 @@ shader_parameter/grain_level = 0.42
 [sub_resource type="ShaderMaterial" id="m_canopy"]
 shader = ExtResource("sh_leaf")
 shader_parameter/up_normal = 0.15
+shader_parameter/toon_wrap = 0.35
+shader_parameter/rim_strength = 0.3
 shader_parameter/wind_strength = 0.05
 shader_parameter/glow_through = 0.15
 
 [sub_resource type="ShaderMaterial" id="m_bigleaf"]
 shader = ExtResource("sh_leaf")
 shader_parameter/up_normal = 0.25
+shader_parameter/toon_wrap = 0.35
+shader_parameter/rim_strength = 0.3
 shader_parameter/wind_strength = 0.06
 
 [sub_resource type="ShaderMaterial" id="m_pebble"]
@@ -212,13 +236,13 @@ slots = Dictionary[String, Material]({
 })
 no_shadow = Array[String](["Wasserfall", "Teich", "Inseln"])
 
-[node name="Goldraeder" type="Node" parent="."]
-script = ExtResource("s_spin")
+[node name="Sammelraeder" type="Node3D" parent="."]
+script = ExtResource("s_pickups")
 model = NodePath("../Dinge/Modell")
 prefix = "Zahnrad"
-material = SubResource("m_prop")
-turns_per_second = 0.4
-bob_height = 0.12
+pickup = ExtResource("p_screw")
+material = SubResource("m_pick")
+glow = SubResource("m_pick_glow")
 
 [node name="Turmraeder" type="Node" parent="."]
 script = ExtResource("s_spin")

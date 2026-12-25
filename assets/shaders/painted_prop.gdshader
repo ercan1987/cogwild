@@ -1,31 +1,53 @@
 shader_type spatial;
-// Requisiten (Boot, Pfosten, Zahnräder, Hütte, ferne Inseln): gemalte Punktfarbe, darüber eine feine Maserung von drei Seiten.
-// Vierter Kanal der Punktfarbe: wie metallisch die Stelle ist (0 = Holz, Stoff, Stein .. 1 = Messing).
+// Requisiten (Boot, Pfosten, Mühle, Leuchtturm, Zahnräder, Hütten): gemalte Punktfarbe, darüber je nach Baustoff ein gemaltes Muster
+// von drei Seiten. Vierter Kanal der Punktfarbe = Baustoff: 0 Holz, 0.25 Stein und Putz, 0.5 Stoff und glatte Farbe, 0.75 Dach,
+// 1 Metall (Messing).
 render_mode cull_disabled;
 
-uniform sampler2D grain_tex : source_color, filter_linear_mipmap, repeat_enable;
+#include "res://assets/shaders/toon.gdshaderinc"
+
+uniform sampler2D grain_tex : source_color, filter_linear_mipmap, repeat_enable;      // Holzmaserung
+uniform sampler2D stone_tex : source_color, filter_linear_mipmap, repeat_enable;      // Mauerwerk
+uniform sampler2D roof_tex : source_color, filter_linear_mipmap, repeat_enable;       // Schindeln
 uniform float grain_size = 1.4;
-uniform float grain_amount : hint_range(0.0, 1.0) = 0.4;
-uniform float grain_level = 0.24;                    // mittlere Helligkeit der Maserung: darum schwankt sie
+uniform float stone_size = 2.6;
+uniform float roof_size = 1.5;
+uniform float grain_amount : hint_range(0.0, 1.0) = 0.55;
+uniform float grain_level = 0.24;                    // mittlere Helligkeit der Muster: darum schwanken sie
+uniform float stone_level = 0.42;
+uniform float roof_level = 0.30;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform float metal_shine : hint_range(0.0, 1.0) = 0.6;
-uniform float metal_glow : hint_range(0.0, 1.0) = 0.16;
+uniform float metal_glow : hint_range(0.0, 1.0) = 0.22;
 
 varying vec3 lpos;
 varying vec3 lnorm;
 
 void vertex() {
-	lpos = VERTEX;                                   // im Raum des Netzes: die Maserung dreht sich mit dem Zahnrad
+	lpos = VERTEX;                                   // im Raum des Netzes: das Muster dreht sich mit dem Zahnrad
 	lnorm = NORMAL;
+}
+
+vec3 three_sides(sampler2D tex, float size, vec3 w) {
+	return texture(tex, lpos.zy / size).rgb * w.x + texture(tex, lpos.xz / size).rgb * w.y + texture(tex, lpos.xy / size).rgb * w.z;
 }
 
 void fragment() {
 	vec3 w = pow(abs(lnorm), vec3(4.0));
 	w /= (w.x + w.y + w.z);
-	vec3 g = texture(grain_tex, lpos.zy / grain_size).rgb * w.x + texture(grain_tex, lpos.xz / grain_size).rgb * w.y + texture(grain_tex, lpos.xy / grain_size).rgb * w.z;
-	float grain = clamp(dot(g, vec3(0.299, 0.587, 0.114)) / grain_level, 0.55, 1.45);
-	float metal = clamp(COLOR.a, 0.0, 1.0);
-	vec3 col = COLOR.rgb * tint.rgb * mix(1.0, grain, grain_amount * (1.0 - metal));
+	float kind = COLOR.a;
+	float metal = step(0.87, kind);
+	float pattern = 1.0;
+	if (kind < 0.12) {
+		pattern = dot(three_sides(grain_tex, grain_size, w), vec3(0.299, 0.587, 0.114)) / grain_level;
+	} else if (kind < 0.37) {
+		pattern = dot(three_sides(stone_tex, stone_size, w), vec3(0.299, 0.587, 0.114)) / stone_level;
+	} else if (kind > 0.62 && kind < 0.87) {         // Dach: Reihen laufen waagerecht, also nur von den Seiten aufgelegt
+		vec2 side = vec2(w.x, w.z + w.y) / (w.x + w.y + w.z);
+		vec3 r = texture(roof_tex, lpos.zy / roof_size).rgb * side.x + texture(roof_tex, lpos.xy / roof_size).rgb * side.y;
+		pattern = dot(r, vec3(0.299, 0.587, 0.114)) / roof_level;
+	}
+	vec3 col = COLOR.rgb * tint.rgb * mix(1.0, clamp(pattern, 0.45, 1.5), grain_amount);
 	ALBEDO = col;
 	METALLIC = metal * metal_shine;
 	ROUGHNESS = mix(0.9, 0.32, metal);
@@ -34,4 +56,5 @@ void fragment() {
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}
+	EMISSION += toon_rim(NORMAL, VIEW) * col;
 }

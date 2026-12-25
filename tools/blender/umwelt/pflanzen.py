@@ -212,18 +212,20 @@ def water_lily(seed, pads=3, light=False):
     return s.data()
 
 
-def palm(seed, height=6.2, fronds=11, lean=0.18, simple=False):
-    """Palme. simple = sparsame Fassung: Wedel als ein gezacktes Blatt statt Rippe mit Fiederblättern."""
+def palm(seed, height=6.2, fronds=11, lean=0.18, simple=False, leaf_step=1):
+    """Palme. simple = Wedel als ein gezacktes Blatt statt Rippe mit Fiederblättern; leaf_step > 1 = sparsame Fassung mit
+    weniger, dafür breiteren Fiederblättern und einfachem Stamm."""
+    lite = simple or leaf_step > 1
     rng, s = np.random.default_rng(seed), Shape()
-    n = 8 if simple else 16
+    n = 8 if lite else 16
     side = rng.uniform(0, 2 * np.pi)
     line, radii = [], []
     for i in range(n + 1):
         t = i / n
         off = lean * height * t ** 1.8
         line.append((off * np.cos(side), off * np.sin(side), -0.3 + (height + 0.3) * t))
-        radii.append((0.30 - 0.14 * t) * (1 + 0.10 * (i % 2)) * (1.25 if i == 0 else 1))      # Ringe am Stamm
-    s.tube(line, radii, 6 if simple else 9, lin("#8b6a3a"), lin("#b9995a"), wind=0.15)
+        radii.append((0.37 - 0.20 * t) * (1 + 0.12 * (i % 2)) * (1.45 if i == 0 else 1))      # Ringe am Stamm
+    s.tube(line, radii, 6 if lite else 9, lin("#8b6a3a"), lin("#b9995a"), wind=0.15)
     top = np.array(line[-1])
     for i in range(fronds):
         yaw = 2 * np.pi * i / fronds + rng.uniform(-0.2, 0.2)
@@ -240,14 +242,14 @@ def palm(seed, height=6.2, fronds=11, lean=0.18, simple=False):
         rib = [top + [np.cos(yaw) * out[k], np.sin(yaw) * out[k], up[k]] for k in range(seg + 1)]
         s.tube(rib, [0.035 * (1 - 0.8 * q) for q in t], 3, lin("#5f8a2a"), lin("#9cc247"), wind=0.0)
         s.c[-3 * (seg + 1):] = [tuple(np.append(np.array(c[:3]), 0.25 + 0.75 * (k // 3) / seg)) for k, c in enumerate(s.c[-3 * (seg + 1):])]
-        for k in range(1, seg * 2):                                       # Fiederblätter beidseits der Rippe, hängen leicht
+        for k in range(1, seg * 2, leaf_step):                                       # Fiederblätter beidseits der Rippe, hängen leicht
             q = k / (seg * 2)
             p = np.array(rib[k // 2]) * (1 - (k % 2) * 0.5) + np.array(rib[min(k // 2 + 1, seg)]) * ((k % 2) * 0.5)
             for sgn in (1, -1):
                 ln = 0.95 * np.sin(np.pi * min(q * 1.15 + 0.08, 1)) ** 0.7 + 0.15
-                s.blade(p, yaw + sgn * (1.2 - 0.55 * q), ln * 1.1, 0.15, 58, 104, 3, lin("#2f7a2a"), lin("#9fd044") * rng.uniform(0.9, 1.1), taper=0.9, fold=0.0, wind=0.0)
+                s.blade(p, yaw + sgn * (1.2 - 0.55 * q), ln * 1.1, 0.15 * (1.7 if leaf_step > 1 else 1.0), 58, 104, 2 if leaf_step > 1 else 3, lin("#2f7a2a"), lin("#9fd044") * rng.uniform(0.9, 1.1), taper=0.9, fold=0.0, wind=0.0)
                 s.c[-8:] = [tuple(np.append(np.array(c[:3]), 0.3 + 0.7 * q)) for c in s.c[-8:]]
-    for i in range(0 if simple else 4):                                   # Kokosnüsse unter der Krone
+    for i in range(0 if lite else 4):                                   # Kokosnüsse unter der Krone
         a = side + i * 1.6
         c = top + [0.26 * np.cos(a), 0.26 * np.sin(a), -0.22]
         s.tube([c + [0, 0, 0.17], c + [0, 0, 0.10], c - [0, 0, 0.10], c - [0, 0, 0.17]], [0.02, 0.15, 0.15, 0.02], 7, lin("#5a3a1c"), lin("#7a4f26"))
@@ -270,6 +272,63 @@ def pebble(seed, rings=4, seg=7):
     return s.data()
 
 
+def lathe(s, profile, sides, col0, col1, centre=(0, 0, 0), wind=0.0):
+    """Drehkörper um die Hochachse aus einem Profil (Radius, Höhe)."""
+    prof, w = np.array(profile, float), sides + 1
+    pts, cols = [], []
+    for i, (r, z) in enumerate(prof):
+        for j in range(w):
+            q = 2 * np.pi * (j % sides) / sides
+            pts.append((centre[0] + r * np.cos(q), centre[1] + r * np.sin(q), centre[2] + z))
+            cols.append(np.append((col0 + (col1 - col0) * i / (len(prof) - 1)) * (0.86 + 0.14 * np.cos(q - 0.8)), wind))
+    s.add(pts, [(i * w + j, i * w + j + 1, (i + 1) * w + j + 1, (i + 1) * w + j) for i in range(len(prof) - 1) for j in range(sides)], cols)
+
+
+def mushroom(seed, light=False):
+    """Fliegenpilze: dicker heller Stiel, roter Hut mit weißen Punkten; ein großer und zwei kleine."""
+    rng, s, sides = np.random.default_rng(seed), Shape(), 6 if light else 10
+    for x, y, k in ((0, 0, 1.0), (0.22, 0.12, 0.6), (-0.15, 0.2, 0.45))[:1 if light else 3]:
+        lathe(s, [(0.06 * k, -0.03), (0.045 * k, 0.17 * k), (0.0, 0.18 * k)], sides, lin("#e6d8ba"), lin("#fff6e2"), (x, y, 0))
+        lathe(s, [(0.045 * k, 0.13 * k), (0.21 * k, 0.14 * k), (0.20 * k, 0.21 * k), (0.14 * k, 0.31 * k), (0.0, 0.36 * k)], sides, lin("#b3241a"), lin("#f4523a"), (x, y, 0))
+        for _ in range(0 if light else 6):
+            a, r = rng.uniform(0, 2 * np.pi), rng.uniform(0.04, 0.15) * k
+            s.disc((x + r * np.cos(a), y + r * np.sin(a), (0.365 - 1.3 * (r / k) ** 2) * k + 0.004), rng.uniform(0.016, 0.03) * k, 6, lin("#fffaf0"))
+    return s.data()
+
+
+def bush(seed, light=False):
+    """Runder Busch: dunkle Laubkuppel mit hellen Blattbüscheln obenauf."""
+    rng, s = np.random.default_rng(seed), Shape()
+    rings, seg = (3, 6) if light else (5, 9)
+    pts, cols, w = [], [], seg + 1
+    for i in range(rings + 1):
+        lat = 0.62 * np.pi * i / rings
+        for j in range(w):
+            a = 2 * np.pi * (j % seg) / seg
+            k = 0.55 * (1 + 0.16 * np.sin(a * 3 + lat * 2.0) * np.cos(a * 2 - 1.3))
+            pts.append((np.sin(lat) * np.cos(a) * k, np.sin(lat) * np.sin(a) * k, np.cos(lat) * k * 0.85 + 0.12))
+            cols.append(np.append(lin("#2b6a26") + (lin("#79b838") - lin("#2b6a26")) * (0.5 + 0.5 * np.cos(lat)) ** 0.8, 0.15 * np.cos(lat) ** 2))
+    s.add(pts, [(i * w + j, (i + 1) * w + j, (i + 1) * w + j + 1, i * w + j + 1) for i in range(rings) for j in range(seg)], cols)
+    for _ in range(5 if light else 16):
+        d = rng.normal(size=3)
+        d[2] = abs(d[2]) + 0.25
+        d /= np.linalg.norm(d)
+        s.blade(d * [0.5, 0.5, 0.42] + [0, 0, 0.12], np.arctan2(d[1], d[0]) + rng.uniform(-0.5, 0.5), rng.uniform(0.26, 0.4), 0.11, 80 - 60 * d[2], 105 - 40 * d[2], 2 if light else 3,
+                lin("#35782a"), lin("#a4d24a") * rng.uniform(0.9, 1.2), round_tip=0.6, fold=0.0 if light else 0.18, wind=0.5)
+    return s.data()
+
+
+def starfish(seed):
+    """Seestern für den Strand."""
+    s, pts, cols = Shape(), [(0, 0, 0.055)], [np.append(lin("#ffb98a"), 0)]
+    for i in range(10):
+        a, r = 2 * np.pi * i / 10 + seed, 0.26 if i % 2 == 0 else 0.095
+        pts.append((r * np.cos(a), r * np.sin(a), 0.012))
+        cols.append(np.append(lin("#e85c38") if i % 2 == 0 else lin("#ff9a6a"), 0))
+    s.add(pts, [(0, 1 + i, 1 + (i + 1) % 10) for i in range(10)], cols)
+    return s.data()
+
+
 def kit(light=False):
     """Alle Pflanzen: name -> (Punkte, Flächen, Farben). light = sparsame Fassung für Browser und Handy."""
     return {
@@ -279,5 +338,6 @@ def kit(light=False):
         "BlumeRosa": flower(5, lin("#ff9cc0"), lin("#ffe07a"), 1 if light else 3, 5 if light else 8, 2 if light else 3),
         "BlumeGelb": flower(6, lin("#ffd83a"), lin("#e07a1a"), 1 if light else 3, 5 if light else 8, 2 if light else 3), "Farn": fern(7, 5 if light else 15, 2 if light else 9),
         "Grossblatt": big_leaf(8, 4 if light else 6, 4 if light else 8), "Schilf": reeds(9, 4 if light else 7, 1 if light else 3), "Ranke": vine(10, 1.3, 3 if light else 9),
-        "Seerose": water_lily(11, 2 if light else 3, light), "Kiesel": pebble(14, 2 if light else 5, 5 if light else 9), "KieselB": pebble(15, 2 if light else 4, 5 if light else 8), "Palme": palm(12, 6.4, 8 if light else 11, 0.16, light), "PalmeB": palm(13, 5.2, 8 if light else 10, 0.30, light),
+        "Seerose": water_lily(11, 2 if light else 3, light), "Kiesel": pebble(14, 2 if light else 5, 5 if light else 9), "KieselB": pebble(15, 2 if light else 4, 5 if light else 8), "Palme": palm(12, 6.4, 6 if light else 11, 0.16, False, 3 if light else 1), "PalmeB": palm(13, 5.2, 6 if light else 10, 0.30, False, 3 if light else 1),
+        "Pilz": mushroom(16, light), "Busch": bush(17, light), "Seestern": starfish(18),
     }

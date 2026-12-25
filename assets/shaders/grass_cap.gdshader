@@ -2,6 +2,8 @@ shader_type spatial;
 // Grasdecke über Fels und Erde: oben gemaltes Gras, an Kante und Unterseite dunkler. Punktfarbe: R = Helligkeit (Unterseite dunkel),
 // G = Erde (festgetretener Weg), B = Farbwechsel in großen Flecken.
 
+#include "res://assets/shaders/toon.gdshaderinc"
+
 uniform sampler2D grass_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D dirt_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform float tile_size = 3.2;
@@ -28,4 +30,5 @@ void fragment() {
 	ALBEDO = col;
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.1;
+	EMISSION += toon_rim(NORMAL, VIEW) * ALBEDO;
 }

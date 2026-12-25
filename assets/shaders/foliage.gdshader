@@ -4,6 +4,8 @@ shader_type spatial;
 // damit ein Büschel als weiche Masse beleuchtet wird und nicht jeder Halm für sich flackert.
 render_mode cull_disabled;
 
+#include "res://assets/shaders/toon.gdshaderinc"
+
 uniform vec4 tint : source_color = vec4(1.0, 0.91, 0.82, 1.0);
 uniform vec4 sun_tint : source_color = vec4(1.10, 1.06, 0.80, 1.0);     // Farbton zufällig je Pflanze: Richtung Sonnengelb
 uniform float wind_strength = 0.10;
@@ -33,4 +35,5 @@ void fragment() {
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}
+	EMISSION += toon_rim(NORMAL, VIEW) * ALBEDO;
 }

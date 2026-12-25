@@ -2,6 +2,8 @@ shader_type spatial;
 // Strand und Meeresboden: gemalter Sand mit Rippeln; am Wasser nass und dunkler, unter Wasser tanzt ein Lichtnetz.
 // Punktfarbe: R = Nässe, G = Farbwechsel, B = Tiefe unter Wasser.
 
+#include "res://assets/shaders/toon.gdshaderinc"
+
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D light_net : filter_linear_mipmap, repeat_enable;
@@ -34,4 +36,5 @@ void fragment() {
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	ROUGHNESS = mix(0.95, 0.35, COLOR.r);
 	SPECULAR = 0.3;
+	EMISSION += toon_rim(NORMAL, VIEW) * ALBEDO;
 }

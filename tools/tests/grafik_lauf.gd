@@ -14,12 +14,14 @@ var _best: float = INF
 var _stuck: float = 0.0
 var _time: float = 0.0
 var _fails: int = 0
+var _picked: int = 0
 
 
 func _ready() -> void:
 	for a: String in OS.get_cmdline_user_args():
 		var p: PackedFloat64Array = a.split_floats(",")
 		_points.append(Vector3(p[0], p[1], p[2]))
+	EventBus.collectible_picked.connect(func(_kind: StringName, _at: Vector3) -> void: _picked += 1)
 	_start.call_deferred()
 
 
@@ -65,7 +67,7 @@ func _advance() -> void:
 	if _next >= _points.size():
 		for a: StringName in [&"move_forward", &"move_back", &"move_left", &"move_right"]:
 			Input.action_release(a)
-		print("LAUF fertig: %d Punkte in %.1f s, Hänger: %d, Ende bei Höhe %.2f" % [_points.size(), _time, _fails, _player.global_position.y])
+		print("LAUF fertig: %d Punkte in %.1f s, Hänger: %d, Ende bei Höhe %.2f, eingesammelt: %d" % [_points.size(), _time, _fails, _player.global_position.y, _picked])
 		get_tree().quit()
 
 

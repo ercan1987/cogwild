@@ -192,7 +192,22 @@ def water():
 
 
 fbm_dir = fbm(N, 2.4, 40) * 9.0                              # Halmrichtung der Grasbüschel
-ALL = {"fels": rock, "sand": sand, "gras": grass, "stein": slab, "holz": wood, "wasser": water}
+def shingles():
+    """Dachschindeln als Helligkeitsmuster: versetzte Reihen runder Schindeln, jede etwas anders hell, dunkle Fuge unter der Rundung."""
+    rows, cols = 8, 6
+    y, x = np.mgrid[0:N, 0:N].astype(np.float32) / N
+    r = np.floor(y * rows)
+    u = (x * cols + 0.5 * (r % 2)) % cols
+    c = np.floor(u)
+    fx, fy = u - c - 0.5, y * rows - r                                  # in der Schindel: quer -0.5..0.5, hoch 0 (oben) .. 1 (unten)
+    tone = np.random.default_rng(9).uniform(0.74, 1.06, (rows, cols))[r.astype(int) % rows, c.astype(int) % cols]
+    lum = tone * (0.78 + 0.27 * fy)                                      # zur unteren Kante hin heller
+    lum = np.where(fy > 0.70 + 0.28 * np.sqrt(np.clip(1 - (2 * fx) ** 2, 0, 1)), 0.36, lum)      # Schatten unter der runden Kante
+    lum = lum * (1 - 0.35 * np.exp(-((np.abs(fx) - 0.5) / 0.035) ** 2)) * (0.92 + 0.16 * fbm(N, 1.8, 77))
+    save("schindel", "farbe", painted(np.repeat((lum * 0.66)[::-1, :, None], 3, 2), 2.0, 12))      # gespiegelt: im Spiel läuft die Höhe nach oben
+
+
+ALL = {"fels": rock, "sand": sand, "gras": grass, "stein": slab, "holz": wood, "wasser": water, "schindel": shingles}
 if __name__ == "__main__":
     for name in ([a for a in sys.argv[1:] if a in ALL] or ALL):
         ALL[name]()

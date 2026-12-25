@@ -12,6 +12,8 @@ BRASS0, BRASS1 = lin("#9a6a12"), lin("#f0c04a")
 GOLD0, GOLD1 = lin("#e09a10"), lin("#ffe066")
 ROPE, CLOTH_A, CLOTH_B = lin("#c8a56a"), lin("#e8674a"), lin("#f7ead0")
 BOAT, LANTERN = (-5.9, -13.3), (-8.1, -11.9)
+STONE, CLOTH, ROOF, METAL = 0.25, 0.5, 0.75, 1.0           # Baustoff im vierten Farbkanal (0 = Holz): liest painted_prop.gdshader
+HARD = None                                               # sammelt beim Bauen alles, was als fest markiert ist (Stoßflächen; setzt das Bauskript)
 LIGHT = False                                             # sparsame Fassung für Browser und Handy: weniger Seiten und Segmente (setzt das Bauskript)
 TOWER_COGS = [(-70.8, 13.2, 1.75, 12, -0.45), (-44.0, 12.9, 1.15, 9, 0.30), (-101.0, 15.6, 0.85, 8, 0.30)]   # Winkel am Turm, Höhe, Radius, Zähne, Abstand zur Wand
 ISLANDS = [(-78, 86, 17, 15), (58, 128, 24, 22), (118, 34, 13, 10), (-128, 14, 15, 9), (14, 176, 30, 27), (-34, 120, 9, 13)]
@@ -22,12 +24,20 @@ def rot(yaw=0.0, pitch=0.0, roll=0.0):
     return np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]]) @ np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]) @ np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
 
 
+def lean_at(lean, z):
+    """Versatz eines schiefen Baus in der Höhe z: wächst nach oben im Bogen (Comic-Schieflage)."""
+    z0, tall, dx, dy = lean
+    t = np.clip((np.asarray(z, float) - z0) / tall, 0, 1.5) ** 2
+    return np.column_stack([dx * t, dy * t, np.zeros(np.size(t))]) if np.ndim(z) else np.array([dx * float(t), dy * float(t), 0.0])
+
+
 class Build(Shape):
     """Shape mit Lage: push() verschiebt und dreht alles, was danach hinzukommt, bis pop()."""
 
     def __init__(self):
         super().__init__()
         self.r, self.p, self.stack = np.eye(3), np.zeros(3), []
+        self.solid, self.lean = False, None               # solid: was jetzt entsteht, ist auch Stoßfläche; lean: (Fußhöhe, Höhe, dx, dy) eines schiefen Baus
 
     def push(self, pos=(0, 0, 0), yaw=0.0, pitch=0.0, roll=0.0):
         self.stack.append((self.r, self.p))
@@ -37,7 +47,12 @@ class Build(Shape):
         self.r, self.p = self.stack.pop()
 
     def add(self, v, f, c):
-        super().add(np.asarray(v, float) @ self.r.T + self.p, f, c)
+        v = np.asarray(v, float) @ self.r.T + self.p
+        if self.lean is not None:
+            v = v + lean_at(self.lean, v[:, 2])
+        Shape.add(self, v, f, c)
+        if self.solid and HARD is not None and self is not HARD:
+            Shape.add(HARD, v, f, c)
 
     def tube(self, line, radii, sides, col0, col1, wind=0.0):
         super().tube(line, radii, min(sides, 4) if LIGHT else sides, col0, col1, wind)
@@ -64,9 +79,10 @@ class Build(Shape):
                 cols.append(np.append((col0 + (col1 - col0) * i / (len(prof) - 1)) * (0.84 + 0.16 * np.cos(q - 0.8)), metal))
         self.add(pts, [(i * w + s, i * w + s + 1, (i + 1) * w + s + 1, (i + 1) * w + s) for i in range(len(prof) - 1) for s in range(sides)], cols)
 
-    def cog(self, radius, teeth, thick, col0, col1, metal=1.0, spokes=5, simple=False):
-        """Zahnrad flach in der xy-Ebene (Achse z): Zahnkranz, Speichen, Nabe. simple = spitze Zähne aus je zwei Punkten."""
-        if LIGHT:
+    def cog(self, radius, teeth, thick, col0, col1, metal=1.0, spokes=5, simple=False, open_back=False):
+        """Zahnrad flach in der xy-Ebene (Achse z): Zahnkranz, Speichen, Nabe. simple = spitze Zähne aus je zwei Punkten;
+        open_back = sparsam, aber mit richtigen Zähnen: ohne Rückseite, Innenwand und Nabe (für die kleinen Sammelräder)."""
+        if LIGHT and not open_back:
             teeth, spokes = max(6, teeth - 3), 3
         tooth = ((0.0, 0.86), (0.3, 1.0)) if simple else ((0.0, 0.86), (0.14, 1.0), (0.46, 1.0), (0.60, 0.86))
         ang, rad = [], []
@@ -80,12 +96,15 @@ class Build(Shape):
         ring = [(i, m + i, m + (i + 1) % m, (i + 1) % m) for i in range(m)]
         up = lambda xy, z: np.column_stack([xy, np.full(len(xy), z)])
         self.add(np.vstack([up(inner, h), up(outer, h)]), ring, [np.append(col1, metal)] * (2 * m))
-        self.add(np.vstack([up(outer, -h), up(inner, -h)]), ring, [np.append(col0 * 0.8, metal)] * (2 * m))
+        if not open_back:
+            self.add(np.vstack([up(outer, -h), up(inner, -h)]), ring, [np.append(col0 * 0.8, metal)] * (2 * m))
         wall = [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)]
         self.add(np.vstack([up(outer, -h), up(outer, h)]), wall, [np.append(col0 * (0.85 + 0.25 * (i % 4 in (1, 2))), metal) for i in range(m)] * 2)
-        self.add(np.vstack([up(inner, h), up(inner, -h)]), wall, [np.append(col0 * 0.7, metal)] * (2 * m))
+        if not open_back:
+            self.add(np.vstack([up(inner, h), up(inner, -h)]), wall, [np.append(col0 * 0.7, metal)] * (2 * m))
         hub = radius * 0.22
-        self.lathe([(0, -h * 1.5), (hub, -h * 1.5), (hub, h * 1.5), (hub * 0.55, h * 2.1), (0, h * 2.1)], 12, col0, col1, metal)
+        if not open_back:
+            self.lathe([(0, -h * 1.5), (hub, -h * 1.5), (hub, h * 1.5), (hub * 0.55, h * 2.1), (0, h * 2.1)], 12, col0, col1, metal)
         for s in range(spokes):
             self.push(yaw=2 * np.pi * s / spokes)
             self.box((radius * 0.43, 0, 0), (radius * 0.46, radius * 0.13, thick * 0.7), col1 * 0.9, metal)
@@ -120,7 +139,7 @@ def boat(b):
         for j in range(cols_n + 1):
             v = j / cols_n * 2 - 1
             pts.append((0.38 + 0.42 * np.sin(np.pi * t) * (1 - 0.5 * v * v) + 0.03 * np.sin(v * 9 + t * 5), v * (1.0 - 0.16 * t), 2.80 - 0.05 * v * v - 1.75 * t))
-            cols.append(np.append((CLOTH_A if int((v + 1) * 3.499) % 2 == 0 else CLOTH_B) * (0.78 + 0.26 * np.sin(np.pi * t) ** 0.5), 0))
+            cols.append(np.append((CLOTH_A if int((v + 1) * 3.499) % 2 == 0 else CLOTH_B) * (0.78 + 0.26 * np.sin(np.pi * t) ** 0.5), CLOTH))
     b.add(pts, [(i * (cols_n + 1) + j, i * (cols_n + 1) + j + 1, (i + 1) * (cols_n + 1) + j + 1, (i + 1) * (cols_n + 1) + j) for i in range(rows) for j in range(cols_n)], cols)
     for side in (-1, 1):                                                 # Schoten vom Segel zum Heck
         b.tube([(0.40, side * 0.84, 1.07), (-0.9, side * 0.7, 0.75), (-1.9, side * 0.42, sheer(-0.83) + 0.05)], [0.014] * 3, 3, ROPE, ROPE)
@@ -139,7 +158,7 @@ def lantern(b):
     b.tube([(0.02, 0, 1.9), (0.42, 0, 2.3)], [0.035, 0.035], 4, WOOD0, WOOD1)
     b.tube([(0.74, 0, 2.32), (0.74, 0, 2.10)], [0.012, 0.012], 3, ROPE, ROPE)
     b.lathe([(0.0, 2.12), (0.17, 2.02), (0.13, 2.0)], 6, BRASS0, BRASS1, 1.0, (0.74, 0, 0))
-    b.lathe([(0.11, 1.70), (0.12, 2.0)], 6, lin("#ffd070") * 1.5, lin("#fff3c0") * 1.6, 0.0, (0.74, 0, 0))          # Glas: leuchtet warm
+    b.lathe([(0.11, 1.70), (0.12, 2.0)], 6, lin("#ffd070") * 1.5, lin("#fff3c0") * 1.6, CLOTH, (0.74, 0, 0))          # Glas: leuchtet warm
     b.lathe([(0.0, 1.64), (0.14, 1.66), (0.14, 1.71), (0.0, 1.71)], 6, BRASS0, BRASS1, 1.0, (0.74, 0, 0))
     for q in range(4):
         b.box((0.74 + 0.115 * np.cos(q * np.pi / 2 + 0.78), 0.115 * np.sin(q * np.pi / 2 + 0.78), 1.85), (0.025, 0.025, 0.32), BRASS0, 1.0)
@@ -159,8 +178,10 @@ def fence(b):
                 last = None
                 continue
             top = np.array([px + rng.uniform(-0.05, 0.05), py + rng.uniform(-0.05, 0.05), z + rng.uniform(0.85, 1.05)])
+            b.solid = True
             b.tube([(px, py, z - 0.3), top], [0.10, 0.085], 6, WOOD0, WOOD1)
             b.lathe([(0.11, 0.0), (0.12, 0.06), (0.0, 0.12)], 6, WOOD1, WOOD2, 0.0, top - [0, 0, 0.02])
+            b.solid = False
             if last is not None and np.linalg.norm(top - last) < 4.2:
                 b.tube([last + (top - last) * t - [0, 0, 0.14 + 0.30 * np.sin(np.pi * t)] for t in np.linspace(0, 1, 6)], [0.022] * 6, 4, ROPE * 0.8, ROPE)
             last = top
@@ -171,8 +192,10 @@ def fence(b):
             last = None
             continue
         top = np.array([x, y, z + rng.uniform(0.85, 1.0)])
+        b.solid = True
         b.tube([(x, y, z - 0.3), top], [0.10, 0.085], 6, WOOD0, WOOD1)
         b.lathe([(0.11, 0.0), (0.12, 0.06), (0.0, 0.12)], 6, WOOD1, WOOD2, 0.0, top - [0, 0, 0.02])
+        b.solid = False
         if last is not None and np.linalg.norm(top - last) < 4.6:
             b.tube([last + (top - last) * t - [0, 0, 0.14 + 0.26 * np.sin(np.pi * t)] for t in np.linspace(0, 1, 6)], [0.022] * 6, 4, ROPE * 0.8, ROPE)
         last = top
@@ -181,27 +204,31 @@ def fence(b):
 def hut(b):
     """Ausguck auf dem Felsturm: runde Holzhütte mit Strohdach und Wimpel."""
     b.push((plan.TOWER[0], plan.TOWER[1], plan.TOWER_TOP + 0.05))
+    b.solid, b.lean = True, (plan.TOWER_TOP, 4.4, 0.35, -0.2)        # dieselbe Schieflage wie orte.HUT_LEAN
     b.lathe([(0, 0.0), (2.6, 0.0), (2.6, 0.14), (0, 0.14)], 14, WOOD0, WOOD1)
     b.lathe([(1.7, 0.14), (1.7, 2.0)], 14, WOOD1 * 0.8, WOOD2)
-    b.lathe([(2.55, 1.75), (1.5, 2.9), (0.5, 3.8), (0.0, 4.2)], 14, lin("#b98a34"), lin("#f0d27c"), wob=0.05)
+    b.lathe([(2.75, 1.65), (1.6, 2.95), (0.55, 3.9), (0.0, 4.35)], 14, lin("#b98a34"), lin("#f0d27c"), ROOF, wob=0.06)
     b.tube([(0, 0, 4.1), (0, 0, 6.0)], [0.05, 0.04], 5, WOOD0, WOOD1)
-    b.add([(0, 0, 5.95), (0, 0, 5.45), (1.1, 0.1, 5.7)], [(0, 1, 2)], [np.append(CLOTH_A, 0)] * 3)
+    b.add([(0, 0, 5.95), (0, 0, 5.45), (1.1, 0.1, 5.7)], [(0, 1, 2)], [np.append(CLOTH_A, CLOTH)] * 3)
     for q in range(10):
         a = 2 * np.pi * q / 10
         b.tube([(2.45 * np.cos(a), 2.45 * np.sin(a), 0.1), (2.45 * np.cos(a), 2.45 * np.sin(a), 1.0)], [0.06, 0.05], 5, WOOD0, WOOD1)
     b.tube([(2.45 * np.cos(a), 2.45 * np.sin(a), 0.95) for a in np.linspace(0, 2 * np.pi, 21)], [0.04] * 21, 4, WOOD1, WOOD1)
     b.pop()
+    b.solid, b.lean = False, None
 
 
 def static():
     """Alles Feste in einem Netz (ein Zeichenaufruf)."""
     b = Build()
     b.push((BOAT[0], BOAT[1], float(plan.ground(np.array([BOAT[0]]), np.array([BOAT[1]]))[0]) + 0.60), yaw=0.5, roll=0.26, pitch=-0.05)
+    b.solid = True
     boat(b)
     b.pop()
     b.push((LANTERN[0], LANTERN[1], float(plan.ground(np.array([LANTERN[0]]), np.array([LANTERN[1]]))[0])), yaw=-0.5)
     lantern(b)
     b.pop()
+    b.solid = False
     fence(b)
     hut(b)
     for deg, z, radius, _teeth, gap in TOWER_COGS:                        # Achsen der Turmräder stecken im Fels
@@ -234,7 +261,7 @@ def gold_cog():
     """Ein schwebendes Gold-Zahnrad (steht aufrecht, dreht sich im Spiel um die Hochachse)."""
     b = Build()
     b.push(roll=np.pi / 2)
-    b.cog(0.33, 8, 0.10, GOLD0, GOLD1, spokes=4, simple=LIGHT)
+    b.cog(0.33, 8, 0.10, GOLD0, GOLD1, spokes=4, open_back=LIGHT)
     b.pop()
     return b.data()
 

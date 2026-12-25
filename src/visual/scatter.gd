@@ -10,7 +10,7 @@ extends Node3D
 @export_file("*.glb") var spots_simple: String = ""
 @export var material: Material
 ## Arten, die Schatten werfen (große Pflanzen); alles andere nicht – tausende Halme im Schattenbild kosten nur Zeit.
-@export var shadow_casters: Array[String] = ["Palme", "PalmeB", "Farn", "Grossblatt", "Kiesel", "KieselB", "Schilf"]
+@export var shadow_casters: Array[String] = ["Palme", "PalmeB", "Farn", "Grossblatt", "Kiesel", "KieselB", "Schilf", "Busch", "Pilz"]
 ## Dasselbe für die vereinfachte Fassung (Browser, Handy): nur die größten.
 @export var shadow_casters_simple: Array[String] = ["Palme", "PalmeB"]
 ## Arten mit eigenem Material (z. B. ohne Wind).

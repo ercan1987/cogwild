@@ -28,7 +28,14 @@ Zu Beginn eines Chats zur Level-Grafik zuerst lesen. Figuren: `docs/FIGUREN_STAN
 
 **Entschieden (25.12.2026): Vorlage A „Heller Bilderbuch-Tag“** („A bitte“).
 
-**Grafikprobe (25.12.2026, dritte Fassung nach „Bitte alles komplettieren und optimieren“ – wartet auf seine Freigabe)**
+**Seine Rückmeldung vom Handy (25.12.2026) und die vierte Fassung**
+- Er: Im Browser läuft es am Handy sehr flüssig. Die Grafik gefällt ihm, soll aber weiter ausgearbeitet werden: cartooniger, mehr Details, stellenweise wirkt sie noch sehr vereinfacht. Man kann durch viele Sachen durchlaufen. Die Sammelobjekte sind nicht groß und eindeutig genug und gehen in der Grafik unter.
+- Fest statt durchlässig: Palmenstämme, beide Boote, Laternen, Pfosten der Zäune, Geländer und Brücken, der ganze Steg mit Pfählen, Kran, Kisten und Fässern, Turmhütte, Wegweiser, Willkommenspfähle und Schatzkiste haben Stoßflächen. Beim Bauen markiert `b.solid = True` alles, was fest sein soll; das landet im Netz `Hart-colonly`. Bewuchs (Gras, Farne, Büsche, Pilze, große Blätter) bleibt durchlässig.
+- Sammelobjekte: Die Gold-Zahnräder sind jetzt echte Sammelobjekte (`src/gameplay/cog_pickups.gd` setzt an jede Stelle ein `Collectible` der Art Schraube, der Zähler im HUD läuft mit). Aussehen: 1,6-mal so groß (gut 1 m Durchmesser), leuchten aus sich heraus (`pickup.gdshader`), dunkle Kontur (`pickup_outline.gdshader`), am PC dazu ein Strahlenschein (`pickup_glow.gdshader`).
+- Cartooniger: Comic-Licht in zwei weichen Stufen mit hellem Rand für Fels, Gras, Sand, Requisiten und Laub (`assets/shaders/toon.gdshaderinc`); Mühle, Leuchtturm und Turmhütte stehen schief (`b.lean`), die Mühle ist bauchiger, Dächer stehen weiter über; dickere Palmenstämme.
+- Mehr Detail: gemalte Muster je Baustoff auf allen Requisiten (Holzmaserung, Mauerwerk, Dachschindeln – der Baustoff steht im vierten Farbkanal, `painted_prop.gdshader`; neue Textur `schindel_farbe.png` aus `texturen.py`); Willkommensbogen mit Wimpelketten am Wegbeginn, Wimpel an Steg, Turmhütte und Baumhaus, zwei Wegweiser; Fliegenpilze, runde Büsche und Seesterne im Bewuchs; die Browser-Fassung hat jetzt Palmwedel mit Fiederblättern und Blattbüschel an der Baumkrone.
+
+**Grafikprobe (25.12.2026, vierte Fassung – der Look gefällt ihm; wartet auf seine Freigabe für Welt 1)**
 - Szene `scenes/levels/grafikprobe.tscn`, rund 52 × 44 m Land. Marlo und Odette laufen und schwimmen darin.
 - Orte: Ankunftsstrand mit Boot und Laterne; Landbrücke mit Steinplattenweg; zwei Grasterrassen mit Teich und Wasserfall; Hügel mit Windmühle (Umgang, Schindelhaube, Flügel drehen sich); Felsnadel; Riesenbaum mit Baumhaus und Wendeltreppe; Hafensteg auf Pfählen mit Kran, Kisten, Fässern und festgemachtem Boot; Leuchtturm auf einem Felssockel an der Ostspitze; drei schwebende Inseln mit Hängebrücken und Schatzkiste; Felsturm mit drehenden Messingrädern, Ausguck und Wendelpfad; ferne Inseln.
 - Wege (alle mit der echten Steuerung abgelaufen): Hauptweg 99 m vom Strand über Landbrücke, zwei Rampen und den Wendelpfad bis auf die Turmspitze (19 m). Wendeltreppe um den Riesenbaum bis auf die Plattform des Baumhauses. Hängebrücke vom Hügel neben der Mühle auf die oberste schwebende Insel, von dort über zwei weitere Brücken abwärts bis zur Insel mit der Schatzkiste über der Lagune.
@@ -47,13 +54,13 @@ Zu Beginn eines Chats zur Level-Grafik zuerst lesen. Figuren: `docs/FIGUREN_STAN
 - Prüfen: `tools/tests/grafik_views.tscn` (feste Ansichten als Bilder, zählt Dreiecke und Zeichenaufrufe; „vorlage“ = Blick des Konzeptbilds), `tools/tests/grafik_lauf.tscn` (steuert die Figur über die Eingabe eine Punktfolge entlang und meldet Hänger; mit `--write-movie` entsteht ein Film des Laufs), `tools/tests/grafik_walk.tscn` (setzt die Figur an Stellen ab und meldet Höhe und Zustand).
 
 **Gemessen (25.12.2026, dritte Fassung)**
-- Lauftests ohne Hänger: Hauptweg 99 m in 13,6 s bis auf die Turmspitze; Wendeltreppe bis auf die Plattform des Baumhauses; vom Hügel über alle drei Brücken bis zur Schatzkiste. Steg und Felssockel des Leuchtturms tragen die Figur, Schwimmen im tiefen Wasser geht.
-- Browser/Handy (Kompatibilität), Umgebung allein: 42.600 bis 51.100 Dreiecke im Bild, 28 bis 55 Zeichenaufrufe – das Budget aus `CLAUDE.md` (60.000 Dreiecke, 120 Aufrufe) ist für die Umgebung eingehalten (zweite Fassung: 113.000 bis 122.000). Mit Figur 136.000 Dreiecke und 75 Aufrufe: Die Figur allein braucht dort rund 85.000, obwohl ihr Fell schon auf 3 Schichten steht.
-- PC (Forward+): 1,3 bis 2,3 Mio. Dreiecke im Bild ohne Figur, 71 bis 165 Zeichenaufrufe; mit Figur 7,1 Mio. (das Fell) und 328 Aufrufe. Bildrate nicht gemessen: hier gibt es keine Grafikkarte.
+- Lauftests ohne Hänger (wiederholt mit den festen Hindernissen): Hauptweg 99 m in 13,7 s bis auf die Turmspitze, dabei alle 22 Sammelräder am Weg eingesammelt; gegen das Boot gelaufen: die Figur kommt nicht mehr hindurch; Wendeltreppe bis auf die Plattform des Baumhauses; vom Hügel über alle drei Brücken bis zur Schatzkiste. Steg und Felssockel des Leuchtturms tragen die Figur, Schwimmen im tiefen Wasser geht.
+- Browser/Handy (Kompatibilität), Umgebung allein: 54.800 bis 57.200 Dreiecke im Bild, 70 bis 81 Zeichenaufrufe – das Budget aus `CLAUDE.md` (60.000 Dreiecke, 120 Aufrufe) ist für die Umgebung eingehalten, aber ausgeschöpft (dritte Fassung: 42.600 bis 51.100). Mit Figur 142.000 Dreiecke und 101 Aufrufe: Die Figur allein braucht dort rund 85.000, obwohl ihr Fell schon auf 3 Schichten steht. Auf seinem Handy läuft es trotzdem sehr flüssig (seine Angabe zur dritten Fassung).
+- PC (Forward+): 2,0 bis 2,4 Mio. Dreiecke im Bild ohne Figur, 98 bis 163 Zeichenaufrufe; mit Figur 7,1 Mio. (das Fell) und 319 Aufrufe. Bildrate nicht gemessen: hier gibt es keine Grafikkarte.
 - Licht der vereinfachten Fassung: Ohne Schatten der Sonne rechnet der Kompatibilitäts-Renderer das Licht in einem Durchgang und zeigt es dunkler als mit Schatten. `LevelLook` hat deshalb zwei Wertepaare: ohne Schatten Sonne 1,25 und Umgebungslicht 0,80 (nah an den PC-Werten 1,35 und 0,85), mit Schatten 0,68 und 0,40. Handys liefen vorher ohne Schatten mit den dunklen Werten – das ist damit behoben, aber nicht auf einem Handy angesehen.
 - Bewegung: Zwei Bilder desselben Blicks zu verschiedenen Zeiten unterscheiden sich bei Mühlenflügeln, Gras und Meer; die Bewegung läuft also. Wie sie aussieht, ist nur im Film des Laufs zu sehen.
 - Kamera: Film des Laufs über den ganzen Weg im Browser-Renderer angesehen – die Figur bleibt überall im Bild, die Kamera bleibt außerhalb der Turmwand. Am Wendelpfad ragen an zwei Stellen nahe Dinge groß ins Bild (das große Turmrad, die Haube der Mühle).
-- Web-Paket: `index.pck` 56 MB (vor der Grafikprobe 44 MB). Web-Build 20261225075418 lokal im Browser geladen: `/grafik/` und Welt 1 ohne Konsolenfehler.
+- Web-Paket: `index.pck` 57 MB (vor der Grafikprobe 44 MB). Web-Build 20261225091223 lokal im Browser geladen: `/grafik/` und Welt 1 ohne Konsolenfehler.
 
 **Als Nächstes**
 1. Seine Rückmeldung zur Grafikprobe abwarten: Trifft sie Vorlage A? Gibt er den Look frei?
@@ -63,7 +70,9 @@ Zu Beginn eines Chats zur Level-Grafik zuerst lesen. Figuren: `docs/FIGUREN_STAN
 **Offen an der Grafikprobe**
 - Figur in der Browser-Fassung: rund 85.000 Dreiecke, damit liegt das Bild mit Figur über dem Budget. Nötig ist ein eigenes sparsames Figurenmodell aus der Figuren-Pipeline (`tools/blender/helden/`); einfaches Ausdünnen geht nicht, weil Mund, Schnabel und Lider als Formen im Netz stecken.
 - Browser-Fassung ohne Schatten der Sonne: Palmen, Requisiten und Figur werfen dort keinen Schatten (die Figur hat ihren Fleck am Boden), das Gelände trägt gemalte Schatten.
-- Gold-Zahnräder und Schatzkiste sind Schmuck, man kann sie nicht einsammeln. Mühle, Leuchtturm und Baumhaus haben keine Innenräume.
+- Die Schatzkiste ist Schmuck (lässt sich nicht öffnen). Mühle, Leuchtturm und Baumhaus haben keine Innenräume. Die Sammelräder zählen als Schrauben; ein eigenes Zeichen im HUD haben sie nicht.
+- Budget der Browser-Fassung ist ausgeschöpft: Mehr Detail dort geht nur, wenn er das Budget anhebt (sein Handy schafft es) oder die Figur sparsamer wird.
+- Film des Laufs und Bewegungsprüfung stammen aus der dritten Fassung; in der vierten nur Standbilder und Lauftests.
 - Fels: Steine wirken weiter wie gemauert.
 - Nicht geprüft: Bildrate auf PC und Handy; die Fassung auf einem echten Handy; Ton; Kamera auf der Wendeltreppe und auf den Brücken (dort nur der Lauftest, kein Film).
 - Ob sich beim Umstellen von Welt 1 die Form des Geländes ändern darf (rundere Klippen bei gleichen Wegen) oder nur Oberflächen, Bewuchs und Licht.

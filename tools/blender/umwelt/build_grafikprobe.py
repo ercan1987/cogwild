@@ -177,15 +177,16 @@ def raw(name, data, at=(0, 0, 0), turn=(0, 0, 0)):
 def props(light=False):
     """Requisiten: ein Netz für alles Feste, eigene Knoten für alles, was sich dreht oder ein eigenes Material hat.
     light = sparsame Fassung (weniger Seiten und Segmente, weniger Gold-Zahnräder)."""
-    dinge.LIGHT = light
+    dinge.LIGHT, dinge.HARD = light, dinge.Build()
     objs = [raw("Dinge", dinge.static()), raw("Wasserfall", dinge.waterfall()), raw("Teich", dinge.pond()), raw("Inseln", dinge.islands())]
     objs += [raw(*cog) for cog in dinge.tower_cogs() + dinge.path_cogs()]
     places, sails = orte.build()
     objs += [raw(name, data) for name, data in places.items()] + [raw(*sails), raw("Stoss-colonly", orte.collision())] + [raw(*cog) for cog in orte.extra_cogs()]
+    objs.append(raw("Hart-colonly", dinge.HARD.data()))                 # alles, was beim Bauen als fest markiert wurde
     for o in objs:
         o.data.calc_loop_triangles()
     print("Dinge:", sum(len(o.data.loop_triangles) for o in objs if "colonly" not in o.name), "Dreiecke in", len(objs), "Netzen")
-    dinge.LIGHT = False
+    dinge.LIGHT, dinge.HARD = False, None
     return objs
 
 

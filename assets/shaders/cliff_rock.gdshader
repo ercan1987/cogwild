@@ -2,6 +2,8 @@ shader_type spatial;
 // Gemalter Fels (Klippen, Brocken, Wegplatten): Steinmuster ohne UVs von drei Seiten aufgelegt, mit Normalen für die Fugen.
 // Punktfarbe des Netzes: R = Helligkeit (Sockel und Stellen unter der Grasdecke dunkler), G = Moos, B = Nässe an der Wasserlinie.
 
+#include "res://assets/shaders/toon.gdshaderinc"
+
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D moss_tex : source_color, filter_linear_mipmap, repeat_enable;
@@ -44,4 +46,5 @@ void fragment() {
 	ALBEDO = col;
 	ROUGHNESS = mix(0.95, 0.45, COLOR.b);
 	SPECULAR = 0.25;
+	EMISSION += toon_rim(NORMAL, VIEW) * ALBEDO;
 }
