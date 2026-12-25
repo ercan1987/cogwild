@@ -59,7 +59,9 @@ def mill(b):
     b.lathe([(2.4, 0.0), (2.34, 0.55), (2.1, 0.62)], 14, lin("#8f7f68"), lin("#b8a88c"), dinge.STONE, wob=0.03)
     b.lathe([(2.1, 0.55), (2.06, 1.8), (1.72, 3.6), (1.52, 5.0), (1.62, 5.9)], 14, STONE0, STONE1, dinge.STONE, wob=0.02)                       # bauchiger Rumpf
     b.lathe([(2.32, 5.52), (2.0, 6.12), (2.08, 6.14), (1.5, 6.9), (1.58, 6.92), (0.95, 7.55), (1.0, 7.57), (0.0, 8.15)], 14, RED0, RED1, dinge.ROOF, wob=0.03)      # weit überstehende Schindelhaube in Stufen
-    b.lathe([(1.84, 2.78), (2.75, 2.82), (2.75, 2.94), (1.84, 2.94)], 14, WOOD0, WOOD1)                                                                  # Umgang
+    b.solid = True
+    b.lathe([(1.84, 2.78), (2.75, 2.82), (2.75, 2.94), (1.84, 2.94)], 14, WOOD0, WOOD1)                                                                  # Umgang (fest)
+    b.solid = False
     for q in np.linspace(0, 2 * np.pi, 13)[:-1]:
         b.tube([(2.66 * np.cos(q), 2.66 * np.sin(q), 2.9), (2.66 * np.cos(q), 2.66 * np.sin(q), 3.7)], [0.05, 0.04], 4, WOOD0, WOOD1)
         if not dinge.LIGHT:
@@ -115,14 +117,18 @@ def tree(b, leaf):
     b.box((1.07, 0.1, 0.72), (0.08, 0.7, 1.4), lin("#5a3518"))
     b.box((0.2, -0.97, 1.0), (0.6, 0.08, 0.5), lin("#ffd98a") * 1.4, dinge.CLOTH)      # Fenster: warmes Licht
     b.push(yaw=np.pi / 4)
+    b.solid = True
     b.lathe([(2.1, 1.52), (0.0, 3.15)], 4, RED0, RED1, dinge.ROOF)
+    b.solid = False
     b.pop()
     b.pop()
+    b.solid = True                                                        # Geländer und Dach sind fest
     for q in np.linspace(-3.4, -0.8, 7):                                  # Geländer am offenen Rand; wo die Treppe ankommt, bleibt es offen
         p = c + [2.25 * np.cos(q), 2.25 * np.sin(q), h + 0.1]
         b.tube([p, p + [0, 0, 0.85]], [0.055, 0.045], 4, WOOD0, WOOD1)
     b.tube([c + [2.25 * np.cos(q), 2.25 * np.sin(q), h + 0.9] for q in np.linspace(-3.4, -0.8, 13)], [0.03] * 13, 4, ROPE * 0.8, ROPE)
     b.pop()
+    b.solid = False
     stairs(b)
     crown = [((3.9, 1.3, 12.7), 3.6), ((-3.5, 2.6, 13.0), 3.4), ((0.7, -3.9, 12.3), 3.3), ((-0.3, 0.6, 14.8), 4.0), ((1.6, 3.6, 13.3), 2.9), ((-2.7, -2.2, 12.5), 2.8), ((3.0, -2.5, 13.5), 2.6)]
     if not dinge.LIGHT:                                                   # mehr und kleinere Ballen: die Krone wird buckliger
@@ -130,7 +136,9 @@ def tree(b, leaf):
     rng = np.random.default_rng(21)
     for i, (p, r) in enumerate(crown):
         centre = np.array([plan.TREE[0] + p[0], plan.TREE[1] + p[1], z + p[2]])
+        leaf.solid = True                                                 # auf der Krone kann man stehen
         ball(leaf, centre, r, LEAF0, LEAF1, 8, 14, 0.16, i * 1.7, 0.25, 0.78)
+        leaf.solid = False
         for _ in range(4 if dinge.LIGHT else 14):                         # Blattbüschel auf der Oberfläche: gezackter Umriss statt glatter Kugel
             d = rng.normal(size=3)
             d[2] = abs(d[2]) * 0.8 - 0.15
@@ -169,14 +177,16 @@ def stairs(b):
         b.tube([(p[0], p[1], plan.height(p[0], p[1]) - 0.3), p + [0, 0, 0.95]], [0.09, 0.07], 5, WOOD0, WOOD1)
         b.solid = False
         tops.append(p + [0, 0, 0.9])
+    b.solid = True
     for p, q in zip(tops[:-1], tops[1:]):
         rope(b, p, q, 0.06, 0.025)
+    b.solid = False
 
 
 def bridge_lines():
     """Hängebrücken: vom Hügel auf die oberste schwebende Insel, dann von Insel zu Insel abwärts. Je (Anfang, Ende) als (x, y, z)."""
     f = [np.array(q, float) for q in plan.FLOATERS]
-    start = np.array([plan.HILL[0] - 0.1, plan.HILL[1] - 3.1])
+    start = np.array([plan.HILL[0] - 0.1, plan.HILL[1] - 3.9])       # mit Abstand zur Mühle: Platz zum Anlaufen
     end = f[2][:2] + np.array([0.0, 1.0]) * (f[2][3] - 0.3)
     lines = [(np.array([start[0], start[1], plan.height(*start)]), np.array([end[0], end[1], f[2][2] + 0.2]))]
     for a, c in ((f[2], f[1]), (f[1], f[0])):
@@ -205,7 +215,9 @@ def bridge(b, p, q, width=1.7):
             b.tube([end + edge - [0, 0, 0.35], end + edge + [0, 0, 1.0]], [0.085, 0.07], 5, WOOD0, WOOD1)
             b.solid = False
         hand = [bridge_point(p, q, t) + edge + [0, 0, 0.95 - 0.22 * np.sin(np.pi * t)] for t in np.linspace(0, 1, 7)]
+        b.solid = True                                                    # Handseile halten: man fällt nicht seitlich von der Brücke
         b.tube(hand, [0.022] * 7, 4, ROPE * 0.8, ROPE)
+        b.solid = False
         for k in (2, 3, 4):
             b.tube([hand[k], bridge_point(p, q, k / 6) + edge], [0.012, 0.012], 3, ROPE * 0.8, ROPE)
 
@@ -342,7 +354,10 @@ def floaters(b, leaf, rock):
         hang.append(np.array([x, y, z - 0.75 * r]))
     x, y, z, r = plan.FLOATERS[1]                                         # Bäumchen auf der mittleren Insel
     b.tube([(x + 0.3, y, z + 0.2), (x + 0.45, y + 0.1, z + 1.6), (x + 0.3, y + 0.2, z + 2.6)], [0.22, 0.16, 0.10], 6, BARK0, BARK1)
+    b.solid = leaf.solid = True
+    b.tube([(x + 0.3, y, z + 0.2), (x + 0.45, y + 0.1, z + 1.6)], [0.22, 0.16], 6, BARK0, BARK1)
     ball(leaf, (x + 0.3, y + 0.2, z + 3.3), 1.5, LEAF0, LEAF1, 6, 10, 0.16, 5.0, 0.3, 0.8)
+    b.solid = leaf.solid = False
     x, y, z, r = plan.FLOATERS[0]
     chest(b, (x + 0.25, y - 0.35, z + 0.22), 0.6)                          # Schatzkiste auf der letzten Insel
     for p, q in bridge_lines():
@@ -368,13 +383,13 @@ def signpost(b, at, yaw):
     b.push((at[0], at[1], plan.height(*at)), yaw=yaw)
     b.solid = True
     b.tube([(0, 0, -0.3), (0.05, 0.02, 1.3), (0, 0, 2.6)], [0.11, 0.09, 0.07], 6, WOOD0, WOOD1)
-    b.solid = False
     for z, turn, length, col in ((2.2, 0.25, 1.2, WOOD2), (1.7, 2.6, 1.0, WOOD1 * 1.15), (1.25, -1.2, 0.9, WOOD2 * 0.9)):
         b.push((0, 0, z), yaw=turn)
         b.box((length / 2 - 0.1, 0, 0), (length, 0.07, 0.32), col)
         b.add([(length - 0.1, 0, 0.26), (length - 0.1, 0, -0.26), (length + 0.26, 0, 0.0)], [(0, 1, 2)], [np.append(col, 0)] * 3)
         b.pop()
     b.pop()
+    b.solid = False
 
 
 def decor(b):
@@ -434,8 +449,17 @@ def collision():
     c.box((length + 1.85, 0.65, plan.DECK - 0.11), (3.7, 3.7, 0.31), grey)
     c.pop()
     c.lathe([(0.0, -1.6), (plan.LIGHT_R - 0.1, -1.6), (3.1, 2.8), (0.0, 2.84)], 12, grey, grey, 0.0, (plan.LIGHT[0], plan.LIGHT[1], 0))
-    c.lathe([(1.8, 2.7), (1.25, 11.2), (0.0, 11.2)], 10, grey, grey, 0.0, (plan.LIGHT[0], plan.LIGHT[1], 0))
-    c.lathe([(2.3, -0.3), (1.6, 6.0), (0.0, 7.8)], 10, grey, grey, 0.0, (plan.MILL[0], plan.MILL[1], plan.height(*plan.MILL)))
+    c.lean = (2.75,) + LIGHT_LEAN                                         # Turm mit Umgang, Laterne und Dach, schief wie das Bild
+    c.lathe([(1.8, 2.7), (1.25, 11.0), (1.85, 11.15), (1.85, 11.35), (1.0, 11.35), (1.0, 12.55), (1.6, 12.45), (0.0, 14.05)], 10, grey, grey, 0.0, (plan.LIGHT[0], plan.LIGHT[1], 0))
+    z = plan.height(*plan.MILL)
+    c.lean = (z - 0.3,) + MILL_LEAN                                       # Rumpf und überstehende Haube der Mühle
+    c.lathe([(2.4, -0.3), (1.62, 5.2), (2.32, 5.25), (0.0, 7.85)], 10, grey, grey, 0.0, (plan.MILL[0], plan.MILL[1], z))
+    c.lean = None
+    for deg, h, radius, _teeth, gap in dinge.TOWER_COGS:                  # die großen Räder am Felsturm
+        a = np.radians(deg)
+        c.push((plan.TOWER[0] + (plan.TOWER_R + gap) * np.cos(a), plan.TOWER[1] + (plan.TOWER_R + gap) * np.sin(a), h), yaw=a + np.pi / 2, roll=np.pi / 2)
+        c.lathe([(0.0, -0.2), (radius, -0.2), (radius, 0.2), (0.0, 0.2)], 10, grey, grey)
+        c.pop()
     z = plan.height(*plan.TREE)
     c.lathe([(2.1, -0.4), (1.4, 2.0), (1.35, 8.6), (0.0, 8.6)], 10, grey, grey, 0.0, (plan.TREE[0], plan.TREE[1], z))
     c.lathe([(0.0, TREE_HOUSE - 0.4), (2.35, TREE_HOUSE - 0.4), (2.35, TREE_HOUSE - 0.24), (0.0, TREE_HOUSE - 0.24)], 10, grey, grey, 0.0, (plan.TREE[0] - 0.7, plan.TREE[1] - 2.2, z))

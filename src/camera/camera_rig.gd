@@ -117,7 +117,8 @@ func _auto_follow(delta: float) -> void:
 	var diff: float = angle_difference(yaw_goal, behind)
 	if absf(diff) > deg_to_rad(135.0):
 		return
-	var step: float = deg_to_rad(config.auto_follow_max_deg) * delta
+	var gain: float = smoothstep(config.auto_follow_delay, config.auto_follow_delay + config.auto_follow_ease, _manual_t) * clampf(absf(diff) / deg_to_rad(40.0), 0.15, 1.0)
+	var step: float = deg_to_rad(config.auto_follow_max_deg) * delta * gain      # setzt weich ein und läuft weich aus
 	yaw_goal += clampf(diff, -step, step)
 
 
@@ -146,5 +147,6 @@ func _apply(delta: float) -> void:
 	global_position = Vector3(_xz.x, anchor_y + config.pivot_height, _xz.z) + jitter
 	rotation = Vector3(-deg_to_rad(p), y, 0.0)
 	arm.spring_length = d
-	cam.fov = config.fov
+	var rush: float = clampf((target.motor.horizontal_velocity().length() - config.speed_fov_from) / maxf(config.speed_fov_to - config.speed_fov_from, 0.1), 0.0, 1.0)
+	cam.fov = lerpf(cam.fov, config.fov + config.speed_fov_deg * rush, 1.0 - exp(-delta * 4.0))
 	fader.update_occluders(cam.global_position, target, config.occluder_transparency)

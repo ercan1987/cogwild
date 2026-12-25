@@ -41,6 +41,18 @@ func accelerate_to(target: Vector3, rate: float, delta: float) -> void:
 	set_horizontal(horizontal_velocity().move_toward(target, rate * delta))
 
 
+## Lenken im Bogen: Die Laufrichtung dreht sich zur Eingabe, das Tempo bleibt dabei erhalten und nähert sich getrennt dem Zieltempo.
+## So entstehen runde Kurven statt Ecken, in denen die Figur kurz langsamer wird.
+func steer_to(target: Vector3, rate: float, delta: float) -> void:
+	var hv: Vector3 = horizontal_velocity()
+	var c: MovementConfig = cfg()
+	if hv.length() < c.steer_min_speed or target.length() < 0.1 or hv.angle_to(target) > deg_to_rad(c.skid_angle_deg):
+		accelerate_to(target, rate, delta)
+		return
+	var dir: Vector3 = hv.normalized().slerp(target.normalized(), 1.0 - exp(-delta * c.steer_rate)).normalized()
+	set_horizontal(dir * move_toward(hv.length(), target.length(), rate * delta))
+
+
 ## Schwerkraft mit schnellerem Fallen und weichem Apex-Hang.
 func apply_gravity(delta: float) -> void:
 	var c: MovementConfig = cfg()

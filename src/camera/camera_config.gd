@@ -11,6 +11,10 @@ extends Resource
 @export var look_ahead: float = 1.5
 @export var look_ahead_smoothing: float = 3.0
 @export var fov: float = 60.0
+## Bei Tempo weitet sich der Blick leicht: um so viele Grad zwischen diesen beiden Geschwindigkeiten (m/s).
+@export var speed_fov_deg: float = 5.0
+@export var speed_fov_from: float = 5.0
+@export var speed_fov_to: float = 11.0
 
 @export_group("Nachführen")
 @export var follow_xz_speed: float = 10.0
@@ -25,7 +29,9 @@ extends Resource
 @export var mouse_sensitivity: float = 0.25
 @export var stick_speed_deg: float = 140.0
 @export var auto_follow_max_deg: float = 60.0
-@export var auto_follow_delay: float = 1.2
+@export var auto_follow_delay: float = 0.5
+## Danach setzt das Mitdrehen weich ein (Sekunden bis zur vollen Stärke).
+@export var auto_follow_ease: float = 0.8
 @export var auto_follow_min_speed: float = 1.0
 @export var pitch_min_deg: float = -10.0
 @export var pitch_max_deg: float = 65.0

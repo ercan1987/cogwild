@@ -18,6 +18,11 @@ extends Resource
 @export var skid_angle_deg: float = 150.0
 @export var skid_min_speed: float = 5.5
 @export var skid_time: float = 0.18
+## Antritt nach dem Wende-Rutscher: Anteil des Zieltempos, mit dem es sofort in die neue Richtung geht.
+@export_range(0.0, 1.0) var skid_push: float = 0.65
+## Lenken im Bogen: so schnell dreht die Laufrichtung zur Eingabe (1/s), ohne dabei Tempo zu verlieren; darunter (m/s) wird direkt beschleunigt.
+@export var steer_rate: float = 13.0
+@export var steer_min_speed: float = 1.5
 
 @export_group("Hänge")
 @export var max_floor_angle_deg: float = 45.0

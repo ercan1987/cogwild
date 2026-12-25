@@ -90,6 +90,8 @@ def walk(cell=0.3, half=31.5):
     ax = np.arange(-half, half + cell * 0.5, cell, dtype=np.float32)
     x, y = np.meshgrid(ax, ax, indexing="ij")
     h = plan.ground(x, y)
+    pond = np.hypot(x - plan.POND[0], y - plan.POND[1]) / plan.POND_R
+    h = np.where(pond < 1, np.minimum(h, plan.T1 - 0.14 - 0.42 * (1 - pond ** 2)), h)      # Teich: flache Mulde unter der Wasserfläche
     for (cx, cy, cz), (rx, ry, rz) in plan.BOULDERS:
         k = 1 - ((x - cx) / rx) ** 2 - ((y - cy) / ry) ** 2
         h = np.where(k > 0, np.maximum(h, cz + rz * np.sqrt(np.maximum(k, 0))), h)

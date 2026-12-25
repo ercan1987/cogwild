@@ -181,7 +181,6 @@ def fence(b):
             b.solid = True
             b.tube([(px, py, z - 0.3), top], [0.10, 0.085], 6, WOOD0, WOOD1)
             b.lathe([(0.11, 0.0), (0.12, 0.06), (0.0, 0.12)], 6, WOOD1, WOOD2, 0.0, top - [0, 0, 0.02])
-            b.solid = False
             if last is not None and np.linalg.norm(top - last) < 4.2:
                 b.tube([last + (top - last) * t - [0, 0, 0.14 + 0.30 * np.sin(np.pi * t)] for t in np.linspace(0, 1, 6)], [0.022] * 6, 4, ROPE * 0.8, ROPE)
             last = top
@@ -195,7 +194,6 @@ def fence(b):
         b.solid = True
         b.tube([(x, y, z - 0.3), top], [0.10, 0.085], 6, WOOD0, WOOD1)
         b.lathe([(0.11, 0.0), (0.12, 0.06), (0.0, 0.12)], 6, WOOD1, WOOD2, 0.0, top - [0, 0, 0.02])
-        b.solid = False
         if last is not None and np.linalg.norm(top - last) < 4.6:
             b.tube([last + (top - last) * t - [0, 0, 0.14 + 0.26 * np.sin(np.pi * t)] for t in np.linspace(0, 1, 6)], [0.022] * 6, 4, ROPE * 0.8, ROPE)
         last = top
@@ -229,7 +227,9 @@ def static():
     lantern(b)
     b.pop()
     b.solid = False
+    b.solid = True                                                        # Pfosten und Seile der Zäune sind fest
     fence(b)
+    b.solid = False
     hut(b)
     for deg, z, radius, _teeth, gap in TOWER_COGS:                        # Achsen der Turmräder stecken im Fels
         a = np.radians(deg)

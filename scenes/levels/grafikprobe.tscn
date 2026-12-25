@@ -28,6 +28,9 @@
 [ext_resource type="Shader" path="res://assets/shaders/pickup_outline.gdshader" id="sh_pick_line"]
 [ext_resource type="Shader" path="res://assets/shaders/pickup_glow.gdshader" id="sh_pick_glow"]
 [ext_resource type="Script" path="res://src/gameplay/cog_pickups.gd" id="s_pickups"]
+[ext_resource type="Script" path="res://src/visual/player_fx.gd" id="s_fx"]
+[ext_resource type="Script" path="res://src/visual/ambient_fx.gd" id="s_ambient"]
+[ext_resource type="Shader" path="res://assets/shaders/ripple_ring.gdshader" id="sh_ring"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/screw.tscn" id="p_screw"]
 [ext_resource type="Script" path="res://src/visual/spin_group.gd" id="s_spin"]
 [ext_resource type="Script" path="res://src/core/level_info.gd" id="s_info"]
@@ -133,6 +136,9 @@ shader_parameter/grain_amount = 0.75
 [sub_resource type="ShaderMaterial" id="m_fall"]
 shader = ExtResource("sh_fall")
 shader_parameter/streak_tex = ExtResource("t_schaum")
+
+[sub_resource type="BoxShape3D" id="pond_shape"]
+size = Vector3(4, 1.2, 4)
 
 [sub_resource type="BoxShape3D" id="sea_shape"]
 size = Vector3(400, 6, 400)
@@ -303,3 +309,22 @@ model = NodePath("../Dinge/Modell")
 prefix = "Muehle"
 material = SubResource("m_prop")
 turns_per_second = 0.07
+
+[node name="Teichwasser" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 2.18, -6.4)
+script = ExtResource("s_water")
+size = Vector3(4, 1.2, 4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Teichwasser"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+shape = SubResource("pond_shape")
+
+[node name="Effekte" type="Node3D" parent="."]
+script = ExtResource("s_fx")
+player_path = NodePath("../Player")
+ring_shader = ExtResource("sh_ring")
+
+[node name="Stimmungseffekte" type="Node3D" parent="."]
+script = ExtResource("s_ambient")
+player_path = NodePath("../Player")
+mist_at = Array[Vector3]([Vector3(-3.6, 2.5, -7.6)])
