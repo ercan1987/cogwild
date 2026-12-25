@@ -133,12 +133,14 @@ def water(cell=0.4, half=34.0, far=(42.0, 56.0, 80.0, 130.0, 220.0, 420.0)):
 
 
 def blob(rings=14, seg=22, power=2.0):
-    """Einheitskugel bzw. gerundeter Quader (power > 2) als Gitternetz: (Punkte, Vierecke)."""
+    """Einheitskugel bzw. gerundeter Quader (power > 2) als Gitternetz: (Punkte, Vierecke). Die Vierecke laufen von außen gesehen
+    gegen den Uhrzeigersinn, damit die Außenseite die Vorderseite ist – andersherum zeichnet das Fels-Material nur die Innenseite
+    der abgewandten Hälfte, und von oben sieht man durch den Brocken hindurch."""
     a = np.linspace(0, np.pi, rings + 1)[:, None]
     b = np.linspace(0, 2 * np.pi, seg, endpoint=False)[None, :]
     sgn = lambda t: np.sign(t) * np.abs(t) ** (2.0 / power)
     v = np.stack([sgn(np.sin(a)) * sgn(np.cos(b)), sgn(np.sin(a)) * sgn(np.sin(b)), sgn(np.cos(a)) * np.ones_like(b)], -1).reshape(-1, 3)
-    f = [(r * seg + s, r * seg + (s + 1) % seg, (r + 1) * seg + (s + 1) % seg, (r + 1) * seg + s) for r in range(rings) for s in range(seg)]
+    f = [(r * seg + s, (r + 1) * seg + s, (r + 1) * seg + (s + 1) % seg, r * seg + (s + 1) % seg) for r in range(rings) for s in range(seg)]
     return v.astype(np.float32), np.array(f, np.int32)
 
 
