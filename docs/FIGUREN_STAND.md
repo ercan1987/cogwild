@@ -148,7 +148,7 @@
 - Fehler unterwegs, behoben: Neben Marlos linkem Auge lag in Spielhaltung ein dunkler Fleck (die Augenhöhle fiel beim Abwickeln auf dieselbe Stelle der Textur wie die Schläfe). Die Augenhöhlen werden jetzt getrennt abgewickelt (`face.socket`, Nummer 7 in `build_marlo.py`); der Bau meldet 0 Flächen mit falscher Texturstelle, auch für die Bühnen-Haltung (dort nur gebaut und geprüft, das freigegebene `marlo.glb` ist unverändert).
 
 **Als Nächstes**
-- Level-Grafik (sein Auftrag vom 25.12.2026 nach den Animationen): erst Bestandsaufnahme und Vorschlag, dann auf seine Freigabe warten.
+- Level-Grafik (sein Auftrag vom 25.12.2026 nach den Animationen): Stand, Entscheidungen und Konzeptbilder stehen in `docs/LEVEL_GRAFIK.md`.
 - Sparsames Modell für Browser/Handy, das ins Budget passt.
 - Moves neu zuordnen (bisher auf Rusty & Pip bzw. die Libelle geschrieben), danach Spec, CLAUDE.md und Dialoge anpassen.
 
