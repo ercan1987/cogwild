@@ -63,11 +63,14 @@ def colour(o, rgb):
 
 
 def covered(p):
-    """Wie dicht ein Punkt unter einer Grasdecke liegt (1 = direkt darunter, 0 = ab 1,6 m tiefer): dort ist der Fels schattig und bemoost."""
+    """Wie dicht ein Punkt unter einer Grasdecke liegt (1 = direkt darunter, 0 = ab 1,6 m tiefer): dort ist der Fels schattig und bemoost.
+    Nur Punkte unterhalb der Decke zählen: Fels, der aus einer Grasfläche aufragt (Kuppen, Felstor, Felszähne, Brocken), liegt über
+    deren Decke und bekommt höchstens am Fuß einen Moosrand – sonst läge über der ganzen Wand ein grüner Schleier."""
     x, y, z = p.T
     best = np.zeros(len(p))
     for foot, top, _seed, _flare in plan.bodies(x, y):
-        best = np.maximum(best, np.where(foot < 0.6, 1 - np.clip((top - z) / 1.6, 0, 1), 0))
+        below = top - z
+        best = np.maximum(best, np.where((foot < 0.6) & (below > -0.25), 1 - np.clip(below / 1.6, 0, 1), 0))
     return best
 
 
