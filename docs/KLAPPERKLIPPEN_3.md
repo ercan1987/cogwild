@@ -19,6 +19,14 @@ Die Grafik-Arbeit (Bauten und Requisiten im neuen Stil) ruht, bis das Leveldesig
 - Eine Höhle, eine Halle unter der Klippe. 10 Zahnräder, 100 Schrauben, 5 Arten von Sammelsachen, 142 Fundstellen (gezählt in der Szene: Zahnräder, Schraubenpfade, Schlüssel, Honig, Kisten, Krüge, Stampf- und Grabstellen).
 - Jede Aufgabe dauert unter einer Minute und steht für sich; es gibt keinen langen Aufstieg, kein Ziel, auf das man hinarbeitet.
 
+## Konzeptbilder (26.12.2026, auf seinen Wunsch vor allem Weiteren)
+
+Zu allem in diesem Entwurf gibt es ein gemaltes 2D-Konzeptbild: der ganze Berg, die 7 Gürtel, die 5 Hallen, die 3 Schichten Untergrund,
+Sammelsachen, Bewohner und Gegner, Bosse – 19 Bilder, mit Erläuterung und den Abweichungen vom Plan in
+[`docs/konzept/level/kk3/`](konzept/level/kk3/README.md). Sie liegen bei ihm zur Durchsicht; seine Rückmeldung zu den Bildern kommt vor der Freigabe.
+
+![Der ganze Berg](konzept/level/kk3/01_gesamtansicht.jpg)
+
 ## Leitidee: Die Insel ist der Berg
 
 Ein einziger großer Berg, der **Klapperfels**, füllt die Insel: **370 m hoch** (zehnmal so hoch wie heute), außen in sieben Gürteln
