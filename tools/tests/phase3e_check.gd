@@ -55,7 +55,7 @@ func _grab(gear: Node3D) -> void:
 	await _free()
 
 func _run() -> void:
-	lv = (load("res://scenes/levels/klapperklippen.tscn") as PackedScene).instantiate()
+	lv = (load(TestLevel.world1()) as PackedScene).instantiate()
 	add_child(lv)
 	p = lv.get_node("Player"); rig = lv.get_node("CameraRig")
 	await _wait(1.0)

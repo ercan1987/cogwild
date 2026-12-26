@@ -11,7 +11,7 @@ func _ledge_count() -> int:
 	return c
 
 func _run() -> void:
-	lv = (load("res://scenes/levels/klapperklippen.tscn") as PackedScene).instantiate()
+	lv = (load(TestLevel.world1()) as PackedScene).instantiate()
 	add_child(lv)
 	p = lv.get_node("Player"); rig = lv.get_node("CameraRig")
 	for e: Node in get_tree().get_nodes_in_group(&"enemy"): e.process_mode = Node.PROCESS_MODE_DISABLED

@@ -1,0 +1,2132 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/fels_farbe.png" id="r1"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/fels_normal.png" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/gras_farbe.png" id="r3"]
+[ext_resource type="Shader" path="res://assets/shaders/cliff_rock.gdshader" id="r4"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/sand_farbe.png" id="r5"]
+[ext_resource type="Shader" path="res://assets/shaders/grass_cap.gdshader" id="r6"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/sand_normal.png" id="r7"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/schaum_muster.png" id="r8"]
+[ext_resource type="Shader" path="res://assets/shaders/ground_sand.gdshader" id="r9"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/stein_farbe.png" id="r10"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/stein_normal.png" id="r11"]
+[ext_resource type="Shader" path="res://assets/shaders/foliage.gdshader" id="r12"]
+[ext_resource type="Shader" path="res://assets/shaders/painted_prop.gdshader" id="r13"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/wasser_normal.png" id="r14"]
+[ext_resource type="Shader" path="res://assets/shaders/shore_water.gdshader" id="r15"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/wolken_band.png" id="r16"]
+[ext_resource type="Shader" path="res://assets/shaders/painted_sky.gdshader" id="r17"]
+[ext_resource type="Script" path="res://src/world/level_look.gd" id="r18"]
+[ext_resource type="Script" path="res://src/visual/renderer_model.gd" id="r19"]
+[ext_resource type="Material" path="res://assets/shaders/toon_kit_material.tres" id="r20"]
+[ext_resource type="Script" path="res://src/visual/material_prefix.gd" id="r21"]
+[ext_resource type="Script" path="res://src/visual/scatter.gd" id="r22"]
+[ext_resource type="PackedScene" path="res://assets/models/welt1/kollision.glb" id="r23"]
+[ext_resource type="Script" path="res://src/gameplay/water_volume.gd" id="r24"]
+[ext_resource type="Script" path="res://src/core/level_info.gd" id="r25"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/clock_boat.tscn" id="r26"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/gear.tscn" id="r27"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/bridge_plank.tscn" id="r28"]
+[ext_resource type="Script" path="res://src/puzzles/screw_path.gd" id="r29"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/breakable_crate.tscn" id="r30"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/honey_pot.tscn" id="r31"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/palm.tscn" id="r32"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/pound_switch.tscn" id="r33"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/clock_key.tscn" id="r34"]
+[ext_resource type="Script" path="res://src/puzzles/logic_counter.gd" id="r35"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/bounce_clam.tscn" id="r36"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/windup_robot.tscn" id="r37"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/screw.tscn" id="r38"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/platforms/crumble_slab.tscn" id="r39"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/pound_spot.tscn" id="r40"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/bonus_barrel.tscn" id="r41"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/hazards/sea_urchin.tscn" id="r42"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/life/beach_crab.tscn" id="r43"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/life/gull.tscn" id="r44"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/life/fish_jumper.tscn" id="r45"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/rock_small.tscn" id="r46"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/npcs/sign.tscn" id="r47"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/clay_pot.tscn" id="r48"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/geyser.tscn" id="r49"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/vine_wall.tscn" id="r50"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/barrel_cannon.tscn" id="r51"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/water/water_volume.tscn" id="r52"]
+[ext_resource type="Script" path="res://src/puzzles/tide_controller.gd" id="r53"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/mine_frame.tscn" id="r54"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_zone.tscn" id="r55"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/updraft.tscn" id="r56"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/hit_target.tscn" id="r57"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/wind_zone.tscn" id="r58"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/oil_can.tscn" id="r59"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/zipline.tscn" id="r60"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/tree_pine.tscn" id="r61"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/water/waterfall.tscn" id="r62"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/platforms/lily_pad.tscn" id="r63"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/wreck.tscn" id="r64"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/treasure_chest.tscn" id="r65"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/kelp.tscn" id="r66"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/water/air_bubbles.tscn" id="r67"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/shell_house.tscn" id="r68"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/npcs/muschel.tscn" id="r69"]
+[ext_resource type="Script" path="res://src/puzzles/enemy_group.gd" id="r70"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/enemies/rust_beetle.tscn" id="r71"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/fence.tscn" id="r72"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/pier.tscn" id="r73"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/stilt_hut.tscn" id="r74"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/platform_square.tscn" id="r75"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/enemies/crab_cannon.tscn" id="r76"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/platforms/moving_raft.tscn" id="r77"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/crane.tscn" id="r78"]
+[ext_resource type="Script" path="res://src/gameplay/traversal/climbable.gd" id="r79"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/barrel.tscn" id="r80"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/lamp_post.tscn" id="r81"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/lighthouse.tscn" id="r82"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/crank.tscn" id="r83"]
+[ext_resource type="Script" path="res://src/puzzles/timed_platforms.gd" id="r84"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/lighthouse_step.tscn" id="r85"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/sandcastle.tscn" id="r86"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/enemies/boss_rostzange.tscn" id="r87"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/windmill.tscn" id="r88"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/windmill_blades.tscn" id="r89"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/terrain/platform_round.tscn" id="r90"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/enemies/gull_drone.tscn" id="r91"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/slide_zone.tscn" id="r92"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/bruno_cage.tscn" id="r93"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/dig_spot.tscn" id="r94"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/mushroom_big.tscn" id="r95"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/traversal/bounce_mushroom.tscn" id="r96"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/giant_tree.tscn" id="r97"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/cloud.tscn" id="r98"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/floating_island.tscn" id="r99"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/tree_round.tscn" id="r100"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/flower_patch.tscn" id="r101"]
+[ext_resource type="PackedScene" path="res://scenes/modular_kit/props/bush.tscn" id="r102"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/life/frog.tscn" id="r103"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/life/butterfly.tscn" id="r104"]
+[ext_resource type="PackedScene" path="res://scenes/landmarks/bell_tower.tscn" id="r105"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="r106"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r107"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="r108"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="r109"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="r110"]
+[ext_resource type="Script" path="res://src/visual/player_fx.gd" id="r111"]
+[ext_resource type="Shader" path="res://assets/shaders/ripple_ring.gdshader" id="r112"]
+
+[sub_resource type="ProceduralSkyMaterial" id="skymat"]
+sky_top_color = Color(0.2, 0.48, 0.95, 1)
+sky_horizon_color = Color(0.7, 0.88, 1, 1)
+ground_bottom_color = Color(0.15, 0.4, 0.6, 1)
+ground_horizon_color = Color(0.7, 0.88, 1, 1)
+sun_angle_max = 20.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("skymat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 0.85
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.7, 0.88, 1, 1)
+fog_density = 0.7
+fog_depth_begin = 80.0
+fog_depth_end = 260.0
+
+[sub_resource type="BoxShape3D" id="border"]
+size = Vector3(32, 60, 2)
+
+[sub_resource type="ShaderMaterial" id="w1_rock"]
+shader = ExtResource("r4")
+shader_parameter/albedo_tex = ExtResource("r1")
+shader_parameter/normal_tex = ExtResource("r2")
+shader_parameter/moss_tex = ExtResource("r3")
+shader_parameter/tile_size = 4.2
+
+[sub_resource type="ShaderMaterial" id="w1_grass"]
+shader = ExtResource("r6")
+shader_parameter/grass_tex = ExtResource("r3")
+shader_parameter/dirt_tex = ExtResource("r5")
+
+[sub_resource type="ShaderMaterial" id="w1_sand"]
+shader = ExtResource("r9")
+shader_parameter/albedo_tex = ExtResource("r5")
+shader_parameter/normal_tex = ExtResource("r7")
+shader_parameter/light_net = ExtResource("r8")
+shader_parameter/rock_tex = ExtResource("r1")
+
+[sub_resource type="ShaderMaterial" id="w1_slab"]
+shader = ExtResource("r4")
+shader_parameter/albedo_tex = ExtResource("r10")
+shader_parameter/normal_tex = ExtResource("r11")
+shader_parameter/moss_tex = ExtResource("r3")
+shader_parameter/tile_size = 3.0
+shader_parameter/moss_amount = 0.0
+shader_parameter/normal_strength = 0.7
+shader_parameter/dark_tint = Color(0.74, 0.62, 0.56, 1)
+shader_parameter/tint = Color(1.0, 1.0, 1.12, 1)
+
+[sub_resource type="ShaderMaterial" id="w1_leaf"]
+shader = ExtResource("r12")
+shader_parameter/toon_wrap = 0.5
+shader_parameter/rim_strength = 0.18
+
+[sub_resource type="ShaderMaterial" id="w1_bigleaf"]
+shader = ExtResource("r12")
+shader_parameter/up_normal = 0.25
+shader_parameter/toon_wrap = 0.35
+shader_parameter/rim_strength = 0.3
+shader_parameter/wind_strength = 0.06
+
+[sub_resource type="ShaderMaterial" id="w1_pebble"]
+shader = ExtResource("r13")
+shader_parameter/grain_tex = ExtResource("r1")
+shader_parameter/grain_size = 0.9
+shader_parameter/grain_level = 0.42
+
+[sub_resource type="ShaderMaterial" id="w1_water"]
+shader = ExtResource("r15")
+shader_parameter/normal_tex = ExtResource("r14")
+shader_parameter/foam_tex = ExtResource("r8")
+
+[sub_resource type="ShaderMaterial" id="w1_skymat"]
+shader = ExtResource("r17")
+shader_parameter/clouds = ExtResource("r16")
+
+[sub_resource type="Sky" id="w1_sky"]
+sky_material = SubResource("w1_skymat")
+
+[sub_resource type="Environment" id="w1_env"]
+background_mode = 2
+sky = SubResource("w1_sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.84, 0.84, 0.92, 1)
+ambient_light_energy = 0.85
+reflected_light_source = 2
+tonemap_mode = 0
+ssao_enabled = true
+ssao_radius = 1.6
+ssao_intensity = 1.7
+ssil_enabled = true
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.04
+fog_enabled = true
+fog_light_color = Color(0.74, 0.88, 0.98, 1)
+fog_density = 0.0016
+fog_aerial_perspective = 0.5
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_saturation = 1.12
+metadata/fertiger_look = true
+
+[sub_resource type="BoxShape3D" id="w1_sea"]
+size = Vector3(440, 14, 440)
+
+[sub_resource type="BoxShape3D" id="w1_lake"]
+size = Vector3(40, 10, 40)
+
+[sub_resource type="Curve3D" id="curve_SchraubenBoot"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 6, 1.0, 66, 0, 0, 0, 0, 0, 0, 6, 1.0, 70, 0, 0, 0, 0, 0, 0, 6, 1.7, 74, 0, 0, 0, 0, 0, 0, 6, 1.7, 81), "tilts": PackedFloat32Array(0, 0, 0, 0)}
+point_count = 4
+
+[sub_resource type="Curve3D" id="curve_SchraubenStrand"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 1.52, 52, 0, 0, 0, 0, 0, 0, 0.17, 1.57, 48.67, 0, 0, 0, 0, 0, 0, 0.33, 1.47, 45.33, 0, 0, 0, 0, 0, 0, 0.5, 1.41, 42.0, 0, 0, 0, 0, 0, 0, 0.67, 1.39, 38.67, 0, 0, 0, 0, 0, 0, 0.83, 1.41, 35.33, 0, 0, 0, 0, 0, 0, 1, 1.48, 32), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)}
+point_count = 7
+
+[sub_resource type="Curve3D" id="curve_SchraubenWendel"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 6.31, 10.3, -8.19, 0, 0, 0, 0, 0, 0, 10.55, 11.64, -10.17, 0, 0, 0, 0, 0, 0, 13.81, 12.98, -13.69, 0, 0, 0, 0, 0, 0, 14.89, 14.32, -18.53, 0, 0, 0, 0, 0, 0, 10.37, 15.66, -21.7, 0, 0, 0, 0, 0, 0, 6.09, 17.0, -23.3, 0, 0, 0, 0, 0, 0, 1.53, 18.34, -24.96, 0, 0, 0, 0, 0, 0, -3.13, 19.68, -23.24, 0, 0, 0, 0, 0, 0, -7.08, 21.02, -20.21), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)}
+point_count = 9
+
+[sub_resource type="Curve3D" id="curve_SchraubenSockel"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 12, 9.1, -10, 0, 0, 0, 0, 0, 0, 2, 9.1, -3.5), "tilts": PackedFloat32Array(0, 0)}
+point_count = 2
+
+[sub_resource type="Curve3D" id="curve_SchraubenHoehle"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -13, 0.3, -14.0, 0, 0, 0, 0, 0, 0, 12, 0.3, -14.0), "tilts": PackedFloat32Array(0, 0)}
+point_count = 2
+
+[sub_resource type="Curve3D" id="curve_SchraubenBank"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -24, 7.1, -47, 0, 0, 0, 0, 0, 0, -10, 7.1, -47, 0, 0, 0, 0, 0, 0, 4, 7.1, -47, 0, 0, 0, 0, 0, 0, 12, 7.1, -48.5), "tilts": PackedFloat32Array(0, 0, 0, 0)}
+point_count = 4
+
+[sub_resource type="Curve3D" id="curve_SchraubenAbsatz"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -22, 17.1, -55.5, 0, 0, 0, 0, 0, 0, 12, 17.1, -57), "tilts": PackedFloat32Array(0, 0)}
+point_count = 2
+
+[sub_resource type="Curve3D" id="curve_SchraubenTritte"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -4.0, 19.3, -57.6, 0, 0, 0, 0, 0, 0, -9.0, 21.5, -57.4, 0, 0, 0, 0, 0, 0, -14.0, 23.7, -57.6), "tilts": PackedFloat32Array(0, 0, 0)}
+point_count = 3
+
+[sub_resource type="Curve3D" id="curve_SchraubenGrotte"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -31.0, 1.3, -49.4, 0, 0, 0, 0, 0, 0, -31.0, 1.3, -60.4), "tilts": PackedFloat32Array(0, 0)}
+point_count = 2
+
+[sub_resource type="Curve3D" id="curve_SchraubenSeegrund"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -32.0, -3.0, -21.0, 0, 0, 0, 0, 0, 0, -40.5, -6.5, -24.0), "tilts": PackedFloat32Array(0, 0)}
+point_count = 2
+
+[sub_resource type="Curve3D" id="curve_SchraubenSeeufer"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -35.12, 1.49, -6.29, 0, 0, 0, 0, 0, 0, -38.85, 1.63, -6.03, 0, 0, 0, 0, 0, 0, -42.58, 1.81, -5.76, 0, 0, 0, 0, 0, 0, -46.32, 2.02, -5.5, 0, 0, 0, 0, 0, 0, -49.55, 2.18, -7.39, 0, 0, 0, 0, 0, 0, -52.78, 2.29, -9.28, 0, 0, 0, 0, 0, 0, -56.01, 1.86, -11.17, 0, 0, 0, 0, 0, 0, -57.61, 1.36, -14.55, 0, 0, 0, 0, 0, 0, -59.21, 0.9, -17.93, 0, 0, 0, 0, 0, 0, -60.81, 0.59, -21.32), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)}
+point_count = 10
+
+[sub_resource type="BoxShape3D" id="ladder_KranLeiter"]
+size = Vector3(1.2, 10.2, 1.6)
+
+[sub_resource type="Curve3D" id="curve_SchraubenHafen"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 26, 1.87, 4, 0, 0, 0, 0, 0, 0, 29.33, 1.69, 4.67, 0, 0, 0, 0, 0, 0, 32.67, 1.54, 5.33, 0, 0, 0, 0, 0, 0, 36, 1.45, 6, 0, 0, 0, 0, 0, 0, 39.33, 1.36, 4.67, 0, 0, 0, 0, 0, 0, 42.67, 1.33, 3.33, 0, 0, 0, 0, 0, 0, 46, -2.52, 2, 0, 0, 0, 0, 0, 0, 47.0, -2.98, -0.88, 0, 0, 0, 0, 0, 0, 48.0, -1.27, -3.75, 0, 0, 0, 0, 0, 0, 49.0, 1.54, -6.62, 0, 0, 0, 0, 0, 0, 50, 1.64, -9.5, 0, 0, 0, 0, 0, 0, 53.2, 1.76, -9.4, 0, 0, 0, 0, 0, 0, 56.4, 1.8, -9.3, 0, 0, 0, 0, 0, 0, 59.6, 1.51, -9.2, 0, 0, 0, 0, 0, 0, 62.8, 1.0, -9.1, 0, 0, 0, 0, 0, 0, 66, 0.56, -9), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)}
+point_count = 16
+
+[sub_resource type="Curve3D" id="curve_SchraubenMuehle"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 50.66, 22.9, -45.44, 0, 0, 0, 0, 0, 0, 53.1, 24.2, -47.63, 0, 0, 0, 0, 0, 0, 53.56, 25.5, -50.8, 0, 0, 0, 0, 0, 0, 51.9, 26.8, -53.46, 0, 0, 0, 0, 0, 0, 49.0, 28.1, -54.41, 0, 0, 0, 0, 0, 0, 46.24, 29.4, -53.29, 0, 0, 0, 0, 0, 0, 44.88, 30.7, -50.73), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0)}
+point_count = 7
+
+[sub_resource type="Curve3D" id="curve_SchraubenTerrassen"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 29, 5.1, -31, 0, 0, 0, 0, 0, 0, 34.5, 5.2, -28.3, 0, 0, 0, 0, 0, 0, 38.4, 7.6, -30.4, 0, 0, 0, 0, 0, 0, 42.4, 9.9, -32.6), "tilts": PackedFloat32Array(0, 0, 0, 0)}
+point_count = 4
+
+[sub_resource type="Curve3D" id="curve_SchraubenStufe"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -54, 7.1, 32, 0, 0, 0, 0, 0, 0, -66, 7.1, 30), "tilts": PackedFloat32Array(0, 0)}
+point_count = 2
+
+[sub_resource type="Curve3D" id="curve_SchraubenBaum"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -48.76, 9.17, 11.36, 0, 0, 0, 0, 0, 0, -54.16, 11.57, 13.6, 0, 0, 0, 0, 0, 0, -53.39, 13.97, 19.39, 0, 0, 0, 0, 0, 0, -47.6, 16.37, 20.16, 0, 0, 0, 0, 0, 0, -45.36, 18.77, 14.76), "tilts": PackedFloat32Array(0, 0, 0, 0, 0)}
+point_count = 5
+
+[sub_resource type="Curve3D" id="curve_SchraubenWolken"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -45.93, 26.78, 22.05, 0, 0, 0, 0, 0, 0, -41.85, 27.49, 22.17, 0, 0, 0, 0, 0, 0, -41.74, 28.19, 26.24), "tilts": PackedFloat32Array(0, 0, 0)}
+point_count = 3
+
+[sub_resource type="Curve3D" id="curve_SchraubenWiese"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -14, 2.06, 24, 0, 0, 0, 0, 0, 0, -16.8, 2.15, 25.2, 0, 0, 0, 0, 0, 0, -19.6, 2.25, 26.4, 0, 0, 0, 0, 0, 0, -22.4, 2.35, 27.6, 0, 0, 0, 0, 0, 0, -25.2, 2.45, 28.8, 0, 0, 0, 0, 0, 0, -28, 2.52, 30, 0, 0, 0, 0, 0, 0, -30.5, 2.61, 32.0, 0, 0, 0, 0, 0, 0, -33.0, 2.61, 34.0, 0, 0, 0, 0, 0, 0, -35.5, 2.55, 36.0, 0, 0, 0, 0, 0, 0, -38, 2.46, 38, 0, 0, 0, 0, 0, 0, -41.33, 2.29, 38.67, 0, 0, 0, 0, 0, 0, -44.67, 1.96, 39.33, 0, 0, 0, 0, 0, 0, -48, 1.44, 40, 0, 0, 0, 0, 0, 0, -47.33, 1.15, 43.33, 0, 0, 0, 0, 0, 0, -46.67, 1.07, 46.67, 0, 0, 0, 0, 0, 0, -46, 0.59, 50, 0, 0, 0, 0, 0, 0, -42.8, 0.58, 49.2, 0, 0, 0, 0, 0, 0, -39.6, 1.02, 48.4, 0, 0, 0, 0, 0, 0, -36.4, 1.7, 47.6, 0, 0, 0, 0, 0, 0, -33.2, 2.41, 46.8, 0, 0, 0, 0, 0, 0, -30, 2.6, 46), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)}
+point_count = 21
+
+[sub_resource type="Curve3D" id="curve_SchraubenKrone"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 9.71, 38.7, -14.2, 0, 0, 0, 0, 0, 0, 9.71, 40.1, -19.8, 0, 0, 0, 0, 0, 0, 6.1, 41.5, -24.1, 0, 0, 0, 0, 0, 0, 0.58, 42.9, -25.08, 0, 0, 0, 0, 0, 0, -4.28, 44.3, -22.27, 0, 0, 0, 0, 0, 0, -6.2, 45.7, -17.0, 0, 0, 0, 0, 0, 0, -4.28, 47.1, -11.73, 0, 0, 0, 0, 0, 0, 0.58, 48.5, -8.92, 0, 0, 0, 0, 0, 0, 6.1, 49.9, -9.9), "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0)}
+point_count = 9
+
+[sub_resource type="BoxShape3D" id="ladder_TurmLeiter"]
+size = Vector3(1.2, 7.3, 1.6)
+
+[sub_resource type="Curve3D" id="curve_SchraubenHorst"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -20.0, 27.7, -60.62, 0, 0, 0, 0, 0, 0, -15.6, 29.1, -62.62, 0, 0, 0, 0, 0, 0, -14.32, 30.5, -66.92, 0, 0, 0, 0, 0, 0, -16.77, 31.9, -71.11, 0, 0, 0, 0, 0, 0, -21.82, 33.3, -70.6), "tilts": PackedFloat32Array(0, 0, 0, 0, 0)}
+point_count = 5
+
+[sub_resource type="Curve3D" id="curve_SchraubenHimmelstritte"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -40.52, 32.1, 35.95, 0, 0, 0, 0, 0, 0, -42.55, 34.1, 37.4, 0, 0, 0, 0, 0, 0, -44.58, 36.1, 38.85), "tilts": PackedFloat32Array(0, 0, 0)}
+point_count = 3
+
+[sub_resource type="Curve3D" id="curve_SchraubenTreppe"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -46.77, 60.1, 18.77, 0, 0, 0, 0, 0, 0, -45.98, 62.1, 14.28, 0, 0, 0, 0, 0, 0, -43.05, 64.1, 10.79, 0, 0, 0, 0, 0, 0, -38.77, 66.1, 9.23), "tilts": PackedFloat32Array(0, 0, 0, 0)}
+point_count = 4
+
+[sub_resource type="Curve3D" id="curve_SchraubenGarten"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -41, 68.1, 20, 0, 0, 0, 0, 0, 0, -35, 68.1, 21), "tilts": PackedFloat32Array(0, 0)}
+point_count = 2
+
+[sub_resource type="Curve3D" id="curve_SchraubenWetter"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 39.32, 36.2, -50.08, 0, 0, 0, 0, 0, 0, 36.24, 38.0, -52.56, 0, 0, 0, 0, 0, 0, 33.16, 39.8, -55.04), "tilts": PackedFloat32Array(0, 0, 0)}
+point_count = 3
+
+[sub_resource type="Curve3D" id="curve_SchraubenBruecke"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -51.16, 25.07, 18.76, 0, 0, 0, 0, 0, 0, -56.84, 27.6, 32.24), "tilts": PackedFloat32Array(0, 0)}
+point_count = 2
+
+[sub_resource type="Curve3D" id="curve_SchraubenMoewe"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 83.0, 14.4, 0.2, 0, 0, 0, 0, 0, 0, 87.0, 16.4, -3.0, 0, 0, 0, 0, 0, 0, 83.5, 18.4, -6.2), "tilts": PackedFloat32Array(0, 0, 0)}
+point_count = 3
+
+[sub_resource type="Curve3D" id="curve_SchraubenHochweg"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 21.0, 5.5, 16.0, 0, 0, 0, 0, 0, 0, 18.0, 6.9, 11.0, 0, 0, 0, 0, 0, 0, 14.5, 8.1, 6.0, 0, 0, 0, 0, 0, 0, 10.5, 9.3, 1.5), "tilts": PackedFloat32Array(0, 0, 0, 0)}
+point_count = 4
+
+[sub_resource type="Curve3D" id="curve_SchraubenSeequerung"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -26.57, 5.1, -4.3, 0, 0, 0, 0, 0, 0, -30.27, 6.9, -20.2, 0, 0, 0, 0, 0, 0, -27.86, 7.7, -36.1), "tilts": PackedFloat32Array(0, 0, 0)}
+point_count = 3
+
+[sub_resource type="Curve3D" id="curve_SchraubenBaum2"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -56.76, 11.7, 30.36, 0, 0, 0, 0, 0, 0, -62.16, 14.1, 32.6, 0, 0, 0, 0, 0, 0, -61.39, 16.5, 38.39, 0, 0, 0, 0, 0, 0, -55.6, 18.9, 39.16, 0, 0, 0, 0, 0, 0, -53.36, 21.3, 33.76), "tilts": PackedFloat32Array(0, 0, 0, 0, 0)}
+point_count = 5
+
+[sub_resource type="Curve3D" id="curve_SchraubenBaum3"]
+_data = {"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -42.76, 5.43, 42.36, 0, 0, 0, 0, 0, 0, -48.16, 7.83, 44.6, 0, 0, 0, 0, 0, 0, -47.39, 10.23, 50.39, 0, 0, 0, 0, 0, 0, -41.6, 12.63, 51.16, 0, 0, 0, 0, 0, 0, -39.36, 15.03, 45.76), "tilts": PackedFloat32Array(0, 0, 0, 0, 0)}
+point_count = 5
+
+[node name="Klapperklippen" type="Node3D"]
+
+[node name="Stimmung" type="WorldEnvironment" parent="."]
+environment = SubResource("w1_env")
+
+[node name="Sonne" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766, -0.4924, 0.4132, 0, 0.6428, 0.766, -0.6428, -0.5868, 0.4924, 0, 60, 0)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 1.35
+light_angular_distance = 1.2
+shadow_enabled = true
+shadow_blur = 1.3
+directional_shadow_max_distance = 120.0
+
+[node name="Look" type="Node" parent="." node_paths=PackedStringArray("environment", "sun")]
+script = ExtResource("r18")
+environment = NodePath("../Stimmung")
+sun = NodePath("../Sonne")
+simple_shadows = false
+
+[node name="Gelaende" type="Node3D" parent="."]
+script = ExtResource("r19")
+model_pc = "res://assets/models/welt1/gelaende.glb"
+model_simple = "res://assets/models/welt1/gelaende_leicht.glb"
+
+[node name="GelaendeMaterial" type="Node" parent="."]
+script = ExtResource("r21")
+model = NodePath("../Gelaende/Modell")
+slots = Dictionary[String, Material]({
+"Fels": SubResource("w1_rock"),
+"Gras": SubResource("w1_grass"),
+"Wiese": SubResource("w1_grass"),
+"Sand": SubResource("w1_sand"),
+"Platten": SubResource("w1_slab"),
+"Wasser": SubResource("w1_water"),
+"See": SubResource("w1_water"),
+"Stege": ExtResource("r20")
+})
+no_shadow = Array[String](["Wasser", "See", "Sand", "Platten"])
+
+[node name="Bewuchs" type="Node3D" parent="."]
+script = ExtResource("r22")
+plants_pc = "res://assets/models/grafikprobe/pflanzen.glb"
+plants_simple = "res://assets/models/grafikprobe/pflanzen_leicht.glb"
+spots_pc = "res://assets/models/welt1/streuung.glb"
+spots_simple = "res://assets/models/welt1/streuung_leicht.glb"
+material = SubResource("w1_leaf")
+materials = Dictionary[String, Material]({
+"Grossblatt": SubResource("w1_bigleaf"),
+"Kiesel": SubResource("w1_pebble"),
+"KieselB": SubResource("w1_pebble")
+})
+view_distance = Dictionary[String, float]({
+"Gras": 75.0,
+"GrasB": 75.0,
+"BlumeGelb": 90.0,
+"BlumeRosa": 90.0,
+"BlumeWeiss": 90.0,
+"Hochgras": 80.0
+})
+
+[node name="Lauffläche" parent="." instance=ExtResource("r23")]
+
+[node name="Meer" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r24")
+size = Vector3(440, 14, 440)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Meer"]
+shape = SubResource("w1_sea")
+
+[node name="See" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -42.00, 0.80, -24.00)
+script = ExtResource("r24")
+size = Vector3(40, 10, 40)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="See"]
+shape = SubResource("w1_lake")
+
+[node name="Grenze" type="StaticBody3D" parent="."]
+
+[node name="Wand0" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 104.00, 20.00, 0.00)
+shape = SubResource("border")
+
+[node name="Wand1" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.2588, 0, 0.9659, 0, 1.0, 0, -0.9659, 0, 0.2588, 100.46, 20.00, 26.92)
+shape = SubResource("border")
+
+[node name="Wand2" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, 0.5000, 90.07, 20.00, 52.00)
+shape = SubResource("border")
+
+[node name="Wand3" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1.0, 0, -0.7071, 0, 0.7071, 73.54, 20.00, 73.54)
+shape = SubResource("border")
+
+[node name="Wand4" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, 0.8660, 52.00, 20.00, 90.07)
+shape = SubResource("border")
+
+[node name="Wand5" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1.0, 0, -0.2588, 0, 0.9659, 26.92, 20.00, 100.46)
+shape = SubResource("border")
+
+[node name="Wand6" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 20.00, 104.00)
+shape = SubResource("border")
+
+[node name="Wand7" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1.0, 0, 0.2588, 0, 0.9659, -26.92, 20.00, 100.46)
+shape = SubResource("border")
+
+[node name="Wand8" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.8660, 0, -0.5000, 0, 1.0, 0, 0.5000, 0, 0.8660, -52.00, 20.00, 90.07)
+shape = SubResource("border")
+
+[node name="Wand9" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1.0, 0, 0.7071, 0, 0.7071, -73.54, 20.00, 73.54)
+shape = SubResource("border")
+
+[node name="Wand10" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, 0.5000, -90.07, 20.00, 52.00)
+shape = SubResource("border")
+
+[node name="Wand11" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.2588, 0, -0.9659, 0, 1.0, 0, 0.9659, 0, 0.2588, -100.46, 20.00, 26.92)
+shape = SubResource("border")
+
+[node name="Wand12" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.0000, 0, -1.0000, 0, 1.0, 0, 1.0000, 0, 0.0000, -104.00, 20.00, 0.00)
+shape = SubResource("border")
+
+[node name="Wand13" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.2588, 0, -0.9659, 0, 1.0, 0, 0.9659, 0, -0.2588, -100.46, 20.00, -26.92)
+shape = SubResource("border")
+
+[node name="Wand14" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, -0.5000, -90.07, 20.00, -52.00)
+shape = SubResource("border")
+
+[node name="Wand15" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.7071, 0, -0.7071, 0, 1.0, 0, 0.7071, 0, -0.7071, -73.54, 20.00, -73.54)
+shape = SubResource("border")
+
+[node name="Wand16" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.8660, 0, -0.5000, 0, 1.0, 0, 0.5000, 0, -0.8660, -52.00, 20.00, -90.07)
+shape = SubResource("border")
+
+[node name="Wand17" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.9659, 0, -0.2588, 0, 1.0, 0, 0.2588, 0, -0.9659, -26.92, 20.00, -100.46)
+shape = SubResource("border")
+
+[node name="Wand18" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-1.0000, 0, -0.0000, 0, 1.0, 0, 0.0000, 0, -1.0000, -0.00, 20.00, -104.00)
+shape = SubResource("border")
+
+[node name="Wand19" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.9659, 0, 0.2588, 0, 1.0, 0, -0.2588, 0, -0.9659, 26.92, 20.00, -100.46)
+shape = SubResource("border")
+
+[node name="Wand20" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, -0.8660, 52.00, 20.00, -90.07)
+shape = SubResource("border")
+
+[node name="Wand21" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.7071, 0, 0.7071, 0, 1.0, 0, -0.7071, 0, -0.7071, 73.54, 20.00, -73.54)
+shape = SubResource("border")
+
+[node name="Wand22" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, -0.5000, 90.07, 20.00, -52.00)
+shape = SubResource("border")
+
+[node name="Wand23" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.2588, 0, 0.9659, 0, 1.0, 0, -0.9659, 0, -0.2588, 100.46, 20.00, -26.92)
+shape = SubResource("border")
+
+[node name="LevelInfo" type="Node" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r25")
+world_id = &"klapperklippen"
+music = "music_level1"
+totals = {"clock_key": 5, "gear": 10, "oil_can": 2, "robot": 5, "screw": 100}
+
+[node name="Strand" type="Node3D" parent="."]
+
+[node name="Boot" parent="Strand" instance=ExtResource("r26")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 6.00, 0.00, 77.00)
+
+[node name="RoboterZahnrad" parent="Strand" instance=ExtResource("r27")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 6.00, 3.00, 79.00)
+start_hidden = true
+
+[node name="BootSteg" parent="Strand" instance=ExtResource("r28")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 6.00, 1.00, 67.50)
+
+[node name="SchraubenBoot" type="Path3D" parent="Strand"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenBoot")
+count = 3
+height = 0.7
+
+[node name="Kiste0" parent="Strand" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 2.50, -1.49, 64.00)
+amount = 1
+
+[node name="Kiste1" parent="Strand" instance=ExtResource("r30")]
+transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, 0.8660, 9.50, -2.09, 63.50)
+amount = 1
+
+[node name="SchraubenStrand" type="Path3D" parent="Strand"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenStrand")
+count = 1
+height = 0.7
+
+[node name="DuenenHonig" parent="Strand" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -7.00, 3.80, 46.00)
+
+[node name="KurbelPalme" parent="Strand" instance=ExtResource("r32")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 13.60, 1.45, 41.50)
+
+[node name="Stampfschalter" parent="Strand" instance=ExtResource("r33")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 20.00, 5.19, 42.00)
+
+[node name="MeerSchluessel" parent="Strand" instance=ExtResource("r34")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 23.00, -3.20, 76.00)
+start_hidden = true
+
+[node name="SchalterZaehler" type="Node3D" parent="Strand"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r35")
+sources = Array[NodePath]([NodePath("../Stampfschalter")])
+reward_target = NodePath("../MeerSchluessel")
+
+[node name="Sprungmuschel" parent="Strand" instance=ExtResource("r36")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -14.00, 0.69, 61.50)
+
+[node name="FelsPalme" parent="Strand" instance=ExtResource("r32")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -16.60, 4.50, 68.00)
+
+[node name="Roboter1" parent="Strand" instance=ExtResource("r37")]
+transform = Transform3D(-0.9397, 0, 0.3420, 0, 1.0, 0, -0.3420, 0, -0.9397, -22.00, 9.00, 63.00)
+
+[node name="BrandungsHonig" parent="Strand" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -24.00, 9.60, 66.00)
+
+[node name="SchraubenBrandung" parent="Strand" instance=ExtResource("r38")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -22.00, 9.80, 62.00)
+
+[node name="BogenMuschel" parent="Strand" instance=ExtResource("r36")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 36.00, 0.98, 56.00)
+
+[node name="SchraubenBogen" parent="Strand" instance=ExtResource("r38")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 37.00, 9.80, 61.50)
+
+[node name="Broeckel0" parent="Strand" instance=ExtResource("r39")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 32.00, 8.30, 65.50)
+
+[node name="Broeckel1" parent="Strand" instance=ExtResource("r39")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 28.50, 7.70, 67.50)
+
+[node name="KanzelStampf" parent="Strand" instance=ExtResource("r40")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 22.00, 7.00, 68.00)
+
+[node name="KanzelHonig" parent="Strand" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 22.00, 7.60, 68.00)
+start_hidden = true
+
+[node name="BonusZahnrad" parent="Strand" instance=ExtResource("r27")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.00, 2.63, 54.00)
+start_hidden = true
+
+[node name="BonusFass" parent="Strand" instance=ExtResource("r41")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.00, 1.33, 54.00)
+reward_target = NodePath("../BonusZahnrad")
+ring_radius = 7.0
+
+[node name="Seeigel0" parent="Strand" instance=ExtResource("r42")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -6.00, 1.29, 59.50)
+
+[node name="Seeigel1" parent="Strand" instance=ExtResource("r42")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 9.00, 0.51, 58.50)
+
+[node name="Seeigel2" parent="Strand" instance=ExtResource("r42")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 27.00, 0.98, 57.00)
+
+[node name="Palme0" parent="Strand" instance=ExtResource("r32")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -30.00, 0.91, 56.00)
+
+[node name="Palme1" parent="Strand" instance=ExtResource("r32")]
+transform = Transform3D(0.3420, 0, 0.9397, 0, 1.0, 0, -0.9397, 0, 0.3420, 30.00, 2.24, 50.00)
+
+[node name="Palme2" parent="Strand" instance=ExtResource("r32")]
+transform = Transform3D(-0.7660, 0, 0.6428, 0, 1.0, 0, -0.6428, 0, -0.7660, -2.00, 1.67, 50.00)
+
+[node name="SchraubenPalmen" parent="Strand" instance=ExtResource("r38")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -29.10, 7.41, 56.00)
+
+[node name="Krabbe0" parent="Strand" instance=ExtResource("r43")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -10.00, 1.45, 57.00)
+
+[node name="Krabbe1" parent="Strand" instance=ExtResource("r43")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, 0.1736, 4.00, 0.44, 60.00)
+
+[node name="Krabbe2" parent="Strand" instance=ExtResource("r43")]
+transform = Transform3D(-0.9397, 0, 0.3420, 0, 1.0, 0, -0.3420, 0, -0.9397, 20.00, 0.50, 60.00)
+
+[node name="Krabbe3" parent="Strand" instance=ExtResource("r43")]
+transform = Transform3D(-0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, -0.5000, -26.00, 0.82, 60.00)
+
+[node name="Moewe0" parent="Strand" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -6.00, 12.00, 60.00)
+
+[node name="Moewe1" parent="Strand" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 26.00, 14.00, 56.00)
+
+[node name="Fisch0" parent="Strand" instance=ExtResource("r45")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -4.00, 0.00, 72.00)
+
+[node name="Fisch1" parent="Strand" instance=ExtResource("r45")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 16.00, 0.00, 74.00)
+
+[node name="Stein0" parent="Strand" instance=ExtResource("r46")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -12.00, 1.99, 54.00)
+
+[node name="Stein1" parent="Strand" instance=ExtResource("r46")]
+transform = Transform3D(0.3420, 0, 0.9397, 0, 1.0, 0, -0.9397, 0, 0.3420, 24.00, 2.01, 50.00)
+
+[node name="Wegweiser" parent="Strand" instance=ExtResource("r47")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 5.00, 1.76, 24.00)
+dialogue_ids = PackedStringArray("kk_schild_hub")
+repeat_ids = PackedStringArray("kk_schild_hub")
+
+[node name="HubKrug" parent="Strand" instance=ExtResource("r48")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -3.00, 1.99, 20.00)
+
+[node name="Turm" type="Node3D" parent="."]
+
+[node name="SchraubenWendel" type="Path3D" parent="Turm"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenWendel")
+count = 9
+height = 0.7
+
+[node name="WendelHonig" parent="Turm" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 6.09, 17.60, -23.30)
+
+[node name="TurmGeysir" parent="Turm" instance=ExtResource("r49")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -4.20, 23.00, -14.60)
+height = 7.0
+offset = 0.5
+
+[node name="SpitzenRanken" parent="Turm" instance=ExtResource("r50")]
+transform = Transform3D(-0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, -0.0000, -3.90, 30.50, -17.00)
+height = 6.50
+width = 2.6
+
+[node name="KanonenZielKante" type="Marker3D" parent="Turm"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 6.00, 26.40, -63.00)
+
+[node name="TurmKanone" parent="Turm" instance=ExtResource("r51")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 9.00, 23.00, -20.50)
+target = NodePath("../KanonenZielKante")
+flight_time = 1.9
+
+[node name="GipfelHonig2" parent="Turm" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 2.00, 37.60, -18.50)
+
+[node name="GipfelHonig" parent="Turm" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 4.00, 37.60, -16.00)
+
+[node name="KanonenZielInsel" type="Marker3D" parent="Turm"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -33.00, 30.50, 33.00)
+
+[node name="GipfelKanone" parent="Turm" instance=ExtResource("r51")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 1.00, 37.00, -15.00)
+target = NodePath("../KanonenZielInsel")
+flight_time = 2.3
+
+[node name="Moewe0" parent="Turm" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 2.00, 42.00, -16.00)
+
+[node name="Moewe1" parent="Turm" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 14.00, 30.00, -8.00)
+
+[node name="GezeitenSchalter" parent="Turm" instance=ExtResource("r33")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -6.00, 9.69, -6.50)
+
+[node name="SchraubenSockel" type="Path3D" parent="Turm"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenSockel")
+count = 2
+height = 0.7
+
+[node name="SockelKrug" parent="Turm" instance=ExtResource("r48")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -8.50, 9.00, -16.00)
+
+[node name="Hoehle" type="Node3D" parent="."]
+
+[node name="GezeitenWasser" parent="Hoehle" instance=ExtResource("r52")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 2.00, 1.50, -14.00)
+size = Vector3(51.0, 6, 5.0)
+
+[node name="Gezeiten" type="Node3D" parent="Hoehle"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r53")
+water = NodePath("../GezeitenWasser")
+levels = PackedFloat32Array(1.5, -0.4)
+duration = 3.5
+
+[node name="GezeitenZaehler" type="Node3D" parent="Hoehle"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r35")
+sources = Array[NodePath]([NodePath("../../Turm/GezeitenSchalter")])
+reward_target = NodePath("../Gezeiten")
+
+[node name="HoehlenSchluessel" parent="Hoehle" instance=ExtResource("r34")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -6.00, 0.90, -15.20)
+
+[node name="Roboter5" parent="Hoehle" instance=ExtResource("r37")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 8.00, 2.10, -14.00)
+
+[node name="SchraubenHoehle" type="Path3D" parent="Hoehle"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenHoehle")
+count = 2
+height = 0.7
+
+[node name="Rahmen0" parent="Hoehle" instance=ExtResource("r54")]
+transform = Transform3D(0.0000, 0, 0.8600, 0, 0.86, 0, -0.8600, 0, 0.0000, -17.00, 0.20, -14.00)
+
+[node name="Rahmen1" parent="Hoehle" instance=ExtResource("r54")]
+transform = Transform3D(0.0000, 0, 0.8600, 0, 0.86, 0, -0.8600, 0, 0.0000, 21.00, 0.20, -14.00)
+
+[node name="HoehlenKamera" parent="Hoehle" instance=ExtResource("r55")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 2.00, 2.50, -14.00)
+size = Vector3(38.0, 5, 5)
+use_yaw = false
+pitch_deg = 14.0
+distance = 5.5
+
+[node name="HoehlenSchild" parent="Hoehle" instance=ExtResource("r47")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, -23.00, 1.55, -9.50)
+dialogue_ids = PackedStringArray("kk_schild_gezeiten")
+repeat_ids = PackedStringArray("kk_schild_gezeiten")
+
+[node name="Klippe" type="Node3D" parent="."]
+
+[node name="Aufwind0" parent="Klippe" instance=ExtResource("r56")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -6.00, 7.00, -47.30)
+size = Vector3(3.5, 14, 3.5)
+
+[node name="Aufwind1" parent="Klippe" instance=ExtResource("r56")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 13.00, 7.00, -47.30)
+size = Vector3(3.5, 14, 3.5)
+
+[node name="BankRanken" parent="Klippe" instance=ExtResource("r50")]
+transform = Transform3D(-1.0000, 0, -0.0000, 0, 1.0, 0, 0.0000, 0, -1.0000, 15.00, 7.00, -55.60)
+height = 10.00
+width = 3.0
+
+[node name="Hoehle1Rahmen" parent="Klippe" instance=ExtResource("r54")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -20.00, 7.00, -51.60)
+
+[node name="Hoehle1Kamera" parent="Klippe" instance=ExtResource("r55")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -20.00, 9.40, -63.00)
+size = Vector3(6, 4.8, 22)
+use_yaw = false
+pitch_deg = 12.0
+distance = 6.0
+
+[node name="SchraubenBank" type="Path3D" parent="Klippe"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenBank")
+count = 4
+height = 0.7
+
+[node name="BankKiste" parent="Klippe" instance=ExtResource("r30")]
+transform = Transform3D(0.9397, 0, 0.3420, 0, 1.0, 0, -0.3420, 0, 0.9397, -14.00, 7.00, -48.00)
+contents = ExtResource("r31")
+kind = &"honey"
+amount = 1
+
+[node name="Scheibe0" parent="Klippe" instance=ExtResource("r57")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 13.50, -50.20)
+accepts = PackedStringArray("nut")
+
+[node name="Scheibe1" parent="Klippe" instance=ExtResource("r57")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -20.00, 7.00, -71.00)
+accepts = PackedStringArray("nut")
+
+[node name="Scheibe2" parent="Klippe" instance=ExtResource("r57")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -26.00, 21.50, -59.60)
+accepts = PackedStringArray("nut")
+
+[node name="KlippenZahnrad" parent="Klippe" instance=ExtResource("r27")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 27.30, -63.00)
+start_hidden = true
+
+[node name="ScheibenZaehler" type="Node3D" parent="Klippe"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r35")
+sources = Array[NodePath]([NodePath("../Scheibe0"), NodePath("../Scheibe1"), NodePath("../Scheibe2")])
+reward_target = NodePath("../KlippenZahnrad")
+
+[node name="Schild" parent="Klippe" instance=ExtResource("r47")]
+transform = Transform3D(0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, 0.5000, 21.00, 6.45, -46.00)
+dialogue_ids = PackedStringArray("kk_schild_klippe")
+repeat_ids = PackedStringArray("kk_schild_klippe")
+
+[node name="Wind" parent="Klippe" instance=ExtResource("r58")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, -9.00, 21.00, -55.00)
+size = Vector3(16, 10, 6)
+push_speed = 3.0
+gust_time = 1.5
+calm_time = 3.0
+
+[node name="Oeldose1" parent="Klippe" instance=ExtResource("r59")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 6.50, 17.80, -74.50)
+
+[node name="Hoehle2Rahmen" parent="Klippe" instance=ExtResource("r54")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 6.50, 17.00, -59.30)
+
+[node name="Hoehle2Kamera" parent="Klippe" instance=ExtResource("r55")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 6.50, 19.20, -67.00)
+size = Vector3(6, 4.4, 18)
+use_yaw = false
+pitch_deg = 12.0
+distance = 6.0
+
+[node name="SchraubenAbsatz" type="Path3D" parent="Klippe"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenAbsatz")
+count = 2
+height = 0.7
+
+[node name="SchraubenTritte" type="Path3D" parent="Klippe"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenTritte")
+count = 3
+height = 0.7
+
+[node name="Seilrutsche" parent="Klippe" instance=ExtResource("r60")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 2.00, 28.40, -61.00)
+end_point = Vector3(1, -3.4, 39.5)
+
+[node name="KantenHonig" parent="Klippe" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -2.00, 26.60, -65.00)
+
+[node name="Kiefer0" parent="Klippe" instance=ExtResource("r61")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -24.00, 26.00, -68.00)
+
+[node name="Kiefer1" parent="Klippe" instance=ExtResource("r61")]
+transform = Transform3D(0.7660, 0, 0.6428, 0, 1.0, 0, -0.6428, 0, 0.7660, -8.00, 26.00, -69.00)
+
+[node name="Kiefer2" parent="Klippe" instance=ExtResource("r61")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, 0.1736, 8.00, 26.00, -68.00)
+
+[node name="Kiefer3" parent="Klippe" instance=ExtResource("r61")]
+transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, -0.5000, -30.00, 26.00, -62.00)
+
+[node name="Moewe0" parent="Klippe" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -10.00, 32.00, -50.00)
+
+[node name="Moewe1" parent="Klippe" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 20.00, 24.00, -58.00)
+
+[node name="See_Zone" type="Node3D" parent="."]
+
+[node name="FallOben" parent="See_Zone" instance=ExtResource("r62")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -31.00, 26.30, -61.40)
+width = 3.4
+height = 9.30
+
+[node name="BachAbsatz" parent="See_Zone" instance=ExtResource("r62")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -31.00, 17.06, -61.40)
+width = 3.0
+height = 9.30
+splash = false
+
+[node name="FallMitte" parent="See_Zone" instance=ExtResource("r62")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -31.00, 17.30, -52.10)
+width = 3.4
+height = 10.30
+
+[node name="BachBank" parent="See_Zone" instance=ExtResource("r62")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -31.00, 7.06, -52.10)
+width = 3.0
+height = 6.00
+splash = false
+
+[node name="FallUnten" parent="See_Zone" instance=ExtResource("r62")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -31.00, 7.30, -46.10)
+width = 4.6
+height = 5.60
+
+[node name="BachUfer" parent="See_Zone" instance=ExtResource("r62")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -31.00, 2.35, -46.10)
+width = 3.4
+height = 14.44
+splash = false
+
+[node name="GrottenHonig" parent="See_Zone" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -31.00, 1.80, -54.40)
+
+[node name="GrottenKamera" parent="See_Zone" instance=ExtResource("r55")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -31.00, 2.80, -58.40)
+size = Vector3(5.5, 3.2, 26)
+use_yaw = false
+pitch_deg = 10.0
+distance = 5.0
+
+[node name="SchraubenGrotte" type="Path3D" parent="See_Zone"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenGrotte")
+count = 2
+height = 0.7
+
+[node name="Seerose0" parent="See_Zone" instance=ExtResource("r63")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -35.00, 0.80, -12.00)
+
+[node name="Seerose1" parent="See_Zone" instance=ExtResource("r63")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -33.00, 0.80, -17.00)
+
+[node name="Seerose2" parent="See_Zone" instance=ExtResource("r63")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -32.00, 0.80, -22.00)
+
+[node name="Seerose3" parent="See_Zone" instance=ExtResource("r63")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -32.50, 0.80, -27.00)
+
+[node name="Seerose4" parent="See_Zone" instance=ExtResource("r63")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -33.50, 0.80, -31.50)
+
+[node name="Wrack" parent="See_Zone" instance=ExtResource("r64")]
+transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, 0.8660, -44.00, -7.70, -24.00)
+
+[node name="WrackZahnrad" parent="See_Zone/Wrack" instance=ExtResource("r27")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 2.00, 2.60)
+start_hidden = true
+
+[node name="Truhe" parent="See_Zone/Wrack" instance=ExtResource("r65")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.45, 2.60)
+reward = NodePath("../WrackZahnrad")
+
+[node name="Seegras0" parent="See_Zone" instance=ExtResource("r66")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -35.00, -7.88, -24.00)
+
+[node name="Seegras1" parent="See_Zone" instance=ExtResource("r66")]
+transform = Transform3D(0.6752, 0, 0.7240, 0, 0.99, 0, -0.7240, 0, 0.6752, -36.21, -7.74, -19.50)
+
+[node name="Seegras3" parent="See_Zone" instance=ExtResource("r66")]
+transform = Transform3D(-0.6217, 0, 0.5035, 0, 0.8, 0, -0.5035, 0, -0.6217, -44.00, -6.17, -15.00)
+
+[node name="Seegras4" parent="See_Zone" instance=ExtResource("r66")]
+transform = Transform3D(-0.6536, 0, -0.0919, 0, 0.66, 0, 0.0919, 0, -0.6536, -48.50, -5.05, -16.21)
+
+[node name="Seegras5" parent="See_Zone" instance=ExtResource("r66")]
+transform = Transform3D(-0.3155, 0, -0.4505, 0, 0.55, 0, 0.4505, 0, -0.3155, -51.79, -4.21, -19.50)
+
+[node name="Seegras6" parent="See_Zone" instance=ExtResource("r66")]
+transform = Transform3D(0.1060, 0, -0.4989, 0, 0.51, 0, 0.4989, 0, 0.1060, -53.00, -3.91, -24.00)
+
+[node name="Seegras8" parent="See_Zone" instance=ExtResource("r66")]
+transform = Transform3D(0.6344, 0, 0.1819, 0, 0.66, 0, -0.1819, 0, 0.6344, -48.50, -5.05, -31.79)
+
+[node name="Seegras9" parent="See_Zone" instance=ExtResource("r66")]
+transform = Transform3D(0.3632, 0, 0.7128, 0, 0.8, 0, -0.7128, 0, 0.3632, -44.00, -6.17, -33.00)
+
+[node name="Seegras10" parent="See_Zone" instance=ExtResource("r66")]
+transform = Transform3D(-0.3147, 0, 0.8645, 0, 0.92, 0, -0.8645, 0, -0.3147, -39.50, -7.18, -31.79)
+
+[node name="Seegras11" parent="See_Zone" instance=ExtResource("r66")]
+transform = Transform3D(-0.9113, 0, 0.3868, 0, 0.99, 0, -0.3868, 0, -0.9113, -36.21, -7.74, -28.50)
+
+[node name="Luft1" parent="See_Zone" instance=ExtResource("r67")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -35.00, -5.37, -31.00)
+
+[node name="Luft2" parent="See_Zone" instance=ExtResource("r67")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -48.00, -6.92, -18.00)
+
+[node name="SchraubenSeegrund" type="Path3D" parent="See_Zone"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenSeegrund")
+count = 2
+height = 0.7
+
+[node name="SchraubenSeeufer" type="Path3D" parent="See_Zone"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenSeeufer")
+count = 1
+height = 0.7
+
+[node name="Fisch0" parent="See_Zone" instance=ExtResource("r45")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -46.00, 0.80, -30.00)
+
+[node name="Fisch1" parent="See_Zone" instance=ExtResource("r45")]
+transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, -0.5000, -37.00, 0.80, -17.00)
+
+[node name="Hafen" type="Node3D" parent="."]
+
+[node name="MuschelHaus" parent="Hafen" instance=ExtResource("r68")]
+transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, -0.5000, 46.00, 1.72, -14.00)
+
+[node name="Muschel" parent="Hafen" instance=ExtResource("r69")]
+transform = Transform3D(-0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, -0.8660, 44.00, 1.47, -8.50)
+dialogue_ids = PackedStringArray("kk_muschel_1", "kk_muschel_2", "kk_muschel_3", "kk_muschel_4", "kk_muschel_5")
+repeat_ids = PackedStringArray("kk_muschel_wieder_1")
+
+[node name="Kaeferplage" type="Node3D" parent="Hafen"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 36.00, 1.38, -2.00)
+script = ExtResource("r70")
+
+[node name="Kaefer0" parent="Hafen/Kaeferplage" instance=ExtResource("r71")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 3.20, 0.04, 0.00)
+
+[node name="Kaefer1" parent="Hafen/Kaeferplage" instance=ExtResource("r71")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.99, 0.07, 3.04)
+
+[node name="Kaefer2" parent="Hafen/Kaeferplage" instance=ExtResource("r71")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -2.59, 0.18, 1.88)
+
+[node name="Kaefer3" parent="Hafen/Kaeferplage" instance=ExtResource("r71")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -2.59, 0.21, -1.88)
+
+[node name="Kaefer4" parent="Hafen/Kaeferplage" instance=ExtResource("r71")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.99, 0.12, -3.04)
+
+[node name="KaeferZahnrad" parent="Hafen" instance=ExtResource("r27")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 36.00, 2.68, -2.00)
+start_hidden = true
+
+[node name="KaeferZaehler" type="Node3D" parent="Hafen"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r35")
+sources = Array[NodePath]([NodePath("../Kaeferplage")])
+reward_target = NodePath("../KaeferZahnrad")
+
+[node name="Zaun0" parent="Hafen" instance=ExtResource("r72")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 30.00, 1.69, -7.00)
+
+[node name="Zaun1" parent="Hafen" instance=ExtResource("r72")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 30.00, 1.64, 3.00)
+
+[node name="Zaun2" parent="Hafen" instance=ExtResource("r72")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 34.00, 1.49, 5.00)
+
+[node name="Zaun3" parent="Hafen" instance=ExtResource("r72")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 40.00, 1.36, 5.00)
+
+[node name="Zaun4" parent="Hafen" instance=ExtResource("r72")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 42.00, 1.41, -7.00)
+
+[node name="StegNord" parent="Hafen" instance=ExtResource("r73")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 60.00, 2.10, -1.00)
+
+[node name="HuetteNord" parent="Hafen" instance=ExtResource("r74")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 60.00, 2.10, 6.50)
+
+[node name="StegSued" parent="Hafen" instance=ExtResource("r73")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, 52.00, 2.10, 10.50)
+
+[node name="HuetteSued" parent="Hafen" instance=ExtResource("r74")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, 52.00, 2.10, 3.00)
+
+[node name="StegOst" parent="Hafen" instance=ExtResource("r73")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, 79.00, 2.10, 11.00)
+
+[node name="StegEnde" parent="Hafen" instance=ExtResource("r75")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 79.00, 2.10, 4.00)
+
+[node name="Krabbe1" parent="Hafen" instance=ExtResource("r76")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 79.00, 2.20, 4.00)
+
+[node name="Roboter2" parent="Hafen" instance=ExtResource("r37")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 79.50, 2.10, 9.00)
+
+[node name="StegHonig" parent="Hafen" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 79.00, 2.70, 2.40)
+
+[node name="Floss" parent="Hafen" instance=ExtResource("r77")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 56.50, 0.05, 11.00)
+points = PackedVector3Array(18, 0, 0)
+speed = 3.0
+wait = 1.2
+
+[node name="DachHonig" parent="Hafen" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 52.00, 6.10, 3.00)
+
+[node name="DachMuschel" parent="Hafen" instance=ExtResource("r36")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 49.00, 1.87, 16.50)
+
+[node name="Kran" parent="Hafen" instance=ExtResource("r78")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 66.00, 2.00, 18.00)
+
+[node name="KranLeiter" type="Area3D" parent="Hafen"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 66.00, 2.00, 16.95)
+script = ExtResource("r79")
+mode = 1
+height = 10.2
+radius = 0.2
+width = 1.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hafen/KranLeiter"]
+shape = SubResource("ladder_KranLeiter")
+
+[node name="KranHonig" parent="Hafen" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 66.00, 13.30, 8.20)
+
+[node name="Kiste0" parent="Hafen" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 56.00, 1.98, 18.50)
+amount = 1
+
+[node name="Kiste1" parent="Hafen" instance=ExtResource("r30")]
+transform = Transform3D(0.9063, 0, 0.4226, 0, 1.0, 0, -0.4226, 0, 0.9063, 59.00, 1.96, 19.00)
+amount = 1
+
+[node name="Kiste2" parent="Hafen" instance=ExtResource("r30")]
+transform = Transform3D(0.6428, 0, 0.7660, 0, 1.0, 0, -0.7660, 0, 0.6428, 72.00, 0.21, 19.50)
+amount = 1
+
+[node name="Fass0" parent="Hafen" instance=ExtResource("r80")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 53.00, 1.72, -8.00)
+
+[node name="Fass1" parent="Hafen" instance=ExtResource("r80")]
+transform = Transform3D(0.7660, 0, 0.6428, 0, 1.0, 0, -0.6428, 0, 0.7660, 70.00, -0.05, -8.50)
+
+[node name="Fass2" parent="Hafen" instance=ExtResource("r80")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, 0.1736, 62.00, 1.47, 20.50)
+
+[node name="Laterne0" parent="Hafen" instance=ExtResource("r81")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 50.00, 1.57, -6.50)
+
+[node name="Laterne1" parent="Hafen" instance=ExtResource("r81")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 74.00, -2.11, -7.00)
+
+[node name="Laterne2" parent="Hafen" instance=ExtResource("r81")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 58.00, 1.69, 17.00)
+
+[node name="Laterne3" parent="Hafen" instance=ExtResource("r81")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 74.00, -0.18, 17.00)
+
+[node name="Krabbe2" parent="Hafen" instance=ExtResource("r76")]
+transform = Transform3D(-0.9397, 0, -0.3420, 0, 1.0, 0, 0.3420, 0, -0.9397, 84.00, -6.90, 21.00)
+
+[node name="SchraubenHafen" type="Path3D" parent="Hafen"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenHafen")
+count = 2
+height = 0.7
+
+[node name="Fisch0" parent="Hafen" instance=ExtResource("r45")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 66.00, 0.00, 2.00)
+
+[node name="Fisch1" parent="Hafen" instance=ExtResource("r45")]
+transform = Transform3D(-0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, -0.1736, 72.00, 0.00, 9.00)
+
+[node name="Leuchtturm" parent="Hafen" instance=ExtResource("r82")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 64.00, 8.00, -27.00)
+
+[node name="LeuchtturmKurbel" parent="Hafen" instance=ExtResource("r83")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 58.00, 8.00, -26.00)
+reward_target = NodePath("../Stufen")
+unwind_time = 32.0
+
+[node name="Stufen" type="Node3D" parent="Hafen"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r84")
+
+[node name="Stufe0" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(0.3420, 0, 0.9397, 0, 1.0, 0, -0.9397, 0, 0.3420, 59.87, 9.60, -28.50)
+
+[node name="Stufe1" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(0.8480, 0, 0.5299, 0, 1.0, 0, -0.5299, 0, 0.8480, 61.67, 11.10, -30.73)
+
+[node name="Stufe2" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(0.9945, 0, -0.1045, 0, 1.0, 0, 0.1045, 0, 0.9945, 64.46, 12.60, -31.38)
+
+[node name="Stufe3" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(0.7193, 0, -0.6947, 0, 1.0, 0, 0.6947, 0, 0.7193, 67.06, 14.10, -30.17)
+
+[node name="Stufe4" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(0.1392, 0, -0.9903, 0, 1.0, 0, 0.9903, 0, 0.1392, 68.36, 15.60, -27.61)
+
+[node name="Stufe5" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(-0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, -0.5000, 67.81, 17.10, -24.80)
+
+[node name="Stufe6" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(-0.9272, 0, -0.3746, 0, 1.0, 0, 0.3746, 0, -0.9272, 65.65, 18.60, -22.92)
+
+[node name="Stufe7" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(-0.9613, 0, 0.2756, 0, 1.0, 0, -0.2756, 0, -0.9613, 62.79, 20.10, -22.77)
+
+[node name="Stufe8" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(-0.5878, 0, 0.8090, 0, 1.0, 0, -0.8090, 0, -0.5878, 60.44, 21.60, -24.41)
+
+[node name="Stufe9" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(0.0349, 0, 0.9994, 0, 1.0, 0, -0.9994, 0, 0.0349, 59.60, 23.10, -27.15)
+
+[node name="Stufe10" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(0.6428, 0, 0.7660, 0, 1.0, 0, -0.7660, 0, 0.6428, 60.63, 24.60, -29.83)
+
+[node name="Stufe11" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(0.9781, 0, 0.2079, 0, 1.0, 0, -0.2079, 0, 0.9781, 62.98, 26.10, -31.79)
+
+[node name="Stufe12" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(0.8988, 0, -0.4384, 0, 1.0, 0, 0.4384, 0, 0.8988, 66.15, 27.60, -31.40)
+
+[node name="Stufe13" parent="Hafen/Stufen" instance=ExtResource("r85")]
+transform = Transform3D(0.4384, 0, -0.8988, 0, 1.0, 0, 0.8988, 0, 0.4384, 68.40, 29.10, -29.15)
+
+[node name="LeuchtturmZahnrad" parent="Hafen" instance=ExtResource("r27")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 64.00, 31.50, -29.90)
+
+[node name="LeuchtturmKamera" parent="Hafen" instance=ExtResource("r55")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 64.00, 19.50, -27.00)
+size = Vector3(16, 30, 16)
+use_yaw = false
+pitch_deg = 22.0
+distance = 12.0
+
+[node name="LeuchtSeil" parent="Hafen" instance=ExtResource("r60")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 60.50, 10.40, -21.00)
+end_point = Vector3(-0.5, -3.00, 27.0)
+
+[node name="Sandburg" parent="Hafen" instance=ExtResource("r86")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 44.00, 1.00, 38.00)
+
+[node name="BossZahnrad" parent="Hafen" instance=ExtResource("r27")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 44.00, 2.30, 38.00)
+start_hidden = true
+
+[node name="Rostzange" parent="Hafen" instance=ExtResource("r87")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 44.00, 1.00, 38.00)
+reward_target = NodePath("../BossZahnrad")
+
+[node name="ArenaKamera" parent="Hafen" instance=ExtResource("r55")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 44.00, 4.00, 38.00)
+size = Vector3(24, 10, 24)
+use_yaw = false
+pitch_deg = 38.0
+distance = 13.0
+
+[node name="Muehle" type="Node3D" parent="."]
+
+[node name="Windmuehle" parent="Muehle" instance=ExtResource("r88")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, 49.00, 20.00, -50.00)
+
+[node name="Fluegel" parent="Muehle" instance=ExtResource("r89")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 49.00, 31.00, -43.00)
+degrees_per_second = 16.0
+
+[node name="MuehlenStufe0" parent="Muehle" instance=ExtResource("r85")]
+transform = Transform3D(-0.9397, 0, 0.3420, 0, 1.0, 0, -0.3420, 0, -0.9397, 47.30, 21.60, -45.34)
+
+[node name="MuehlenStufe1" parent="Muehle" instance=ExtResource("r85")]
+transform = Transform3D(-0.9397, 0, -0.3420, 0, 1.0, 0, 0.3420, 0, -0.9397, 50.66, 22.90, -45.44)
+
+[node name="MuehlenStufe2" parent="Muehle" instance=ExtResource("r85")]
+transform = Transform3D(-0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, -0.5000, 53.10, 24.20, -47.63)
+
+[node name="MuehlenStufe3" parent="Muehle" instance=ExtResource("r85")]
+transform = Transform3D(0.1736, 0, -0.9848, 0, 1.0, 0, 0.9848, 0, 0.1736, 53.56, 25.50, -50.80)
+
+[node name="MuehlenStufe4" parent="Muehle" instance=ExtResource("r85")]
+transform = Transform3D(0.7660, 0, -0.6428, 0, 1.0, 0, 0.6428, 0, 0.7660, 51.90, 26.80, -53.46)
+
+[node name="MuehlenStufe5" parent="Muehle" instance=ExtResource("r85")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 49.00, 28.10, -54.41)
+
+[node name="MuehlenStufe6" parent="Muehle" instance=ExtResource("r85")]
+transform = Transform3D(0.7660, 0, 0.6428, 0, 1.0, 0, -0.6428, 0, 0.7660, 46.24, 29.40, -53.29)
+
+[node name="MuehlenStufe7" parent="Muehle" instance=ExtResource("r85")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, 0.1736, 44.88, 30.70, -50.73)
+
+[node name="MuehlenStufe8" parent="Muehle" instance=ExtResource("r85")]
+transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, -0.5000, 45.47, 32.00, -47.96)
+
+[node name="SchraubenMuehle" type="Path3D" parent="Muehle"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenMuehle")
+count = 5
+height = 0.8
+
+[node name="MuehlenSchluessel" parent="Muehle" instance=ExtResource("r34")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 46.24, 30.40, -53.29)
+
+[node name="Ausguck" parent="Muehle" instance=ExtResource("r90")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 42.40, 34.30, -47.60)
+
+[node name="MuehlenZahnrad" parent="Muehle" instance=ExtResource("r27")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 42.40, 35.50, -47.60)
+
+[node name="TerrassenMuschel" parent="Muehle" instance=ExtResource("r36")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 46.50, 10.00, -37.60)
+
+[node name="Broeckel0" parent="Muehle" instance=ExtResource("r39")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 44.50, 16.80, -42.00)
+
+[node name="Broeckel1" parent="Muehle" instance=ExtResource("r39")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 47.00, 18.50, -43.20)
+
+[node name="T4Ranken" parent="Muehle" instance=ExtResource("r50")]
+transform = Transform3D(0.3420, 0, 0.9397, 0, 1.0, 0, -0.9397, 0, 0.3420, 42.52, 15.00, -52.36)
+height = 5.00
+width = 2.4
+
+[node name="SchraubenTerrassen" type="Path3D" parent="Muehle"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenTerrassen")
+count = 3
+height = 0.7
+
+[node name="Moewe1" parent="Muehle" instance=ExtResource("r91")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 38.00, 10.50, -36.00)
+circle_height = 6.0
+
+[node name="Moewe2" parent="Muehle" instance=ExtResource("r91")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 45.00, 15.50, -44.00)
+circle_height = 8.0
+
+[node name="Tanne0" parent="Muehle" instance=ExtResource("r61")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 30.00, 5.00, -36.00)
+
+[node name="Tanne1" parent="Muehle" instance=ExtResource("r61")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 34.00, 10.00, -44.00)
+
+[node name="Tanne2" parent="Muehle" instance=ExtResource("r61")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 50.00, 5.00, -30.00)
+
+[node name="TerrassenKiste" parent="Muehle" instance=ExtResource("r30")]
+transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, 0.8660, 52.00, 10.00, -38.00)
+contents = ExtResource("r31")
+kind = &"honey"
+amount = 1
+
+[node name="Rutsche" parent="Muehle" instance=ExtResource("r92")]
+transform = Transform3D(0.0000, 0, -1.0000, 0, 1.0, 0, 1.0000, 0, 0.0000, 68.75, 9.50, -50.00)
+size = Vector3(4.0, 23.0, 30.5)
+
+[node name="Moewe0" parent="Muehle" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 56.00, 26.00, -56.00)
+
+[node name="Moewe1" parent="Muehle" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 40.00, 18.00, -48.00)
+
+[node name="Wiese" type="Node3D" parent="."]
+
+[node name="BrunosKaefig" parent="Wiese" instance=ExtResource("r93")]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1.0, 0, 0.7071, 0, 0.7071, -42.00, 2.20, 40.00)
+
+[node name="SchatzZahnrad" parent="Wiese" instance=ExtResource("r27")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -36.00, 2.35, 51.00)
+start_hidden = true
+
+[node name="Buddel0" parent="Wiese" instance=ExtResource("r94")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -52.00, 0.97, 46.00)
+
+[node name="Buddel1" parent="Wiese" instance=ExtResource("r94")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -60.00, 7.02, 31.00)
+
+[node name="Buddel2" parent="Wiese" instance=ExtResource("r94")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -36.00, 1.07, 51.00)
+reward = NodePath("../SchatzZahnrad")
+
+[node name="Buddel3" parent="Wiese" instance=ExtResource("r94")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -46.00, 2.39, 4.00)
+
+[node name="Buddel4" parent="Wiese" instance=ExtResource("r94")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -26.00, 2.64, 34.00)
+
+[node name="RoterPilz" parent="Wiese" instance=ExtResource("r95")]
+transform = Transform3D(1.6000, 0, 0.0000, 0, 1.6, 0, -0.0000, 0, 1.6000, -33.50, 1.03, 53.00)
+
+[node name="StufenPilz" parent="Wiese" instance=ExtResource("r96")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -48.60, 3.05, 33.50)
+
+[node name="Roboter3" parent="Wiese" instance=ExtResource("r37")]
+transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, 0.8660, -63.00, 7.00, 27.00)
+
+[node name="StufenHonig" parent="Wiese" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -56.00, 7.60, 24.00)
+
+[node name="SchraubenStufe" type="Path3D" parent="Wiese"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenStufe")
+count = 2
+height = 0.7
+
+[node name="Riesenbaum" parent="Wiese" instance=ExtResource("r97")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -50.00, 4.47, 16.00)
+
+[node name="SchraubenBaum" type="Path3D" parent="Wiese"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenBaum")
+count = 3
+height = 0.7
+
+[node name="BaumPilz" parent="Wiese" instance=ExtResource("r96")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -50.00, 21.07, 11.20)
+
+[node name="BaumHonig" parent="Wiese" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -51.00, 25.57, 16.00)
+
+[node name="Wolke0" parent="Wiese" instance=ExtResource("r98")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -46.04, 25.97, 17.98)
+
+[node name="Wolke1" parent="Wiese" instance=ExtResource("r98")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -45.93, 26.68, 22.05)
+
+[node name="Wolke2" parent="Wiese" instance=ExtResource("r98")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -41.85, 27.39, 22.17)
+
+[node name="Wolke3" parent="Wiese" instance=ExtResource("r98")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -41.74, 28.09, 26.24)
+
+[node name="Wolke4" parent="Wiese" instance=ExtResource("r98")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -37.67, 28.80, 26.35)
+
+[node name="SchraubenWolken" type="Path3D" parent="Wiese"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenWolken")
+count = 2
+height = 0.8
+
+[node name="Insel" parent="Wiese" instance=ExtResource("r99")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -33.00, 30.00, 33.00)
+
+[node name="InselHonig" parent="Wiese" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -34.00, 30.60, 34.00)
+
+[node name="InselSeil" parent="Wiese" instance=ExtResource("r60")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -30.00, 32.40, 35.50)
+end_point = Vector3(25.0, -27.6, 14.5)
+
+[node name="Baum0" parent="Wiese" instance=ExtResource("r100")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -66.00, -3.60, 44.00)
+
+[node name="Baum1" parent="Wiese" instance=ExtResource("r100")]
+transform = Transform3D(0.6428, 0, 0.7660, 0, 1.0, 0, -0.7660, 0, 0.6428, -30.00, 3.47, 22.00)
+
+[node name="Baum2" parent="Wiese" instance=ExtResource("r100")]
+transform = Transform3D(-0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, -0.1736, -40.00, 4.22, 30.00)
+
+[node name="Baum3" parent="Wiese" instance=ExtResource("r100")]
+transform = Transform3D(-0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, -0.8660, -58.00, -5.82, 52.00)
+
+[node name="Baum4" parent="Wiese" instance=ExtResource("r100")]
+transform = Transform3D(-0.9397, 0, -0.3420, 0, 1.0, 0, 0.3420, 0, -0.9397, -22.00, 2.50, 46.00)
+
+[node name="Blumen0" parent="Wiese" instance=ExtResource("r101")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -48.00, 1.16, 44.00)
+
+[node name="Blumen1" parent="Wiese" instance=ExtResource("r101")]
+transform = Transform3D(0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, 0.5000, -40.00, -0.66, 58.00)
+
+[node name="Blumen2" parent="Wiese" instance=ExtResource("r101")]
+transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, -0.5000, -56.00, 0.92, 40.00)
+
+[node name="Blumen3" parent="Wiese" instance=ExtResource("r101")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, -32.00, 2.67, 40.00)
+
+[node name="Blumen4" parent="Wiese" instance=ExtResource("r101")]
+transform = Transform3D(-0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, -0.5000, -44.00, 4.44, 24.00)
+
+[node name="Blumen5" parent="Wiese" instance=ExtResource("r101")]
+transform = Transform3D(0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, 0.5000, -26.00, 2.42, 28.00)
+
+[node name="Busch0" parent="Wiese" instance=ExtResource("r102")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -36.00, 2.09, 46.00)
+
+[node name="Busch1" parent="Wiese" instance=ExtResource("r102")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, -62.00, -4.77, 48.00)
+
+[node name="Busch2" parent="Wiese" instance=ExtResource("r102")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, -50.00, 2.24, 2.00)
+
+[node name="Pilz0" parent="Wiese" instance=ExtResource("r95")]
+transform = Transform3D(1.2000, 0, 0.0000, 0, 1.2, 0, -0.0000, 0, 1.2000, -44.00, 4.30, 12.00)
+
+[node name="Pilz1" parent="Wiese" instance=ExtResource("r95")]
+transform = Transform3D(0.6894, 0, 0.5785, 0, 0.9, 0, -0.5785, 0, 0.6894, -56.00, 3.83, 10.00)
+
+[node name="Pilz2" parent="Wiese" instance=ExtResource("r95")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, 0.1736, -38.00, 4.41, 20.00)
+
+[node name="SchraubenWiese" type="Path3D" parent="Wiese"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenWiese")
+count = 3
+height = 0.7
+
+[node name="WiesenKrug" parent="Wiese" instance=ExtResource("r48")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -40.00, 1.85, 44.00)
+
+[node name="Moewe0" parent="Wiese" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -44.00, 18.00, 34.00)
+
+[node name="Moewe1" parent="Wiese" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -56.00, 26.00, 12.00)
+
+[node name="Mitte" type="Node3D" parent="."]
+
+[node name="RundfelsPalme" parent="Mitte" instance=ExtResource("r32")]
+transform = Transform3D(0.7660, 0, 0.6428, 0, 1.0, 0, -0.6428, 0, 0.7660, -10.00, 2.05, 9.50)
+
+[node name="RundfelsKrug" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -14.50, 4.20, 7.50)
+
+[node name="BrueckenKiste" parent="Mitte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 22.50, 3.60, 22.00)
+contents = ExtResource("r31")
+kind = &"honey"
+amount = 1
+
+[node name="DuenenMuschel" parent="Mitte" instance=ExtResource("r36")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 18.50, 1.75, 31.00)
+
+[node name="DuenenIgel" parent="Mitte" instance=ExtResource("r42")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 26.00, 3.60, 32.00)
+
+[node name="PilzfelsPilz" parent="Mitte" instance=ExtResource("r96")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -20.20, 1.66, 10.50)
+
+[node name="PilzfelsStampf" parent="Mitte" instance=ExtResource("r40")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -26.00, 5.00, 7.50)
+reward = NodePath("../PilzfelsStampfHonig")
+
+[node name="PilzfelsStampfHonig" parent="Mitte" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -26.00, 5.60, 7.50)
+start_hidden = true
+
+[node name="SeefelsKrug" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -21.00, 4.40, -33.00)
+
+[node name="WegfelsKiste" parent="Mitte" instance=ExtResource("r30")]
+transform = Transform3D(0.9397, 0, 0.3420, 0, 1.0, 0, -0.3420, 0, 0.9397, 22.00, 3.40, -27.00)
+contents = ExtResource("r31")
+kind = &"honey"
+amount = 1
+
+[node name="HuepfHonig" parent="Mitte" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 8.50, 5.90, -40.20)
+
+[node name="Stampf0" parent="Mitte" instance=ExtResource("r40")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 8.00, 2.35, 13.00)
+reward = NodePath("../Stampf0Honig")
+
+[node name="Stampf0Honig" parent="Mitte" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 8.00, 2.95, 13.00)
+start_hidden = true
+
+[node name="Stampf1" parent="Mitte" instance=ExtResource("r40")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -5.00, 1.68, 33.00)
+reward = NodePath("../Stampf1Honig")
+
+[node name="Stampf1Honig" parent="Mitte" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -5.00, 2.28, 33.00)
+start_hidden = true
+
+[node name="Stampf2" parent="Mitte" instance=ExtResource("r40")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 31.00, 1.68, 9.00)
+reward = NodePath("../Stampf2Honig")
+
+[node name="Stampf2Honig" parent="Mitte" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 31.00, 2.28, 9.00)
+start_hidden = true
+
+[node name="Stampf3" parent="Mitte" instance=ExtResource("r40")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -19.00, 2.44, 43.00)
+reward = NodePath("../Stampf3Honig")
+
+[node name="Stampf3Honig" parent="Mitte" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -19.00, 3.04, 43.00)
+start_hidden = true
+
+[node name="Stampf4" parent="Mitte" instance=ExtResource("r40")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 40.00, 10.00, -40.00)
+reward = NodePath("../Stampf4Honig")
+
+[node name="Stampf4Honig" parent="Mitte" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 40.00, 10.60, -40.00)
+start_hidden = true
+
+[node name="Krug0" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -8.00, 2.07, 15.00)
+
+[node name="Krug1" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(0.8192, 0, 0.5736, 0, 1.0, 0, -0.5736, 0, 0.8192, 13.00, 1.54, 31.00)
+
+[node name="Krug2" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(0.3420, 0, 0.9397, 0, 1.0, 0, -0.9397, 0, 0.3420, -52.00, 2.50, 4.00)
+
+[node name="Krug3" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(-0.2588, 0, 0.9659, 0, 1.0, 0, -0.9659, 0, -0.2588, 31.00, 5.00, -44.00)
+
+[node name="Krug4" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(-0.7660, 0, 0.6428, 0, 1.0, 0, -0.6428, 0, -0.7660, -6.00, 1.75, -31.00)
+
+[node name="HonigKiste0" parent="Mitte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 55.00, 4.29, -16.50)
+contents = ExtResource("r31")
+kind = &"honey"
+amount = 1
+
+[node name="HonigKiste1" parent="Mitte" instance=ExtResource("r30")]
+transform = Transform3D(0.9063, 0, 0.4226, 0, 1.0, 0, -0.4226, 0, 0.9063, 56.60, 5.33, -18.00)
+contents = ExtResource("r31")
+kind = &"honey"
+amount = 1
+
+[node name="HonigKiste2" parent="Mitte" instance=ExtResource("r30")]
+transform = Transform3D(0.6428, 0, 0.7660, 0, 1.0, 0, -0.7660, 0, 0.6428, 28.00, 5.00, -38.00)
+contents = ExtResource("r31")
+kind = &"honey"
+amount = 1
+
+[node name="HonigKiste3" parent="Mitte" instance=ExtResource("r30")]
+transform = Transform3D(0.2588, 0, 0.9659, 0, 1.0, 0, -0.9659, 0, 0.2588, -57.00, 3.44, 9.00)
+contents = ExtResource("r31")
+kind = &"honey"
+amount = 1
+
+[node name="Koeder0" parent="Mitte" instance=ExtResource("r94")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 2.00, 1.48, -32.00)
+
+[node name="Koeder1" parent="Mitte" instance=ExtResource("r94")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -12.00, 2.08, 38.00)
+
+[node name="Streife0" parent="Mitte" instance=ExtResource("r71")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -22.00, 2.38, 26.00)
+
+[node name="Streife1" parent="Mitte" instance=ExtResource("r71")]
+transform = Transform3D(0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, 0.5000, 30.00, 1.75, 4.00)
+
+[node name="Streife2" parent="Mitte" instance=ExtResource("r71")]
+transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, -0.5000, -4.00, 1.70, -36.00)
+
+[node name="Streife3" parent="Mitte" instance=ExtResource("r71")]
+transform = Transform3D(-1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, -1.0000, 16.00, 1.70, -33.00)
+
+[node name="Streife4" parent="Mitte" instance=ExtResource("r71")]
+transform = Transform3D(-0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, -0.5000, 24.00, 2.10, -20.00)
+
+[node name="Frosch0" parent="Mitte" instance=ExtResource("r103")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -29.00, 1.60, -12.00)
+
+[node name="Frosch1" parent="Mitte" instance=ExtResource("r103")]
+transform = Transform3D(0.3420, 0, 0.9397, 0, 1.0, 0, -0.9397, 0, 0.3420, -48.00, 2.11, -7.00)
+
+[node name="Frosch2" parent="Mitte" instance=ExtResource("r103")]
+transform = Transform3D(-0.7660, 0, 0.6428, 0, 1.0, 0, -0.6428, 0, -0.7660, -55.00, 0.43, -18.00)
+
+[node name="Frosch3" parent="Mitte" instance=ExtResource("r103")]
+transform = Transform3D(-0.8660, 0, -0.5000, 0, 1.0, 0, 0.5000, 0, -0.8660, -27.00, 1.82, -30.00)
+
+[node name="Frosch4" parent="Mitte" instance=ExtResource("r103")]
+transform = Transform3D(0.1736, 0, -0.9848, 0, 1.0, 0, 0.9848, 0, 0.1736, -36.00, 1.82, -39.00)
+
+[node name="Frosch5" parent="Mitte" instance=ExtResource("r103")]
+transform = Transform3D(0.9848, 0, -0.1736, 0, 1.0, 0, 0.1736, 0, 0.9848, -20.00, 2.49, -36.00)
+
+[node name="Krabbe0" parent="Mitte" instance=ExtResource("r43")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 30.00, 2.27, 30.00)
+
+[node name="Krabbe1" parent="Mitte" instance=ExtResource("r43")]
+transform = Transform3D(0.6428, 0, 0.7660, 0, 1.0, 0, -0.7660, 0, 0.6428, 20.00, 1.77, 36.00)
+
+[node name="Krabbe2" parent="Mitte" instance=ExtResource("r43")]
+transform = Transform3D(-0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, -0.1736, 40.00, 1.07, 54.00)
+
+[node name="Krabbe3" parent="Mitte" instance=ExtResource("r43")]
+transform = Transform3D(-0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, -0.8660, -36.00, 0.53, 56.00)
+
+[node name="Falter0" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -14.00, 3.50, 12.00)
+
+[node name="Falter1" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 22.00, 3.61, 18.00)
+
+[node name="Falter2" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -25.00, 2.97, 4.00)
+
+[node name="Falter3" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 4.00, 5.20, -36.00)
+
+[node name="Falter4" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -40.00, 6.01, 20.00)
+
+[node name="Falter5" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -20.00, 4.10, 40.00)
+
+[node name="Falter6" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 30.00, 6.70, -40.00)
+
+[node name="Falter7" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -54.00, 5.16, 8.00)
+
+[node name="Falter8" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 10.00, 3.58, 20.00)
+
+[node name="Falter9" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -8.00, 3.79, 2.00)
+
+[node name="Luecke0" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -31.00, 3.40, 17.00)
+
+[node name="Luecke1" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(0.7660, 0, 0.6428, 0, 1.0, 0, -0.6428, 0, 0.7660, 16.00, 2.44, 3.00)
+
+[node name="Luecke2" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, 0.1736, 43.00, 1.86, -17.00)
+
+[node name="Luecke3" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, -0.5000, 53.00, 2.06, 22.00)
+
+[node name="Luecke4" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(-0.9397, 0, 0.3420, 0, 1.0, 0, -0.3420, 0, -0.9397, -16.00, 2.03, -21.00)
+
+[node name="Luecke5" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(-0.9397, 0, -0.3420, 0, 1.0, 0, 0.3420, 0, -0.9397, -30.00, 1.36, 5.00)
+
+[node name="LueckenStampf0" parent="Mitte" instance=ExtResource("r40")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -34.00, 3.41, 13.00)
+reward = NodePath("../LueckenStampf0Honig")
+
+[node name="LueckenStampf0Honig" parent="Mitte" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -34.00, 4.01, 13.00)
+start_hidden = true
+
+[node name="LueckenStampf1" parent="Mitte" instance=ExtResource("r40")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 41.00, 2.08, -21.00)
+reward = NodePath("../LueckenStampf1Honig")
+
+[node name="LueckenStampf1Honig" parent="Mitte" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 41.00, 2.68, -21.00)
+start_hidden = true
+
+[node name="LueckenStampf2" parent="Mitte" instance=ExtResource("r40")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 55.00, 0.35, 47.00)
+reward = NodePath("../LueckenStampf2Honig")
+
+[node name="LueckenStampf2Honig" parent="Mitte" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 55.00, 0.95, 47.00)
+start_hidden = true
+
+[node name="LueckenPalme" parent="Mitte" instance=ExtResource("r32")]
+transform = Transform3D(-0.9397, 0, -0.3420, 0, 1.0, 0, 0.3420, 0, -0.9397, 11.00, 2.41, 11.00)
+
+[node name="FelsKrug" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 67.00, 8.00, -30.50)
+
+[node name="BankKrug" parent="Mitte" instance=ExtResource("r48")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -40.00, 7.00, -48.50)
+
+[node name="KrabbeOst0" parent="Mitte" instance=ExtResource("r43")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 56.00, 1.70, 28.00)
+
+[node name="KrabbeOst1" parent="Mitte" instance=ExtResource("r43")]
+transform = Transform3D(0.7660, 0, 0.6428, 0, 1.0, 0, -0.6428, 0, 0.7660, 57.00, 0.50, 40.00)
+
+[node name="KrabbeOst2" parent="Mitte" instance=ExtResource("r43")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, 0.1736, 32.00, 0.81, -55.00)
+
+[node name="KrabbeOst3" parent="Mitte" instance=ExtResource("r43")]
+transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, -0.5000, 36.00, 2.12, 22.00)
+
+[node name="FalterB0" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -31.00, 5.28, 20.00)
+
+[node name="FalterB1" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 44.00, 3.51, -18.00)
+
+[node name="FalterB2" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -40.00, 8.60, -49.00)
+
+[node name="FalterB3" parent="Mitte" instance=ExtResource("r104")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -16.00, 3.58, -19.00)
+
+[node name="Himmel" type="Node3D" parent="."]
+
+[node name="SchraubenKrone" type="Path3D" parent="Himmel"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenKrone")
+count = 7
+height = 0.7
+
+[node name="KronenHonig" parent="Himmel" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -4.28, 44.80, -22.27)
+
+[node name="Glockenturm" parent="Himmel" instance=ExtResource("r105")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.13, 52.00, -9.49)
+
+[node name="TurmLeiter" type="Area3D" parent="Himmel"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.13, 52.00, -12.09)
+script = ExtResource("r79")
+mode = 1
+height = 7.3
+radius = 0.2
+width = 1.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Himmel/TurmLeiter"]
+shape = SubResource("ladder_TurmLeiter")
+
+[node name="GlockenSchluessel" parent="Himmel" instance=ExtResource("r34")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 17.33, 60.30, -8.49)
+
+[node name="GlockenKamera" parent="Himmel" instance=ExtResource("r55")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.13, 60.50, -9.49)
+size = Vector3(5, 3.2, 5)
+use_yaw = false
+pitch_deg = 30.0
+distance = 8.0
+
+[node name="Moewe0" parent="Himmel" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 20.13, 62.00, -13.49)
+
+[node name="Moewe1" parent="Himmel" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 8.13, 58.00, -3.49)
+
+[node name="SchraubenHorst" type="Path3D" parent="Himmel"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenHorst")
+count = 5
+height = 0.7
+
+[node name="HorstRanken" parent="Himmel" instance=ExtResource("r50")]
+transform = Transform3D(0.9397, 0, 0.3420, 0, 1.0, 0, -0.3420, 0, 0.9397, -21.33, 33.20, -69.66)
+height = 10.80
+width = 2.4
+
+[node name="HorstWind" parent="Himmel" instance=ExtResource("r58")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, -17.00, 31.00, -66.00)
+size = Vector3(12, 8, 12)
+push_speed = 2.5
+gust_time = 1.2
+calm_time = 3.2
+
+[node name="KlippenSchluessel" parent="Himmel" instance=ExtResource("r34")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -20.00, 45.00, -66.00)
+
+[node name="HorstHonig" parent="Himmel" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -18.50, 44.60, -64.50)
+
+[node name="KronenSeil" parent="Himmel" instance=ExtResource("r60")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 13.70, 54.40, -13.27)
+end_point = Vector3(-32.7, -8.4, -51.2)
+
+[node name="SchraubenHimmelstritte" type="Path3D" parent="Himmel"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenHimmelstritte")
+count = 3
+height = 0.7
+
+[node name="WeidenPilz" parent="Himmel" instance=ExtResource("r96")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -55.00, 38.00, 40.00)
+
+[node name="WeidenBlumen0" parent="Himmel" instance=ExtResource("r101")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -49.00, 38.00, 46.00)
+
+[node name="WeidenBlumen1" parent="Himmel" instance=ExtResource("r101")]
+transform = Transform3D(0.3420, 0, 0.9397, 0, 1.0, 0, -0.9397, 0, 0.3420, -53.00, 38.00, 48.00)
+
+[node name="WeidenHonig" parent="Himmel" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -50.00, 38.60, 42.00)
+
+[node name="PilzAufwind" parent="Himmel" instance=ExtResource("r56")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -55.50, 46.00, 30.50)
+size = Vector3(3.5, 15, 3.5)
+
+[node name="SchraubenTreppe" type="Path3D" parent="Himmel"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenTreppe")
+count = 3
+height = 0.7
+
+[node name="InselZahnrad" parent="Himmel" instance=ExtResource("r27")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -36.50, 69.30, 17.00)
+
+[node name="SchraubenGarten" type="Path3D" parent="Himmel"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenGarten")
+count = 2
+height = 0.7
+
+[node name="GartenBaum0" parent="Himmel" instance=ExtResource("r100")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -41.50, 68.00, 15.50)
+
+[node name="GartenBaum1" parent="Himmel" instance=ExtResource("r100")]
+transform = Transform3D(0.0000, 0, 0.8000, 0, 0.8, 0, -0.8000, 0, 0.0000, -34.50, 68.00, 19.00)
+
+[node name="GartenSeil" parent="Himmel" instance=ExtResource("r60")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -33.72, 71.00, 15.83)
+end_point = Vector3(46.7, -17.1, -23.7)
+
+[node name="MoeweH0" parent="Himmel" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -45.00, 52.00, 30.00)
+
+[node name="MoeweH1" parent="Himmel" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -40.00, 74.00, 14.00)
+
+[node name="WetterBroeckel0" parent="Himmel" instance=ExtResource("r39")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 39.32, 36.00, -50.08)
+
+[node name="WetterBroeckel1" parent="Himmel" instance=ExtResource("r39")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 36.24, 37.80, -52.56)
+
+[node name="WetterBroeckel2" parent="Himmel" instance=ExtResource("r39")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 33.16, 39.60, -55.04)
+
+[node name="SchraubenWetter" type="Path3D" parent="Himmel"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenWetter")
+count = 2
+height = 0.7
+
+[node name="KanonenZielKrone" type="Marker3D" parent="Himmel"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 18.63, 52.40, -7.99)
+
+[node name="WetterKanone" parent="Himmel" instance=ExtResource("r51")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 26.00, 41.60, -59.00)
+target = NodePath("../KanonenZielKrone")
+flight_time = 2.0
+
+[node name="WetterHonig" parent="Himmel" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 28.20, 42.20, -60.80)
+
+[node name="SchraubenBruecke" type="Path3D" parent="Himmel"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenBruecke")
+count = 2
+height = 0.7
+
+[node name="SchraubenMoewe" type="Path3D" parent="Himmel"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenMoewe")
+count = 2
+height = 0.7
+
+[node name="Oeldose2" parent="Himmel" instance=ExtResource("r59")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 86.00, 21.00, -13.00)
+
+[node name="MoeweM0" parent="Himmel" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 88.00, 27.00, -15.00)
+
+[node name="MoeweM1" parent="Himmel" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 82.00, 24.00, -8.00)
+
+[node name="LeuchtSeilMoewe" parent="Himmel" instance=ExtResource("r60")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 67.00, 33.20, -26.60)
+end_point = Vector3(18.0, -11.3, 15.1)
+
+[node name="SchraubenHochweg" type="Path3D" parent="Himmel"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenHochweg")
+count = 1
+height = 0.7
+
+[node name="SchraubenSeequerung" type="Path3D" parent="Himmel"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenSeequerung")
+count = 3
+height = 0.7
+
+[node name="SeequerungHonig" parent="Himmel" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -28.07, 8.00, -25.50)
+
+[node name="FischS0" parent="Himmel" instance=ExtResource("r45")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -31.00, 0.80, -14.00)
+
+[node name="FischS1" parent="Himmel" instance=ExtResource("r45")]
+transform = Transform3D(0.1736, 0, 0.9848, 0, 1.0, 0, -0.9848, 0, 0.1736, -28.00, 0.80, -27.00)
+
+[node name="Unterwelt" type="Node3D" parent="."]
+
+[node name="Roboter4" parent="Unterwelt" instance=ExtResource("r37")]
+transform = Transform3D(-0.9397, 0, -0.3420, 0, 1.0, 0, 0.3420, 0, -0.9397, -14.50, 0.51, -70.00)
+
+[node name="Schmuggelkiste0" parent="Unterwelt" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -24.50, 0.59, -61.50)
+amount = 1
+
+[node name="Schmuggelkiste1" parent="Unterwelt" instance=ExtResource("r30")]
+transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, 0.8660, -23.50, 0.51, -64.00)
+amount = 1
+
+[node name="Schmuggelkiste2" parent="Unterwelt" instance=ExtResource("r30")]
+transform = Transform3D(0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, 0.5000, -13.50, 1.77, -62.00)
+amount = 1
+
+[node name="HallenHonig" parent="Unterwelt" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -16.00, 1.78, -64.00)
+
+[node name="SchachtRanken" parent="Unterwelt" instance=ExtResource("r50")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, -19.00, 1.00, -62.50)
+height = 6.00
+width = 2.4
+air_grab = false
+
+[node name="HallenKamera" parent="Unterwelt" instance=ExtResource("r55")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -19.00, 3.00, -68.00)
+size = Vector3(15, 5, 18)
+use_yaw = false
+pitch_deg = 16.0
+distance = 7.0
+
+[node name="HallenKrabbe0" parent="Unterwelt" instance=ExtResource("r43")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -22.00, -3.94, -74.00)
+
+[node name="HallenKrabbe1" parent="Unterwelt" instance=ExtResource("r43")]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, -16.00, -2.84, -76.00)
+
+[node name="HorstSeil" parent="Himmel" instance=ExtResource("r60")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -22.50, 46.40, -63.50)
+end_point = Vector3(-13.5, -41.9, 36.5)
+
+[node name="Riesenbaum2" parent="Himmel" instance=ExtResource("r97")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -58.00, 7.00, 35.00)
+
+[node name="SchraubenBaum2" type="Path3D" parent="Himmel"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenBaum2")
+count = 3
+height = 0.7
+
+[node name="BaumPilz2" parent="Himmel" instance=ExtResource("r96")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -58.00, 23.60, 30.20)
+
+[node name="DeckHonig2" parent="Himmel" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -57.00, 28.10, 35.00)
+
+[node name="Riesenbaum3" parent="Himmel" instance=ExtResource("r97")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -44.00, 0.73, 47.00)
+
+[node name="SchraubenBaum3" type="Path3D" parent="Himmel"]
+script = ExtResource("r29")
+curve = SubResource("curve_SchraubenBaum3")
+count = 3
+height = 0.7
+
+[node name="BaumPilz3" parent="Himmel" instance=ExtResource("r96")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -44.00, 17.33, 42.20)
+
+[node name="DeckHonig3" parent="Himmel" instance=ExtResource("r31")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -43.00, 21.83, 47.00)
+
+[node name="BrueckenSchraube0" parent="Himmel" instance=ExtResource("r38")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -54.00, 27.04, 25.50)
+
+[node name="BrueckenSchraube1" parent="Himmel" instance=ExtResource("r38")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -51.00, 25.17, 41.00)
+
+[node name="RoboterZaehler" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r35")
+sources = Array[NodePath]([NodePath("../Strand/Roboter1"), NodePath("../Hafen/Roboter2"), NodePath("../Wiese/Roboter3"), NodePath("../Unterwelt/Roboter4"), NodePath("../Hoehle/Roboter5")])
+reward_target = NodePath("../Strand/RoboterZahnrad")
+
+[node name="Player" parent="." instance=ExtResource("r106")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 1.18, 56.00)
+
+[node name="CameraRig" parent="." instance=ExtResource("r107")]
+target_path = NodePath("../Player")
+
+[node name="Hud" parent="." instance=ExtResource("r108")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("r109")]
+
+[node name="DebugOverlay" parent="." instance=ExtResource("r110")]
+visible = false
+
+[node name="Effekte" type="Node3D" parent="."]
+script = ExtResource("r111")
+player_path = NodePath("../Player")
+ring_shader = ExtResource("r112")

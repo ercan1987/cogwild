@@ -87,7 +87,7 @@ Zu Beginn eines Chats zur Level-Grafik zuerst lesen. Figuren: `docs/FIGUREN_STAN
 - Geprüft: `compile_check` 0 Fehler; `phase1_check`, `phase3a`, `phase3b`, `phase3c`, `m0_check` ohne Fehlschlag; `phase3e_check` in vier von fünf Läufen 10 von 10 Zahnrädern, in einem Lauf 9 von 10 (nicht wieder aufgetreten, Ursache nicht gefunden – der Test hängt an Wartezeiten). Lauftests: Hauptweg 13,9 s, Baumtreppe, Brücken – alle ohne Hänger. Web-Build 20261225205207 im Browser geladen: in `/grafik/` Ducken, Stampfer, ins Meer schwimmen – 0 Konsolenfehler; Welt 1 lädt ohne Konsolenfehler.
 - Offen: Die Tropfen sind runde Kugeln mit Rand und wirken aus der Nähe etwas wie Blasen. Der Schattenfleck liegt beim Schwimmen am Meeresgrund und scheint als dunkler Punkt durchs Wasser (Regel in `CLAUDE.md`: Schatten immer am Boden). Kein eigener Ton für Schwimmzüge. Die Einschlagstelle ist eine flache Scheibe und kann an Kanten in die Luft ragen. Nicht geprüft: Bildrate am Handy bei einem großen Platscher; Stampfer auf Stein, Holz und Gras (nur Sand angesehen – Staub und Brocken haben überall dieselbe Farbe).
 
-**Vorschlag: Welt 1 nach der Grafikprobe bauen (25.12.2026 – wartet auf sein Go, noch nichts begonnen)**
+**Vorschlag: Welt 1 nach der Grafikprobe bauen (25.12.2026) – von ihm freigegeben am 26.12.2026 („Ok bitte umsetzen“); umgesetzt wird die empfohlene Variante: Orte, Wege und Aufgaben bleiben, das Gelände dazwischen wird rauer. Stand siehe „Welt 1 im neuen Look“ direkt darunter**
 - Ausgangslage: `scenes/levels/klapperklippen.tscn` ist 208 × 208 m groß und reicht von −8 bis 74 m Höhe (Grafikprobe: 52 × 44 m), mit 470 Knoten und 384 eingesetzten Spielobjekten (Zahnräder, Rätsel, Gegner, Bewohner, Boss). Das Gelände dort besteht aus Baukasten-Teilen.
 - 1. Reihenfolge: Welt 1 (Klapperklippen) zuerst, als neue Szene neben der alten. Die alte bleibt spielbar und unangetastet, bis die neue alle Tests besteht; dann wird umgeschaltet.
 - 2. Gelände aus den Generatoren (`tools/blender/umwelt/`): je Zone ein Plan mit den Höhen, Wegen und Plattformen des heutigen Levels, daraus Fels, Gras, Sand, Wasser, Bewuchs, Requisiten und Lauffläche wie in der Probe. Alle Spielobjekte behalten Platz und Funktion.
@@ -95,6 +95,22 @@ Zu Beginn eines Chats zur Level-Grafik zuerst lesen. Figuren: `docs/FIGUREN_STAN
 - 4. Handy und Browser: Welt 1 hat rund die 19-fache Fläche der Probe. Das Gelände wird deshalb in Kacheln gebaut; ferne Kacheln werden stark vereinfacht oder ausgeblendet, damit 120.000 Dreiecke und 120 Zeichenaufrufe halten. Am PC ist alles sichtbar.
 - 5. Danach Trainingsplatz und Moorprobe auf dieselbe Art.
 - Seine Entscheidung vorab: Darf sich die Form des Geländes ändern (rau und unregelmäßig wie die Probe, Sprünge und Wege werden neu eingepasst und neu getestet) oder bleibt die Form genau und nur Oberflächen, Bewuchs und Licht werden neu? Empfehlung: Orte, Wege und Aufgaben bleiben, die Form dazwischen wird rau wie in der Probe.
+
+**Welt 1 im neuen Look – erster Umbau (26.12.2026, spielbar unter `/welt1/`, wartet auf seine Rückmeldung)**
+- Aufruf: im Browser https://ercan1987.github.io/cogwild/welt1/ , am PC mit dem Startargument `--welt1`. Die bisherige Welt 1 (Startseite, `scenes/levels/klapperklippen.tscn`) ist unverändert und bleibt, bis die neue sie ablöst.
+- Abweichung vom Vorschlag: nicht Zone für Zone, sondern zuerst das Gelände der ganzen Insel auf einmal – die Form von Klapperklippen 2.0 liegt schon als Rechenvorschrift vor (`tools/blender/island_shape.py`), deshalb ging das in einem Schritt. Zonenweise folgt jetzt das, was noch im alten Stil ist (siehe „Offen“).
+- Neue Szene `scenes/levels/klapperklippen_neu.tscn`, erzeugt von `tools/levelgen/klapperklippen/gen_w1.py` (Look aus `w1_look.py`). Aufgaben, Gegner, Sammelobjekte und Bauten kommen unverändert aus den Zonen-Modulen `kk2_*.py` – alles steht am selben Platz.
+- Gelände: `python3 tools/blender/welt1/build_welt1.py [gelaende] [leicht] [kollision] [streuung]` (alles zusammen rund 2 Minuten) → `assets/models/welt1/`. Module: `w1_plan.py` (Insel-Raster, Felskörper, Gruppen), `w1_fels.py` (Felsmassive, Simse, schwebende Felsen, Erdrampen und Höhlen als Skulptur mit Grasdecke – wie in der Probe), `w1_boden.py` (Sand, Wiese mit lappigem Rand, Wegplatten, Meer, See, Brocken), `w1_streuung.py` (Bewuchs), `w1_form.py` (raue Zusätze).
+- Lauffläche (`kollision.glb`): Felsmassive, Simse, schwebende Felsen und Rampen genau wie in Klapperklippen 2.0 (derselbe Baukasten `island_mesh.py`), der Boden jetzt im 1-m-Raster statt 2,5 m. Das sichtbare Gelände folgt dieser Form; die Oberkanten liegen dort, wo man läuft.
+- Rauer (`w1_form.py`, nur im laufenden Programm – `island_shape.py` bleibt unverändert): 20 zusätzliche Kuppen (14 mit Grasdecke, 6 nackter Fels, 0,8 bis 2,6 m hoch, zum Draufspringen) und 80 lose Brocken, davon 24 hohe Felszähne – alle fest. Sie halten Abstand zu allem, was im Level steht, zu Wegen, Rampen und Schraubenpfaden (aus der bisherigen Szene gelesen). Das Grundgelände selbst (Wiese, Strand) hat noch seine alte, sanfte Form.
+- Neu im Spiel: `src/visual/material_prefix.gd` (Material nach Namensanfang, für Gelände aus vielen Netzen), `assets/shaders/ground_sand.gdshader` (Sand, der an Steilhängen wie Kaimauer und Seebecken in Fels übergeht), `scatter.gd` kann Kacheln („Gras_K12“, die Art steht vor dem Unterstrich). Die Pflanzen selbst sind die der Grafikprobe.
+- Gemessen, PC (Forward+): Gelände der Insel rund 1,8 Mio. Dreiecke, 16.500 Pflanzen; im Bild 2,0 bis 5,7 Mio. Dreiecke und 284 bis 349 Zeichenaufrufe. Bildrate nicht gemessen (keine Grafikkarte hier).
+- Gemessen, Browser und Handy: Gelände der Insel 95.000 Dreiecke, 1.450 Pflanzen; in acht Blicken ohne Figur 59.000 bis 112.000 Dreiecke und 62 bis 117 Zeichenaufrufe (Grenzen 120.000 und 120 – die Aufrufe sind knapp).
+- Geprüft auf der neuen Szene (`COGWILD_LEVEL=res://scenes/levels/klapperklippen_neu.tscn`, dafür `tools/tests/test_level.gd`): `kk2a_check`, `kk2b_check`, `kk2c_check` (alle Wege mit der echten Steuerung, auch Himmel und Unterwelt) ohne Fehlschlag; `phase3e_check` 10 von 10 Zahnrädern samt Boss – vor und nach den Kuppen und Brocken. `compile_check` 0 Fehler, `phase1_check` und der Hauptweg der Grafikprobe weiter ohne Fehlschlag. Web-Build 20261226000719: `/welt1/` lädt, Laufen und Schwimmen, 0 Konsolenfehler.
+- Bilder: `docs/konzept/level/welt1_neu_pc.jpg` (PC), `docs/konzept/level/welt1_neu_handy.jpg` (Browser-Fassung).
+- Offen – noch im alten Stil: alles, was die Zonen-Module hinstellen (Boot, Palmen, Bäume, Riesenbäume, Pilze, Hütten, Kran, Leuchtturm, Mühle, Sandburg, Wasserfall, Ranken) sowie Hängebrücken und Sandrutsche (Netz „Stege“). Das fällt neben dem neuen Gelände deutlich auf und ist der nächste Schritt, Zone für Zone.
+- Offen – Gelände: Die Felswände stehen noch gerade und regelmäßig (Grundrisse aus Klapperklippen 2.0); die Kaimauer des Hafens ist ein Felshang; Höhlen und Unterwelt sind nur über die Tests geprüft, nicht angesehen; die Wegplatten liegen nur optisch auf; das Grundgelände ist nicht gewellt.
+- Offen – Technik: Mit Figur liegt die Browser-Fassung über dem Budget (die Figur braucht dort rund 85.000 Dreiecke, siehe unten). `kk2_density` und `kk2_budget` sind auf der neuen Szene nicht gelaufen. Das Web-Paket ist auf 62 MB gewachsen und liegt in acht Ordnern. Nicht geprüft: Bildrate, ein echtes Handy, Ton.
 
 **Grafikprobe (25.12.2026, siebte Fassung mit behobenem Fels; Look von ihm angenommen: „könnten wir unsere Level nun anhand dieser Grafik-Demo bauen“)**
 - Szene `scenes/levels/grafikprobe.tscn`, rund 52 × 44 m Land. Marlo und Odette laufen und schwimmen darin.
@@ -143,9 +159,11 @@ Zu Beginn eines Chats zur Level-Grafik zuerst lesen. Figuren: `docs/FIGUREN_STAN
 - Web-Paket: `index.pck` 57 MB (vor der Grafikprobe 44 MB). Web-Build 20261225095248 lokal im Browser geladen: `/grafik/` und Welt 1 ohne Konsolenfehler.
 
 **Als Nächstes**
-1. Sein Go zum Vorschlag „Welt 1 nach der Grafikprobe bauen“ (oben) und seine Entscheidung zur Geländeform abwarten. Vorher wird an `klapperklippen.tscn` nichts geändert.
-2. Sparsame Figur für Browser und Handy (siehe „Offen“), damit auch mit Figur das Budget hält.
-3. Dann Welt 1 Zone für Zone über die Generatoren bauen.
+1. Seine Rückmeldung zu `/welt1/` abwarten.
+2. Bauten und Requisiten von Welt 1 in den neuen Stil bringen, Zone für Zone, beginnend am Ankunftsstrand (Boot, Palmen, Steg); danach Hängebrücken, Rutsche, Wasserfall.
+3. Felswände unregelmäßiger, Grundgelände gewellt – jeweils mit den Wege-Tests abgesichert.
+4. Sparsame Figur für Browser und Handy, damit auch mit Figur das Budget hält.
+5. Wenn er die neue Welt 1 annimmt: Startseite auf `klapperklippen_neu.tscn` umstellen, alte Szene ins Archiv.
 
 **Offen an der Grafikprobe**
 - Figur in der Browser-Fassung: rund 85.000 Dreiecke, damit liegt das Bild mit Figur über dem Budget. Nötig ist ein eigenes sparsames Figurenmodell aus der Figuren-Pipeline (`tools/blender/helden/`); einfaches Ausdünnen geht nicht, weil Mund, Schnabel und Lider als Formen im Netz stecken.

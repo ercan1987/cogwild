@@ -3,6 +3,8 @@ extends Node3D
 ## Setzt den Bewuchs einer Landschaft: Für jede Pflanzenart liegen die Standorte als winzige Dreiecke in einem Modell
 ## (tools/blender/umwelt/build_grafikprobe.py: Mitte = Ort, Punktfarbe = Größe / 3, Drehung / 2π, Farbton). Daraus entsteht je Art
 ## ein MultiMesh mit dem gleichnamigen Netz aus dem Pflanzen-Modell. Am PC das volle Modell, sonst das sparsame.
+## Große Landschaften teilen eine Art in Kacheln („Gras_K12“): Die Art ist der Name vor dem Unterstrich, jede Kachel wird ein
+## eigenes MultiMesh und kann über view_distance in der Ferne entfallen.
 
 @export_file("*.glb") var plants_pc: String = ""
 @export_file("*.glb") var plants_simple: String = ""
@@ -26,7 +28,7 @@ func _ready() -> void:
 	if simple:
 		shadow_casters = shadow_casters_simple
 	for spot: Node in spots.find_children("*", "MeshInstance3D", true, false):
-		var plant: MeshInstance3D = plants.find_child(String(spot.name), true, false) as MeshInstance3D
+		var plant: MeshInstance3D = plants.find_child(String(spot.name).get_slice("_", 0), true, false) as MeshInstance3D
 		if plant:
 			_plant(spot as MeshInstance3D, plant.mesh)
 	plants.free()
@@ -58,9 +60,10 @@ func _plant(spot: MeshInstance3D, mesh: Mesh) -> void:
 	var node: MultiMeshInstance3D = MultiMeshInstance3D.new()
 	node.name = spot.name
 	node.multimesh = multi
-	node.material_override = materials.get(String(spot.name), material)
-	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if String(spot.name) in shadow_casters else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var far: float = view_distance.get(String(spot.name), 0.0)
+	var kind: String = String(spot.name).get_slice("_", 0)
+	node.material_override = materials.get(kind, material)
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if kind in shadow_casters else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var far: float = view_distance.get(kind, 0.0)
 	if far > 0.0:
 		node.visibility_range_end = far
 		node.visibility_range_end_margin = 4.0

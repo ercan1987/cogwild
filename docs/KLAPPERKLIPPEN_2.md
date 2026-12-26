@@ -48,3 +48,4 @@ Stürze landen meist im Wasser oder eine Etage tiefer, Honig vor schweren Stelle
 - Geographie: `tools/blender/island_shape.py` (Felsmassive, Durchbrüche, Simse, Rampen), Terrain-Bau: `tools/blender/build_island.py`
 - Level-Szene: `tools/levelgen/klapperklippen/gen_kk2.py` (siehe `tools/levelgen/README.md`)
 - Tests: `kk2a_check` / `kk2b_check` / `kk2c_check` (alle Wege inkl. Himmels-Etagen mit der echten Steuerung), `kk2_density` (Aktionen in der Nähe), `kk2_budget` (Draw Calls / Dreiecke), `phase3e_check` (alle 10 Zahnräder inkl. Boss)
+- Neuer Look (seit 26.12.2026): dieselbe Form und dieselben Aufgaben als `scenes/levels/klapperklippen_neu.tscn`, Gelände aus `tools/blender/welt1/` – siehe `docs/LEVEL_GRAFIK.md` („Welt 1 im neuen Look“).

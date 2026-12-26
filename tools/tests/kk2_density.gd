@@ -14,7 +14,7 @@ func _interactive(n: Node) -> bool:
 	return path.begins_with("res://src/gameplay/") or path.begins_with("res://src/puzzles/") or path.begins_with("res://src/npc")
 
 func _run() -> void:
-	var lv: Node3D = (load("res://scenes/levels/klapperklippen.tscn") as PackedScene).instantiate()
+	var lv: Node3D = (load(TestLevel.world1()) as PackedScene).instantiate()
 	add_child(lv)
 	await get_tree().create_timer(0.8).timeout
 	var pts: PackedVector3Array = []
