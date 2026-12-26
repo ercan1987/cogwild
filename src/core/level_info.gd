@@ -32,6 +32,19 @@ func _start() -> void:
 		GameState.unlock(StringName(a), false)
 	Audio.start_world(music)
 	SaveManager.restore(get_parent())
+	if not GameState.gifts.is_empty():
+		_announce_gifts()
+
+
+## Geschenkte Fähigkeiten (Probe-Seiten wie /flug/) erst ansagen, wenn die Figur steuerbar ist – sonst verpufft der Hinweis im
+## Einstiegsflug der Kamera.
+func _announce_gifts() -> void:
+	var player: Player = get_tree().get_first_node_in_group(&"player") as Player
+	await get_tree().create_timer(1.0).timeout
+	while is_instance_valid(player) and player.input_locked:
+		await get_tree().create_timer(0.5).timeout
+	for a: String in GameState.gifts:
+		EventBus.hud_message.emit("ability_%s" % a)
 
 
 func count_placed() -> Dictionary:

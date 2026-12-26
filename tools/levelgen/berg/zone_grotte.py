@@ -12,6 +12,7 @@ G = "res://scenes/gameplay/"
 C, T, PZ, EN = G + "collectibles/", G + "traversal/", G + "puzzles/", G + "enemies/"
 GEAR, SCREW, KEY, OIL, HONEY = C + "gear.tscn", C + "screw.tscn", C + "clock_key.tscn", C + "oil_can.tscn", C + "honey_pot.tscn"
 SIGN, HIDDEN, Z, R = G + "npcs/sign.tscn", "start_hidden = true\n", "Grotte", "Riff"      # Z: alles in der Grotte, R: Riff und Strand davor
+L = "GrottenLicht"                                         # Laternenlicht (PC): schon vom Tor aus zu sehen
 B, S = GR.BODEN, GR.SIMS
 PRUEF = {}                                                 # Orte für den Stationstest (tools/tests/berg_grotte_check.gd)
 
@@ -32,15 +33,22 @@ def eingang():
     mx, _my, mz = GR.gangpunkt(0.0)
     sx, sz = mx - ux * 6.0 + vx * 6.5, mz - uz * 6.0 + vz * 6.5
     schild("GrottenSchild", sx, float(W.hoehe(sx, sz)), sz, zu((sx, sz), (sx - ux, sz - uz)), "kb_schild_grotte", R)
-    gang = [GR.gangpunkt(t) for t in (0.34, 0.48, 0.62, 0.76)]
-    for k, (x, y, z) in enumerate(gang):
-        inst(f"SchraubeGang{k}", SCREW, Z, x, y + 0.9, z)
+    for k, t in enumerate((-0.36, -0.16, 0.04, 0.22)):      # Schraubenspur über den Plankenweg zum Tor (draußen: immer sichtbar)
+        x, y, z = GR.gangpunkt(t)
+        inst(f"SchraubeTor{k}", SCREW, R, x, max(float(W.hoehe(x, z)), y) + 1.15, z)
+    gang = [GR.gangpunkt(t) for t in (0.40, 0.52, 0.64, 0.76)]
+    for k, (x, y, z) in enumerate(gang):                    # im Gang, aber vom Tor aus zu sehen: deshalb nicht in der Gruppe der Grotte
+        inst(f"SchraubeGang{k}", SCREW, R, x, y + 0.9, z)
+    # Von weitem sind die Wände der Grotte ausgeblendet (berg_grotte.innen): Der Gang endete dann im Himmel. Dort steht eine dunkle
+    # Fläche quer im Gang; sie löst sich auf, wenn man näher kommt – dann sind die Wände dahinter längst da.
+    dx_, dy_, dz_ = GR.gangpunkt(0.70)
+    inst("GangDunkel", G + "world/cave_curtain.tscn", R, dx_, dy_ + 2.3, dz_, zu((dx_, dz_), (dx_ + ux, dz_ + uz)), scale=6.6)
     ex, ez = o["eingang"]
     (bx, bz), (lang, quer), yaw = GR.becken()
     inst("GrottenWasser", G + "water/water_volume.tscn", Z, bx, GR.EBBE, bz, yaw, f"size = Vector3({lang:.1f}, 8.0, {quer:.1f})\n")
     script_node("Gezeiten", "res://src/puzzles/tide_controller.gd", Z, f'water = NodePath("../GrottenWasser")\nlevels = PackedFloat32Array({GR.EBBE}, {GR.FLUT})\nduration = 5.0\n')
     kx, kz = ex - vx * 3.0, ez - vz * 3.0
-    inst("GezeitenKurbel", PZ + "crank.tscn", Z, kx, S, kz, zu((kx, kz), (ex, ez)), 'reward_target = NodePath("../Gezeiten")\nunwind_time = 75.0\n')
+    inst("GezeitenKurbel", PZ + "crank.tscn", Z, kx, S, kz, zu((kx, kz), (ex, ez)), 'reward_target = NodePath("../Gezeiten")\nunwind_time = 75.0\nshow_timer = true\n')
     # Kamera am Tor hinter dem Wasserfall: etwas näher und mit festem Blick leicht nach unten. Am Fuß der Wand steil nach oben zu
     # schauen kostet sonst mehr Dreiecke, als Browser und Handy dürfen; in der Grotte selbst ist die Kamera wieder frei.
     tx, ty, tz = GR.gangpunkt(0.08)
@@ -57,7 +65,8 @@ def hauptgrotte():
     weit = math.hypot(kx - ex, kz - ez)
     cx, cz = (kx - ex) / weit, (kz - ez) / weit
     brett = (ex + cx * 5.6, S + 0.12, ez + cz * 5.6)
-    muschel = (ex + cx * 8.2, B, ez + cz * 8.2)
+    mux, muz = GR.muschel()
+    muschel = (mux, B, muz)
     inst("GrottenMuschel", T + "bounce_clam.tscn", Z, *muschel)
     for k in range(8):
         q = k * math.tau / 8
@@ -102,7 +111,7 @@ def licht():
     """Nur am PC: warmes Licht an jeder Laterne (Browser und Handy rechnen allein die Sonne; dort ist die Grotte dunkler gemalt)."""
     skript = res("res://src/world/pc_light.gd", "Script")
     for k, (x, y, z, _dx, _dz) in enumerate(GR.laternen()):
-        nodes.append(f'[node name="Laternenlicht{k}" type="OmniLight3D" parent="{Z}"]\ntransform = {xf(x, y + 2.2, z)}\nscript = ExtResource("{skript}")\n'
+        nodes.append(f'[node name="Laternenlicht{k}" type="OmniLight3D" parent="{L}"]\ntransform = {xf(x, y + 2.2, z)}\nscript = ExtResource("{skript}")\n'
                      "light_color = Color(1, 0.78, 0.48, 1)\nlight_energy = 2.4\nomni_range = 15.0\nomni_attenuation = 1.4\n")
 
 
@@ -113,14 +122,15 @@ def sichtbarkeit():
     lx, lz = o["lager"]
     x0, x1, z0, z1 = lx - 12.0, kx + 27.0, kz - 22.0, kz + 19.0
     a, b = GR.gangpunkt(0.36), GR.gangpunkt(1.0)
-    mx, my, mz = GR.gangpunkt(0.1)
+    mx, my, mz = GR.gangpunkt(GR.TOR)
     wege = ", ".join(f'NodePath("../../{n}")' for n in [f"Gelaende/Guertel{i}" for i in range(1, 7)] + ["Fernform", "Bewuchs", "Bauten/Modell/Laub", "Bauten/Modell/Wolken"])
     script_node("Sichtbarkeit", "res://src/world/interior_cull.gd", Z,
                 f"boxes = Array[AABB]([AABB({x0:.1f}, 1.5, {z0:.1f}, {x1 - x0:.1f}, 16.5, {z1 - z0:.1f})])\n"
                 f"tubes = PackedVector3Array({a[0]:.1f}, {a[1] + 2.4:.1f}, {a[2]:.1f}, {b[0]:.1f}, {b[1] + 2.4:.1f}, {b[2]:.1f})\ntube_radius = 3.6\n"
-                f"approach = Vector3({mx:.1f}, {my + 2.0:.1f}, {mz:.1f})\napproach_radius = 12.0\n"
+                f"approach = Vector3({mx:.1f}, {my + 2.0:.1f}, {mz:.1f})\napproach_radius = 13.0\n"
                 f'outside = Array[NodePath]([{wege}])\n'
-                'inside = Array[NodePath]([NodePath(".."), NodePath("../../Bauten/Modell/BautenGrotte"), NodePath("../../Gelaende/Guertel0/Modell/FelsGrotte_innen_0_1")])\n', kind="Node")
+                'inside = Array[NodePath]([NodePath("../../GrottenLicht"), NodePath("../../Bauten/Modell/BautenGrotte"), NodePath("../../Gelaende/Guertel0/Modell/FelsGrotte_innen_0_1")])\n'
+                'deep = Array[NodePath]([NodePath("..")])\n', kind="Node")
 
 
 def riff():
@@ -146,6 +156,7 @@ def riff():
 def build():
     group(Z)
     group(R)
+    group(L)
     eingang()
     hauptgrotte()
     lager()

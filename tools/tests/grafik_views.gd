@@ -58,7 +58,8 @@ func _run() -> void:
 		cam.look_at(views[view_name][1])
 		cam.fov = views[view_name][2]
 		cam.make_current()
-		for i: int in 4:
+		await get_tree().create_timer(0.6).timeout             # Nah/Fern-Umschalter (ZoneLod, InteriorCull) arbeiten im Takt: erst messen, wenn sie umgeschaltet haben
+		for i: int in 2:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		print("BILD %s: %d Dreiecke, %d Zeichenaufrufe" % [view_name, Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),

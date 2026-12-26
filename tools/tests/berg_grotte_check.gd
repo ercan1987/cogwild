@@ -90,12 +90,24 @@ func _kurbel() -> void:
 	var water: Node3D = Z("GrottenWasser")
 	var lang: float = crank.unwind_time
 	crank.unwind_time = 9.0                                   # für den Test kürzer: Flut kommt, Flut geht
+	var seen: Array[float] = []
+	var ticks: Array[int] = [0]
+	var on_timer: Callable = func(left: float, shown: bool) -> void: seen.append(left if shown else -1.0)
+	var on_sfx: Callable = func(id: String) -> void:
+		if id == "tick": ticks[0] += 1
+	EventBus.minigame_timer.connect(on_timer)
+	EventBus.sfx_requested.connect(on_sfx)
 	_ok("Ebbe zu Beginn", absf(water.global_position.y - float(O["grotte"]["ebbe"])) < 0.05, "Wasser auf %.1f" % water.global_position.y)
 	for i in 3: await _ram(crank, -crank.global_basis.z * 1.6 + Vector3(0, 0.2, 0))
 	await _wait(5.8)
 	_ok("Kurbel lässt die Flut steigen", crank.is_completed and absf(water.global_position.y - float(O["grotte"]["flut"])) < 0.1, "Wasser auf %.1f" % water.global_position.y)
 	await _wait(9.0 + 5.8)
 	_ok("Läuft die Kurbel ab, kommt die Ebbe zurück", absf(water.global_position.y - float(O["grotte"]["ebbe"])) < 0.1, "Wasser auf %.1f" % water.global_position.y)
+	EventBus.minigame_timer.disconnect(on_timer)
+	EventBus.sfx_requested.disconnect(on_sfx)
+	_ok("Die Restzeit der Flut steht am Bildschirm und tickt zum Schluss", seen.size() >= 9 and seen[0] > 8.5 and seen[-1] < 0.0 and ticks[0] >= 8,
+		"%d Meldungen, erste %.1f, letzte %.1f, %d Ticks" % [seen.size(), seen[0] if seen.size() > 0 else 0.0, seen[-1] if seen.size() > 0 else 0.0, ticks[0]])
+	_ok("Der Griff der Kurbel ist zurückgelaufen", absf((crank.get_node("Model/handle") as Node3D).rotation.y) < 0.02 and not crank.is_completed, "")
 	crank.unwind_time = lang
 
 func _flut() -> void:
@@ -106,6 +118,8 @@ func _flut() -> void:
 	for k: int in 3:
 		var sims: Vector3 = V(O["grotte"]["simse"][k])
 		var swam: bool = false
+		var kind: StringName = Z(loot[k]).get(&"kind") if loot[k] != "" and is_instance_valid(Z(loot[k])) else &""
+		var had: int = GameState.count(kind) if kind != &"" else 0      # vor dem Schwimmen gezählt: Manches liegt gleich an der Simskante
 		_stick(1.0)
 		for i in 500:
 			await _wait(0.05)
@@ -116,10 +130,8 @@ func _flut() -> void:
 		_stick(0.0); await _wait(0.3)
 		_ok("Bei Flut schwimmend zum %s" % names[k], swam and p.is_on_floor() and _flat(p.global_position, sims) < 3.4 and absf(p.global_position.y - sims.y) < 0.8,
 			"bei %s, Zustand %s" % [p.global_position.snapped(Vector3.ONE * 0.1), _state()])
-		if loot[k] != "" and is_instance_valid(Z(loot[k])):
-			var kind: StringName = Z(loot[k]).get(&"kind")
-			var had: int = GameState.count(kind)
-			await _walk(Z(loot[k]).global_position, 3.0)
+		if kind != &"":
+			if is_instance_valid(Z(loot[k])) and GameState.count(kind) == had: await _walk(Z(loot[k]).global_position, 3.0)
 			await _free()
 			_ok("%s eingesammelt" % loot[k], GameState.count(kind) == had + 1, "%s: %d" % [kind, GameState.count(kind)])
 
@@ -202,6 +214,7 @@ func _ebbe() -> void:
 	_stick(0.0); _act(&"jump", false)
 	print("  Muschel: höchster Punkt %.1f, Brett %.1f" % [top, brett.y])
 	await _wait(0.4)
+	_ok("Über der Muschel ist Platz: Der Sprung reicht gut über das Brett", top > brett.y + 2.4, "höchster Punkt %.1f, Brett %.1f" % [top, brett.y])
 	_ok("Sprungmuschel trägt zurück auf das Sprungbrett", p.is_on_floor() and p.global_position.y > brett.y - 0.5, "bei %s, Zustand %s" % [p.global_position.snapped(Vector3.ONE * 0.1), _state()])
 	var out: Vector3 = V(O["eingang"]["gang"][0])
 	await _walk(V(O["eingang"]["sims"]), 5.0)

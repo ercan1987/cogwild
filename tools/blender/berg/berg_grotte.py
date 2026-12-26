@@ -37,6 +37,18 @@ def achse():
     return (dx / lang, dz / lang), (-dz / lang, dx / lang)
 
 
+TOR = 0.30                                                  # Stelle im Eingangsgang, an der das Holztor steht: gleich hinter der Felswand
+
+
+def muschel():
+    """Ort (x, z) der Sprungmuschel am Boden der Hauptgrotte: 8,2 m vor dem Eingangssims, gleich hinter der Spitze des Sprungbretts.
+    Über ihr ist die Decke zu einer Kuppel ausgehöhlt, damit der Sprung seine volle Höhe erreicht."""
+    o = orte()
+    (ex, ez), (kx, kz) = o["eingang"], o["kammer"]
+    weit = math.hypot(kx - ex, kz - ez)
+    return ex + (kx - ex) / weit * 8.2, ez + (kz - ez) / weit * 8.2
+
+
 def becken():
     """Wasserkasten der Grotte: Mitte (x, z), Größe (längs, quer) und Drehung in Grad. Er liegt schräg, längs zum Eingangsgang, und
     endet 2 m hinter dem Eingangssims – so steht bei Flut kein Wasser im Gang zum Strand. Alles andere (Hauptgrotte, Simse, niedriger
@@ -114,6 +126,8 @@ def feld(x, y, z):
     unten = _kugel(x, y, z, (kx, o["kammer_y"], kz), (o["kammer_r"][0], o["kammer_r"][2], o["kammer_r"][1]))
     unten = np.minimum(unten, _kugel(x, y, z, (lx, o["lager_y"], lz), (o["lager_r"][0], o["lager_r"][2], o["lager_r"][1])))
     unten = np.minimum(unten, _rohr(x, y, z, o["gang"][0], o["gang"][1], 4.9, 2.3))
+    mux, muz = muschel()
+    unten = np.minimum(unten, _kugel(x, y, z, (mux, 11.6, muz), (4.6, 4.2, 4.6)))      # Kuppel über der Sprungmuschel
     unten = np.maximum(unten + rau, BODEN - z)
     oben = np.full(np.shape(unten), 9.0, np.float32)
     for sx, sz in o["simse"] + [o["lager_sims"], o["eingang"]]:      # Nischen über dem Flutpegel: ihr Boden ist der Sims

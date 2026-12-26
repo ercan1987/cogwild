@@ -68,6 +68,14 @@ func set_body_spin(pitch: float, yaw: float = 0.0, roll: float = 0.0) -> void:
 	player.body.basis = Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, pitch) * Basis(Vector3.UP, roll)
 
 
+## Nachschwingen eines Körperteils aus- und einschalten (Knoten unter dem Skelett, z. B. "SchwingRucksack"): Im Flug hält Marlo
+## Odettes Krallen – schwingt der Rucksack nach, an dem sie hängt, rutschen sie ihm aus den Händen.
+func set_wobble(node_name: String, on: bool) -> void:
+	var m: SkeletonModifier3D = _skeleton.get_node_or_null(node_name) as SkeletonModifier3D if _skeleton else null
+	if m:
+		m.active = on
+
+
 func set_climb_speed(v: float) -> void:
 	climb_speed = clampf(v, 0.0, 1.5)
 

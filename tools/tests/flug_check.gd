@@ -31,7 +31,7 @@ func _run() -> void:
 	GameState.unlock(&"flight", false)
 	await _put(start)
 	await _take_off()
-	_ok("Mit Fähigkeit beginnt der Flug", _state() == &"Flight", str(_state()))
+	_ok("Mit Fähigkeit beginnt der Flug mit dem Zupacken", _state() == &"Flight" and p.anim.current() == &"FlyStart", "%s, Animation %s" % [_state(), p.anim.current()])
 	await _wait(3.0)
 	var up: float = p.global_position.y - start.y
 	_ok("Springen halten = steigen", up > 15.0 and _state() == &"Flight", "%.1f m in 3,4 s, %.1f m/s" % [up, p.velocity.y])
@@ -39,13 +39,22 @@ func _run() -> void:
 	_ok("Kamera steigt mit", absf(rig.anchor_y - p.global_position.y) < 2.5, "Kamera %.1f, Figur %.1f" % [rig.anchor_y, p.global_position.y])
 	_act(&"jump", false)
 	await _wait(1.5)
-	_ok("Loslassen = langsam sinken", _state() == &"Flight" and p.velocity.y < -1.0 and p.velocity.y > -3.5, "%.1f m/s" % p.velocity.y)
+	_ok("Loslassen = gleitend sinken", _state() == &"Flight" and p.velocity.y < -1.0 and p.velocity.y > -3.5 and p.anim.current() == &"FlyGlide",
+		"%.1f m/s, Animation %s" % [p.velocity.y, p.anim.current()])
 	var from: Vector3 = p.global_position
 	_act(&"jump", true)
 	_aim(from + Vector3(0, 0, -40)); _stick(1.0)
 	await _wait(2.0)
 	var flat: float = Vector2(p.global_position.x - from.x, p.global_position.z - from.z).length()
 	_ok("Lenken im Flug", flat > 13.0, "%.1f m in 2 s" % flat)
+	_ok("Marlo pendelt beim Vorwärtsfliegen nach hinten", p.body.basis.get_euler().x < -0.1 and p.body.position.z > 0.1,
+		"Vorlage %.0f°, Körper %.2f m hinter dem Drehpunkt" % [rad_to_deg(p.body.basis.get_euler().x), p.body.position.z])
+	_aim(p.global_position + Vector3(40, 0, 0))                # scharfe Kurve nach rechts: Er schwingt nach außen
+	var bank: float = 0.0
+	for i in 20:
+		await _wait(0.05)
+		bank = minf(bank, p.body.basis.get_euler().z)
+	_ok("Schräglage in der Kurve", bank < -0.12, "%.0f°" % rad_to_deg(bank))
 	_stick(0.0)
 	await _wait(10.0)
 	up = p.global_position.y - start.y
@@ -72,6 +81,9 @@ func _run() -> void:
 		await _wait(0.1)
 		if p.is_on_floor(): break
 	await _wait(0.4)
-	_ok("Sanft absetzen", p.is_on_floor() and _state() == &"Idle" and p.anim.current() != &"Land", "%s, Animation %s" % [_state(), p.anim.current()])
+	_ok("Sanft absetzen", p.is_on_floor() and _state() == &"Idle" and p.anim.current() == &"FlyLand", "%s, Animation %s" % [_state(), p.anim.current()])
+	await _wait(1.0)
+	_ok("Danach steht er wieder gerade und Odette sitzt im Rucksack", p.anim.current() == &"Idle" and p.body.basis.is_equal_approx(Basis.IDENTITY)
+		and p.body.position.is_equal_approx(Vector3(0, 0.8, 0)), "Animation %s, Körper %s" % [p.anim.current(), p.body.position])
 	_report("Flug-Skill")
 	get_tree().quit(1 if fails > 0 else 0)

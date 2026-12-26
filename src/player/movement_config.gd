@@ -59,8 +59,13 @@ extends Resource
 ## Flügelschläge je Sekunde (wie in der Animation "Fly") und wie stark das Steigen in ihrem Takt pulsiert (0..1).
 @export var flight_flap_rate: float = 2.5
 @export var flight_flap_kick: float = 0.35
-## Vorlage in Grad bei vollem Tempo.
-@export var flight_lean_deg: float = 10.0
+## Pendeln unter Odette: Vorlage bei vollem Tempo, größte Schräglage in Kurven (Grad), Schräglage je (rad/s Drehung × m/s Tempo),
+## wie schnell die Lage folgt und in welcher Höhe über der Körpermitte der Drehpunkt liegt (dort hängt Marlo an ihr).
+@export var flight_lean_deg: float = 12.0
+@export var flight_bank_deg: float = 24.0
+@export var flight_bank_per_turn: float = 0.05
+@export var flight_tilt_follow: float = 4.5
+@export var flight_pivot_height: float = 1.45
 ## Längste Flugdauer in Sekunden; 0 = unbegrenzt (jede Höhe erreichbar).
 @export var flight_time_limit: float = 0.0
 

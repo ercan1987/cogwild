@@ -1,5 +1,6 @@
 extends Node
-## Der Flug (Odette trägt Marlo) im Level: Bilder aus der Spielkamera beim Abheben, Steigen, Vorwärtsfliegen, von der Seite, von vorn, beim Sinken.
+## Der Flug (Odette trägt Marlo) im Level: Bilder aus der Spielkamera beim Zupacken, Abheben, Steigen, Vorwärtsfliegen, in der Kurve,
+## von der Seite, von vorn, beim Sinken.
 ## godot --fixed-fps 30 ... flug_shots.tscn -- <ordner> [berg|trainingsplatz|…]
 
 
@@ -19,13 +20,19 @@ func _ready() -> void:
 	Input.action_release(&"jump")
 	await _wait(0.15)
 	Input.action_press(&"jump")                       # in der Luft noch einmal Springen und halten: Odette packt zu
-	await _wait(0.35)
+	await _wait(0.2)
+	await _shot(out, "0_zupacken")
+	await _wait(0.2)
 	await _shot(out, "1_abheben")
-	await _wait(1.4)
+	await _wait(1.3)
 	await _shot(out, "2_steigt")
 	Input.action_press(&"move_forward")
 	await _wait(2.2)
 	await _shot(out, "3_fliegt")
+	Input.action_press(&"move_right")                 # Kurve: Marlo schwingt nach außen
+	await _wait(0.7)
+	await _shot(out, "3b_kurve")
+	Input.action_release(&"move_right")
 	rig.yaw += PI * 0.5; rig.yaw_goal = rig.yaw
 	await _wait(0.5)
 	await _shot(out, "4_seite")

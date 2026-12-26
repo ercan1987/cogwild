@@ -15,6 +15,7 @@ from orte import BARK0, BARK1, GLOW, LEAF0, LEAF1, RED0, RED1, STONE0, STONE1, b
 from pflanzen import lin
 
 import berg_form as F
+import berg_grotte
 import berg_grotte_bau
 import berg_hafen
 import berg_orte
@@ -357,9 +358,14 @@ def teich(mitte, r):
     return pts, faces, cols
 
 
+NEBEN, STRANG = 5.6, 4.2                                  # unterster Wasserfall: Abstand seiner Mitte von der Tormitte, seine Breite
+
+
 def wasser(falls, teiche):
     """Die Wasserfälle der Donnerschlucht: Das Wasser fällt von der Schulter der Schlucht-Stufe über die Kante, landet auf der
-    nächsten Fläche darunter (Becken, Schulter), läuft dort bis zur Kante und fällt weiter – bis an den Strand."""
+    nächsten Fläche darunter (Becken, Schulter), läuft dort bis zur Kante und fällt weiter – bis an den Strand.
+    Der unterste Fall ist schmal und fällt in der Kerbe neben dem Tor der Gezeitengrotte herab: Das Tor liegt frei, vom Strand
+    aus sieht man es schon von weitem. (Die Kerbe ist nur rund 5 m breit; auf der anderen Seite des Tors steht Fels.)"""
     st = F.STUFEN[3]
     aus = np.array([math.cos(math.radians(F.FALL)), math.sin(math.radians(F.FALL))])
     x, z = st.punkt(F.FALL, -0.6, st.top)
@@ -369,10 +375,16 @@ def wasser(falls, teiche):
     for _ in range(12):
         ziel = kante + aus * 2.2
         tiefer = float(W.hoehe(*ziel, y - 2.0))
+        if tiefer < 5.0:                                   # der letzte Fall auf den Strand: schmal und neben dem Tor
+            quer = np.array([-aus[1], aus[0]])
+            tx, _ty, tz = berg_grotte.gangpunkt(berg_grotte.WAND)
+            mitte = float(np.dot(np.array([tx, tz]) - kante, quer))
+            seit = quer * (mitte - math.copysign(NEBEN, mitte))        # auf der Seite des Tors, auf der die Kerbe liegt
+            falls.add(*fall(bl(kante[0] + seit[0], y + 0.1, kante[1] + seit[1]), bl(ziel[0] + seit[0], tiefer + 0.15, ziel[1] + seit[1]), STRANG))
+            teiche.add(*teich(bl(ziel[0] + seit[0] + aus[0] * 1.2, tiefer + 0.16, ziel[1] + seit[1] + aus[1] * 1.2), 4.8))
+            return
         falls.add(*fall(bl(kante[0], y + 0.1, kante[1]), bl(ziel[0], tiefer + 0.15, ziel[1]), 10.0))
         teiche.add(*teich(bl(ziel[0] + aus[0] * 1.0, tiefer + 0.16, ziel[1] + aus[1] * 1.0), 6.5))
-        if tiefer < 5.0:
-            break
         lauf = ziel.copy()                                 # auf dieser Fläche weiter nach außen bis zur Kante
         for _schritt in range(120):
             if float(W.hoehe(*(lauf + aus * 0.5), tiefer + 1.5)) < tiefer - 1.5:
@@ -462,10 +474,10 @@ def objekte(sparsam, roh):
     rng = np.random.default_rng(5)
     hafen(b, rng)
     berg_hafen.bauten(b)
+    wasser(falls, teiche)
     grotte = Build()                                       # eigenes Netz: Das Innere der Grotte wird nur aus der Nähe gezeichnet
     berg_grotte_bau.bauten(b, grotte)
     schienen(b)
-    wasser(falls, teiche)
     wolken(wolke)
     for k in range(5 if sparsam else 9):                   # Palmen am Strand
         th = (70.0, 112.0, 140.0, 20.0, 200.0, 86.0, 124.0, 165.0, 340.0)[k]

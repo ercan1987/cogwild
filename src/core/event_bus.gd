@@ -67,3 +67,7 @@ signal progress_changed
 ## Kurzer Zuruf (meist Pip) am Bildschirmrand, ohne das Spiel anzuhalten – Tipps, Schubser, Kontext-Hilfe.
 @warning_ignore("unused_signal")
 signal callout_requested(text_id: String)
+
+## Flug: Odette schlägt mit den Flügeln (burst = das Zupacken zu Beginn). Für Windstoß, Federn und Staub.
+@warning_ignore("unused_signal")
+signal flight_flap(where: Vector3, burst: bool)

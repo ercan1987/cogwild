@@ -1,5 +1,5 @@
-"""Einbauten der Gezeitengrotte (Zone 1, Teil B): zwei Laternen am Strand rechts und links des Wasserfalls, ein Holztor im
-Eingangsgang, ein Sprungbrett am Eingangssims, Laternen auf den Simsen, Tropfsteine und das Schmugglerlager mit Kisten und Fässern.
+"""Einbauten der Gezeitengrotte (Zone 1, Teil B): zwei Laternen am Strand am Anfang des Plankenwegs, ein Plankenweg zum
+Holztor an der Felswand (der Wasserfall fällt daneben), ein Sprungbrett am Eingangssims, Laternen auf den Simsen, Tropfsteine und das Schmugglerlager mit Kisten und Fässern.
 Orte: berg_grotte.py. Blender-Achsen: x Osten, y Norden (= -z der Welt), z Höhe."""
 import math
 
@@ -25,20 +25,29 @@ def gier(dx, dz):
 
 
 def strand(b):
-    """Zwei Strandlaternen rechts und links des Wasserfalls: Hier geht es hinein."""
+    """Zwei Strandlaternen am Anfang des Plankenwegs: Hier geht es hinein."""
     _u, v = G.achse()
-    x, _y, z = G.gangpunkt(0.10)
+    x, _y, z = G.gangpunkt(-0.40)
     for s in (-1, 1):
-        px, pz = x + s * v[0] * 5.4, z + s * v[1] * 5.4
+        px, pz = x + s * v[0] * 1.9, z + s * v[1] * 1.9
         b.push(bl(px, float(F.grund(px, pz)), pz), yaw=gier(-s * v[0], -s * v[1]))
         dinge.lantern(b)
         b.pop()
 
 
+def steg(b):
+    """Plankenweg vom Strand am Wasserfall vorbei bis hinter das Tor: Er zeigt, wo es hineingeht."""
+    u, _v = G.achse()
+    for k, t in enumerate(np.arange(-0.42, G.TOR + 0.14, 0.066)):
+        x, y, z = G.gangpunkt(float(t))
+        hoch = max(float(F.grund(x, z)), y) + 0.24             # über Sand und Becken; im Gang auf der Sohle
+        b.box(bl(x, hoch, z), (1.38, 1.9 + 0.12 * math.sin(k * 2.1), 0.09), WOOD1 if k % 2 else WOOD2, yaw=gier(*u) + 0.05 * math.sin(k * 1.7))
+
+
 def tor(b):
-    """Holztor im Eingangsgang mit einer Laterne am Balken."""
+    """Holztor gleich hinter der Felswand, vom Strand aus neben dem Wasserfall zu sehen, mit einer Laterne am Balken."""
     _u, v = G.achse()
-    x, y, z = G.gangpunkt(0.40)
+    x, y, z = G.gangpunkt(G.TOR)
     b.push(bl(x, y, z), yaw=gier(*v))
     b.solid = True
     for s in (-1, 1):
@@ -135,7 +144,8 @@ def bauten(b, innen):
     es nur aus der Nähe (Sichtweite, gemessen zur Mitte des Netzes)."""
     rng = np.random.default_rng(23)
     strand(b)
-    tor(innen)
+    steg(b)
+    tor(b)                                                 # Tor und Steg sieht man vom Strand: Sie gehören zu den Bauten des Bergs
     simse(innen)
     tropfsteine(innen, rng)
     lager(innen, rng)

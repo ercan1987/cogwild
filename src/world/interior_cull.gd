@@ -4,6 +4,8 @@ extends Node
 ## mit und von drinnen den halben Berg. Dieser Knoten schaltet nach dem Ort der Kamera um:
 ## - Kamera im Innenraum (einer der Kästen oder Röhren): Die Außenwelt in "outside" wird ausgeblendet.
 ## - Kamera weder drinnen noch nahe am Zugang: Der Inhalt in "inside" wird ausgeblendet.
+## - Kamera nicht drinnen: Alles in "deep" wird ausgeblendet – was man vom Zugang aus ohnehin nicht sieht. Am Zugang stehen
+##   sonst Berg und Höhle zugleich im Bild, und das sprengt das Budget von Browser und Handy.
 ## Ausgeblendet heißt nur: nicht gezeichnet. Stoßflächen, Wasser und Sammelsachen arbeiten weiter.
 
 ## Kästen des Innenraums in Weltkoordinaten.
@@ -16,6 +18,7 @@ extends Node
 @export var approach_radius: float = 30.0
 @export var outside: Array[NodePath] = []
 @export var inside: Array[NodePath] = []
+@export var deep: Array[NodePath] = []
 @export var interval: float = 0.2
 
 var _in: bool = false
@@ -24,6 +27,7 @@ var _wait: float = 0.0
 
 
 func _ready() -> void:
+	_show.call_deferred(deep, false)
 	_update.call_deferred()
 
 
@@ -54,6 +58,7 @@ func _update() -> void:
 	if now_in != _in:
 		_in = now_in
 		_show(outside, not now_in)
+		_show(deep, now_in)
 	if now_near != _near:
 		_near = now_near
 		_show(inside, now_near)

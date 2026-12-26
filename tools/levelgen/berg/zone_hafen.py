@@ -183,7 +183,7 @@ def leuchtturm():
     r0 = lt["radius"](0.0)
     inst("LeuchtturmSchild", G + "npcs/sign.tscn", Z, lx - r0 - 4.2, boden(lx - r0 - 4.2, lz + 3.0), lz + 3.0, 90.0,
          'dialogue_ids = PackedStringArray("kb_schild_leuchtturm")\nrepeat_ids = PackedStringArray("kb_schild_leuchtturm")\n')
-    inst("LeuchtturmKurbel", PZ + "crank.tscn", Z, lx - r0 - 2.6, boden(lx - r0 - 2.6, lz + 0.5), lz + 0.5, 90.0, 'reward_target = NodePath("../Stufen")\nunwind_time = 36.0\n')
+    inst("LeuchtturmKurbel", PZ + "crank.tscn", Z, lx - r0 - 2.6, boden(lx - r0 - 2.6, lz + 0.5), lz + 0.5, 90.0, 'reward_target = NodePath("../Stufen")\nunwind_time = 36.0\nshow_timer = true\n')
     script_node("Stufen", "res://src/puzzles/timed_platforms.gd", Z)
     n, tops = 12, []
     for i in range(n):

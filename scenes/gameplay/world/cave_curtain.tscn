@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="dunkel"]
+shading_mode = 0
+albedo_color = Color(0.085, 0.06, 0.05, 1)
+distance_fade_mode = 2
+distance_fade_min_distance = 15.5
+distance_fade_max_distance = 20.0
+
+[sub_resource type="QuadMesh" id="flaeche"]
+material = SubResource("dunkel")
+
+[node name="CaveCurtain" type="MeshInstance3D"]
+mesh = SubResource("flaeche")
+cast_shadow = 0
