@@ -171,6 +171,26 @@ def kloetze():
             KLOETZE.append(Klotz(f"Kuppe{i}_{gesetzt}", x, z, r, r * rng.uniform(0.75, 1.0), boden + rng.uniform(1.2, 3.0), "grass" if st.kind == "grass" and gesetzt % 3 else "rock",
                                  fuss_y=boden - 2.0, seed=rng.uniform(0, 9)))
             gesetzt += 1
+    buchtklippen()
+
+
+BUCHT = []                                                 # Trittfelsen in der Ankunftsbucht, vom Strand hinaus aufs Meer (Klotz-Objekte)
+
+
+def buchtklippen():
+    """Fünf Trittfelsen westlich des Ankunftsstegs: vom Strand in Sprüngen hinaus, jeder 1,8 m höher als der davor. Der erste
+    steht am Ufer, der letzte ist ein breiter Kopf (Station „Klippensprung“ der ersten Zone)."""
+    ufer = float(F.ufer(114.0))
+    x, z = (ufer + 3.0) * math.cos(math.radians(114.0)), (ufer + 3.0) * math.sin(math.radians(114.0))
+    hin = (math.cos(math.radians(126.0)), math.sin(math.radians(126.0)))
+    for k in range(5):
+        seite = 1.5 * (-1) ** k
+        r = 5.6 if k == 4 else 3.5
+        weit = 8.6 * k + (2.0 if k == 4 else 0.0)
+        klotz = Klotz(f"Bucht{k}", x + hin[0] * weit - hin[1] * seite, z + hin[1] * weit + hin[0] * seite, r, r * 0.92, 1.6 + 1.8 * k, "grass" if k in (2, 4) else "rock",
+                      seed=31.0 + k, zweck="bucht")
+        KLOETZE.append(klotz)
+        BUCHT.append(klotz)
 
 
 def aufzuege():

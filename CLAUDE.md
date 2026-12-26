@@ -92,7 +92,10 @@ Alle Werte als `@export` in `CameraConfig` (`Resource`):
 ## Welt 1 wird der Berg (Klapperklippen 3.0, seit 26.12.2026)
 Entwurf `docs/KLAPPERKLIPPEN_3.md`, Stand und Tests `docs/BERG_STAND.md`. Szene `scenes/levels/berg.tscn` (erzeugt), online unter `/berg/`.
 Zu Beginn jeder Arbeit am Berg zuerst `docs/BERG_STAND.md` lesen. Nach Änderungen an Form oder Weg: `berg_pruef.py`, dann die drei
-Tests `berg_lauf`, `berg_aufzug`, `berg_boden`.
+Tests `berg_lauf`, `berg_aufzug`, `berg_boden`. Jede Zone hat ein Modul `tools/levelgen/berg/zone_*.py` und einen Stationstest
+(`tools/tests/berg_hafen_check`); Orte, die Modelle und Level teilen, stehen in `tools/blender/berg/berg_orte.py`.
+Neue Sammelsache seit 26.12.2026: Schraubwichtel (`wichtel`); `CollectGoal` macht „alle gesammelt“ zu einer Quelle für den `LogicCounter`.
+Die Helden heißen Marlo und Odette – neue Texte nie mit Rusty oder Pip schreiben.
 
 ## Web-Build
 `build_web.sh` exportiert einmal nach `docs/`. Die Unterseiten (`/berg/`, `/welt1/`, …) enthalten nur eine kleine `index.html` mit

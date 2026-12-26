@@ -3,7 +3,7 @@ extends CanvasLayer
 ## Banjo-artiges HUD: erscheint nur, wenn sich etwas ändert, und verschwindet nach ein paar Sekunden.
 ## Tab (bzw. Steuerkreuz hoch) zeigt alles. Wenig Leben (≤ 2 Segmente) bleibt dauerhaft sichtbar.
 
-const KINDS: Array[StringName] = [&"gear", &"screw", &"robot", &"oil_can", &"clock_key"]
+const KINDS: Array[StringName] = [&"gear", &"screw", &"wichtel", &"robot", &"oil_can", &"clock_key"]
 
 @export var show_time: float = 3.0
 @export var font: Font

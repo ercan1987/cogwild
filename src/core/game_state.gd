@@ -2,7 +2,7 @@ extends Node
 ## Spielstand der laufenden Sitzung (Autoload "GameState"): Zähler der aktuellen Welt und Gesundheit.
 ## Speichern/Laden übernimmt SaveManager über snapshot()/apply_snapshot().
 
-const KINDS: Array[StringName] = [&"gear", &"screw", &"robot", &"oil_can", &"clock_key"]
+const KINDS: Array[StringName] = [&"gear", &"screw", &"wichtel", &"robot", &"oil_can", &"clock_key"]
 const START_HEALTH: int = 5
 const OIL_CANS_PER_SEGMENT: int = 2
 

@@ -17,6 +17,6 @@ extends Resource
 ## Sammelobjekt -> Geräusch
 @export var pickup_sfx: Dictionary = {&"screw": "screw", &"oil_can": "oil", &"honey": "oil", &"clock_key": "menu_ok", &"robot": "menu_ok"}
 ## Sprecher (aus dialogues.csv) -> Stimmen-Datei-Präfix
-@export var voices: Dictionary = {"Pip": "voice_pip", "Rusty": "voice_rusty", "Bruno": "voice_bruno", "Kurbel": "voice_kurbel",
+@export var voices: Dictionary = {"Pip": "voice_pip", "Odette": "voice_pip", "Rusty": "voice_rusty", "Marlo": "voice_rusty", "Bruno": "voice_bruno", "Kurbel": "voice_kurbel",
 	"Muschel": "voice_muschel", "Baronin": "voice_baronin", "Robbi": "voice_robot", "Schleusenwärter": "voice_kurbel",
 	"Fischer Quak": "voice_muschel", "Laternenmacherin Motte": "voice_baronin"}

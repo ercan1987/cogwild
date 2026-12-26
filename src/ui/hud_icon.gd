@@ -1,7 +1,7 @@
 @tool
 class_name HudIcon
 extends Control
-## Kleine, gezeichnete HUD-Symbole (keine Bilddateien nötig): Zahnrad, Schraube, Roboter, Öldose, Schlüssel.
+## Kleine, gezeichnete HUD-Symbole (keine Bilddateien nötig): Zahnrad, Schraube, Schraubwichtel, Roboter, Öldose, Schlüssel.
 
 @export var kind: StringName = &"gear":
 	set(v):
@@ -20,6 +20,7 @@ func _draw() -> void:
 		&"robot": _robot(c, r)
 		&"oil_can": _oil_can(c, r)
 		&"clock_key": _key(c, r)
+		&"wichtel": _wichtel(c, r)
 
 
 func _gear(c: Vector2, r: float) -> void:
@@ -64,3 +65,17 @@ func _key(c: Vector2, r: float) -> void:
 	draw_circle(c + Vector2(r * 0.45, -r * 0.45), r * 0.4, gold)
 	draw_arc(c + Vector2(-r * 0.45, -r * 0.45), r * 0.4, 0, TAU, 16, OUTLINE, 2.0)
 	draw_arc(c + Vector2(r * 0.45, -r * 0.45), r * 0.4, 0, TAU, 16, OUTLINE, 2.0)
+
+
+func _wichtel(c: Vector2, r: float) -> void:
+	draw_circle(c + Vector2(0, r * 0.25), r * 0.62, Color(1.0, 0.86, 0.72))      # Gesicht
+	draw_arc(c + Vector2(0, r * 0.25), r * 0.62, 0, TAU, 24, OUTLINE, 2.5)
+	draw_circle(c + Vector2(-r * 0.24, r * 0.15), r * 0.14, Color.WHITE)
+	draw_circle(c + Vector2(r * 0.24, r * 0.15), r * 0.14, Color.WHITE)
+	draw_circle(c + Vector2(-r * 0.24, r * 0.17), r * 0.06, OUTLINE)
+	draw_circle(c + Vector2(r * 0.24, r * 0.17), r * 0.06, OUTLINE)
+	var hat: Rect2 = Rect2(c + Vector2(-r * 0.9, -r * 0.85), Vector2(r * 1.8, r * 0.6))      # Schraubenkopf als Hut
+	draw_rect(hat, Color(0.95, 0.76, 0.3))
+	draw_rect(hat, OUTLINE, false, 2.5)
+	draw_line(c + Vector2(-r * 0.5, -r * 0.55), c + Vector2(r * 0.5, -r * 0.55), OUTLINE, 3.5)
+

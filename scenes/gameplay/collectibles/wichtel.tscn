@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/collectible.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/berg/wichtel.glb" id="model"]
+[ext_resource type="Script" path="res://src/core/material_applier.gd" id="apply"]
+[ext_resource type="PackedScene" path="res://scenes/player/googly_eyes.tscn" id="eyes"]
+[ext_resource type="Material" path="res://assets/shaders/toon_material.tres" id="toon"]
+
+[sub_resource type="SphereShape3D" id="shape"]
+radius = 0.75
+
+[sub_resource type="StandardMaterial3D" id="spark_mat"]
+shading_mode = 0
+albedo_color = Color(0.6, 1, 0.9, 1)
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="spark"]
+material = SubResource("spark_mat")
+size = Vector2(0.14, 0.14)
+
+[node name="Wichtel" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1")
+kind = &"wichtel"
+spin_speed = 0.7
+bob_height = 0.07
+bob_speed = 3.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("shape")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Model" parent="Visual" instance=ExtResource("model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="ToonMaterial" type="Node" parent="Visual/Model"]
+script = ExtResource("apply")
+material = ExtResource("toon")
+visibility_end = 80.0
+
+[node name="Eyes" parent="Visual" instance=ExtResource("eyes")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.245)
+draw_distance = 30.0
+spacing = 0.2
+eye_radius = 0.075
+
+[node name="Sparkle" type="CPUParticles3D" parent="."]
+visibility_range_end = 60.0
+emitting = false
+amount = 18
+lifetime = 0.6
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("spark")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -3, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 4.5

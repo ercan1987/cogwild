@@ -15,6 +15,8 @@ from orte import BARK0, BARK1, GLOW, LEAF0, LEAF1, RED0, RED1, STONE0, STONE1, b
 from pflanzen import lin
 
 import berg_form as F
+import berg_hafen
+import berg_orte
 import berg_weg as W
 
 FELD0, FELD1, STROH0, STROH1 = lin("#8f7f68"), lin("#b8a88c"), lin("#b98a34"), lin("#f0d27c")
@@ -86,8 +88,8 @@ def haus(b, at, yaw, r=2.6, hoch=2.6, dach=(STROH0, STROH1), fest=True):
     b.push(at, yaw=yaw)
     b.solid = fest
     b.lathe([(r, 0.0), (r * 0.96, hoch)], 12, WOOD1 * 0.8, WOOD2)
+    b.lathe([(r * 1.45, hoch * 0.82), (r * 0.9, hoch + r * 0.55), (r * 0.35, hoch + r * 1.05), (0.0, hoch + r * 1.3)], 12, dach[0], dach[1], ROOF, wob=0.06)      # auch das Dach ist fest
     b.solid = False
-    b.lathe([(r * 1.45, hoch * 0.82), (r * 0.9, hoch + r * 0.55), (r * 0.35, hoch + r * 1.05), (0.0, hoch + r * 1.3)], 12, dach[0], dach[1], ROOF, wob=0.06)
     b.box((r * 0.97, 0, hoch * 0.42), (0.16, r * 0.55, hoch * 0.84), DUNKEL)
     b.push(yaw=1.4)
     b.box((r * 0.97, 0, hoch * 0.62), (0.14, r * 0.42, hoch * 0.3), FENSTER, CLOTH)
@@ -393,10 +395,11 @@ def hafen(b, rng):
         b.push(aussen + (innen - aussen) * t + np.array([1.9, 0, 0.1]), yaw=1.6)
         dinge.lantern(b)
         b.pop()
+    plan = berg_orte.hafen()                                # dieselben Orte nutzt das Level (tools/levelgen/berg/zone_hafen.py)
     rb = float(F.ufer(50.0))
-    mitte = bl(*_polar(50.0, rb + 15.0, 2.6))
+    decks = [(bl(*d["ort"]), d["r"]) for d in plan["decks"]]
+    mitte = decks[0][0]
     steg(b, bl(*_polar(57.0, rb - 6.0, 2.2)), mitte + [-5.0, -2.0, 0.0], 2.8, rng)
-    decks = [(mitte, 8.5)] + [(bl(*_polar(50.0 + da, rb + dr, 2.6 + dh)), r) for da, dr, dh, r in ((-9.0, 10.0, 0.8, 5.0), (7.0, 27.0, 0.4, 5.5), (-5.0, 31.0, 1.4, 4.6), (10.0, 9.0, 1.0, 4.4))]
     for k, (p, r) in enumerate(decks):
         b.push(p)
         b.solid = True
@@ -409,7 +412,7 @@ def hafen(b, rng):
         haus(b, p + np.array([r * 0.25, r * 0.2, 0.0]), k * 1.7 + 3.4, r * 0.42, 2.6, dach)
         if k:
             steg(b, decks[0][0] + (p - decks[0][0]) / np.linalg.norm((p - decks[0][0])[:2]) * decks[0][1] * 0.9, p - (p - decks[0][0]) / np.linalg.norm((p - decks[0][0])[:2]) * r * 0.9, 2.0, rng)
-    kran(b, mitte + np.array([-4.5, 5.0, 0.0]), 2.2, 1.7)
+    kran(b, bl(*plan["kran"]), plan["kran_yaw"], plan["kran_s"])
     for d in ((-2.0, -4.6), (-3.2, -3.4), (4.5, -4.0)):
         barrel(b, mitte + np.array([d[0], d[1], 0.0]))
     fels = next(k for k in W.KLOETZE if k.zweck == "leuchtturm")
@@ -457,6 +460,7 @@ def objekte(sparsam, roh):
     b, laub, falls, teiche, wolke = Build(), Build(), Build(), Build(), Build()
     rng = np.random.default_rng(5)
     hafen(b, rng)
+    berg_hafen.bauten(b)
     schienen(b)
     wasser(falls, teiche)
     wolken(wolke)

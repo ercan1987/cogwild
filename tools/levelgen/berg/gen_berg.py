@@ -57,10 +57,15 @@ def aufzuege():
 
 schraubenzahl = schrauben()
 aufzuege()
+import json  # noqa: E402
+import zone_hafen  # noqa: E402
+pruef = zone_hafen.build()                                 # Zone 1: Ankunftsbucht und Muschelhafen
+with open(os.path.join(HERE, "..", "..", "tests", "berg_hafen_orte.json"), "w") as fh:      # Orte der Stationen für tools/tests/berg_hafen_check.gd
+    json.dump(pruef, fh, indent=1)
 oben = F.STUFEN[-1]
 ziel = W.WEG[-1]
 inst("GipfelZahnrad", G + "collectibles/gear.tscn", ".", ziel[0], oben.top + 1.5, ziel[2])
-script_node("LevelInfo", "res://src/core/level_info.gd", ".", f'world_id = &"berg"\nmusic = "music_level1"\ntotals = {{"gear": 1, "screw": {schraubenzahl}}}\n', kind="Node")
+script_node("LevelInfo", "res://src/core/level_info.gd", ".", 'world_id = &"berg"\nmusic = "music_level1"\n', kind="Node")      # Soll-Zahlen: gezählt wird, was im Level liegt
 sx, sy, sz = W.START
 blick = math.degrees(math.atan2(-(W.WEG[0][0] - sx), -(W.WEG[0][2] - sz)))      # die Figur schaut den Steg entlang zum Berg (vorwärts = -z)
 nodes.append(f'[node name="Player" parent="." instance=ExtResource("{res("res://scenes/player/player.tscn")}")]\ntransform = {xf(sx, sy + 0.3, sz, blick)}\n')

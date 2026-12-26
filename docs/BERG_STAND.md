@@ -28,8 +28,48 @@ Der ganze Berg von außen, vom Ankunftssteg bis zum Gipfel begehbar, im Look der
 - **Einstieg:** Beim ersten Betreten fliegt die Kamera vom Uhrturm am Berg hinunter bis hinter die Figur (Springen überspringt).
 - **Bewuchs:** 68.500 Pflanzen am PC, 9.500 im Browser (Gras, Blumen, Farne, Büsche) – nicht auf dem Weg.
 
-Noch **nicht** gebaut: Hallen im Berg, Untergrund, Aufgaben, Gegner, Bewohner, die neuen Sammelsachen, Aufzug im Inneren. Das folgt
-Zone für Zone (K2–K9).
+Noch **nicht** gebaut: Hallen im Berg, Untergrund, Aufzug im Inneren; Aufgaben, Gegner und Bewohner gibt es bisher nur in Zone 1.
+Das folgt Zone für Zone (K2–K9).
+
+## Zone 1: Ankunftsbucht und Muschelhafen (Schritt K2, Teil A – 26.12.2026)
+
+Auftrag: „bitte weiterbauen“. Die Bucht ist die erste Zone mit Aufgaben, Bewohnern, Gegnern und Sammelsachen. Vier Zahnräder,
+fünf Schraubwichtel, 33 Schrauben, zwei Schlüssel, eine Ölkanne, ein Aufzieh-Roboter.
+
+| Station | Wo | Was man tut | Lohn |
+| --- | --- | --- | --- |
+| Ankunft | Steg und Strand | Bürgermeister Muschel erklärt, worum es geht; Wegweiser; Schraubenspur über den Steg | – |
+| Brunos Käfig | erste Wiese am Hauptweg (9 m) | Schloss mit dem Stampfer knacken | **Ramm-Faust** (dreht die Leuchtturm-Kurbel) |
+| Leuchtturm | Leuchtfels im Osten | Kurbel mit der Ramm-Faust aufziehen, zwölf Stufen hinauf, solange sie abläuft (36 s) | **Zahnrad**, Seilrutsche auf die erste Schulter |
+| Hafenmeisterprüfung | Pfahlhafen | drei Zielscheiben mit Muttern treffen: am Kran, auf einem Dach, auf einem fahrenden Floß | **Zahnrad** |
+| Wrack | Bucht zwischen Steg und Hafen | durch das Loch im Rumpf tauchen, Truhe mit dem Torpedo öffnen | **Zahnrad** |
+| Klippensprung | fünf Trittfelsen westlich des Stegs | von Fels zu Fels hinaus, oben Stampfschalter | Wichtel, Ölkanne, Seilrutsche zurück |
+| Kran-Ausguck | Hauptdeck | am Pfosten hinaufklettern | Honig, Überblick über die Ziele |
+| Dächer | Hauptdeck und Deck 4 | Sprungmuscheln tragen über die Hütten | Honig, Wichtel |
+| Mastkorb | Mast des Wracks | aus dem Wasser an den Mast springen, hinaufklettern | Wichtel, Schraube |
+| Strandschatz | drei Stampfstellen im Sand | stampfen | Wichtel, zweimal Honig |
+| Bonus-Fass | Weststrand | zwölf Rädchen in 30 Sekunden | Schlüssel |
+| Käferplage | Strand am Hafensteg | drei Rostkäfer besiegen | Honig |
+| Fähre | äußerstes Deck ↔ Leuchtfels | mitfahren | Schrauben |
+| Äußerstes Deck | Pfahlhafen | an zwei Krabben-Kanonen vorbei | Schlüssel |
+| Alle fünf Wichtel | – | Palme, Dach, Mastkorb, Sand, Klippe | **Zahnrad** beim Bürgermeister |
+
+Neu im Spiel:
+
+- **Schraubwichtel** (`scenes/gameplay/collectibles/wichtel.tscn`, Modell `assets/models/berg/wichtel.glb`): neue Sammelsache `wichtel` mit
+  eigenem Symbol in der Anzeige.
+- **Sammelziel** (`src/puzzles/collect_goal.gd`): meldet sich, sobald von einer Sammelsache genug beisammen sind – für den Rätsel-Baukasten.
+- **Trittfelsen** in der Bucht (`berg_weg.buchtklippen`), **Wrack** mit Mastkorb und **Ausguck** am Kran (`tools/blender/berg/berg_hafen.py`),
+  Hüttendächer sind jetzt fest.
+- Orte der Zone stehen einmal in `tools/blender/berg/berg_orte.py`; Modelle und Level lesen dieselben Zahlen.
+- Stationen: `tools/levelgen/berg/zone_hafen.py`. Texte: `data/dialogues.csv` (`kb_…`).
+
+Prüfung: `tools/tests/berg_hafen_check.tscn` läuft jede Station mit der echten Steuerung ab (32 Prüfungen, alle bestanden): Die Figur
+wird an die Station gesetzt und löst sie dann selbst. Zu Fuß geprüft sind die Wege Strand → Hauptdeck und Strand → Leuchtfels.
+Einzelne Station: `… berg_hafen_check.tscn -- wrack`.
+
+Noch offen in Zone 1 (Teil B): Gezeitengrotten unter der Bucht, Kapitän Rostzange, mehr Gegner und weitere Herausforderungen
+(der Entwurf nennt rund 30 je Gürtel – jetzt sind es 15 Stationen).
 
 ## Gemessen
 
@@ -56,6 +96,8 @@ Die Messungen im Browser-Renderer zählen die Umgebung ohne Figur. Der knappste 
 | `tools/blender/berg/berg_bauten.py` | Erkennungs-Bauteile (PC und sparsam) |
 | `tools/blender/berg/berg_streuung.py` | Bewuchs auf den Grasdecken |
 | `tools/blender/berg/build_berg.py` | baut alles nach `assets/models/berg/` |
+| `tools/blender/berg/berg_orte.py`, `berg_hafen.py` | Orte und Bauteile der Zone 1 (Hafen, Leuchtturm, Wrack, Schraubwichtel) |
+| `tools/levelgen/berg/zone_hafen.py` | Stationen der Zone 1 |
 | `tools/blender/berg/berg_pruef.py` | prüft Weg und Aufzüge am Entwurf, ohne zu bauen |
 | `tools/levelgen/berg/gen_berg.py`, `berg_look.py` | erzeugen `scenes/levels/berg.tscn` |
 | `src/world/zone_lod.gd` | nahe Sektoren ausgearbeitet, ferne als Fernform (PC 260 m, Browser 78 m) |
@@ -69,6 +111,7 @@ godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tools/tests/berg_lauf.tscn      # Steg → Gipfel
 godot --headless --fixed-fps 60 --path . res://tools/tests/berg_aufzug.tscn    # alle Aufzüge
 godot --headless --path . res://tools/tests/berg_boden.tscn                    # Boden unter dem Weg
+godot --headless --fixed-fps 60 --path . res://tools/tests/berg_hafen_check.tscn   # Zone 1, jede Station
 ```
 
 `berg.tscn` wird vollständig erzeugt – nicht von Hand ändern, sondern im Generator.
@@ -94,7 +137,11 @@ godot --headless --path . res://tools/tests/berg_boden.tscn                    #
   `kk2a_check` (Ranken zum Gipfel), `kk2b_check` (Bröckeltritte Terrasse 4), `kk2c_check` (Bröckelplatten, Seequerung). Sie betreffen die
   Moorprobe und die alte Welt 1, nicht den Berg. Ursache noch nicht gesucht.
 - Helden-Modell für das Handy-Budget ist weiter offen.
+- **Alte Texte nennen die Helden noch Rusty und Pip** (80 Zeilen in `data/dialogues.csv`, Sprecher „Pip“). Die neuen Zeilen der Bucht
+  sagen Marlo und Odette. Pips Ton („Tschiep!“) passt nicht zu Odette – die alten Zeilen müssen neu geschrieben werden.
+- Bruno nennt Marlo in den neuen Zeilen „alter Freund“; in den alten war er Rustys großer Bruder. Wer Bruno jetzt ist, ist nicht entschieden.
 
 ## Nächster Schritt
 
-K2: Ankunftsbucht und Muschelhafen mit Gezeitengrotten – erste Zone vollständig mit Aufgaben, Bewohnern und Sammelsachen.
+K2 Teil B: Gezeitengrotten unter der Bucht (dafür müssen Höhlen in den Berg – das Skulptur-Verfahren kann bisher nur Festes) und
+Kapitän Rostzange. Danach K3: Mühlenterrassen und Gezeitenhalle.

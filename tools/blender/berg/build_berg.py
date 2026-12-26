@@ -236,6 +236,9 @@ def main():
             objs = berg_bauten.objekte(sparsam, roh)
             export("bauten" + endung, objs)
             sag({o.name: dreiecke([o]) for o in objs})
+        import berg_hafen                                      # der Schraubwichtel: eigenes kleines Modell für die Sammelszene
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        export("wichtel", [roh("Wichtel", berg_hafen.wichtel())])
 
 
 if __name__ == "__main__":

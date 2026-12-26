@@ -138,6 +138,7 @@ Funken-Ratten im Bergwerk, Bergziegen und Sturmvögel am Grat. Maschinen arbeite
 1. **K1 Rohform:** der ganze Berg begehbar – Hauptweg vom Strand bis zum Gipfel, alle Hallen und Untergrund-Schichten als Räume, Aufzug als Platzhalter. Ziel: Größe, Höhe und Wegführung ablaufen und beurteilen, bevor Details entstehen.
    **Stand 26.12.2026: außen fertig und online (`/berg/`), mit den Erkennungs-Bauteilen je Gürtel. Hallen und Untergrund kommen mit ihren Zonen.**
 2. **K2** Ankunftsbucht & Muschelhafen mit Gezeitengrotten (U1) – vollständig mit allen Stationen.
+   **Stand 26.12.2026: Teil A online – die Bucht mit 15 Stationen, vier Zahnrädern und fünf Schraubwichteln. Teil B (Gezeitengrotten, Kapitän Rostzange) fehlt.**
 3. **K3** Mühlenterrassen und Gezeitenhalle.
 4. **K4** Wipfelhang und Wichtel-Minenstadt (Bolzos Laden, Aufzug).
 5. **K5** Donnerschlucht und Zahnradhalle.
