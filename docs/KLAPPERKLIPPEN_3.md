@@ -1,6 +1,8 @@
-# Klapperklippen 3.0 – Der Berg (Entwurf zur Freigabe, 26.12.2026)
+# Klapperklippen 3.0 – Der Berg (Entwurf, 26.12.2026 – freigegeben, Bau läuft)
 
-Stand: **Entwurf, wartet auf sein Go. Gebaut ist davon noch nichts.** Schnittbild: `docs/konzept/level/kk3_schnitt.png`.
+Stand: **Freigegeben am 26.12.2026 („Bitte bauen“). Schritt K1 steht von außen: der ganze Berg vom Steg bis zum Gipfel begehbar –
+siehe [`BERG_STAND.md`](BERG_STAND.md).** Die Form folgt dem Gesamtbild der Konzeptbilder (schlanker Turm in sieben Stufen, Gipfel 362 m),
+nicht den Maßen weiter unten. Schnittbild: `docs/konzept/level/kk3_schnitt.png`.
 
 ## Seine Rückmeldung (26.12.2026, zu `/welt1/`)
 
@@ -134,6 +136,7 @@ Funken-Ratten im Bergwerk, Bergziegen und Sturmvögel am Grat. Maschinen arbeite
 ## Reihenfolge (nach jedem Schritt ist eine spielbare Fassung online)
 
 1. **K1 Rohform:** der ganze Berg begehbar – Hauptweg vom Strand bis zum Gipfel, alle Hallen und Untergrund-Schichten als Räume, Aufzug als Platzhalter. Ziel: Größe, Höhe und Wegführung ablaufen und beurteilen, bevor Details entstehen.
+   **Stand 26.12.2026: außen fertig und online (`/berg/`), mit den Erkennungs-Bauteilen je Gürtel. Hallen und Untergrund kommen mit ihren Zonen.**
 2. **K2** Ankunftsbucht & Muschelhafen mit Gezeitengrotten (U1) – vollständig mit allen Stationen.
 3. **K3** Mühlenterrassen und Gezeitenhalle.
 4. **K4** Wipfelhang und Wichtel-Minenstadt (Bolzos Laden, Aufzug).

@@ -12,7 +12,7 @@ Vollständige Design-Referenz: `docs/COGWILD_SPEC_V2.md`.
 - **Audio (Web-Export):** Keine riskanten Multi-Track-Sync-Hacks ohne Browser-Test. Zonen-Musik nutzt sauberes Crossfading (`AudioStreamPlayer` A/B-Deck) oder im Browser verifiziertes `AudioStreamSynchronized`.
 
 ## Goldene Regeln für Claude (Anti-Chaos-Protokoll)
-1. **Level-Szenen schützen:** Schreibe oder editiere NIEMALS große handgebaute Level-`.tscn`-Dateien (`kurbelhain.tscn`, `klapperklippen.tscn`) direkt, außer ich fordere es explizit an. Du baust `.gd`-Skripte, `.gdshader`, `.tres`-Ressourcen und kleine, isolierte Prefab-Szenen (Baukasten-Module).
+1. **Level-Szenen schützen:** Schreibe oder editiere NIEMALS große handgebaute Level-`.tscn`-Dateien (`kurbelhain.tscn`, `klapperklippen.tscn`) direkt, außer ich fordere es explizit an. Erzeugte Szenen (`berg.tscn`, `klapperklippen_neu.tscn`) ändert man in ihrem Generator unter `tools/levelgen/`, nie von Hand. Du baust `.gd`-Skripte, `.gdshader`, `.tres`-Ressourcen und kleine, isolierte Prefab-Szenen (Baukasten-Module).
 2. **Kleine, fokussierte Skripte:** Jede Datei hat genau eine Verantwortung und bleibt möglichst unter **150 Zeilen**. Keine monolithischen `player.gd`-Dateien — der Spieler nutzt eine node-basierte `StateMachine`.
 3. **Daten statt Magic Numbers:** Alle Bewegungs-, Kamera- und Kampfwerte liegen in eigenen `Resource`-Klassen (`MovementConfig`, `CameraConfig`), im Inspector über `@export` live justierbar.
 4. **Texte extern halten:** Alle Dialoge liegen in `res://data/dialogues.csv` (geladen über String-IDs), niemals hart im Code.
@@ -58,7 +58,7 @@ Alle Werte als `@export` in `MovementConfig` (`Resource`):
 - **Gnaden-Zeiten & Kantenhilfe:**
   - Coyote Time: `0.10 s`
   - Jump Buffer: `0.12 s`
-  - Kantenhilfe: Verpasst Rusty eine begehbare Kante um bis zu `0.40 m` vertikal, sanfter Step-Up auf die Kante (kein schwerfälliges Hängenbleiben).
+  - Kantenhilfe: Verpasst Rusty eine begehbare Kante um bis zu `0.40 m` vertikal, sanfter Step-Up auf die Kante (kein schwerfälliges Hängenbleiben). Seit 26.12.2026 auch beim Laufen am Boden: Absätze bis `0.40 m` steigt die Figur hinauf.
 - **Moveset (Rusty & Pip):**
   - **Flattern (Air + Jump halten):** `1.0 s` Dauer, steigt `0.6 m`, sinkt danach mit `1.5 m/s`, 1x pro Sprung (Reset bei Bodenkontakt).
   - **Salto-Sprung (Ducken + Sprung):** `5.0 m` Höhe (`v_y ≈ 18.43 m/s`), `1.5 m` Vorwärtsimpuls.
@@ -88,3 +88,12 @@ Alle Werte als `@export` in `CameraConfig` (`Resource`):
 2. Schlage bei größeren Änderungen kurz den Datei-Plan (3–5 Stichpunkte) vor.
 3. Implementiere sauber, vollständig und ohne Platzhalter-TODOs in Kernmechaniken.
 4. Nenne am Ende jeder Änderung 2–3 konkrete Test-Checks, die ich im Godot-Editor / Browser direkt prüfen kann.
+
+## Welt 1 wird der Berg (Klapperklippen 3.0, seit 26.12.2026)
+Entwurf `docs/KLAPPERKLIPPEN_3.md`, Stand und Tests `docs/BERG_STAND.md`. Szene `scenes/levels/berg.tscn` (erzeugt), online unter `/berg/`.
+Zu Beginn jeder Arbeit am Berg zuerst `docs/BERG_STAND.md` lesen. Nach Änderungen an Form oder Weg: `berg_pruef.py`, dann die drei
+Tests `berg_lauf`, `berg_aufzug`, `berg_boden`.
+
+## Web-Build
+`build_web.sh` exportiert einmal nach `docs/`. Die Unterseiten (`/berg/`, `/welt1/`, …) enthalten nur eine kleine `index.html` mit
+`<base href="../">`; das Level wählt `src/core/boot.gd` nach der Adresse. Neue Unterseite: in `SEITEN` in `build_web.sh` und in `boot.gd` eintragen.

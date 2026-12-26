@@ -1,0 +1,924 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/fels_farbe.png" id="r1"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/fels_normal.png" id="r2"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/gras_farbe.png" id="r3"]
+[ext_resource type="Shader" path="res://assets/shaders/cliff_rock.gdshader" id="r4"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/sand_farbe.png" id="r5"]
+[ext_resource type="Shader" path="res://assets/shaders/grass_cap.gdshader" id="r6"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/sand_normal.png" id="r7"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/schaum_muster.png" id="r8"]
+[ext_resource type="Shader" path="res://assets/shaders/ground_sand.gdshader" id="r9"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/wasser_normal.png" id="r10"]
+[ext_resource type="Shader" path="res://assets/shaders/shore_water.gdshader" id="r11"]
+[ext_resource type="Shader" path="res://assets/shaders/far_terrain.gdshader" id="r12"]
+[ext_resource type="Shader" path="res://assets/shaders/foliage.gdshader" id="r13"]
+[ext_resource type="Shader" path="res://assets/shaders/painted_prop.gdshader" id="r14"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/holz_farbe.png" id="r15"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/stein_farbe.png" id="r16"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/schindel_farbe.png" id="r17"]
+[ext_resource type="Shader" path="res://assets/shaders/fall_band.gdshader" id="r18"]
+[ext_resource type="Texture2D" path="res://assets/textures/umwelt/wolken_band.png" id="r19"]
+[ext_resource type="Shader" path="res://assets/shaders/painted_sky.gdshader" id="r20"]
+[ext_resource type="Script" path="res://src/world/level_look.gd" id="r21"]
+[ext_resource type="Script" path="res://src/visual/renderer_model.gd" id="r22"]
+[ext_resource type="Script" path="res://src/visual/material_prefix.gd" id="r23"]
+[ext_resource type="PackedScene" path="res://assets/models/berg/fern.glb" id="r24"]
+[ext_resource type="Script" path="res://src/world/zone_lod.gd" id="r25"]
+[ext_resource type="PackedScene" path="res://assets/models/berg/kollision.glb" id="r26"]
+[ext_resource type="Script" path="res://src/gameplay/water_volume.gd" id="r27"]
+[ext_resource type="Script" path="res://src/visual/spin_group.gd" id="r28"]
+[ext_resource type="Script" path="res://src/visual/scatter.gd" id="r29"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/screw.tscn" id="r30"]
+[ext_resource type="Script" path="res://src/gameplay/platforms/moving_platform.gd" id="r31"]
+[ext_resource type="Material" path="res://assets/shaders/toon_metal_material.tres" id="r32"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectibles/gear.tscn" id="r33"]
+[ext_resource type="Script" path="res://src/core/level_info.gd" id="r34"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="r35"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r36"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="r37"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="r38"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="r39"]
+[ext_resource type="Script" path="res://src/camera/camera_flight.gd" id="r40"]
+[ext_resource type="Script" path="res://src/visual/player_fx.gd" id="r41"]
+[ext_resource type="Shader" path="res://assets/shaders/ripple_ring.gdshader" id="r42"]
+
+[sub_resource type="ShaderMaterial" id="b_rock"]
+shader = ExtResource("r4")
+shader_parameter/albedo_tex = ExtResource("r1")
+shader_parameter/normal_tex = ExtResource("r2")
+shader_parameter/moss_tex = ExtResource("r3")
+shader_parameter/tile_size = 5.4
+shader_parameter/macro_size = 38.0
+shader_parameter/band_height = 7.5
+
+[sub_resource type="ShaderMaterial" id="b_mine"]
+shader = ExtResource("r4")
+shader_parameter/albedo_tex = ExtResource("r1")
+shader_parameter/normal_tex = ExtResource("r2")
+shader_parameter/moss_tex = ExtResource("r3")
+shader_parameter/tile_size = 5.4
+shader_parameter/macro_size = 38.0
+shader_parameter/band_height = 7.5
+shader_parameter/moss_amount = 0.35
+shader_parameter/tint = Color(0.92, 0.84, 0.86, 1)
+shader_parameter/dark_tint = Color(0.60, 0.46, 0.50, 1)
+
+[sub_resource type="ShaderMaterial" id="b_grass"]
+shader = ExtResource("r6")
+shader_parameter/grass_tex = ExtResource("r3")
+shader_parameter/dirt_tex = ExtResource("r5")
+
+[sub_resource type="ShaderMaterial" id="b_sand"]
+shader = ExtResource("r9")
+shader_parameter/albedo_tex = ExtResource("r5")
+shader_parameter/normal_tex = ExtResource("r7")
+shader_parameter/light_net = ExtResource("r8")
+shader_parameter/rock_tex = ExtResource("r1")
+
+[sub_resource type="ShaderMaterial" id="b_water"]
+shader = ExtResource("r11")
+shader_parameter/normal_tex = ExtResource("r10")
+shader_parameter/foam_tex = ExtResource("r8")
+
+[sub_resource type="ShaderMaterial" id="b_far"]
+shader = ExtResource("r12")
+shader_parameter/albedo_tex = ExtResource("r1")
+shader_parameter/grass_tex = ExtResource("r3")
+
+[sub_resource type="ShaderMaterial" id="b_leaf"]
+shader = ExtResource("r13")
+shader_parameter/toon_wrap = 0.5
+shader_parameter/rim_strength = 0.18
+
+[sub_resource type="ShaderMaterial" id="b_bigleaf"]
+shader = ExtResource("r13")
+shader_parameter/up_normal = 0.25
+shader_parameter/toon_wrap = 0.35
+shader_parameter/rim_strength = 0.3
+shader_parameter/wind_strength = 0.06
+
+[sub_resource type="ShaderMaterial" id="b_canopy"]
+shader = ExtResource("r13")
+shader_parameter/up_normal = 0.15
+shader_parameter/toon_wrap = 0.35
+shader_parameter/rim_strength = 0.3
+shader_parameter/wind_strength = 0.05
+shader_parameter/glow_through = 0.15
+
+[sub_resource type="ShaderMaterial" id="b_pebble"]
+shader = ExtResource("r14")
+shader_parameter/grain_tex = ExtResource("r1")
+shader_parameter/grain_size = 0.9
+shader_parameter/grain_level = 0.42
+
+[sub_resource type="ShaderMaterial" id="b_prop"]
+shader = ExtResource("r14")
+shader_parameter/grain_tex = ExtResource("r15")
+shader_parameter/stone_tex = ExtResource("r16")
+shader_parameter/roof_tex = ExtResource("r17")
+
+[sub_resource type="ShaderMaterial" id="b_fall"]
+shader = ExtResource("r18")
+shader_parameter/streak_tex = ExtResource("r8")
+
+[sub_resource type="ShaderMaterial" id="b_cloud"]
+shader = ExtResource("r14")
+shader_parameter/grain_tex = ExtResource("r15")
+shader_parameter/metal_shine = 0.0
+
+[sub_resource type="ShaderMaterial" id="b_skymat"]
+shader = ExtResource("r20")
+shader_parameter/clouds = ExtResource("r19")
+
+[sub_resource type="Sky" id="b_sky"]
+sky_material = SubResource("b_skymat")
+
+[sub_resource type="Environment" id="b_env"]
+background_mode = 2
+sky = SubResource("b_sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.84, 0.84, 0.92, 1)
+ambient_light_energy = 0.85
+reflected_light_source = 2
+tonemap_mode = 0
+ssao_enabled = true
+ssao_radius = 1.6
+ssao_intensity = 1.7
+ssil_enabled = true
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.04
+fog_enabled = true
+fog_light_color = Color(0.74, 0.88, 0.98, 1)
+fog_density = 0.0011
+fog_aerial_perspective = 0.5
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_saturation = 1.12
+metadata/fertiger_look = true
+
+[sub_resource type="BoxShape3D" id="b_sea"]
+size = Vector3(1400, 14, 1400)
+
+[sub_resource type="BoxShape3D" id="b_border"]
+size = Vector3(86, 80, 2)
+
+[sub_resource type="CylinderShape3D" id="b_lift"]
+height = 0.5
+radius = 2.3
+
+[sub_resource type="CylinderMesh" id="b_liftmesh"]
+top_radius = 2.3
+bottom_radius = 2.0
+height = 0.5
+radial_segments = 14
+
+[node name="Berg" type="Node3D"]
+
+[node name="Stimmung" type="WorldEnvironment" parent="."]
+environment = SubResource("b_env")
+
+[node name="Sonne" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766, -0.4924, 0.4132, 0, 0.6428, 0.766, -0.6428, -0.5868, 0.4924, 0, 60, 0)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 1.35
+light_angular_distance = 1.2
+shadow_enabled = true
+shadow_blur = 1.3
+directional_shadow_max_distance = 170.0
+
+[node name="Look" type="Node" parent="." node_paths=PackedStringArray("environment", "sun")]
+script = ExtResource("r21")
+environment = NodePath("../Stimmung")
+sun = NodePath("../Sonne")
+simple_shadows = false
+
+[node name="Gelaende" type="Node3D" parent="."]
+
+[node name="Guertel0" type="Node3D" parent="Gelaende"]
+script = ExtResource("r22")
+model_pc = "res://assets/models/berg/gelaende_0.glb"
+model_simple = "res://assets/models/berg/gelaende_0_leicht.glb"
+
+[node name="Guertel1" type="Node3D" parent="Gelaende"]
+script = ExtResource("r22")
+model_pc = "res://assets/models/berg/gelaende_1.glb"
+model_simple = "res://assets/models/berg/gelaende_1_leicht.glb"
+
+[node name="Guertel2" type="Node3D" parent="Gelaende"]
+script = ExtResource("r22")
+model_pc = "res://assets/models/berg/gelaende_2.glb"
+model_simple = "res://assets/models/berg/gelaende_2_leicht.glb"
+
+[node name="Guertel3" type="Node3D" parent="Gelaende"]
+script = ExtResource("r22")
+model_pc = "res://assets/models/berg/gelaende_3.glb"
+model_simple = "res://assets/models/berg/gelaende_3_leicht.glb"
+
+[node name="Guertel4" type="Node3D" parent="Gelaende"]
+script = ExtResource("r22")
+model_pc = "res://assets/models/berg/gelaende_4.glb"
+model_simple = "res://assets/models/berg/gelaende_4_leicht.glb"
+
+[node name="Guertel5" type="Node3D" parent="Gelaende"]
+script = ExtResource("r22")
+model_pc = "res://assets/models/berg/gelaende_5.glb"
+model_simple = "res://assets/models/berg/gelaende_5_leicht.glb"
+
+[node name="Guertel6" type="Node3D" parent="Gelaende"]
+script = ExtResource("r22")
+model_pc = "res://assets/models/berg/gelaende_6.glb"
+model_simple = "res://assets/models/berg/gelaende_6_leicht.glb"
+
+[node name="GelaendeMaterial" type="Node" parent="."]
+script = ExtResource("r23")
+model = NodePath("../Gelaende")
+slots = Dictionary[String, Material]({
+"Fels": SubResource("b_rock"),
+"Fels_4": SubResource("b_mine"),
+"Gras": SubResource("b_grass"),
+"Sand": SubResource("b_sand"),
+"Wasser": SubResource("b_water")
+})
+no_shadow = Array[String](["Wasser", "Sand"])
+
+[node name="Fernform" parent="." instance=ExtResource("r24")]
+
+[node name="FernMaterial" type="Node" parent="."]
+script = ExtResource("r23")
+model = NodePath("../Fernform")
+slots = Dictionary[String, Material]({
+"Fern": SubResource("b_far")
+})
+
+[node name="Sektoren" type="Node" parent="."]
+script = ExtResource("r25")
+near = NodePath("../Gelaende")
+far = NodePath("../Fernform")
+
+[node name="Lauffläche" parent="." instance=ExtResource("r26")]
+
+[node name="Meer" type="Area3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r27")
+size = Vector3(1400, 14, 1400)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Meer"]
+shape = SubResource("b_sea")
+
+[node name="Grenze" type="StaticBody3D" parent="."]
+
+[node name="Wand0" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1.0, 0, -1.0000, 0, 0.0000, 300.00, 20.00, 0.00)
+shape = SubResource("b_border")
+
+[node name="Wand1" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.2588, 0, 0.9659, 0, 1.0, 0, -0.9659, 0, 0.2588, 289.78, 20.00, 77.65)
+shape = SubResource("b_border")
+
+[node name="Wand2" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, 0.5000, 259.81, 20.00, 150.00)
+shape = SubResource("b_border")
+
+[node name="Wand3" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.7071, 0, 0.7071, 0, 1.0, 0, -0.7071, 0, 0.7071, 212.13, 20.00, 212.13)
+shape = SubResource("b_border")
+
+[node name="Wand4" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, 0.8660, 150.00, 20.00, 259.81)
+shape = SubResource("b_border")
+
+[node name="Wand5" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1.0, 0, -0.2588, 0, 0.9659, 77.65, 20.00, 289.78)
+shape = SubResource("b_border")
+
+[node name="Wand6" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 20.00, 300.00)
+shape = SubResource("b_border")
+
+[node name="Wand7" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1.0, 0, 0.2588, 0, 0.9659, -77.65, 20.00, 289.78)
+shape = SubResource("b_border")
+
+[node name="Wand8" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.8660, 0, -0.5000, 0, 1.0, 0, 0.5000, 0, 0.8660, -150.00, 20.00, 259.81)
+shape = SubResource("b_border")
+
+[node name="Wand9" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.7071, 0, -0.7071, 0, 1.0, 0, 0.7071, 0, 0.7071, -212.13, 20.00, 212.13)
+shape = SubResource("b_border")
+
+[node name="Wand10" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, 0.5000, -259.81, 20.00, 150.00)
+shape = SubResource("b_border")
+
+[node name="Wand11" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.2588, 0, -0.9659, 0, 1.0, 0, 0.9659, 0, 0.2588, -289.78, 20.00, 77.65)
+shape = SubResource("b_border")
+
+[node name="Wand12" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(0.0000, 0, -1.0000, 0, 1.0, 0, 1.0000, 0, 0.0000, -300.00, 20.00, 0.00)
+shape = SubResource("b_border")
+
+[node name="Wand13" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.2588, 0, -0.9659, 0, 1.0, 0, 0.9659, 0, -0.2588, -289.78, 20.00, -77.65)
+shape = SubResource("b_border")
+
+[node name="Wand14" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.5000, 0, -0.8660, 0, 1.0, 0, 0.8660, 0, -0.5000, -259.81, 20.00, -150.00)
+shape = SubResource("b_border")
+
+[node name="Wand15" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.7071, 0, -0.7071, 0, 1.0, 0, 0.7071, 0, -0.7071, -212.13, 20.00, -212.13)
+shape = SubResource("b_border")
+
+[node name="Wand16" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.8660, 0, -0.5000, 0, 1.0, 0, 0.5000, 0, -0.8660, -150.00, 20.00, -259.81)
+shape = SubResource("b_border")
+
+[node name="Wand17" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.9659, 0, -0.2588, 0, 1.0, 0, 0.2588, 0, -0.9659, -77.65, 20.00, -289.78)
+shape = SubResource("b_border")
+
+[node name="Wand18" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-1.0000, 0, -0.0000, 0, 1.0, 0, 0.0000, 0, -1.0000, -0.00, 20.00, -300.00)
+shape = SubResource("b_border")
+
+[node name="Wand19" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.9659, 0, 0.2588, 0, 1.0, 0, -0.2588, 0, -0.9659, 77.65, 20.00, -289.78)
+shape = SubResource("b_border")
+
+[node name="Wand20" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.8660, 0, 0.5000, 0, 1.0, 0, -0.5000, 0, -0.8660, 150.00, 20.00, -259.81)
+shape = SubResource("b_border")
+
+[node name="Wand21" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.7071, 0, 0.7071, 0, 1.0, 0, -0.7071, 0, -0.7071, 212.13, 20.00, -212.13)
+shape = SubResource("b_border")
+
+[node name="Wand22" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.5000, 0, 0.8660, 0, 1.0, 0, -0.8660, 0, -0.5000, 259.81, 20.00, -150.00)
+shape = SubResource("b_border")
+
+[node name="Wand23" type="CollisionShape3D" parent="Grenze"]
+transform = Transform3D(-0.2588, 0, 0.9659, 0, 1.0, 0, -0.9659, 0, -0.2588, 289.78, 20.00, -77.65)
+shape = SubResource("b_border")
+
+[node name="Bauten" type="Node3D" parent="."]
+script = ExtResource("r22")
+model_pc = "res://assets/models/berg/bauten.glb"
+model_simple = "res://assets/models/berg/bauten_leicht.glb"
+
+[node name="BautenMaterial" type="Node" parent="."]
+script = ExtResource("r23")
+model = NodePath("../Bauten/Modell")
+slots = Dictionary[String, Material]({
+"Bauten": SubResource("b_prop"),
+"Laub": SubResource("b_canopy"),
+"Wasserfall": SubResource("b_fall"),
+"Teich": SubResource("b_water"),
+"Wolken": SubResource("b_cloud")
+})
+no_shadow = Array[String](["Wasserfall", "Teich", "Wolken"])
+
+[node name="Muehlenfluegel" type="Node" parent="."]
+script = ExtResource("r28")
+model = NodePath("../Bauten/Modell")
+prefix = "Muehle"
+material = SubResource("b_prop")
+turns_per_second = 0.06
+shadows_simple = true
+
+[node name="Wandraeder" type="Node" parent="."]
+script = ExtResource("r28")
+model = NodePath("../Bauten/Modell")
+prefix = "Turmrad"
+material = SubResource("b_prop")
+turns_per_second = 0.03
+shadows_simple = true
+alternate = true
+
+[node name="Bewuchs" type="Node3D" parent="."]
+script = ExtResource("r29")
+plants_pc = "res://assets/models/grafikprobe/pflanzen.glb"
+plants_simple = "res://assets/models/grafikprobe/pflanzen_leicht.glb"
+spots_pc = "res://assets/models/berg/streuung.glb"
+spots_simple = "res://assets/models/berg/streuung_leicht.glb"
+material = SubResource("b_leaf")
+materials = Dictionary[String, Material]({
+"Grossblatt": SubResource("b_bigleaf")
+})
+view_distance = Dictionary[String, float]({
+"Gras": 70.0,
+"GrasB": 70.0,
+"Hochgras": 80.0,
+"BlumeGelb": 85.0,
+"BlumeRosa": 85.0,
+"BlumeWeiss": 85.0,
+"Farn": 110.0,
+"Grossblatt": 110.0,
+"Busch": 140.0
+})
+
+[node name="Schrauben" type="Node3D" parent="."]
+
+[node name="Schraube0" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -34.40, 5.11, 122.89)
+
+[node name="Schraube1" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -39.65, 6.81, 119.50)
+
+[node name="Schraube2" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -44.73, 9.14, 116.05)
+
+[node name="Schraube3" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -78.16, 10.96, 95.14)
+
+[node name="Schraube4" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -83.20, 12.61, 91.69)
+
+[node name="Schraube5" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -88.06, 14.81, 87.93)
+
+[node name="Schraube6" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -109.14, 16.81, 60.02)
+
+[node name="Schraube7" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -111.11, 18.71, 55.26)
+
+[node name="Schraube8" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -112.92, 20.26, 50.45)
+
+[node name="Schraube9" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -83.25, 26.62, 64.95)
+
+[node name="Schraube10" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -87.08, 24.35, 59.10)
+
+[node name="Schraube11" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -90.57, 22.30, 53.06)
+
+[node name="Schraube12" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -22.54, 36.28, 92.75)
+
+[node name="Schraube13" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -30.68, 33.06, 91.80)
+
+[node name="Schraube14" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -39.15, 29.98, 90.85)
+
+[node name="Schraube15" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 43.42, 44.89, 96.77)
+
+[node name="Schraube16" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 36.33, 42.40, 98.95)
+
+[node name="Schraube17" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 28.84, 39.60, 99.43)
+
+[node name="Schraube18" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 90.51, 52.46, 51.32)
+
+[node name="Schraube19" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 85.63, 50.14, 55.97)
+
+[node name="Schraube20" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 80.59, 47.95, 60.28)
+
+[node name="Schraube21" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 106.87, 60.79, -13.61)
+
+[node name="Schraube22" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 107.12, 58.16, -6.74)
+
+[node name="Schraube23" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 107.52, 55.61, 0.16)
+
+[node name="Schraube24" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 83.60, 69.40, -85.91)
+
+[node name="Schraube25" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 90.16, 66.56, -80.86)
+
+[node name="Schraube26" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 97.05, 63.78, -75.78)
+
+[node name="Schraube27" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 66.25, 72.28, -64.52)
+
+[node name="Schraube28" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 73.63, 74.51, -61.08)
+
+[node name="Schraube29" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 78.98, 77.25, -55.71)
+
+[node name="Schraube30" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 86.37, 80.64, -9.44)
+
+[node name="Schraube31" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 86.60, 83.45, -1.30)
+
+[node name="Schraube32" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 86.37, 86.25, 6.91)
+
+[node name="Schraube33" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 70.12, 89.33, 45.86)
+
+[node name="Schraube34" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 64.40, 91.93, 49.96)
+
+[node name="Schraube35" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 59.08, 94.14, 54.09)
+
+[node name="Schraube36" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 26.12, 96.97, 71.92)
+
+[node name="Schraube37" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 19.05, 99.76, 72.97)
+
+[node name="Schraube38" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 12.18, 102.69, 74.33)
+
+[node name="Schraube39" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -26.17, 105.94, 76.95)
+
+[node name="Schraube40" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -34.06, 109.03, 75.34)
+
+[node name="Schraube41" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -42.14, 112.15, 73.59)
+
+[node name="Schraube42" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -76.55, 115.31, 50.99)
+
+[node name="Schraube43" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -79.57, 117.81, 43.64)
+
+[node name="Schraube44" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -79.62, 120.78, 34.94)
+
+[node name="Schraube45" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -90.59, 123.95, -0.09)
+
+[node name="Schraube46" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -92.80, 126.64, -7.43)
+
+[node name="Schraube47" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -92.19, 129.19, -14.91)
+
+[node name="Schraube48" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -82.29, 137.47, 10.84)
+
+[node name="Schraube49" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -83.10, 134.85, 2.85)
+
+[node name="Schraube50" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -80.19, 132.06, -5.30)
+
+[node name="Schraube51" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -47.35, 146.08, 45.91)
+
+[node name="Schraube52" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -53.11, 143.63, 40.93)
+
+[node name="Schraube53" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -59.66, 140.72, 36.45)
+
+[node name="Schraube54" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 1.13, 155.57, 58.70)
+
+[node name="Schraube55" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -7.17, 152.72, 63.92)
+
+[node name="Schraube56" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -16.15, 149.94, 65.59)
+
+[node name="Schraube57" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 46.21, 164.34, 46.38)
+
+[node name="Schraube58" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 41.16, 161.93, 51.67)
+
+[node name="Schraube59" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 35.07, 159.45, 55.69)
+
+[node name="Schraube60" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 68.31, 173.30, 5.64)
+
+[node name="Schraube61" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 64.26, 170.47, 12.51)
+
+[node name="Schraube62" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 59.97, 167.77, 18.89)
+
+[node name="Schraube63" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 70.72, 182.06, -43.49)
+
+[node name="Schraube64" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 72.61, 179.26, -35.85)
+
+[node name="Schraube65" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 73.92, 176.76, -28.21)
+
+[node name="Schraube66" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 27.26, 190.80, -73.60)
+
+[node name="Schraube67" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 33.56, 187.95, -70.12)
+
+[node name="Schraube68" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 39.41, 184.92, -65.95)
+
+[node name="Schraube69" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -21.09, 199.18, -76.91)
+
+[node name="Schraube70" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -14.19, 196.18, -76.59)
+
+[node name="Schraube71" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -7.59, 193.96, -76.20)
+
+[node name="Schraube72" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -0.10, 202.79, -64.04)
+
+[node name="Schraube73" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 7.40, 205.85, -70.85)
+
+[node name="Schraube74" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.20, 209.00, -74.06)
+
+[node name="Schraube75" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 42.38, 213.09, -56.48)
+
+[node name="Schraube76" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 49.68, 216.15, -52.30)
+
+[node name="Schraube77" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 55.23, 219.12, -46.07)
+
+[node name="Schraube78" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 64.15, 223.07, -12.79)
+
+[node name="Schraube79" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 62.18, 226.12, -4.74)
+
+[node name="Schraube80" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 58.85, 229.06, 2.69)
+
+[node name="Schraube81" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 44.85, 232.92, 30.27)
+
+[node name="Schraube82" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 38.94, 235.56, 34.76)
+
+[node name="Schraube83" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 31.48, 238.30, 36.53)
+
+[node name="Schraube84" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 1.02, 242.38, 47.43)
+
+[node name="Schraube85" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -8.22, 245.50, 50.58)
+
+[node name="Schraube86" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -17.08, 248.60, 48.33)
+
+[node name="Schraube87" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -40.43, 252.43, 27.75)
+
+[node name="Schraube88" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -45.89, 255.53, 22.04)
+
+[node name="Schraube89" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -48.68, 258.38, 14.58)
+
+[node name="Schraube90" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -53.97, 262.36, -17.70)
+
+[node name="Schraube91" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -51.60, 265.69, -25.45)
+
+[node name="Schraube92" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -51.10, 268.71, -33.72)
+
+[node name="Schraube93" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -48.68, 278.89, -1.97)
+
+[node name="Schraube94" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -47.73, 275.54, -10.76)
+
+[node name="Schraube95" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -39.48, 272.80, -18.27)
+
+[node name="Schraube96" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -16.92, 288.08, 31.04)
+
+[node name="Schraube97" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -23.35, 285.59, 26.96)
+
+[node name="Schraube98" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -28.62, 282.69, 21.59)
+
+[node name="Schraube99" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 27.30, 298.46, 20.02)
+
+[node name="Schraube100" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 21.82, 294.98, 25.10)
+
+[node name="Schraube101" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 15.37, 291.87, 29.36)
+
+[node name="Schraube102" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 49.11, 309.39, -21.34)
+
+[node name="Schraube103" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 47.80, 305.74, -12.39)
+
+[node name="Schraube104" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 45.64, 302.54, -4.01)
+
+[node name="Schraube105" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 20.30, 319.00, -54.63)
+
+[node name="Schraube106" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 27.34, 316.04, -52.40)
+
+[node name="Schraube107" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 32.99, 312.95, -47.74)
+
+[node name="Schraube108" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -14.16, 329.00, -35.44)
+
+[node name="Schraube109" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -10.61, 325.96, -38.19)
+
+[node name="Schraube110" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -6.95, 322.51, -41.56)
+
+[node name="Schraube111" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 6.50, 334.53, -35.88)
+
+[node name="Schraube112" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 18.51, 338.53, -37.72)
+
+[node name="Schraube113" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 27.01, 343.18, -29.20)
+
+[node name="Schraube114" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 22.44, 350.47, 3.42)
+
+[node name="Schraube115" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 13.77, 355.03, 10.59)
+
+[node name="Schraube116" parent="Schrauben" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 2.33, 359.10, 12.61)
+
+[node name="Aufzuege" type="Node3D" parent="."]
+
+[node name="Aufzug0" type="AnimatableBody3D" parent="Aufzuege"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -18.87, 3.36, 134.30)
+script = ExtResource("r31")
+points = PackedVector3Array(0, 17.64, 0, 1.48, 17.64, -10.50, 1.48, 16.78, -10.50)
+speed = 9.0
+wait = 2.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Aufzuege/Aufzug0"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+shape = SubResource("b_lift")
+
+[node name="Platte" type="MeshInstance3D" parent="Aufzuege/Aufzug0"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+mesh = SubResource("b_liftmesh")
+surface_material_override/0 = ExtResource("r32")
+
+[node name="Aufzug1" type="AnimatableBody3D" parent="Aufzuege"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -105.37, 20.33, 29.86)
+script = ExtResource("r31")
+points = PackedVector3Array(0, 50.67, 0, 14.43, 50.67, -4.45, 14.43, 49.54, -4.45)
+speed = 9.0
+wait = 2.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Aufzuege/Aufzug1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+shape = SubResource("b_lift")
+
+[node name="Platte" type="MeshInstance3D" parent="Aufzuege/Aufzug1"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+mesh = SubResource("b_liftmesh")
+surface_material_override/0 = ExtResource("r32")
+
+[node name="Aufzug2" type="AnimatableBody3D" parent="Aufzuege"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 45.21, 69.92, -79.38)
+script = ExtResource("r31")
+points = PackedVector3Array(0, 61.08, 0, -5.18, 61.08, 7.60, -5.18, 60.13, 7.60)
+speed = 9.0
+wait = 2.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Aufzuege/Aufzug2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+shape = SubResource("b_lift")
+
+[node name="Platte" type="MeshInstance3D" parent="Aufzuege/Aufzug2"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+mesh = SubResource("b_liftmesh")
+surface_material_override/0 = ExtResource("r32")
+
+[node name="Aufzug3" type="AnimatableBody3D" parent="Aufzuege"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -68.71, 130.18, -30.30)
+script = ExtResource("r31")
+points = PackedVector3Array(0, 70.82, 0, 9.13, 70.82, 2.64, 9.13, 69.87, 2.64)
+speed = 9.0
+wait = 2.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Aufzuege/Aufzug3"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+shape = SubResource("b_lift")
+
+[node name="Platte" type="MeshInstance3D" parent="Aufzuege/Aufzug3"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+mesh = SubResource("b_liftmesh")
+surface_material_override/0 = ExtResource("r32")
+
+[node name="Aufzug4" type="AnimatableBody3D" parent="Aufzuege"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -22.90, 199.85, -57.92)
+script = ExtResource("r31")
+points = PackedVector3Array(0, 71.15, 0, 7.93, 71.15, 13.55, 7.93, 70.22, 13.55)
+speed = 9.0
+wait = 2.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Aufzuege/Aufzug4"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+shape = SubResource("b_lift")
+
+[node name="Platte" type="MeshInstance3D" parent="Aufzuege/Aufzug4"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+mesh = SubResource("b_liftmesh")
+surface_material_override/0 = ExtResource("r32")
+
+[node name="Aufzug5" type="AnimatableBody3D" parent="Aufzuege"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -24.58, 270.07, -31.87)
+script = ExtResource("r31")
+points = PackedVector3Array(0, 60.93, 0, 12.69, 60.93, 8.73, 12.69, 59.98, 8.73)
+speed = 9.0
+wait = 2.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Aufzuege/Aufzug5"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+shape = SubResource("b_lift")
+
+[node name="Platte" type="MeshInstance3D" parent="Aufzuege/Aufzug5"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+mesh = SubResource("b_liftmesh")
+surface_material_override/0 = ExtResource("r32")
+
+[node name="Aufzug6" type="AnimatableBody3D" parent="Aufzuege"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -23.87, 330.12, -10.83)
+script = ExtResource("r31")
+points = PackedVector3Array(0, 32.88, 0, 10.89, 32.88, -1.20, 10.89, 31.75, -1.20)
+speed = 9.0
+wait = 2.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Aufzuege/Aufzug6"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+shape = SubResource("b_lift")
+
+[node name="Platte" type="MeshInstance3D" parent="Aufzuege/Aufzug6"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, -0.25, 0.00)
+mesh = SubResource("b_liftmesh")
+surface_material_override/0 = ExtResource("r32")
+
+[node name="GipfelZahnrad" parent="." instance=ExtResource("r33")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 7.29, 363.50, -9.30)
+
+[node name="LevelInfo" type="Node" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r34")
+world_id = &"berg"
+music = "music_level1"
+totals = {"gear": 1, "screw": 117}
+
+[node name="Player" parent="." instance=ExtResource("r35")]
+transform = Transform3D(0.9925, 0, -0.1219, 0, 1.0, 0, 0.1219, 0, 0.9925, -31.81, 1.90, 259.06)
+
+[node name="CameraRig" parent="." instance=ExtResource("r36")]
+target_path = NodePath("../Player")
+
+[node name="Hud" parent="." instance=ExtResource("r37")]
+
+[node name="DialogueBox" parent="." instance=ExtResource("r38")]
+
+[node name="DebugOverlay" parent="." instance=ExtResource("r39")]
+visible = false
+
+[node name="Einstiegsflug" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r40")
+points = PackedVector3Array(56.3, 388.0, 44.5, -95.0, 305.0, 120.0, 120.0, 205.0, 175.0, -70.0, 105.0, 205.0, 35.0, 42.0, 236.0, -33.8, 7.1, 269.1)
+looks = PackedVector3Array(16.3, 378.0, -17.5, 0.0, 300.0, -14.0, 0.0, 165.0, -10.0, 0.0, 95.0, 0.0, -5.0, 45.0, 60.0, -20.0, 34.0, 102.8)
+seconds_per_leg = 2.8
+
+[node name="Effekte" type="Node3D" parent="."]
+script = ExtResource("r41")
+player_path = NodePath("../Player")
+ring_shader = ExtResource("r42")

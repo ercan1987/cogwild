@@ -54,8 +54,8 @@ func _physics_process(delta: float) -> void:
 	_read_input(delta)
 	state_machine.physics_update(delta)
 	move_and_slide()
+	ledge_assist.try_step_up(self)      # im Sprung und am Boden: Absätze bis 0,4 m hinauf statt hängen bleiben
 	if not is_on_floor():
-		ledge_assist.try_step_up(self)
 		peak_y = maxf(peak_y, global_position.y)
 		coyote_t -= delta
 	else:

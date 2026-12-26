@@ -29,3 +29,17 @@ godot --headless --path . --import
 Form und Lauffläche kommen weiter aus `tools/blender/island_shape.py`; die rauen Zusätze (Kuppen, Brocken) trägt
 `tools/blender/welt1/w1_form.py` beim Bauen ein. Die Wege-Tests laufen mit
 `COGWILD_LEVEL=res://scenes/levels/klapperklippen_neu.tscn` auf der neuen Szene. Stand: `docs/LEVEL_GRAFIK.md`.
+
+## Der Berg – Klapperklippen 3.0 (seit 26.12.2026)
+
+`berg/gen_berg.py` erzeugt `scenes/levels/berg.tscn` und den Weg für die Lauftests (`tools/tests/berg_weg.txt`). Form, Hauptweg und
+Aufzüge kommen aus `tools/blender/berg/berg_form.py` und `berg_weg.py`, Licht und Material aus `berg/berg_look.py`.
+
+```
+python3 tools/blender/berg/berg_pruef.py     # Entwurf prüfen, ohne zu bauen: Weg frei, Aufzüge frei
+python3 tools/blender/berg/build_berg.py     # Gelände, Bauten, Bewuchs (rund 2 Minuten)
+python3 tools/levelgen/berg/gen_berg.py
+godot --headless --path . --import
+```
+
+Die Szene wird vollständig erzeugt – Änderungen gehören in den Generator. Stand, Messwerte und Tests: `docs/BERG_STAND.md`.
