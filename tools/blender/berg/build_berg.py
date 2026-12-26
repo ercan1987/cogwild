@@ -1,4 +1,5 @@
-"""Gelände des Bergs (Klapperklippen 3.0, K1) bauen. Aufruf: python3 tools/blender/berg/build_berg.py [gelaende] [bauten]
+"""Gelände des Bergs (Klapperklippen 3.0, K1) bauen. Aufruf: python3 tools/blender/berg/build_berg.py [gelaende] [bauten] [Gürtel …]
+Mit Gürtel-Nummern entstehen nur deren Gelände-Dateien zum Ansehen (Fernform, Lauffläche und Bewuchs schreibt nur der ganze Lauf).
 Ergebnis in assets/models/berg/: je Gürtel gelaende_<i>.glb (PC) und gelaende_<i>_leicht.glb (Browser, Handy) mit den Netzen
 Fels_<i>_<q> und Gras_<i>_<q> je Sektor (Gürtel 0 dazu Sand und Wasser); fern.glb (grobe Fernform je Sektor, Farbe gemalt);
 kollision.glb (Lauffläche); bauten.glb / bauten_leicht.glb; streuung.glb / streuung_leicht.glb (Standorte des Bewuchses)."""
@@ -13,6 +14,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 import berg_boden as boden
+import berg_grotte as grotte
 import berg_fels as fels
 import berg_form as F
 import berg_weg as W
@@ -102,6 +104,36 @@ def kopie(o, name):
     return c
 
 
+def abtrennen(o, name, innen):
+    """Flächen, deren Ecken alle innen(Punkte) erfüllen, als eigenes Objekt abtrennen. Beide Teile behalten an der Naht dieselben
+    Punkte und dieselbe Schattierung – es entsteht weder Spalt noch Kante. Gibt das neue Objekt zurück oder None, wenn nichts
+    abzutrennen ist."""
+    import bmesh
+    drin = innen(punkte(o)[0])
+    wahl = np.array([all(drin[v] for v in poly.vertices) for poly in o.data.polygons])
+    if not wahl.any():
+        return None
+    normal = np.empty(len(o.data.vertices) * 3)
+    o.data.vertices.foreach_get("normal", normal)
+    normal = normal.reshape(-1, 3)
+    teil = kopie(o, name)
+    teil.name = name
+    for obj, weg in ((o, wahl), (teil, ~wahl)):
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        merk = bm.verts.layers.float_vector.new("normal_vorher")      # Schattierung von vor dem Trennen an jedem Punkt mitführen
+        for v, n in zip(bm.verts, normal):
+            v[merk] = n
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if weg[f.index]], context="FACES")
+        alt = [tuple(v[merk]) for v in bm.verts]
+        bm.verts.layers.float_vector.remove(merk)
+        bm.to_mesh(obj.data)
+        bm.free()
+        obj.data.normals_split_custom_set_from_vertices(alt)   # so bleibt an der Naht keine sichtbare Kante
+    return teil
+
+
 def dreiecke(objs):
     for o in objs:
         o.data.calc_loop_triangles()
@@ -126,9 +158,11 @@ def male_fels(o, schatten=None):
     hell = np.clip(0.80 + 0.22 * n[:, 2] + 0.26 * (0.5 - hohl) - 0.30 * unter ** 2, 0, 1)
     sims = np.clip(n[:, 2] - 0.74, 0, 1) * (wobble3(p[:, 0], p[:, 1], p[:, 2], 0.5, 5.0) > 0.10)
     moos = np.clip(step(0.80, 1.0, unter) * 0.85 + 0.6 * sims, 0, 1)
+    hoehle = grotte.dunkel(p)                                  # in der Gezeitengrotte: dunkel und feucht (ohne Schattenrechnung kräftiger)
     if schatten is not None:
-        hell = hell * (1 - 0.40 * schatten(p, n))
-    return faerbe(o, np.column_stack([hell, moos, step(0.55, -0.15, p[:, 2])]))
+        hell = hell * (1 - 0.40 * schatten(p, n) * (1 - hoehle))
+    hell = hell * (1 - (0.52 if schatten is not None else 0.45) * hoehle)
+    return faerbe(o, np.column_stack([hell, moos * (1 - hoehle), np.maximum(step(0.55, -0.15, p[:, 2]), 0.55 * hoehle)]))
 
 
 def male_gras(o, weg, schatten=None):
@@ -169,8 +203,19 @@ def gelaende(nur=None):
                 continue
             v, f, unter = stueck[art]
             voll = forme(netz(f"{kurz}_{name}", v, f, unter[:, None]), glatt=3, anteil=0.5)
+            anteil = 0.14
+            if kurz == "Fels":                                 # Höhlenwände sind glatt und bekommen weniger – außen bleibt die Dichte wie ohne Höhle
+                drin = grotte.innen(punkte(voll)[0], 6.0)
+                hohl = float(np.mean([all(drin[k] for k in poly.vertices) for poly in voll.data.polygons])) if drin.any() else 0.0
+                anteil = 0.12 * (1 - hohl) + 0.05 * hohl
+            sparsam = forme(kopie(voll, f"{kurz}_{name}"), anteil=anteil)
             pc.setdefault(i, []).append(voll)
-            leicht.setdefault(i, []).append(forme(kopie(voll, f"{kurz}_{name}"), anteil=0.12 if kurz == "Fels" else 0.14))
+            leicht.setdefault(i, []).append(sparsam)
+            if kurz == "Fels":                                 # Wände der Gezeitengrotte: eigenes Netz, das nur gezeichnet wird, wenn die Kamera
+                for liste, o in ((pc[i], voll), (leicht[i], sparsam)):      # in der Grotte oder dicht davor ist (InteriorCull); der Name passt
+                    hoehle = abtrennen(o, f"FelsGrotte_innen_{name}", grotte.innen)      # absichtlich nicht ins Muster des Sektor-Umschalters
+                    if hoehle is not None:
+                        liste.append(hoehle)
         if stueck["stoss"] is not None:
             stoss.append(forme(netz(f"Stoss_{name}-colonly", *stueck["stoss"][:2]), anteil=0.09))
         grob = fels.fernform(gruppe)
@@ -205,6 +250,9 @@ def gelaende(nur=None):
     for i in sorted(pc):
         export(f"gelaende_{i}", pc[i] + (extra_pc if i == 0 else []))
         export(f"gelaende_{i}_leicht", leicht[i] + (extra_leicht if i == 0 else []))
+    if nur is not None:                                        # nur einzelne Gürtel zum Ansehen: Fernform, Lauffläche und Bewuchs gelten für
+        sag("Nur Gürtel", nur, "– fern, kollision und streuung bleiben unberührt; für einen gültigen Stand alles bauen")      # den ganzen Berg
+        return
     export("fern", weit)
     v, f = boden.lauf()
     export("kollision", stoss + [netz("Grund-colonly", v, f)])

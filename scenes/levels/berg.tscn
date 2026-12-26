@@ -66,15 +66,20 @@
 [ext_resource type="PackedScene" path="res://scenes/camera/camera_zone.tscn" id="r64"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/puzzles/treasure_chest.tscn" id="r65"]
 [ext_resource type="PackedScene" path="res://scenes/gameplay/water/air_bubbles.tscn" id="r66"]
-[ext_resource type="Script" path="res://src/core/level_info.gd" id="r67"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="r68"]
-[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r69"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="r70"]
-[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="r71"]
-[ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="r72"]
-[ext_resource type="Script" path="res://src/camera/camera_flight.gd" id="r73"]
-[ext_resource type="Script" path="res://src/visual/player_fx.gd" id="r74"]
-[ext_resource type="Shader" path="res://assets/shaders/ripple_ring.gdshader" id="r75"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/water/water_volume.tscn" id="r67"]
+[ext_resource type="Script" path="res://src/puzzles/tide_controller.gd" id="r68"]
+[ext_resource type="Script" path="res://src/world/pc_light.gd" id="r69"]
+[ext_resource type="Script" path="res://src/world/interior_cull.gd" id="r70"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/enemies/boss_rostzange.tscn" id="r71"]
+[ext_resource type="Script" path="res://src/core/level_info.gd" id="r72"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="r73"]
+[ext_resource type="PackedScene" path="res://scenes/camera/camera_rig.tscn" id="r74"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="r75"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="r76"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="r77"]
+[ext_resource type="Script" path="res://src/camera/camera_flight.gd" id="r78"]
+[ext_resource type="Script" path="res://src/visual/player_fx.gd" id="r79"]
+[ext_resource type="Shader" path="res://assets/shaders/ripple_ring.gdshader" id="r80"]
 
 [sub_resource type="ShaderMaterial" id="b_rock"]
 shader = ExtResource("r4")
@@ -297,6 +302,7 @@ slots = Dictionary[String, Material]({
 script = ExtResource("r25")
 near = NodePath("../Gelaende")
 far = NodePath("../Fernform")
+distance_simple = 68.0
 
 [node name="Lauffläche" parent="." instance=ExtResource("r26")]
 
@@ -1389,36 +1395,276 @@ transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 53.26,
 [node name="SchraubeWrack2" parent="Hafen" instance=ExtResource("r30")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 54.84, -4.41, 187.83)
 
+[node name="Grotte" type="Node3D" parent="."]
+
+[node name="Riff" type="Node3D" parent="."]
+
+[node name="GrottenSchild" parent="Riff" instance=ExtResource("r34")]
+transform = Transform3D(-0.8370, 0, -0.5473, 0, 1.0, 0, 0.5473, 0, -0.8370, 31.47, 2.98, 130.47)
+dialogue_ids = PackedStringArray("kb_schild_grotte")
+repeat_ids = PackedStringArray("kb_schild_grotte")
+
+[node name="SchraubeGang0" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 18.40, 4.84, 122.36)
+
+[node name="SchraubeGang1" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.61, 6.33, 119.63)
+
+[node name="SchraubeGang2" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 14.82, 7.82, 116.89)
+
+[node name="SchraubeGang3" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 13.03, 9.30, 114.15)
+
+[node name="GrottenWasser" parent="Grotte" instance=ExtResource("r67")]
+transform = Transform3D(-0.5473, 0, 0.8370, 0, 1.0, 0, -0.8370, 0, -0.5473, -12.01, 2.60, 96.67)
+size = Vector3(49.5, 8.0, 58.4)
+
+[node name="Gezeiten" type="Node3D" parent="Grotte"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r68")
+water = NodePath("../GrottenWasser")
+levels = PackedFloat32Array(2.6, 9.6)
+duration = 5.0
+
+[node name="GezeitenKurbel" parent="Grotte" instance=ExtResource("r61")]
+transform = Transform3D(0.5473, 0, -0.8370, 0, 1.0, 0, 0.8370, 0, 0.5473, 7.46, 10.10, 111.10)
+reward_target = NodePath("../Gezeiten")
+unwind_time = 75.0
+
+[node name="MundKamera" parent="Riff" instance=ExtResource("r64")]
+transform = Transform3D(0.8370, 0, 0.5473, 0, 1.0, 0, -0.5473, 0, 0.8370, 21.73, 6.70, 127.45)
+size = Vector3(11, 9, 17)
+use_yaw = false
+pitch_deg = 14.0
+distance = 7.0
+
+[node name="GrottenMuschel" parent="Grotte" instance=ExtResource("r56")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 3.03, 3.20, 105.08)
+
+[node name="SchraubeGrotte0" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -0.73, 4.10, 99.86)
+
+[node name="SchraubeGrotte1" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -2.64, 4.10, 103.40)
+
+[node name="SchraubeGrotte2" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -7.23, 4.10, 104.86)
+
+[node name="SchraubeGrotte3" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -11.83, 4.10, 103.40)
+
+[node name="SchraubeGrotte4" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -13.73, 4.10, 99.86)
+
+[node name="SchraubeGrotte5" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -11.83, 4.10, 96.33)
+
+[node name="SchraubeGrotte6" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -7.23, 4.10, 94.86)
+
+[node name="SchraubeGrotte7" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -2.64, 4.10, 96.33)
+
+[node name="GrottenHonig" parent="Grotte" instance=ExtResource("r43")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -12.73, 3.90, 104.36)
+start_hidden = true
+
+[node name="GrottenStampfstelle" parent="Grotte" instance=ExtResource("r42")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -12.73, 3.20, 104.36)
+reward = NodePath("../GrottenHonig")
+
+[node name="GrottenSeeigel0" parent="Grotte" instance=ExtResource("r36")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 1.27, 3.20, 93.86)
+
+[node name="GrottenSeeigel1" parent="Grotte" instance=ExtResource("r36")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -15.73, 3.20, 95.36)
+
+[node name="GrottenSeeigel2" parent="Grotte" instance=ExtResource("r36")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -3.73, 3.20, 106.86)
+
+[node name="GrottenSchluessel" parent="Grotte" instance=ExtResource("r44")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -4.23, 11.10, 83.76)
+
+[node name="Roboter2" parent="Grotte" instance=ExtResource("r58")]
+transform = Transform3D(-0.1758, 0, 0.9844, 0, 1.0, 0, -0.9844, 0, -0.1758, 15.97, 10.10, 96.36)
+
+[node name="GrottenOel" parent="Grotte" instance=ExtResource("r50")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -17.93, 11.00, 112.86)
+
+[node name="SchraubeSims0" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -4.41, 11.00, 87.86)
+
+[node name="SchraubeSims1" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 11.81, 11.00, 96.82)
+
+[node name="SchraubeSims2" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -14.90, 11.00, 109.62)
+
+[node name="SchraubeTauchgang0" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -21.70, 4.60, 98.15)
+
+[node name="SchraubeTauchgang1" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -23.14, 4.60, 97.07)
+
+[node name="SchraubeTauchgang2" parent="Grotte" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -24.58, 4.60, 96.00)
+
+[node name="GrottenLuft" parent="Grotte" instance=ExtResource("r66")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -23.14, 3.20, 97.07)
+
+[node name="LagerSchild" parent="Grotte" instance=ExtResource("r34")]
+transform = Transform3D(0.3048, 0, -0.9524, 0, 1.0, 0, 0.9524, 0, 0.3048, -27.55, 3.20, 97.88)
+dialogue_ids = PackedStringArray("kb_schild_lager")
+repeat_ids = PackedStringArray("kb_schild_lager")
+
+[node name="LagerOel" parent="Grotte" instance=ExtResource("r50")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -33.05, 4.10, 92.78)
+
+[node name="LagerHonig" parent="Grotte" instance=ExtResource("r43")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -31.55, 3.90, 98.28)
+
+[node name="GrottenZahnrad" parent="Grotte" instance=ExtResource("r46")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -42.21, 12.10, 93.42)
+start_hidden = true
+showcase = 2.5
+
+[node name="GrottenTruhe" parent="Grotte" instance=ExtResource("r65")]
+transform = Transform3D(-0.2265, 0, -0.9740, 0, 1.0, 0, 0.9740, 0, -0.2265, -42.21, 10.10, 93.42)
+reward = NodePath("../GrottenZahnrad")
+
+[node name="Laternenlicht0" type="OmniLight3D" parent="Grotte"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 12.81, 12.30, 107.60)
+script = ExtResource("r69")
+light_color = Color(1, 0.78, 0.48, 1)
+light_energy = 2.4
+omni_range = 15.0
+omni_attenuation = 1.4
+
+[node name="Laternenlicht1" type="OmniLight3D" parent="Grotte"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -18.23, 5.40, 103.06)
+script = ExtResource("r69")
+light_color = Color(1, 0.78, 0.48, 1)
+light_energy = 2.4
+omni_range = 15.0
+omni_attenuation = 1.4
+
+[node name="Laternenlicht2" type="OmniLight3D" parent="Grotte"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -29.55, 5.40, 100.38)
+script = ExtResource("r69")
+light_color = Color(1, 0.78, 0.48, 1)
+light_energy = 2.4
+omni_range = 15.0
+omni_attenuation = 1.4
+
+[node name="Laternenlicht3" type="OmniLight3D" parent="Grotte"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -4.07, 12.30, 82.87)
+script = ExtResource("r69")
+light_color = Color(1, 0.78, 0.48, 1)
+light_energy = 2.4
+omni_range = 15.0
+omni_attenuation = 1.4
+
+[node name="Laternenlicht4" type="OmniLight3D" parent="Grotte"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 16.73, 12.30, 95.94)
+script = ExtResource("r69")
+light_color = Color(1, 0.78, 0.48, 1)
+light_energy = 2.4
+omni_range = 15.0
+omni_attenuation = 1.4
+
+[node name="Laternenlicht5" type="OmniLight3D" parent="Grotte"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -18.42, 12.30, 113.17)
+script = ExtResource("r69")
+light_color = Color(1, 0.78, 0.48, 1)
+light_energy = 2.4
+omni_range = 15.0
+omni_attenuation = 1.4
+
+[node name="Laternenlicht6" type="OmniLight3D" parent="Grotte"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -42.99, 12.30, 93.24)
+script = ExtResource("r69")
+light_color = Color(1, 0.78, 0.48, 1)
+light_energy = 2.4
+omni_range = 15.0
+omni_attenuation = 1.4
+
+[node name="Sichtbarkeit" type="Node" parent="Grotte"]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
+script = ExtResource("r70")
+boxes = Array[AABB]([AABB(-44.0, 1.5, 77.9, 65.8, 16.5, 41.0)])
+tubes = PackedVector3Array(18.1, 6.6, 122.0, 10.0, 12.5, 109.5)
+tube_radius = 3.6
+approach = Vector3(21.5, 5.2, 127.1)
+approach_radius = 12.0
+outside = Array[NodePath]([NodePath("../../Gelaende/Guertel1"), NodePath("../../Gelaende/Guertel2"), NodePath("../../Gelaende/Guertel3"), NodePath("../../Gelaende/Guertel4"), NodePath("../../Gelaende/Guertel5"), NodePath("../../Gelaende/Guertel6"), NodePath("../../Fernform"), NodePath("../../Bewuchs"), NodePath("../../Bauten/Modell/Laub"), NodePath("../../Bauten/Modell/Wolken")])
+inside = Array[NodePath]([NodePath(".."), NodePath("../../Bauten/Modell/BautenGrotte"), NodePath("../../Gelaende/Guertel0/Modell/FelsGrotte_innen_0_1")])
+
+[node name="BossZahnrad" parent="Riff" instance=ExtResource("r46")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -170.96, 3.90, 62.23)
+start_hidden = true
+showcase = 3.0
+
+[node name="Rostzange" parent="Riff" instance=ExtResource("r71")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -170.96, 2.40, 62.23)
+reward_target = NodePath("../BossZahnrad")
+intro_ids = PackedStringArray("kb_boss_intro_1", "kb_boss_intro_2", "kb_boss_intro_3")
+outro_ids = PackedStringArray("kb_boss_outro_1", "kb_boss_outro_2")
+
+[node name="RiffKamera" parent="Riff" instance=ExtResource("r64")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -170.96, 7.40, 62.23)
+size = Vector3(30, 12, 30)
+use_yaw = false
+pitch_deg = 38.0
+distance = 13.0
+
+[node name="RiffSchild" parent="Riff" instance=ExtResource("r34")]
+transform = Transform3D(-0.2873, 0, -0.9578, 0, 1.0, 0, 0.9578, 0, -0.2873, -136.91, 1.51, 58.11)
+dialogue_ids = PackedStringArray("kb_schild_riff")
+repeat_ids = PackedStringArray("kb_schild_riff")
+
+[node name="RiffHonig" parent="Riff" instance=ExtResource("r43")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -142.62, 2.58, 43.60)
+
+[node name="SchraubeRiff0" parent="Riff" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -148.44, 2.61, 54.03)
+
+[node name="SchraubeRiff1" parent="Riff" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -152.22, 2.94, 55.40)
+
+[node name="SchraubeRiff2" parent="Riff" instance=ExtResource("r30")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, -156.01, 3.27, 56.78)
+
 [node name="GipfelZahnrad" parent="." instance=ExtResource("r46")]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 7.29, 363.50, -9.30)
 
 [node name="LevelInfo" type="Node" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
-script = ExtResource("r67")
+script = ExtResource("r72")
 world_id = &"berg"
 music = "music_level1"
 
-[node name="Player" parent="." instance=ExtResource("r68")]
+[node name="Player" parent="." instance=ExtResource("r73")]
 transform = Transform3D(0.9925, 0, -0.1219, 0, 1.0, 0, 0.1219, 0, 0.9925, -31.81, 1.90, 259.06)
 
-[node name="CameraRig" parent="." instance=ExtResource("r69")]
+[node name="CameraRig" parent="." instance=ExtResource("r74")]
 target_path = NodePath("../Player")
 
-[node name="Hud" parent="." instance=ExtResource("r70")]
+[node name="Hud" parent="." instance=ExtResource("r75")]
 
-[node name="DialogueBox" parent="." instance=ExtResource("r71")]
+[node name="DialogueBox" parent="." instance=ExtResource("r76")]
 
-[node name="DebugOverlay" parent="." instance=ExtResource("r72")]
+[node name="DebugOverlay" parent="." instance=ExtResource("r77")]
 visible = false
 
 [node name="Einstiegsflug" type="Node3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0, 0, -0.0000, 0, 1.0000, 0.00, 0.00, 0.00)
-script = ExtResource("r73")
+script = ExtResource("r78")
 points = PackedVector3Array(56.3, 388.0, 44.5, -95.0, 305.0, 120.0, 120.0, 205.0, 175.0, -70.0, 105.0, 205.0, 35.0, 42.0, 236.0, -33.8, 7.1, 269.1)
 looks = PackedVector3Array(16.3, 378.0, -17.5, 0.0, 300.0, -14.0, 0.0, 165.0, -10.0, 0.0, 95.0, 0.0, -5.0, 45.0, 60.0, -20.0, 34.0, 102.8)
 seconds_per_leg = 2.8
 
 [node name="Effekte" type="Node3D" parent="."]
-script = ExtResource("r74")
+script = ExtResource("r79")
 player_path = NodePath("../Player")
-ring_shader = ExtResource("r75")
+ring_shader = ExtResource("r80")

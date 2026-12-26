@@ -66,6 +66,7 @@ Alle Werte als `@export` in `MovementConfig` (`Resource`):
   - **Rolle (Angriff beim Rennen):** `0.60 s` bei `11.0 m/s`, jederzeit durch Sprung abbrechbar (Schwung mitnehmen).
   - **Picken (Angriff in der Luft):** `0.30 s` Luftstopp, Hitbox nach vorn & unten (verlängert Sprünge leicht).
   - **Bohrer-Stampfer (Ducken in der Luft):** `0.30 s` Drehung in der Luft, dann `30.0 m/s` gerade nach unten, Druckwelle Radius `2.5 m`. Einschlag mit Wucht (seit 25.12.2026, auf seinen Wunsch statt Mini-Screenshake): `0.08 s` Hitstop, kräftiges Kamerawackeln (`0.65`), Druckwellen-Ringe, Staub, Brocken und Risse am Boden (`PoundFx`), `0.42 s` Erholung. Werte: `pound_*` in `MovementConfig`.
+  - **Fliegen (Fähigkeit `flight`, seit 26.12.2026):** In der Luft noch einmal Springen drücken und halten: Odette steigt aus dem Rucksack, wird groß, packt Marlos Hände mit den Krallen und trägt ihn (Zustand `Flight`, Animation `Fly`). Halten = steigen (`7 m/s`, im Takt ihrer Flügelschläge), loslassen = sinken (`2,2 m/s`), Stick = lenken (`9 m/s`); keine Höhengrenze. Ducken = loslassen und stampfen, Angriff = loslassen und picken. Ersetzt dann das Flattern; die Kamera steigt mit. Werte: `flight_*` in `MovementConfig`. Zum Ausprobieren: Seite `/flug/` (Berg mit geschenktem Flug). Wann man die Fähigkeit im Spiel bekommt, ist noch nicht entschieden.
   - **Unterwasser-Torpedo (Angriff/Ducken im Wasser):** Kurzer Vorwärtsstoß zum Öffnen von Unterwasser-Truhen & Besiegen von Wassergegnern.
 - **Drop Shadow:** Immer ein dunkler, klar sichtbarer Blob-Schatten per vertikalem RayCast direkt unter Rusty auf dem Boden (unabhängig vom Sonnenwinkel).
 
@@ -95,8 +96,12 @@ Zu Beginn jeder Arbeit am Berg zuerst `docs/BERG_STAND.md` lesen. Nach Änderung
 Tests `berg_lauf`, `berg_aufzug`, `berg_boden`. Jede Zone hat ein Modul `tools/levelgen/berg/zone_*.py` und einen Stationstest
 (`tools/tests/berg_hafen_check`); Orte, die Modelle und Level teilen, stehen in `tools/blender/berg/berg_orte.py`.
 Neue Sammelsache seit 26.12.2026: Schraubwichtel (`wichtel`); `CollectGoal` macht „alle gesammelt“ zu einer Quelle für den `LogicCounter`.
+Höhlen im Berg (seit 26.12.2026, zuerst die Gezeitengrotte): Hohlräume stehen als Abstandsfeld in `tools/blender/berg/berg_grotte.py` und werden aus dem Fels
+geschnitten; ihre Wände sind ein eigenes Netz (`FelsGrotte_innen_…`). `InteriorCull` (`src/world/interior_cull.gd`) blendet von drinnen die Außenwelt aus und von
+draußen den Inhalt – das Spiel rechnet keine Verdeckung, ohne das sprengt jede Höhle das Budget. Licht nur am PC: `PcLight`. `build_berg.py` immer ganz laufen
+lassen (mit Gürtel-Nummern nur zum Ansehen). Tests der Zone 1: `berg_hafen_check`, `berg_grotte_check`; Flug: `flug_check`.
 Die Helden heißen Marlo und Odette – neue Texte nie mit Rusty oder Pip schreiben.
 
 ## Web-Build
 `build_web.sh` exportiert einmal nach `docs/`. Die Unterseiten (`/berg/`, `/welt1/`, …) enthalten nur eine kleine `index.html` mit
-`<base href="../">`; das Level wählt `src/core/boot.gd` nach der Adresse. Neue Unterseite: in `SEITEN` in `build_web.sh` und in `boot.gd` eintragen.
+`<base href="../">`; das Level wählt `src/core/boot.gd` nach der Adresse. `/flug/` ist der Berg mit geschenkter Flug-Fähigkeit (`GameState.gifts`, kommt nicht in den Speicherstand). Neue Unterseite: in `SEITEN` in `build_web.sh` und in `boot.gd` eintragen.

@@ -1,6 +1,6 @@
 extends Node
 ## Ansichten der Grafikprobe (oder eines anderen Levels) als Bilder:
-## godot --path . res://tools/tests/grafik_views.tscn -- <ordner/> [szene.tscn] [ohne_figur] [name:x,y,z:tx,ty,tz[:fov] ...]
+## godot --path . res://tools/tests/grafik_views.tscn -- <ordner/> [szene.tscn] [ohne_figur] [ohne=Knoten,Knoten] [name:x,y,z:tx,ty,tz[:fov] ...]
 ## Ohne eigene Ansichten kommen die festen der Grafikprobe; "vorlage" entspricht dem Blick des Konzeptbilds A.
 
 const VIEWS: Dictionary[String, Array] = {
@@ -19,11 +19,14 @@ func _run() -> void:
 	var scene: String = "res://scenes/levels/grafikprobe.tscn"
 	var views: Dictionary[String, Array] = {}
 	var hide: bool = false
+	var without: PackedStringArray = []
 	for a: String in args.slice(1):
 		if a.ends_with(".tscn"):
 			scene = a
 		elif a == "ohne_figur":
 			hide = true
+		elif a.begins_with("ohne="):                         # Knoten ausblenden, um zu messen, was sie kosten: ohne=Bewuchs,Bauten/Modell/Laub
+			without.append_array(a.trim_prefix("ohne=").split(","))
 		elif a.contains(":"):
 			var p: PackedStringArray = a.split(":")
 			var at: PackedFloat64Array = p[1].split_floats(",")
@@ -39,6 +42,12 @@ func _run() -> void:
 		var c: Node = level.get_node_or_null(n)
 		if c:
 			c.queue_free()
+	for n: String in without:
+		var c: Node3D = level.get_node_or_null(n) as Node3D
+		if c:
+			c.visible = false
+		else:
+			print("ohne: Knoten fehlt: ", n)
 	var cam: Camera3D = Camera3D.new()
 	cam.far = 900.0
 	add_child(cam)

@@ -48,6 +48,22 @@ extends Resource
 @export var flutter_rise_time: float = 0.25
 @export var flutter_sink_speed: float = 1.5
 
+@export_group("Fliegen")
+## Fähigkeit "flight": Odette packt Marlos Hände mit den Krallen und trägt ihn. Springen halten = steigen, loslassen = sinken.
+@export var flight_climb_speed: float = 7.0
+@export var flight_sink_speed: float = 2.2
+@export var flight_speed: float = 9.0
+@export var flight_accel: float = 18.0
+@export var flight_vertical_accel: float = 24.0
+@export var flight_turn_rate: float = 7.0
+## Flügelschläge je Sekunde (wie in der Animation "Fly") und wie stark das Steigen in ihrem Takt pulsiert (0..1).
+@export var flight_flap_rate: float = 2.5
+@export var flight_flap_kick: float = 0.35
+## Vorlage in Grad bei vollem Tempo.
+@export var flight_lean_deg: float = 10.0
+## Längste Flugdauer in Sekunden; 0 = unbegrenzt (jede Höhe erreichbar).
+@export var flight_time_limit: float = 0.0
+
 @export_group("Salto")
 @export var salto_height: float = 5.0
 @export var salto_forward_distance: float = 1.5

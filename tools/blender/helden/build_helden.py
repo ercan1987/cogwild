@@ -1,7 +1,7 @@
 """Marlo mit Odette im Rucksack als Spielfigur mit Skelett und Animationen.
 Aufruf: python3 tools/blender/helden/build_helden.py   (vorher: build_marlo.py --spiel und build_odette.py)
 Lädt assets/models/marlo/marlo_spiel.glb und assets/models/odette/odette.glb, setzt Odette verkleinert in den Rucksack (Oberkörper, Kopf,
-Flügel in Flughaltung; alles darunter entfällt), baut das Skelett (rig.py), rechnet die Gewichte (skin.py) und schreibt assets/models/helden/helden.glb
+Flügel in Flughaltung; was darunter liegt, ruht winzig klein im Rucksack und kommt nur beim Fliegen heraus), baut das Skelett (rig.py), rechnet die Gewichte (skin.py) und schreibt assets/models/helden/helden.glb
 mit den Animationen aus anims.py, dazu helden_leicht.glb (light.py: ausgedünnt für Browser und Handy). Am Ende blickt die Figur nach +y
 (im Spiel -Z), rechts ist +x: wie beim alten Modell rusty_pip.glb."""
 import os
@@ -10,8 +10,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.argv.append("--spiel")                            # Marlos Maße in Spielhaltung (pose.GAME)
 sys.path[:0] = [HERE, os.path.join(HERE, "../marlo")]
-import bpy  # zuerst: bmesh und mathutils kommen mit bpy
-import bmesh
+import bpy  # zuerst: mathutils kommt mit bpy
 import numpy as np
 from mathutils import Matrix, Vector
 
@@ -37,15 +36,6 @@ def load(path, keep):
     for o in list(bpy.context.selected_objects):
         if o.type != "MESH" or not keep(o.name):
             bpy.data.objects.remove(o, do_unlink=True)
-
-
-def trim(o, height):
-    """Alles unterhalb von height wegnehmen (steckt im Rucksack)."""
-    bm = bmesh.new()
-    bm.from_mesh(o.data)
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < height], context="VERTS")
-    bm.to_mesh(o.data)
-    bm.free()
 
 
 def bind(o, weights):
@@ -84,7 +74,6 @@ def main():
     place = Matrix.Translation(rig.OD_AT) @ Matrix.Rotation(-rig.OD_LEAN, 4, "X") @ Matrix.Scale(rig.OD_SCALE, 4) @ Matrix.Translation((0, 0, -rig.OD_SEAT))
     for o in [o for o in bpy.data.objects if o.type == "MESH"]:
         if o.name.startswith("Odette_"):
-            trim(o, rig.OD_CUT)
             bind(o, skin.odette_part(o.name, coords(o)))
             o.data.transform(place, shape_keys=True)
         else:

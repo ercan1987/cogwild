@@ -7,7 +7,10 @@ import dinge
 from dinge import BRASS0, BRASS1, CLOTH, CLOTH_A, CLOTH_B, ROPE, WOOD0, WOOD1, WOOD2, Build
 from pflanzen import lin
 
+import math
+
 import berg_orte as O
+import berg_weg as W
 
 ALGE = lin("#3f6a4a")
 ROT, HAUT0, HAUT1, HOSE0, HOSE1 = lin("#d9503a"), lin("#e6b48a"), lin("#ffe0bd"), lin("#1f8f96"), lin("#74d6cc")
@@ -73,9 +76,29 @@ def ausguck(b):
     b.pop()
 
 
+def riff(b):
+    """Rostzanges Riff: Plankensteg vom Weststrand auf die Felsplatte, rundum Pfähle mit roten Wimpeln."""
+    import berg_bauten
+    k = next(q for q in W.KLOETZE if q.zweck == "riff")
+    weit = math.hypot(k.x, k.z)
+    aussen = (k.x / weit, k.z / weit)
+    sx, sy, sz = O.strand(160.0, 3.0)
+    berg_bauten.steg(b, bl(sx, sy + 0.5, sz), bl(k.x - aussen[0] * k.rx * 0.82, k.top + 0.12, k.z - aussen[1] * k.rx * 0.82), 2.6, np.random.default_rng(9))
+    for n in range(8):
+        q = n * math.tau / 8 + 0.3
+        x, z = k.x + 11.8 * math.cos(q), k.z + 11.8 * math.sin(q)
+        b.push(bl(x, k.top - 0.2, z), yaw=-q)
+        b.solid = True
+        b.tube([(0, 0, 0), (0, 0, 4.2)], [0.2, 0.13], 5, WOOD0, WOOD1)
+        b.solid = False
+        b.box((0.0, 0.55, 3.75), (0.05, 1.0, 0.55), ROT if n % 2 else CLOTH_B, CLOTH)
+        b.pop()
+
+
 def bauten(b):
     wrack(b)
     ausguck(b)
+    riff(b)
 
 
 def wichtel():

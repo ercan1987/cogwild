@@ -24,6 +24,7 @@ var _zones: Array[CameraZone] = []
 var _zone_last: CameraZone
 var _zone_w: float = 0.0
 var _shake: float = 0.0
+var _flight_w: float = 0.0
 var focus: Node3D = null  ## vorübergehendes Ziel (Pip allein); null = Rusty
 
 
@@ -95,7 +96,7 @@ func _update_anchor(delta: float) -> void:
 		_xz = _xz.lerp(focus.global_position, 1.0 - exp(-delta * config.follow_xz_speed))
 		return
 	var ty: float = target.global_position.y
-	if target.is_on_floor() or target.swim.in_water_state():  # im Wasser folgt die Höhe immer
+	if target.is_on_floor() or target.swim.in_water_state() or target.camera_follows_air:  # im Wasser und im Flug folgt die Höhe immer
 		anchor_y = lerpf(anchor_y, ty, 1.0 - exp(-delta * config.land_follow_speed))
 	elif ty > anchor_y + config.freeze_up_limit:
 		anchor_y = lerpf(anchor_y, ty - config.freeze_up_limit, 1.0 - exp(-delta * config.clamp_follow_speed))
@@ -130,6 +131,10 @@ func _apply(delta: float) -> void:
 	var y: float = yaw
 	var p: float = pitch
 	var d: float = config.focus_distance if focus else config.distance
+	_flight_w = move_toward(_flight_w, 1.0 if target.camera_follows_air else 0.0, delta * 2.0)
+	if not focus:
+		d += config.flight_extra_distance * smoothstep(0.0, 1.0, _flight_w)
+		p += config.flight_extra_pitch_deg * smoothstep(0.0, 1.0, _flight_w)
 	if _zone_last and _zone_w > 0.0:
 		var k: float = smoothstep(0.0, 1.0, _zone_w)
 		if _zone_last.use_yaw:

@@ -109,7 +109,7 @@ def write(arm, name, data):
 
 
 def build(arm, only=None):
-    import clips_air, clips_extra, clips_ground, clips_moves, clips_talk, clips_water  # noqa: F401  (melden ihre Animationen an)
+    import clips_air, clips_extra, clips_fly, clips_ground, clips_moves, clips_talk, clips_water  # noqa: F401  (melden ihre Animationen an)
     bpy.context.scene.render.fps = FPS
     names = [b.name for b in arm.data.bones if b.name not in rig.IK]
     setup_ik(arm)

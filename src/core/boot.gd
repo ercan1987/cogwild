@@ -1,7 +1,8 @@
 extends Node
 ## Startszene: wählt das Level. Im Browser entscheidet die Adresse (/trainingsplatz/ = Trainingsplatz),
 ## /probe/ = Moorprobe (Meilenstein M0), /grafik/ = Grafikprobe, /welt1/ = Welt 1 im neuen Look, /berg/ = der Berg (Klapperklippen 3.0),
-## /marlo/, /odette/, /helden/ = Figurenbühnen, sonst startet Welt 1. Am PC wählen Startargumente das Level: "--trainingsplatz", "--berg" …
+## /flug/ = der Berg mit geschenktem Flug (Odette trägt Marlo, zum Ausprobieren), /marlo/, /odette/, /helden/ = Figurenbühnen,
+## sonst startet Welt 1. Am PC wählen Startargumente das Level: "--trainingsplatz", "--berg", "--flug" …
 
 const WORLD_1: String = "res://scenes/levels/klapperklippen.tscn"
 const TRAINING: String = "res://scenes/levels/trainingsplatz.tscn"
@@ -24,6 +25,9 @@ func _ready() -> void:
 			target = WORLD_1_NEW
 		elif path is String and (path as String).contains("/berg"):
 			target = MOUNTAIN
+		elif path is String and (path as String).contains("/flug"):
+			target = MOUNTAIN
+			GameState.gifts = ["flight"]
 		elif path is String and (path as String).contains("probe"):
 			target = PROBE
 		for who: String in ["marlo", "odette", "helden"]:
@@ -37,6 +41,9 @@ func _ready() -> void:
 		target = WORLD_1_NEW
 	elif "--berg" in OS.get_cmdline_user_args():
 		target = MOUNTAIN
+	elif "--flug" in OS.get_cmdline_user_args():
+		target = MOUNTAIN
+		GameState.gifts = ["flight"]
 	elif "--probe" in OS.get_cmdline_user_args():
 		target = PROBE
 	else:

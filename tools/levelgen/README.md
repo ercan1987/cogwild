@@ -34,6 +34,8 @@ Form und Lauffläche kommen weiter aus `tools/blender/island_shape.py`; die raue
 
 `berg/gen_berg.py` erzeugt `scenes/levels/berg.tscn` und den Weg für die Lauftests (`tools/tests/berg_weg.txt`). Form, Hauptweg und
 Aufzüge kommen aus `tools/blender/berg/berg_form.py` und `berg_weg.py`, Licht und Material aus `berg/berg_look.py`.
+Stationen je Zone: `berg/zone_hafen.py` (Ankunftsbucht und Muschelhafen), `berg/zone_grotte.py` (Gezeitengrotte und Rostzanges Riff).
+Jede Zone schreibt ihre Orte für den Stationstest nach `tools/tests/berg_<zone>_orte.json`.
 
 ```
 python3 tools/blender/berg/berg_pruef.py     # Entwurf prüfen, ohne zu bauen: Weg frei, Aufzüge frei

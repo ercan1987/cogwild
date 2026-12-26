@@ -82,7 +82,7 @@ metadata/fertiger_look = true
     nodes.append(f'[node name="FernMaterial" type="Node" parent="."]\nscript = ExtResource("{res("res://src/visual/material_prefix.gd", "Script")}")\n'
                  f'model = NodePath("../Fernform")\nslots = Dictionary[String, Material]({{\n"Fern": {far}\n}})\n')
     nodes.append(f'[node name="Sektoren" type="Node" parent="."]\nscript = ExtResource("{res("res://src/world/zone_lod.gd", "Script")}")\n'
-                 'near = NodePath("../Gelaende")\nfar = NodePath("../Fernform")\n')
+                 'near = NodePath("../Gelaende")\nfar = NodePath("../Fernform")\ndistance_simple = 68.0\n')
     nodes.append(f'[node name="Lauffläche" parent="." instance=ExtResource("{res(M + "kollision.glb")}")]\n')
     nodes.append(f'[node name="Meer" type="Area3D" parent="."]\ntransform = {xf(0, 0, 0)}\nscript = ExtResource("{res("res://src/gameplay/water_volume.gd", "Script")}")\nsize = Vector3(1400, 14, 1400)\n')
     nodes.append('[node name="CollisionShape3D" type="CollisionShape3D" parent="Meer"]\nshape = SubResource("b_sea")\n')

@@ -134,7 +134,9 @@ func _run() -> void:
 	await _at(Vector3(-4, 0.2, 17.4), 180.0, 0.6); p.facing = 0.0; await _wait(0.1)
 	await _tap(&"attack"); await _wait(1.2)
 	_ok("Kiste zerbricht, 3 Schrauben", (N("Kiste0") as Triggerable).is_completed, "")
-	for c: Node in me.get_children():
+	for c: Variant in me.get_children():
+		if not is_instance_valid(c):      # liegen zwei Schrauben dicht beieinander, ist die zweite schon mit eingesammelt und inzwischen weg
+			continue
 		if c is Collectible and (c as Collectible).kind == &"screw" and c.global_position.distance_to(N("Kiste0").global_position) < 4.0:
 			await _at(me.to_local((c as Node3D).global_position) - Vector3(0, 0.8, 0), 0.0, 0.15)
 	_ok("Schrauben aus der Kiste eingesammelt", GameState.count(&"screw") >= screws0 + 3, "+%d" % (GameState.count(&"screw") - screws0))

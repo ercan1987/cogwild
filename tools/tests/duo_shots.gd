@@ -1,7 +1,7 @@
 extends Node3D
 ## Prüfbilder des Spiel-Duos in allen Animationen: godot ... duo_shots.tscn -- <ordner> [gesicht] [Animation ...]
-## Je Animation ein Bild mit drei Ansichten (vorn schräg, Seite, hinten schräg) zu einem festen Zeitpunkt.
-## Mit "gesicht" gehen die drei Ansichten nah an Marlos Kopf.
+## Je Animation ein Bild mit drei Ansichten (vorn schräg, Seite, hinten schräg) zu einem festen Zeitpunkt (zeit=0.45).
+## Mit "gesicht" gehen die drei Ansichten nah an Marlos Kopf, mit "weit" weiter weg (für den Flug mit der großen Odette über ihm).
 
 const VIEWS: Array[Vector3] = [Vector3(1.6, 1.5, -5.4), Vector3(5.6, 1.4, 0.2), Vector3(-2.2, 2.2, 5.0)]
 const FACE: Array[Vector3] = [Vector3(0.3, 2.0, -2.6), Vector3(1.9, 2.0, -1.7), Vector3(-1.9, 2.0, -1.7)]
@@ -29,17 +29,24 @@ func _ready() -> void:
 	add_child(cam)
 	var player: AnimationPlayer = duo.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	var close: bool = "gesicht" in args
-	var names: PackedStringArray = args.slice(2 if close else 1)
+	var wide: bool = "weit" in args
+	var at: float = 0.45                                # Zeitpunkt in der Animation (0..1); "zeit=0.1" stellt ihn um
+	var names: PackedStringArray = []
+	for a: String in args.slice(1):
+		if a.begins_with("zeit="):
+			at = a.trim_prefix("zeit=").to_float()
+		elif a != "gesicht" and a != "weit":
+			names.append(a)
 	if names.is_empty():
 		names = player.get_animation_list()
 	print("Animationen: ", player.get_animation_list())
 	for anim: String in names:
 		player.play(anim)
-		player.seek(player.current_animation_length * 0.45, true)
+		player.seek(player.current_animation_length * at, true)
 		player.pause()
 		for i: int in VIEWS.size():
-			cam.position = FACE[i] if close else VIEWS[i]
-			cam.look_at(Vector3(0.0, 1.9 if close else 1.35, 0.0))
+			cam.position = FACE[i] if close else (VIEWS[i] * 1.75 + Vector3(0.0, 0.9, 0.0) if wide else VIEWS[i])
+			cam.look_at(Vector3(0.0, 1.9 if close else (2.0 if wide else 1.35), 0.0))
 			for f: int in 3:
 				await get_tree().process_frame
 			await RenderingServer.frame_post_draw

@@ -31,6 +31,7 @@
 [ext_resource type="Script" path="res://src/player/states/move.gd" id="st_move"]
 [ext_resource type="Script" path="res://src/player/states/air.gd" id="st_air"]
 [ext_resource type="Script" path="res://src/player/states/flutter.gd" id="st_flutter"]
+[ext_resource type="Script" path="res://src/player/states/flight.gd" id="st_flight"]
 [ext_resource type="Script" path="res://src/player/states/salto.gd" id="st_salto"]
 [ext_resource type="Script" path="res://src/player/states/claw_attack.gd" id="st_claw_attack"]
 [ext_resource type="Script" path="res://src/player/states/roll.gd" id="st_roll"]
@@ -146,6 +147,9 @@ script = ExtResource("st_air")
 
 [node name="Flutter" type="Node" parent="StateMachine"]
 script = ExtResource("st_flutter")
+
+[node name="Flight" type="Node" parent="StateMachine"]
+script = ExtResource("st_flight")
 
 [node name="Salto" type="Node" parent="StateMachine"]
 script = ExtResource("st_salto")

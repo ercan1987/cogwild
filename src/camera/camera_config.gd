@@ -16,6 +16,10 @@ extends Resource
 @export var speed_fov_from: float = 5.0
 @export var speed_fov_to: float = 11.0
 
+## Im Flug (Odette trägt Marlo) rückt die Kamera um so viele Meter weiter weg, damit beide samt Flügeln ins Bild passen.
+@export var flight_extra_distance: float = 3.0
+@export var flight_extra_pitch_deg: float = 6.0
+
 @export_group("Nachführen")
 @export var follow_xz_speed: float = 10.0
 @export var land_follow_speed: float = 6.0

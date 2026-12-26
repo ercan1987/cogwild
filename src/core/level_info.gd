@@ -28,7 +28,7 @@ func _start() -> void:
 			push_warning("%s: %s – platziert %d, Soll %d" % [world_id, k, int(found.get(k, 0)), int(totals[k])])
 	GameState.start_world(world_id, use)
 	WorldClock.reset()
-	for a: String in test_abilities:
+	for a: String in test_abilities + GameState.gifts:
 		GameState.unlock(StringName(a), false)
 	Audio.start_world(music)
 	SaveManager.restore(get_parent())

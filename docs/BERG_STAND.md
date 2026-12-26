@@ -2,6 +2,7 @@
 
 Entwurf und Reihenfolge: [`KLAPPERKLIPPEN_3.md`](KLAPPERKLIPPEN_3.md). Konzeptbilder: [`konzept/level/kk3/`](konzept/level/kk3/README.md).
 Spielbar: <https://ercan1987.github.io/cogwild/berg/> (am PC: `godot --path . -- --berg`).
+Mit geschenktem Flug zum Ausprobieren: <https://ercan1987.github.io/cogwild/flug/> (am PC: `-- --flug`).
 
 ## Auftrag (26.12.2026)
 
@@ -28,7 +29,8 @@ Der ganze Berg von außen, vom Ankunftssteg bis zum Gipfel begehbar, im Look der
 - **Einstieg:** Beim ersten Betreten fliegt die Kamera vom Uhrturm am Berg hinunter bis hinter die Figur (Springen überspringt).
 - **Bewuchs:** 68.500 Pflanzen am PC, 9.500 im Browser (Gras, Blumen, Farne, Büsche) – nicht auf dem Weg.
 
-Noch **nicht** gebaut: Hallen im Berg, Untergrund, Aufzug im Inneren; Aufgaben, Gegner und Bewohner gibt es bisher nur in Zone 1.
+Noch **nicht** gebaut: Hallen im Berg, Untergrund (bis auf die Gezeitengrotte), Aufzug im Inneren; Aufgaben, Gegner und Bewohner gibt
+es bisher nur in Zone 1.
 Das folgt Zone für Zone (K2–K9).
 
 ## Zone 1: Ankunftsbucht und Muschelhafen (Schritt K2, Teil A – 26.12.2026)
@@ -68,8 +70,72 @@ Prüfung: `tools/tests/berg_hafen_check.tscn` läuft jede Station mit der echten
 wird an die Station gesetzt und löst sie dann selbst. Zu Fuß geprüft sind die Wege Strand → Hauptdeck und Strand → Leuchtfels.
 Einzelne Station: `… berg_hafen_check.tscn -- wrack`.
 
-Noch offen in Zone 1 (Teil B): Gezeitengrotten unter der Bucht, Kapitän Rostzange, mehr Gegner und weitere Herausforderungen
-(der Entwurf nennt rund 30 je Gürtel – jetzt sind es 15 Stationen).
+## Zone 1, Teil B: Gezeitengrotte und Rostzanges Riff (Schritt K2, Teil B – 26.12.2026)
+
+Auftrag: „Ok bitte weiterbauen“. Die erste Höhle im Berg und der Boss der Bucht. Zwei Zahnräder, 18 Schrauben in der Grotte und 3 am
+Riff, ein Schlüssel, zwei Ölkannen, ein Aufzieh-Roboter. Die Welt hat damit sieben Zahnräder (vier in Teil A, Grotte, Boss, Gipfel).
+
+Die Grotte liegt im Fuß des Bergs hinter dem untersten Wasserfall (Strand bei 80°, zwei Laternen und ein Schild zeigen die Stelle).
+Sie hat zwei Zustände: **Ebbe** (trockener Felsboden auf 3,2 m) und **Flut** (Wasser auf 9,6 m, knapp unter den Simsen auf 10,1 m).
+
+| Station | Wo | Was man tut | Lohn |
+| --- | --- | --- | --- |
+| Eingang | Strand → Gang hinter dem Wasserfall | durch den Wasserfall, am Holztor vorbei 15 m hinauf zum Eingangssims | 4 Schrauben |
+| Gezeiten-Kurbel | Eingangssims | mit der Ramm-Faust aufziehen: Die Flut steigt in 5 s und bleibt, solange die Kurbel abläuft (75 s) | – |
+| Drei Simse | rund um die Hauptgrotte | bei Flut hinüberschwimmen und aus dem Wasser hüpfen | Uhrwerk-Schlüssel, Aufzieh-Roboter, Ölkanne, 3 Schrauben |
+| Felsboden | Hauptgrotte | bei Ebbe vom Sprungbrett hinunter: Schraubenring, Stampfstelle, drei Seeigel | 8 Schrauben, Honig |
+| Sprungmuschel | unter dem Sprungbrett | bei Ebbe zurück hinauf (Springen halten, zum Brett lenken) | Rückweg |
+| Tauchgang | niedriger Gang nach Westen | bei Flut hindurchtauchen (Luftblasen in der Mitte), bei Ebbe hindurchlaufen | 3 Schrauben |
+| Schmugglerlager | hinter dem Gang | bei Ebbe: Ölkanne und Honig zwischen den Kisten; bei Flut: auf den Lagersims | Ölkanne, Honig |
+| Schmugglertruhe | Lagersims (nur bei Flut erreichbar) | mit der Ramm-Faust öffnen | **Zahnrad** |
+| Kapitän Rostzange | Felsplatte im Westen der Bucht, Steg vom Strand bei 160° | drei Phasen wie in der alten Welt 1: stecken die Scheren fest, auf den Panzer stampfen | **Zahnrad** |
+
+Wie die Höhle gebaut ist:
+
+- **Hohlräume** stehen als Abstandsfeld in `tools/blender/berg/berg_grotte.py` (Hauptgrotte 38 × 28 × 15 m, Lager, niedriger Gang,
+  fünf Nischen über dem Flutpegel, ansteigender Eingangsgang) und werden in `berg_fels.py` aus dem Fels geschnitten. Die Decke bleibt
+  gut 4 m unter der ersten Schulter; der Hauptweg darüber ist unverändert (`berg_pruef.py`: 0 verschüttet, 0 ohne Boden).
+- **Wände der Grotte** sind ein eigenes Netz (`FelsGrotte_innen_0_1`, 765 Dreiecke in der sparsamen Fassung), in der sparsamen Fassung
+  dunkel gemalt; am PC rechnet die Sonne den Schatten, dazu sieben warme Lichter an den Laternen (`src/world/pc_light.gd`).
+- **Einbauten** (`berg_grotte_bau.py`): Holztor, Sprungbrett, Laternen, 16 Stalagmiten (fest), 16 Stalaktiten, Kisten und Fässer – als
+  eigenes Netz `BautenGrotte`.
+- **Sichtbarkeit** (`src/world/interior_cull.gd`, Knoten `Grotte/Sichtbarkeit`): Das Spiel rechnet keine Verdeckung. Ist die Kamera in
+  der Grotte, werden die Gürtel 2–7, die Fernform, der Bewuchs, Laub und Wolken ausgeblendet; ist sie weiter als 12 m vom Tor weg,
+  der Inhalt der Grotte samt ihren Wänden. In der Grotte kostet ein Bild damit höchstens 62.000 Dreiecke statt 126.000.
+- **Wasser**: ein Kasten, schräg längs zum Eingangsgang gelegt (`berg_grotte.becken`), der 2 m hinter dem Eingangssims endet – so
+  steht bei Flut kein Wasser im Gang zum Strand.
+- **Kamera**: am Tor ein fester Blick leicht nach unten (`Riff/MundKamera`); in der Grotte ist die Kamera frei.
+- **Riff**: ebene Felsplatte (`berg_weg`, Klotz „Riff“ mit `eben`), Plankensteg, acht Pfähle mit Wimpeln (`berg_hafen.riff`).
+- Stationen: `tools/levelgen/berg/zone_grotte.py` (Gruppen `Grotte` und `Riff`). Texte: `kb_schild_grotte`, `kb_schild_lager`,
+  `kb_schild_riff`, `kb_boss_intro_1–3`, `kb_boss_outro_1–2` – der Boss spricht jetzt von Otter und Papagei.
+
+Prüfung: `tools/tests/berg_grotte_check.tscn` (28 Prüfungen, alle bestanden) – mit der echten Steuerung: vom Strand durch den
+Wasserfall zum Sims gelaufen, Kurbel gedreht (Flut kommt, Flut geht), zu allen drei Simsen geschwommen, durch den überfluteten Gang
+ins Lager getaucht, Truhe geöffnet, bei Ebbe hinunter, durch den Gang gelaufen, mit der Muschel zurück aufs Brett und hinaus an den
+Strand; über den Steg aufs Riff gelaufen, Boss in drei Phasen besiegt. Einzelne Station: `… berg_grotte_check.tscn -- tauchen`.
+Die Ramm-Faust schaltet der Test selbst frei (im Spiel kommt sie von Bruno, Station im Hafen-Test).
+
+Noch offen in Zone 1: weitere Herausforderungen (der Entwurf nennt rund 30 je Gürtel – jetzt sind es 24 Stationen), mehr Gegner.
+
+## Fliegen (26.12.2026)
+
+Auftrag: „ähnlich wie in Yooka-Laylee soll es einen Flug-Skill geben, indem der Hauptcharakter den Vogelfreund an den Krallen packt
+und dieser kräftig mit den Flügeln schlägt, sodass man jede Höhe erreicht, die man haben will.“
+
+- **Steuerung:** In der Luft noch einmal Springen drücken und halten. Halten = steigen (7 m/s, pulsiert im Takt der Flügelschläge),
+  loslassen = sinken (2,2 m/s), Stick = lenken (9 m/s). Ducken = loslassen und stampfen, Angriff = loslassen und picken; danach
+  fängt Odette ihn mit Springen wieder. Am Boden setzt sie ihn sanft ab, im Wasser schwimmt er. Keine Höhengrenze, keine Zeitgrenze
+  (`flight_time_limit = 0`). Alle Werte: `flight_*` in `MovementConfig`.
+- **Figur:** Odette steigt aus dem Rucksack, wird doppelt so groß, packt Marlos Hände mit den Krallen und liegt nach vorn geneigt
+  über ihm wie ein Greifvogel mit Beute; er hängt leicht zurückgelehnt darunter (Animation `Fly`, `tools/blender/helden/clips_fly.py`).
+  Dafür hat Odette im Spielmodell jetzt Bauch, Schwanzfedern und Beine – sie ruhen winzig klein im Rucksack (Knochen `od_low`,
+  `od_leg_r/l`) und kommen nur beim Fliegen heraus. Mehr dazu in `docs/FIGUREN_STAND.md`.
+- **Spiel:** Zustand `Flight` (`src/player/states/flight.gd`), Fähigkeit `flight`. Ist sie freigeschaltet, ersetzt der Flug das
+  Flattern. Die Kamera steigt mit und rückt 3 m weiter weg. Flügelschlag-Geräusch `flap`.
+- **Wo:** Die Fähigkeit ist im Spiel **noch nirgends zu verdienen**. Zum Ausprobieren gibt es die Seite `/flug/`: der Berg mit
+  geschenktem Flug (`GameState.gifts`, kommt nicht in den Speicherstand).
+- Prüfung: `tools/tests/flug_check.tscn` (13 Prüfungen, alle bestanden): ohne Fähigkeit bleibt es beim Flattern; mit ihr 20 m in
+  3,4 s gestiegen, gelenkt, 97 m über dem Start nach 16 s, gesunken, gepickt, wieder gefangen, gestampft, sanft abgesetzt.
 
 ## Gemessen
 
@@ -78,12 +144,16 @@ Noch offen in Zone 1 (Teil B): Gezeitengrotten unter der Bucht, Kapitän Rostzan
 | Lauftest Steg → Gipfel (echte Steuerung) | 321 s, 0 Hänger, 117 von 117 Schrauben |
 | Boden unter dem Weg | 879 Punkte, 0 auffällig |
 | Aufzüge | 7 von 7: mitgefahren und oben ausgestiegen |
-| Browser/Handy, 103 Kamerastandorte entlang des Wegs | höchstens **118.587** Dreiecke und **103** Zeichenaufrufe (Budget 120.000 / 120), im Mittel 88.900 / 49 |
+| Browser/Handy, 124 Kamerastandorte (Weg, Zone 1, Grotte, Riff, Strand mit Blick nach oben) | höchstens **117.465** Dreiecke und **98** Zeichenaufrufe (Budget 120.000 / 120), im Mittel 84.000 / 54; in der Grotte höchstens 61.900 / 61 |
 | PC (Forward+), sechs Ansichten | 2,1–3,3 Mio. Dreiecke, 245–333 Zeichenaufrufe – **nicht auf echter Grafikkarte gemessen** |
-| Modelle | Gelände PC 1,93 Mio. Dreiecke, sparsam 233.000, Fernform 29.500, Lauffläche 364.000 |
-| Web-Paket | `index.pck` 74 MB (vorher 62 MB) |
+| Modelle | Gelände PC 1,97 Mio. Dreiecke, sparsam 237.000, Fernform 30.200, Lauffläche 371.000 |
+| Spielfigur sparsam | 72.400 Dreiecke (vorher 68.100: Odettes Unterleib für den Flug) |
+| Web-Paket | `index.pck` 79 MB, `docs/` 179 MB |
 
-Die Messungen im Browser-Renderer zählen die Umgebung ohne Figur. Der knappste Standort liegt 1.400 Dreiecke unter dem Budget.
+Die Messungen im Browser-Renderer zählen die Umgebung ohne Figur. Der knappste Standort liegt 2.500 Dreiecke unter dem Budget.
+Neu gemessen am 26.12.2026: Standorte am Strand mit ganz nach oben geschwenkter Kamera (10°, weiter geht sie nicht). Vor dem Wasserfall
+lagen sie bei 125.000–131.000 – auch ohne die Grotte, das war vorher nur nie gemessen. Deshalb zeigt die sparsame Fassung nahe
+Sektoren jetzt bis 68 m ausgearbeitet statt bis 78 m (`distance_simple`); damit liegen alle bei höchstens 113.700.
 
 ## Dateien
 
@@ -97,7 +167,10 @@ Die Messungen im Browser-Renderer zählen die Umgebung ohne Figur. Der knappste 
 | `tools/blender/berg/berg_streuung.py` | Bewuchs auf den Grasdecken |
 | `tools/blender/berg/build_berg.py` | baut alles nach `assets/models/berg/` |
 | `tools/blender/berg/berg_orte.py`, `berg_hafen.py` | Orte und Bauteile der Zone 1 (Hafen, Leuchtturm, Wrack, Schraubwichtel) |
-| `tools/levelgen/berg/zone_hafen.py` | Stationen der Zone 1 |
+| `tools/levelgen/berg/zone_hafen.py` | Stationen der Zone 1, Teil A |
+| `tools/blender/berg/berg_grotte.py`, `berg_grotte_bau.py` | Gezeitengrotte: Hohlräume als Abstandsfeld, Wasserkasten, Laternen; Einbauten |
+| `tools/levelgen/berg/zone_grotte.py` | Stationen der Zone 1, Teil B (Grotte und Riff) |
+| `src/world/interior_cull.gd`, `pc_light.gd` | Innenraum: Außenwelt und Inhalt je nach Ort der Kamera ausblenden; Laternenlicht nur am PC |
 | `tools/blender/berg/berg_pruef.py` | prüft Weg und Aufzüge am Entwurf, ohne zu bauen |
 | `tools/levelgen/berg/gen_berg.py`, `berg_look.py` | erzeugen `scenes/levels/berg.tscn` |
 | `src/world/zone_lod.gd` | nahe Sektoren ausgearbeitet, ferne als Fernform (PC 260 m, Browser 78 m) |
@@ -105,13 +178,16 @@ Die Messungen im Browser-Renderer zählen die Umgebung ohne Figur. Der knappste 
 
 ```
 python3 tools/blender/berg/berg_pruef.py     # Entwurf prüfen (40 s)
-python3 tools/blender/berg/build_berg.py     # Gelände, Bauten, Bewuchs (2 Minuten); „bauten“ allein: 10 s
+python3 tools/blender/berg/build_berg.py     # Gelände, Bauten, Bewuchs (2,5 Minuten); „bauten“ allein: 10 s
+                                             # mit Gürtel-Nummern („gelaende 0“) nur zum Ansehen: Fernform, Lauffläche, Bewuchs bleiben dann alt
 python3 tools/levelgen/berg/gen_berg.py      # Szene und tools/tests/berg_weg.txt
 godot --headless --path . --import
 godot --headless --fixed-fps 60 --path . res://tools/tests/berg_lauf.tscn      # Steg → Gipfel
 godot --headless --fixed-fps 60 --path . res://tools/tests/berg_aufzug.tscn    # alle Aufzüge
 godot --headless --path . res://tools/tests/berg_boden.tscn                    # Boden unter dem Weg
-godot --headless --fixed-fps 60 --path . res://tools/tests/berg_hafen_check.tscn   # Zone 1, jede Station
+godot --headless --fixed-fps 60 --path . res://tools/tests/berg_hafen_check.tscn   # Zone 1 Teil A, jede Station
+godot --headless --fixed-fps 60 --path . res://tools/tests/berg_grotte_check.tscn  # Zone 1 Teil B: Grotte und Riff
+godot --headless --fixed-fps 60 --path . res://tools/tests/flug_check.tscn         # Flug-Skill (Trainingsplatz)
 ```
 
 `berg.tscn` wird vollständig erzeugt – nicht von Hand ändern, sondern im Generator.
@@ -125,7 +201,23 @@ godot --headless --fixed-fps 60 --path . res://tools/tests/berg_hafen_check.tscn
 - **Fels-Shader** (`cliff_rock.gdshader`): große Helligkeitsflecken, Felder mit größeren Steinen, dunkle Fugen zwischen Gesteinsbändern –
   alles abschaltbar und in den anderen Leveln aus.
 
+- **Nahe Sektoren in der sparsamen Fassung bis 68 m** statt 78 m (siehe „Gemessen“).
+- **`build_berg.py` mit Gürtel-Nummern** schreibt Fernform, Lauffläche und Bewuchs nicht mehr (vorher überschrieb ein Teil-Lauf sie
+  mit einem Bruchteil – so geschehen am 26.12.2026, vor dem Veröffentlichen bemerkt und ganz neu gebaut).
+- **`m1_check`** brach mit einem Skriptfehler ab – auch im Stand des letzten Commits: Der Test fasste eine Schraube an, die schon mit
+  eingesammelt und weg war. Der Test prüft das jetzt; 23 von 23.
+- `tools/tests/grafik_views` kann Knoten ausblenden (`ohne=Bewuchs,…`), um zu messen, was sie kosten.
+
 ## Offen
+
+- **Wann bekommt man den Flug?** Nicht entschieden. Frei von Anfang an hebelt er jeden Aufstieg und fast jede Station aus.
+- **Flug, was fehlt:** keine eigene Bewegung fürs Zupacken und Absetzen (es wird überblendet); beim Flug durch den Wasserfall und über
+  das Meer hinaus gibt es keine Grenze außer dem Rand der Welt; das Nachschwingen des Rucksacks kann Krallen und Hände um ein paar
+  Zentimeter gegeneinander verschieben; mit Flug lässt sich Rostzange einfach von oben stampfen.
+- **Grotte:** Der Wasserfall verdeckt den Eingang ganz – nur Schild und Laternen zeigen ihn. Fährt die Kamera durch den Wasserfall,
+  ist das Bild einen Moment weiß. Das Bild der Grotte am PC (Schatten, Laternenlicht) ist nur im Software-Renderer angesehen.
+  Von der Sprungmuschel aufs Brett bleiben 1,6 m Luft (die Decke begrenzt den Sprung auf 11,8 m).
+- **Ego-Blick** kann am Fuß einer Wand steiler nach oben schauen als die normale Kamera – dafür ist das Budget nicht gemessen.
 
 - **Scharten sind Gruben:** Wer in einen tiefer liegenden Abschnitt einer Schulter springt (5–16 m), kommt nur über die Kante nach
   unten wieder heraus. Hauptweg und Aufzüge führen nicht hinein. Jede bekommt beim Ausbau ihrer Zone einen Aufstieg.
@@ -133,15 +225,15 @@ godot --headless --fixed-fps 60 --path . res://tools/tests/berg_hafen_check.tscn
 - **Boden im Bergwerk-Gürtel** wirkt aus der Nähe verwaschen (Felstextur zu groß für Laufflächen).
 - **Stegbohlen** leuchten im Browser-Renderer orange.
 - **Aufzug:** Platzhalter-Scheibe; wer unter der absetzenden Plattform steht, wird nicht weggeschoben.
-- Sieben ältere Prüfungen schlagen fehl – auch ohne die Änderungen von heute: `m0_check` (Schleuse bei Flut, Werkstatt, 4 Zahnräder),
+- Sieben ältere Prüfungen schlugen am 26.12.2026 vor Teil B fehl, auch ohne die Änderungen des Tages (danach nicht erneut gelaufen): `m0_check` (Schleuse bei Flut, Werkstatt, 4 Zahnräder),
   `kk2a_check` (Ranken zum Gipfel), `kk2b_check` (Bröckeltritte Terrasse 4), `kk2c_check` (Bröckelplatten, Seequerung). Sie betreffen die
   Moorprobe und die alte Welt 1, nicht den Berg. Ursache noch nicht gesucht.
 - Helden-Modell für das Handy-Budget ist weiter offen.
 - **Alte Texte nennen die Helden noch Rusty und Pip** (80 Zeilen in `data/dialogues.csv`, Sprecher „Pip“). Die neuen Zeilen der Bucht
   sagen Marlo und Odette. Pips Ton („Tschiep!“) passt nicht zu Odette – die alten Zeilen müssen neu geschrieben werden.
-- Bruno nennt Marlo in den neuen Zeilen „alter Freund“; in den alten war er Rustys großer Bruder. Wer Bruno jetzt ist, ist nicht entschieden.
+- Entschieden am 26.12.2026: **Bruno ist Marlos Bruder** (`kb_bruno_1`: „Bruderherz“).
 
 ## Nächster Schritt
 
-K2 Teil B: Gezeitengrotten unter der Bucht (dafür müssen Höhlen in den Berg – das Skulptur-Verfahren kann bisher nur Festes) und
-Kapitän Rostzange. Danach K3: Mühlenterrassen und Gezeitenhalle.
+K3: Mühlenterrassen und Gezeitenhalle. Die Halle ist ein großer Innenraum: Das Verfahren der Grotte (Abstandsfeld, eigenes Netz für
+die Wände, `InteriorCull`) ist dafür da. Vorher klären: wann der Flug freigeschaltet wird.

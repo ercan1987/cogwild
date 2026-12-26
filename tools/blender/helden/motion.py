@@ -34,9 +34,10 @@ def both(name, r, **more):
     return P(**{f"{name}_r": (rx, ry, rz), f"{name}_l": (rx, -ry, -rz)}, **more)
 
 
-# Grundhaltung: Odette sitzt mit angelegten, klein gefalteten Flügeln im Rucksack und schaut an Marlos Kopf vorbei; die Füße stehen (ik)
+# Grundhaltung: Odette sitzt mit angelegten, klein gefalteten Flügeln im Rucksack und schaut an Marlos Kopf vorbei; ihr Unterleib mit Schwanz
+# und Beinen (od_low) ist darin winzig klein versteckt; Marlos Füße stehen (ik)
 REST = P(od_wing_r={"r": (90, 80, 0), "s": (0.3, 0.3)}, od_wing_l={"r": (90, -80, 0), "s": (0.3, 0.3)}, od_head=(0, 0, 28), fore_r=(-12, 0, 0), fore_l=(-12, 0, 0),
-         ik=1, mouth=0.25)
+         od_low={"s": (0.03, 0.03)}, ik=1, mouth=0.25)
 OPEN = P(od_wing_r={"r": (0, 0, 0), "s": (1, 1)}, od_wing_l={"r": (0, 0, 0), "s": (1, 1)})       # Flügel ausgebreitet (wie gebaut)
 
 

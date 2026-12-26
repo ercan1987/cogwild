@@ -12,6 +12,8 @@ var totals: Dictionary = {}
 var max_health: int = START_HEALTH
 var health: int = START_HEALTH
 var abilities: Dictionary = {}
+## Fähigkeiten, die eine Probe-Seite schenkt (z. B. /flug/ den Flug): gelten in jedem Level dieser Sitzung, kommen aber nicht in den Speicherstand.
+var gifts: PackedStringArray = []
 ## Rätselbuch: gefundene Hinweis-IDs; taken: eingesammelte Objekte in nachgeladenen Gebieten (Knotenpfad).
 var journal: PackedStringArray = []
 ## true, während ein Speicherstand eingespielt wird (keine Jingles, Kamerafahrten, Meldungen).
@@ -105,7 +107,8 @@ func is_taken(key: String) -> bool:
 
 ## Für den Speicherstand: Zähler, Fähigkeiten, Rätselbuch, eingesammelte Objekte.
 func snapshot() -> Dictionary:
-	return {"counts": counts.duplicate(), "abilities": abilities.keys(), "journal": Array(journal), "taken": taken.keys()}
+	var earned: Array = abilities.keys().filter(func(a: Variant) -> bool: return not gifts.has(str(a)))
+	return {"counts": counts.duplicate(), "abilities": earned, "journal": Array(journal), "taken": taken.keys()}
 
 
 func apply_snapshot(d: Dictionary) -> void:

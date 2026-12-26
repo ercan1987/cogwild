@@ -28,6 +28,7 @@ var peck_used: bool = false
 var takeoff_y: float = 0.0
 var peak_y: float = 0.0
 var input_locked: bool = false
+var camera_follows_air: bool = false  ## true im Flug: Die Kamera hält die Höhe nicht fest, sondern steigt und sinkt mit
 var carrying: Node3D = null  ## getragener Gegenstand (Carryable) – solange keine Angriffe
 var _spawn: Transform3D
 var _locks: Dictionary = {}

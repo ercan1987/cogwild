@@ -138,7 +138,11 @@ Funken-Ratten im Bergwerk, Bergziegen und Sturmvögel am Grat. Maschinen arbeite
 1. **K1 Rohform:** der ganze Berg begehbar – Hauptweg vom Strand bis zum Gipfel, alle Hallen und Untergrund-Schichten als Räume, Aufzug als Platzhalter. Ziel: Größe, Höhe und Wegführung ablaufen und beurteilen, bevor Details entstehen.
    **Stand 26.12.2026: außen fertig und online (`/berg/`), mit den Erkennungs-Bauteilen je Gürtel. Hallen und Untergrund kommen mit ihren Zonen.**
 2. **K2** Ankunftsbucht & Muschelhafen mit Gezeitengrotten (U1) – vollständig mit allen Stationen.
-   **Stand 26.12.2026: Teil A online – die Bucht mit 15 Stationen, vier Zahnrädern und fünf Schraubwichteln. Teil B (Gezeitengrotten, Kapitän Rostzange) fehlt.**
+   **Stand 26.12.2026: Teil A und Teil B online – die Bucht mit 24 Stationen und sechs Zahnrädern: Ankunft, Hafen, Leuchtturm, Wrack,
+   fünf Schraubwichtel, die Gezeitengrotte hinter dem Wasserfall (Ebbe und Flut per Kurbel, Schmugglerlager) und Kapitän Rostzange auf
+   seinem Riff. Die Grotte ist eine Höhle mit drei Räumen, nicht das ganze Netz U1 aus dem Entwurf.**
+   **Neu am 26.12.2026, nicht im Entwurf: Flug-Skill (Odette trägt Marlo an den Krallen, jede Höhe erreichbar). Gebaut und auf `/flug/`
+   auszuprobieren; wann man ihn bekommt, ist offen – der Entwurf rechnet bisher mit Klettern. Siehe `BERG_STAND.md`.**
 3. **K3** Mühlenterrassen und Gezeitenhalle.
 4. **K4** Wipfelhang und Wichtel-Minenstadt (Bolzos Laden, Aufzug).
 5. **K5** Donnerschlucht und Zahnradhalle.

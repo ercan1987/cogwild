@@ -558,6 +558,13 @@ def make_voices():
 # ================================================================ Soundeffekte
 
 
+def flap_sound(noise):
+    """Ein kräftiger Flügelschlag der großen Odette im Flug: dumpfes Wuschen, das anschwillt und abreißt."""
+    n = int(0.30 * SR)
+    swell = np.sin(np.linspace(0, np.pi, n)) ** 1.6
+    return (noise(0.30, 110, 1300, 0) * 0.9 + noise(0.30, 500, 3200, 0) * 0.25)[:n] * swell * 0.8
+
+
 def sfx_all():
     def sweep(f1, f2, dur, wave="sine", decay=6):
         t = t_arr(dur); f = np.geomspace(f1, f2, len(t)); ph = 2 * np.pi * np.cumsum(f) / SR
@@ -582,6 +589,7 @@ def sfx_all():
     pip = voice_syl(700, "i", 0.12, 1.5, 0.5) * 0.35
     flaps[:len(pip)] += pip
     save("flutter", flaps)
+    save("flap", flap_sound(noise))
     save("land", noise(0.12, 60, 500, 30) * 0.9)
     save("swipe", noise(0.22, 600, 4000, 12) * np.linspace(0.2, 1, int(0.22 * SR)) ** 0.5 * 0.8)
     peck = np.zeros(int(0.45 * SR))

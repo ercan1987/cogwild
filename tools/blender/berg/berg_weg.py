@@ -191,6 +191,10 @@ def buchtklippen():
                       seed=31.0 + k, zweck="bucht")
         KLOETZE.append(klotz)
         BUCHT.append(klotz)
+    rx, rz = (float(F.ufer(160.0)) + 25.0) * math.cos(math.radians(160.0)), (float(F.ufer(160.0)) + 25.0) * math.sin(math.radians(160.0))
+    riff = Klotz("Riff", rx, rz, 14.5, 13.5, 2.4, "rock", seed=41.0, zweck="riff")      # Rostzanges Riff: ebene Felsplatte im Westen (Kampfplatz)
+    riff.eben = True
+    KLOETZE.append(riff)
 
 
 def aufzuege():

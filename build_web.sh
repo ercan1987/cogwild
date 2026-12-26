@@ -21,7 +21,7 @@ sed -i 's|</title>|</title>\n<meta name="claude:search" content="Cogwild – Wel
 rm -f docs/*.import
 # Unterseiten (das Level wählt src/core/boot.gd nach der Adresse): Sie enthalten nur eine kleine index.html, die Spiel und Daten
 # aus dem Hauptordner lädt (<base href="../">). So liegt der große Export nur einmal auf dem Server statt einmal je Unterseite.
-SEITEN="trainingsplatz probe marlo odette helden grafik welt1 berg"
+SEITEN="trainingsplatz probe marlo odette helden grafik welt1 berg flug"
 for s in $SEITEN; do
 mkdir -p "docs/$s"
 rm -f "docs/$s"/index.*

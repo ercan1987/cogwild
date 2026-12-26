@@ -15,6 +15,7 @@ from orte import BARK0, BARK1, GLOW, LEAF0, LEAF1, RED0, RED1, STONE0, STONE1, b
 from pflanzen import lin
 
 import berg_form as F
+import berg_grotte_bau
 import berg_hafen
 import berg_orte
 import berg_weg as W
@@ -461,6 +462,8 @@ def objekte(sparsam, roh):
     rng = np.random.default_rng(5)
     hafen(b, rng)
     berg_hafen.bauten(b)
+    grotte = Build()                                       # eigenes Netz: Das Innere der Grotte wird nur aus der Nähe gezeichnet
+    berg_grotte_bau.bauten(b, grotte)
     schienen(b)
     wasser(falls, teiche)
     wolken(wolke)
@@ -527,6 +530,7 @@ def objekte(sparsam, roh):
             ball(laub, at + [0.3, 0.1, 5.0], 3.2, LEAF0, LEAF1, 6, 10, 0.16, k.seed, 0.3, 0.8)
     uhrturm(b, bl(W.GIPFEL["x"], F.STUFEN[-1].top, W.GIPFEL["z"]), W.GIPFEL["turm"])
     objs = [roh("Bauten", b.data()), roh("Laub", laub.data()), roh("Wasserfall", falls.data()), roh("Teich", teiche.data()), roh("Wolken", wolke.data())]
+    objs.append(roh("BautenGrotte", grotte.data()))
     objs += [roh(name, data, at, dreh) for name, data, at, dreh in DREH]
     objs.append(roh("Hart-colonly", dinge.HARD.data()))
     dinge.LIGHT, dinge.HARD = False, None

@@ -196,6 +196,8 @@ class Klotz:
         return f
 
     def oben(self, x, z):
+        if getattr(self, "eben", False):                   # ganz ebene Platte (Kampfplatz)
+            return self.top + 0.0 * np.asarray(x, float)
         return self.top + wellen(x, z) * (0.6 if self.kind == "grass" else 0.3)
 
     def kasten(self):

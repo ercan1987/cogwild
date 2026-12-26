@@ -4,12 +4,12 @@ extends RefCounted
 ## (entry) und danach laufend (living) und spielt, was hier herauskommt. Die Schwellen dafür stehen als @export am PlayerAnimator.
 
 const LOOPING: Array[StringName] = [
-	&"Idle", &"Crouch", &"Sneak", &"Walk", &"Run", &"Fall", &"Flutter", &"Roll", &"Peck", &"Cheer", &"Swim", &"SwimIdle", &"Dive", &"DiveIdle", &"Torpedo",
+	&"Idle", &"Crouch", &"Sneak", &"Walk", &"Run", &"Fall", &"Flutter", &"Fly", &"Roll", &"Peck", &"Cheer", &"Swim", &"SwimIdle", &"Dive", &"DiveIdle", &"Torpedo",
 	&"Launch", &"Climb", &"ClimbIdle", &"Slide", &"Hang", &"CarryIdle", &"CarryWalk", &"CarryRun", &"Talk", &"TalkOdette",
 ]
 ## Zustände mit genau einer Animation.
 const STATE_ANIMS: Dictionary[StringName, StringName] = {
-	&"Flutter": &"Flutter", &"Salto": &"Salto", &"ClawAttack": &"Claw", &"Roll": &"Roll", &"AirPeck": &"Peck", &"GroundPound": &"Pound", &"Hurt": &"Hurt",
+	&"Flutter": &"Flutter", &"Flight": &"Fly", &"Salto": &"Salto", &"ClawAttack": &"Claw", &"Roll": &"Roll", &"AirPeck": &"Peck", &"GroundPound": &"Pound", &"Hurt": &"Hurt",
 	&"Slide": &"Slide", &"Zipline": &"Hang", &"Torpedo": &"Torpedo", &"RamFist": &"Ram",
 }
 const GROUND: Array[StringName] = [&"Idle", &"Move"]

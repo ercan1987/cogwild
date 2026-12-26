@@ -9,6 +9,7 @@ from scipy import ndimage
 from skimage.measure import marching_cubes
 
 import berg_form as F
+import berg_grotte
 import berg_weg as W
 from felder import smax, smin, step, wobble, wobble3
 
@@ -122,6 +123,12 @@ def felder(g):
         fels[ix, iy, ks] = smin(fels[ix, iy, ks], k, 0.8)
         if gruen:
             gras[ix, iy, ks] = np.minimum(gras[ix, iy, ks], decke(zz, rand - F.LIPPE + 0.5 * am_dach(beule[ix, iy, ks], top2, g.ax[2][ks], g.zelle), top, xs, ys, b.seed))
+    hx0, hx1, hy0, hy1, hz0, hz1 = berg_grotte.rahmen()        # Hohlräume herausschneiden (Gezeitengrotte)
+    ix, iy, ks = _schnitt(g.ax[0], hx0, hx1), _schnitt(g.ax[1], hy0, hy1), _schnitt(g.ax[2], hz0, hz1)
+    if ix is not None and iy is not None and ks is not None:
+        luft = -berg_grotte.feld(g.x[ix], g.y[:, iy], g.z[:, :, ks]).astype(np.float32)
+        fels[ix, iy, ks] = np.maximum(fels[ix, iy, ks], luft)
+        gras[ix, iy, ks] = np.maximum(gras[ix, iy, ks], luft)
     return fels, gras
 
 

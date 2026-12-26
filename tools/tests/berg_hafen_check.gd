@@ -63,7 +63,7 @@ func _run() -> void:
 	p = lv.get_node("Player"); rig = lv.get_node("CameraRig")
 	for e: Node in get_tree().get_nodes_in_group(&"enemy"): e.process_mode = Node.PROCESS_MODE_DISABLED
 	await _wait(1.2)
-	_ok("Zahlen der Welt", GameState.total(&"gear") == 5 and GameState.total(&"wichtel") == 5 and GameState.total(&"screw") >= 140,
+	_ok("Zahlen der Welt", GameState.total(&"gear") == 7 and GameState.total(&"wichtel") == 5 and GameState.total(&"screw") >= 140,
 		"Zahnräder %d, Wichtel %d, Schrauben %d, Schlüssel %d, Ölkannen %d" % [GameState.total(&"gear"), GameState.total(&"wichtel"), GameState.total(&"screw"), GameState.total(&"clock_key"), GameState.total(&"oil_can")])
 	var missing: Array[String] = []
 	var broken: Array[String] = []

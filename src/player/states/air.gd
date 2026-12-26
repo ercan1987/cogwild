@@ -1,6 +1,6 @@
 extends PlayerState
 ## In der Luft: Sprung (mit variablem Jump-Cut), Fallen, Coyote-Sprung.
-## Von hier aus: Flattern, Picken, Bohrer-Stampfer, Landung.
+## Von hier aus: Flattern oder Fliegen, Picken, Bohrer-Stampfer, Landung.
 ## msg: {"jump": true} startet einen Sprung, {"launch": v} einen Spring-Pad-Start mit v m/s,
 ## {"launch_velocity": Vector3, "control_lock": s} einen freien Flug (Fass-Kanone, Seil-Absprung),
 ## {"keep_takeoff": true} setzt die Messung fort.
@@ -60,8 +60,13 @@ func physics_update(delta: float) -> void:
 
 ## Flattern: erneut Springen drücken und halten. Es beginnt, sobald der Aufstieg
 ## langsamer ist als das Flatter-Steigen, damit es den Sprung nie abbremst.
+## Ist die Fähigkeit "flight" freigeschaltet, beginnt stattdessen sofort der Flug (Zustand Flight).
 func _check_flutter() -> void:
 	var p: Player = player
+	if GameState.has_ability(&"flight"):                # mit Flug-Fähigkeit trägt Odette ihn, statt nur zu flattern – beliebig oft
+		if p.consume_jump():
+			machine.transition_to(&"Flight")
+		return
 	if p.flutter_used:
 		return
 	if p.consume_jump():

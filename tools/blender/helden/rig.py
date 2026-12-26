@@ -9,7 +9,8 @@ import limbs
 import pack
 
 OD_SCALE, OD_SEAT, OD_AT, OD_LEAN, OD_CUT = 0.6, 0.97, (0.0, 0.56, 1.435), math.radians(16), 0.66   # Odette: Maßstab, Sitzhöhe (ihre Maße),
-# Lage des Sitzpunkts am Rucksackrand, Neigung nach hinten, darunter wird sie abgeschnitten (steckt im Rucksack)
+# Lage des Sitzpunkts am Rucksackrand, Neigung nach hinten, darunter steckt sie im Rucksack (Knochen od_low)
+OD_HIP, OD_ANKLE = (0.150, 0.010, 0.34), (0.165, 0.004, 0.046)      # Odettes Bein (ihre Maße, x gespiegelt): Ansatz im Bauchgefieder, Fußgelenk
 SIDES = ((-1, "r"), (1, "l"))
 TORSO = (0.42, 0.70, 1.02, 1.42)                      # Höhen der Rumpfgelenke: Becken, Bauch, Brust, Hals
 HIP, KNEE, ANKLE, TOE = (0.26, 0.03, 0.42), (0.285, -0.03, 0.29), (0.30, 0.0, 0.15), (0.32, -0.27, 0.05)       # Bein (x gespiegelt); das Knie steht vor
@@ -53,6 +54,9 @@ def bones():
           "od_crest2": (o(*CREST[1]), o(*CREST[2]), "od_crest1")}
     for s, n in SIDES:
         b |= {f"od_wing_{n}": (o(s * 0.17, 0.05, 1.22), o(s * 0.60, 0.05, 1.25), "od_body"), f"od_tip_{n}": (o(s * 0.60, 0.05, 1.25), o(s * 1.30, 0.05, 1.40), f"od_wing_{n}")}
+    b["od_low"] = (o(0, 0.05, OD_CUT), o(0, 0.05, 0.30), "od_body")      # alles unter dem Rucksackrand: Bauch, Schwanzfedern, Beine
+    for s, n in SIDES:                                # (ruht winzig klein im Rucksack und kommt nur beim Fliegen heraus)
+        b[f"od_leg_{n}"] = (o(s * OD_HIP[0], OD_HIP[1], OD_HIP[2]), o(s * OD_ANKLE[0], OD_ANKLE[1], OD_ANKLE[2]), "od_low")
     for i, n in enumerate(CONTROLS):
         b[n] = ((0.5 + 0.2 * i, -1.0, 1.0), (0.5 + 0.2 * i, -1.0, 1.1), "root")
     return b

@@ -8,6 +8,19 @@ RATIO = {"Marlo_Fell": 0.26, "Marlo_Zeug": 0.20, "Marlo_Hut": 0.15, "Marlo_Haut"
          "Odette_Fell": 0.22, "Odette_Federn": 0.30, "Odette_Fliegt": 0.20, "Odette_Fliegt_Arm": 0.4, "Odette_Haut": 0.6, "Odette_Augen": 0.5, "Odette_Lider": 1.0, "Odette_Zeug": 0.20}
 
 
+# Odettes Unterleib, Schwanz und Beine sieht man nur im Flug und dann aus einigem Abstand: dort bleibt noch weniger.
+HIDDEN = {"Odette_Federn": 0.10, "Odette_Fell": 0.12, "Odette_Haut": 0.15}
+HIDDEN_GROUPS = ("od_low", "od_leg_r", "od_leg_l")
+
+
+def select_hidden(o):
+    bpy.ops.mesh.select_all(action="DESELECT")
+    for g in HIDDEN_GROUPS:
+        if g in o.vertex_groups:
+            o.vertex_groups.active_index = o.vertex_groups[g].index
+            bpy.ops.object.vertex_group_select()
+
+
 def triangles(o):
     o.data.calc_loop_triangles()
     return len(o.data.loop_triangles)
@@ -21,7 +34,13 @@ def thin(o):
         o.select_set(True)
         bpy.context.view_layer.objects.active = o
         bpy.ops.object.mode_set(mode="EDIT")
-        bpy.ops.mesh.select_all(action="SELECT")
+        if o.name in HIDDEN:
+            select_hidden(o)
+            bpy.ops.mesh.decimate(ratio=HIDDEN[o.name])
+            select_hidden(o)
+            bpy.ops.mesh.select_all(action="INVERT")
+        else:
+            bpy.ops.mesh.select_all(action="SELECT")
         bpy.ops.mesh.decimate(ratio=ratio)
         bpy.ops.object.mode_set(mode="OBJECT")
     return before, triangles(o)

@@ -167,6 +167,16 @@
 - `scenes/characters/helden_spiel.tscn` mit `DuoLook`: holt je nach Renderer das volle oder das leichte Modell als Kind „Modell“. Fell: Marlo 28 Schichten am PC, 3 im Browser; Odette 16 am PC, keine im Browser.
 - Fehler unterwegs, behoben: Neben Marlos linkem Auge lag in Spielhaltung ein dunkler Fleck (die Augenhöhle fiel beim Abwickeln auf dieselbe Stelle der Textur wie die Schläfe). Die Augenhöhlen werden jetzt getrennt abgewickelt (`face.socket`, Nummer 7 in `build_marlo.py`); der Bau meldet 0 Flächen mit falscher Texturstelle, auch für die Bühnen-Haltung (dort nur gebaut und geprüft, das freigegebene `marlo.glb` ist unverändert).
 
+**Fliegen: Odette trägt Marlo an den Krallen (26.12.2026)**
+- Auftrag: „ähnlich wie in Yooka-Laylee soll es einen Flug-Skill geben, indem der Hauptcharakter den Vogelfreund an den Krallen packt und dieser kräftig mit den Flügeln schlägt, sodass man jede Höhe erreicht, die man haben will.“ Steuerung, Werte und Tests: `docs/BERG_STAND.md`, Abschnitt „Fliegen“.
+- Neue Animation `Fly` (`tools/blender/helden/clips_fly.py`, 24 Bilder, zweieinhalb Flügelschläge je Sekunde): Odette doppelt so groß (`SIZE`), Flügel um 45 % länger (`WING`), 50° nach vorn geneigt, Beine nach unten und um 60 % gestreckt; Marlo 26° zurückgelehnt, Arme nach oben (um 15 % gestreckt, `ARM`), Hände per IK an ihren Fußgelenken. Gerechnet wird rückwärts: Erst steht fest, wohin Marlos Handgelenke reichen, daraus folgt, wo Odette schwebt (`carry`).
+- Warum diese Haltung: Marlos Arme reichen nicht über den Kopf, und die Hutkrempe (Radius 0,55 m) ist im Weg. Lehnt er sich zurück, liegen die Hände vor der Krempe und zugleich über dem Becken – er hängt im Gleichgewicht. Odette liegt nach vorn geneigt, damit ihre Schwanzfedern über den Hut hinweg zeigen statt durch ihn hindurch.
+- Skelett: drei neue Knochen. `od_low` trägt alles, was unter dem Rucksackrand liegt (Bauch, Schwanzfedern), `od_leg_r` und `od_leg_l` die Beine samt Federhose. In der Grundhaltung ist `od_low` auf 3 % verkleinert (`motion.REST`) – der Unterleib steckt als Punkt im Rucksack; nur `Fly` stellt ihn auf volle Größe. Vorher wurde Odette unter dem Rand abgeschnitten.
+- Dreiecke: PC 313.000 (vorher 272.000), sparsam 72.400 (vorher 68.100). Der versteckte Unterleib ist in der sparsamen Fassung stärker ausgedünnt (`light.HIDDEN`).
+- Prüfbilder: `tools/tests/duo_shots.tscn -- <ordner> weit zeit=0.3 Fly` (weit = Kamera weiter weg, zeit = Zeitpunkt in der Animation); `tools/tests/flug_shots.tscn -- <ordner> berg` (Bilder aus der Spielkamera beim Abheben, Steigen, Sinken). Bild: `docs/konzept/helden_3d/fliegen.jpg`.
+- Geprüft: `Fly` zu vier Zeitpunkten aus drei Richtungen angesehen; Idle, Flutter, Peck, Pound von der Seite und von hinten – der Unterleib bleibt unsichtbar; im Level am Berg im Browser-Renderer und im Web-Build (`/flug/`) geflogen.
+- Offen: keine eigene Bewegung fürs Zupacken und Absetzen; das Nachschwingen des Rucksacks (`SchwingRucksack`, bis 5°) wirkt auch im Flug und kann die Krallen um ein paar Zentimeter von den Händen schieben.
+
 **Als Nächstes**
 - Level-Grafik (sein Auftrag vom 25.12.2026 nach den Animationen): Stand, Entscheidungen und Konzeptbilder stehen in `docs/LEVEL_GRAFIK.md`.
 - Sparsames Modell für Browser/Handy, das ins Budget passt.

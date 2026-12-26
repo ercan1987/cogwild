@@ -11,7 +11,7 @@ extends Resource
 @export var voices_per_speaker: int = 6
 ## Spieler-Zustand -> Geräusch beim Betreten
 @export var state_sfx: Dictionary = {
-	&"Salto": "highjump", &"Flutter": "flutter", &"GroundPound": "pound_start", &"Roll": "roll",
+	&"Salto": "highjump", &"Flutter": "flutter", &"Flight": "flutter", &"GroundPound": "pound_start", &"Roll": "roll",
 	&"AirPeck": "peck", &"ClawAttack": "swipe", &"RamFist": "swipe", &"Swim": "splash", &"Dive": "swim",
 	&"Hurt": "hurt", &"Climb": "tag", &"Zipline": "spring", &"Torpedo": "swim", &"Cannon": "barrel"}
 ## Sammelobjekt -> Geräusch

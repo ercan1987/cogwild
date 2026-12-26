@@ -6,7 +6,7 @@ import numpy as np
 import body
 import limbs
 import pack
-from rig import ANKLE, CREST, HIP, KNEE, SIDES, TAIL_AT, TORSO, side
+from rig import ANKLE, CREST, HIP, KNEE, OD_CUT, SIDES, TAIL_AT, TORSO, side
 from sdf import Points, ell, tube
 
 
@@ -84,7 +84,8 @@ def marlo_part(name, p):
 
 
 def odette_part(name, q):
-    """Odettes Netze (q in ihren eigenen Maßen): Kopf ab dem Hals, Schopf in zwei Gliedern, Flügel ab der Schulter, sonst Körper."""
+    """Odettes Netze (q in ihren eigenen Maßen): Kopf ab dem Hals, Schopf in zwei Gliedern, Flügel ab der Schulter, sonst Körper;
+    was unter dem Rucksackrand liegt (Bauch, Schwanz, Beine), hängt an od_low und den Beinknochen."""
     one = np.ones(len(q))
     if name in ("Odette_Augen", "Odette_Mund", "Odette_Lider"):
         return {"od_head": one}
@@ -97,9 +98,15 @@ def odette_part(name, q):
             w |= {f"od_wing_{n}": wing * (1 - tip) * mine, f"od_tip_{n}": wing * tip * mine}
         return w
     head = step((q[:, 2] - 1.16) / 0.14)
-    w = {"od_head": head, "od_body": 1 - head}
+    low = (q[:, 2] < OD_CUT) * one                    # unter dem Rucksackrand: hart getrennt, damit es sich dort verstecken lässt
+    leg = low * step((0.40 - q[:, 2]) / 0.12) * step((np.abs(q[:, 0]) - 0.03) / 0.07) * (q[:, 1] < 0.20)      # Beine samt Federhose
+    if name == "Odette_Federn":                       # Schwanzfedern gehen nicht mit den Beinen mit
+        leg = leg * 0
+    w = {"od_head": head, "od_body": (1 - head) * (1 - low), "od_low": low * (1 - leg)}
+    for s, n in SIDES:
+        w[f"od_leg_{n}"] = leg * (q[:, 0] * s > 0)
     if name == "Odette_Federn":                       # der Schopf: alles über dem Scheitel, weich vom Ansatz zur Spitze
         d = np.linalg.norm(q - np.array(CREST[0]), axis=1) * (q[:, 2] > 1.3)
         c1, c2 = step((d - 0.04) / 0.10), step((d - 0.20) / 0.16)
-        w = {"od_body": w["od_body"], "od_head": head * (1 - c1), "od_crest1": head * c1 * (1 - c2), "od_crest2": head * c1 * c2}
+        w |= {"od_head": head * (1 - c1), "od_crest1": head * c1 * (1 - c2), "od_crest2": head * c1 * c2}
     return w

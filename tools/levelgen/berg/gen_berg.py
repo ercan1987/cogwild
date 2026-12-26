@@ -62,6 +62,9 @@ import zone_hafen  # noqa: E402
 pruef = zone_hafen.build()                                 # Zone 1: Ankunftsbucht und Muschelhafen
 with open(os.path.join(HERE, "..", "..", "tests", "berg_hafen_orte.json"), "w") as fh:      # Orte der Stationen für tools/tests/berg_hafen_check.gd
     json.dump(pruef, fh, indent=1)
+import zone_grotte  # noqa: E402
+with open(os.path.join(HERE, "..", "..", "tests", "berg_grotte_orte.json"), "w") as fh:     # Zone 1, Teil B: Gezeitengrotte und Rostzanges Riff
+    json.dump(zone_grotte.build(), fh, indent=1)
 oben = F.STUFEN[-1]
 ziel = W.WEG[-1]
 inst("GipfelZahnrad", G + "collectibles/gear.tscn", ".", ziel[0], oben.top + 1.5, ziel[2])
