@@ -10,11 +10,14 @@ var _lift_before: float = 0.0
 var _tilt: Vector2 = Vector2.ZERO          # x = Vorlage, y = Schräglage (Bogenmaß)
 var _facing_before: float = 0.0
 var _rest: Transform3D = Transform3D.IDENTITY
+var _info: LevelInfo
+var _warned: float = -99.0
 
 
 func enter(_msg: Dictionary) -> void:
 	var p: Player = player
 	p.flutter_used = true
+	_info = get_tree().get_first_node_in_group(&"level_info") as LevelInfo
 	p.jump_buffer_t = 0.0
 	p.camera_follows_air = true
 	p.anim.squash(Vector3(0.9, 1.15, 0.9))
@@ -37,11 +40,17 @@ func physics_update(delta: float) -> void:
 	var want: float = -c.flight_sink_speed
 	if p.held(&"jump"):
 		want = c.flight_climb_speed * (1.0 + c.flight_flap_kick * lift)
+	var go: Vector3 = p.move_input * c.flight_speed
+	if _info:
+		go = _fence(go, c)
+		if _info.flight_ceiling > 0.0 and p.global_position.y > _info.flight_ceiling:
+			want = -c.flight_sink_speed
+			_warn()
 	if p.velocity.y > want and p.velocity.y > 0.0:              # Schwung aus dem Sprung klingt von selbst aus
 		p.velocity.y -= c.gravity_up() * delta
 	else:
 		p.velocity.y = move_toward(p.velocity.y, want, c.flight_vertical_accel * delta)
-	p.motor.accelerate_to(p.move_input * c.flight_speed, c.flight_accel, delta)
+	p.motor.accelerate_to(go, c.flight_accel, delta)
 	p.motor.face_towards(p.move_input, delta, c.flight_turn_rate)
 	p.motor.apply_updraft(delta)
 	_swing(delta, c)
@@ -75,6 +84,23 @@ func _swing(delta: float, c: MovementConfig) -> void:
 	var turned: Basis = Basis(Vector3.RIGHT, _tilt.x) * Basis(Vector3.BACK, _tilt.y)
 	var pivot: Vector3 = Vector3(0.0, c.flight_pivot_height, 0.0)
 	p.body.transform = Transform3D(turned, _rest.origin + pivot - turned * pivot)
+
+
+## Weltrand: Draußen trägt der Wind nicht. Was vom Lenken nach außen zeigt, fällt weg, und der Wind schiebt zurück zur Mitte.
+func _fence(go: Vector3, c: MovementConfig) -> Vector3:
+	var at: Vector3 = Vector3(player.global_position.x, 0.0, player.global_position.z)
+	var over: float = at.length() - _info.flight_radius
+	if _info.flight_radius <= 0.0 or over <= 0.0:
+		return go
+	var out: Vector3 = at.normalized()
+	_warn()
+	return go - out * maxf(go.dot(out), 0.0) - out * c.flight_speed * clampf(over / 10.0, 0.0, 1.0)
+
+
+func _warn() -> void:
+	if Time.get_ticks_msec() * 0.001 - _warned > 8.0:
+		_warned = Time.get_ticks_msec() * 0.001
+		EventBus.hud_message.emit("flight_edge")
 
 
 func exit() -> void:

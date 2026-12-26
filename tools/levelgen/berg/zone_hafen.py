@@ -82,7 +82,7 @@ def ankunft():
     # Belohnung für alle fünf Wichtel: Zahnrad neben dem Bürgermeister
     x, y, z = O.strand(96.5, 13.0)
     inst("WichtelZahnrad", GEAR, Z, x, y + 1.3, z, 0, HIDDEN + "showcase = 2.5\nquip_ids = PackedStringArray(\"kb_muschel_dank\")\n")
-    script_node("AlleWichtel", "res://src/puzzles/collect_goal.gd", Z, 'kind = &"wichtel"\n')
+    script_node("AlleWichtel", "res://src/puzzles/collect_goal.gd", Z, f'members = {paths(*[f"../Wichtel{k}" for k in range(1, 6)])}\n')      # die fünf der Bucht (weiter oben gibt es eigene)
     zaehler("WichtelZaehler", ["AlleWichtel"], "WichtelZahnrad")
 
 

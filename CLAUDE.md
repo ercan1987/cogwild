@@ -6,9 +6,10 @@ Vollständige Design-Referenz: `docs/COGWILD_SPEC_V2.md`.
 
 ## Technische Leitplanken (NICHT verhandelbar)
 - **Engine:** Godot 4 (exakte Version aus `project.godot` beachten — keine APIs aus fremden Versionen raten).
-- **Plattformen (Entscheidung Dez. 2026):** PC-Spiel steht im Vordergrund (Renderer `forward_plus`: Schatten, SSAO, SSIL, Glow, MSAA 4×, später Fell-Shader). Browser und Handy sind eine vereinfachte Fassung mit `gl_compatibility` (`rendering_method.web`/`.mobile`). Level bleiben für alle Fassungen gleich; die PC-Aufwertung macht das Autoload `Device`.
+- **Plattformen (Entscheidung 26.12.2026):** Ziel sind **PC, PS5 und Switch 2**. Der Browser ist nur das Testfenster (schnell und überall ausprobieren), kein Ziel für sich. Renderer: `forward_plus` (PC, später Konsolen), im Browser `gl_compatibility`. Level bleiben für alle Fassungen gleich.
+- **Qualitätsstufen:** Was gezeichnet wird, bestimmt nicht mehr der Renderer, sondern die Stufe im Autoload `Graphics` (`src/core/graphics.gd`, Stufen als `GraphicsPreset` in `resources/graphics/`): **Sparsam** (ausgedünnte Modelle – der bisherige Browser-Stand), **Mittel**, **Hoch** (volle Modelle, der bisherige PC-Stand), **Ultra**. Wählbar im Einstellungsmenü (Autoload `SettingsMenu`: Esc, P oder Start; am Handy Knopf oben), gespeichert in `user://settings.cfg`; zum Testen `?grafik=0…3` im Browser oder das Argument `grafik=0…3`. Neue Entscheidungen „volles oder sparsames Modell“ immer über `Graphics.simple()` treffen, nie über den Renderer; nur was am Shader hängt (Fell, SSAO), fragt `Graphics.forward()`.
 - **Sprache:** Strikt typisiertes GDScript (`var x: float = 0.0`, `func foo() -> void:`). Keine GDExtensions, kein C#, keine externen Plugins mit nativem Code.
-- **Performance-Budget (Browser/Handy, vereinfachte Fassung):** Max. 120.000 Dreiecke für die Umgebung (am 25.12.2026 von 60.000 angehoben), max. 120 Draw Calls pro Frame, 1 DirectionalLight, Vertex-Colors + 128px-Texturen, farbiger Distanznebel.
+- **Performance-Budget (Stufe Sparsam – Browser am Handy):** Max. 120.000 Dreiecke für die Umgebung (am 25.12.2026 von 60.000 angehoben), max. 120 Draw Calls pro Frame, 1 DirectionalLight, Vertex-Colors + 128px-Texturen, farbiger Distanznebel.
 - **Audio (Web-Export):** Keine riskanten Multi-Track-Sync-Hacks ohne Browser-Test. Zonen-Musik nutzt sauberes Crossfading (`AudioStreamPlayer` A/B-Deck) oder im Browser verifiziertes `AudioStreamSynchronized`.
 
 ## Goldene Regeln für Claude (Anti-Chaos-Protokoll)
@@ -106,6 +107,12 @@ draußen den Inhalt – das Spiel rechnet keine Verdeckung, ohne das sprengt jed
 (`scenes/gameplay/world/cave_curtain.tscn`, löst sich beim Näherkommen auf). Licht nur am PC: `PcLight`. `build_berg.py` immer ganz laufen
 lassen (mit Gürtel-Nummern nur zum Ansehen). Budget messen: `tools/tests/grafik_views` (wartet je Standort 0,6 s, bis die Nah/Fern-Umschalter fertig sind –
 ohne das Warten misst man zu günstig). Tests der Zone 1: `berg_hafen_check`, `berg_grotte_check`; Flug: `flug_check`.
+Seit 26.12.2026 (Fehlersuche mit dem Flug): **Alles Massive ist fest.** Bauteile der Bauten werden von selbst zur Stoßfläche (`Build.auto`, `dinge.massiv`:
+kein Seil, kein Stoff); was nicht fest sein darf, baut man mit `b.auto = False` (Schienen der Aufzüge). `tools/tests/berg_fest_check` vergleicht
+Sichtbares mit Stoßflächen (braucht einen echten Renderer). Jede Scharte hat auf einer Seite eine Rampe hinaus (`Stufe.rampe`, Test `berg_scharten`).
+Flug: `LevelInfo.flight_radius` und `flight_ceiling` begrenzen die Welt. Erste Füllung aller Schultern: `tools/levelgen/berg/zone_schultern.py`
+(Schraubenspuren, Wichtel je Schulter → Zahnrad über `CollectGoal.members`, Käfernester, Kisten, Sprungpilze in den Scharten; `FarHide` blendet
+Stationen in der Ferne aus). `berg_fuell_check` prüft jeden Ort; was verbaut ist oder schwebt, kommt in `fuell_aus.json` und entfällt.
 Die Helden heißen Marlo und Odette – neue Texte nie mit Rusty oder Pip schreiben.
 
 ## Web-Build

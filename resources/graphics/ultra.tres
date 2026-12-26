@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GraphicsPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/core/graphics_preset.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title_id = "ui_quality_3"
+hint_id = "ui_quality_hint_3"
+full_models = true
+detail_range = 1.6
+full_plants = true
+plants = 1.0
+shadows = 2
+msaa = 2
+lights = true
+post = true
+indirect = true

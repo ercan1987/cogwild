@@ -25,7 +25,7 @@ class Zone:
 
 
 func _ready() -> void:
-	_distance = distance_pc if RenderingServer.get_current_rendering_method() == "forward_plus" else distance_simple
+	_distance = Graphics.detail(distance_pc, distance_simple)
 	var far_root: Node = get_node_or_null(far)
 	if far_root:
 		for mesh: MeshInstance3D in far_root.find_children("Fern_*", "MeshInstance3D", true, false):

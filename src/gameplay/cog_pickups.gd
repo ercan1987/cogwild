@@ -20,7 +20,7 @@ func _ready() -> void:
 	var root: Node = get_node_or_null(model)
 	if root == null or pickup == null:
 		return
-	var simple: bool = RenderingServer.get_current_rendering_method() != "forward_plus"
+	var simple: bool = Graphics.simple()
 	var disc: QuadMesh = QuadMesh.new()
 	disc.size = Vector2(glow_size, glow_size)
 	var body: Material = material

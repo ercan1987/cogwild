@@ -143,6 +143,7 @@ func _run() -> void:
 	_ok("Optionen: öffnen, Kamera schneller stellen, daneben tippen schließt", opened and faster and not tc.settings.open)
 	DirAccess.remove_absolute(TouchSettings.PATH)
 	# Handy-Leistungsprofil: 3D-Auflösung runter, kein MSAA
+	Graphics.level = 0                                         # Handy-Profil gilt für die sparsame Stufe (Standard im Browser)
 	Device.apply_mobile()
 	_ok("Handy-Profil: 3D-Auflösung skaliert, kein MSAA, 60 fps", get_tree().root.scaling_3d_scale < 0.95 and get_tree().root.msaa_3d == Viewport.MSAA_DISABLED and Engine.max_fps == 60,
 		"3D %.0f%%" % (get_tree().root.scaling_3d_scale * 100.0))

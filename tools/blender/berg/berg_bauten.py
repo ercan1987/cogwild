@@ -447,23 +447,47 @@ def palme(b, laub, at, seed, hoch=7.5):
     b.solid = False
 
 
+def aufzug(sparsam=False):
+    """Aufzugkorb (eigenes kleines Modell, Ursprung in der Mitte der Standfläche): Holzplattform mit Messingrand, darunter der
+    Kessel mit Zahnkranz, rechts und links ein Laternenpfosten. Oben offen – er fährt unter dem Ausleger der Schienen hindurch."""
+    b, n = Build(), (8 if sparsam else 14)                 # sparsam: weniger Ecken, kein Zahnkranz, keine Laternen (rund 150 statt 1.100 Dreiecke)
+    b.lathe([(0.0, 0.0), (2.18, 0.0), (2.3, -0.10), (2.3, -0.34), (1.9, -0.5), (0.0, -0.5)], n, WOOD1, WOOD0)
+    for k in range(-3, 4):                                    # Fugen der Bohlen
+        b.box((0.0, k * 0.62, 0.005), (4.2 * math.sqrt(max(1.0 - (k * 0.62 / 2.2) ** 2, 0.05)), 0.05, 0.012), WOOD0 * 0.6)
+    b.lathe([(2.2, -0.02), (2.38, -0.02), (2.38, 0.14), (2.2, 0.14)], n, BRASS0, BRASS1, 1.0)
+    b.lathe([(1.5, -0.5), (1.25, -1.05), (0.55, -1.5), (0.0, -1.6)], n - 2, BRASS0, BRASS1, 1.0)
+    if sparsam:
+        return b.data()
+    b.push((0, 0, -0.78))
+    b.cog(1.75, 14, 0.22, BRASS0, BRASS1, simple=True)
+    b.pop()
+    for seite, dreh in ((2.0, np.pi), (-2.0, 0.0)):
+        b.push((0.0, seite, 0.0), yaw=dreh + np.pi / 2)
+        dinge.lantern(b)
+        b.pop()
+    return b.data()
+
+
 def schienen(b):
-    """Führung der Aufzüge: zwei Messingschienen an der Wand vom unteren zum oberen Halt, oben ein Ausleger mit Rad."""
+    """Führung der Aufzüge: zwei Messingschienen an der Wand vom unteren zum oberen Halt, oben ein Ausleger mit Rad.
+    Nicht fest: Die Plattform fährt mit der Figur unter dem Rad hindurch."""
+    selbst, b.auto = b.auto, False
     for a in W.AUFZUEGE:
         st = F.STUFEN[a["stufe"]]
         unten, oben = bl(a["x"], a["y0"] - 1.0, a["z"]), bl(a["x"], a["y1"] + 3.2, a["z"])
         quer = np.array([math.sin(math.radians(a["winkel"])), math.cos(math.radians(a["winkel"])), 0.0])
         for seite in (-2.7, 2.7):
-            b.tube([unten + quer * seite, oben + quer * seite], [0.13, 0.13], 5, BRASS0, BRASS1)
-        b.tube([oben - quer * 2.7, oben + quer * 2.7], [0.16, 0.16], 5, BRASS0, BRASS1)
+            b.tube([unten + quer * seite, oben + quer * seite], [0.20, 0.20], 6, BRASS0, BRASS1)
+        b.tube([oben - quer * 2.7, oben + quer * 2.7], [0.22, 0.22], 6, BRASS0, BRASS1)
         ix, iz = st.punkt(a["winkel"], -1.5, st.top)
         innen = bl(ix, a["y1"] + 3.2, iz)
         for seite in (-2.7, 2.7):
-            b.tube([oben + quer * seite, innen + quer * seite - [0, 0, 3.4]], [0.12, 0.12], 5, BRASS0, BRASS1)
+            b.tube([oben + quer * seite, innen + quer * seite - [0, 0, 3.4]], [0.16, 0.16], 5, BRASS0, BRASS1)
         if not dinge.LIGHT:
             b.push(oben, yaw=-math.radians(a["winkel"]), roll=np.pi / 2)
             b.cog(1.3, 12, 0.2, BRASS0, BRASS1)
             b.pop()
+    b.auto = selbst
 
 
 def objekte(sparsam, roh):
@@ -471,6 +495,7 @@ def objekte(sparsam, roh):
     dinge.LIGHT, dinge.HARD = sparsam, Build()
     DREH.clear()
     b, laub, falls, teiche, wolke = Build(), Build(), Build(), Build(), Build()
+    b.auto = True                                          # mit dem Flug kommt man überallhin: Alles Massive ist fest (Dächer, Plattformen, Türme)
     rng = np.random.default_rng(5)
     hafen(b, rng)
     berg_hafen.bauten(b)

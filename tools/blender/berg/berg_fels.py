@@ -61,6 +61,13 @@ def am_dach(feld, top2, ax, zelle):
     return np.take_along_axis(feld, k[:, :, None], axis=2)
 
 
+def _weiten(maske):
+    """Maske um eine Zelle in jede Richtung erweitern."""
+    out = maske.copy()
+    out[1:, :] |= maske[:-1, :]; out[:-1, :] |= maske[1:, :]; out[:, 1:] |= maske[:, :-1]; out[:, :-1] |= maske[:, 1:]
+    return out
+
+
 def _schnitt(ax, lo, hi):
     a, b = int(np.searchsorted(ax, lo)), int(np.searchsorted(ax, hi, side="right"))
     return slice(a, b) if b > a else None
@@ -89,7 +96,10 @@ def felder(g):
         top = top2[:, :, None]
         fels[:, :, ks] = smin(fels[:, :, ks], smax(f3 + beule[:, :, ks], zz - (top - (0.35 if gruen else 0.0)), 0.6), 0.8)
         if gruen:
-            gras[:, :, ks] = np.minimum(gras[:, :, ks], decke(zz, f2[:, :, None] - F.LIPPE + am_dach(beule[:, :, ks], top2, g.ax[2][ks], g.zelle), top, x2, y2, 3.0 * st.i))
+            lage = decke(zz, f2[:, :, None] - F.LIPPE + am_dach(beule[:, :, ks], top2, g.ax[2][ks], g.zelle), top, x2, y2, 3.0 * st.i)
+            gx, gy = np.gradient(top2, g.zelle)                # an den Stufen der Scharten stünde das Gras als grüne Wand: dort bleibt Fels
+            steil = _weiten(np.hypot(gx, gy) > 1.0)
+            gras[:, :, ks] = np.minimum(gras[:, :, ks], np.where(steil[:, :, None], 9.0, lage))
     for b in W.ANBAUTEN + W.KLOETZE:
         bx0, bx1, bz0, bz1, by0, by1 = b.kasten()
         if bx0 > box[1] or bx1 < box[0] or bz0 > box[3] or bz1 < box[2] or by0 > box[5] or by1 < box[4]:

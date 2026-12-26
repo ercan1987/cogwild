@@ -56,7 +56,7 @@ func _run() -> void:
 	for e: Node in get_tree().get_nodes_in_group(&"enemy"): e.process_mode = Node.PROCESS_MODE_DISABLED
 	await _wait(1.2)
 	GameState.unlock(&"ram_fist", false)      # die Kurbel und die Truhe brauchen Brunos Ramm-Faust (Station "bruno" im Hafen-Test)
-	_ok("Zahlen der Welt", GameState.total(&"gear") == 7, "Zahnräder %d, Schrauben %d, Schlüssel %d, Ölkannen %d, Roboter %d" % [GameState.total(&"gear"),
+	_ok("Zahlen der Welt", GameState.total(&"gear") == 13, "Zahnräder %d, Schrauben %d, Schlüssel %d, Ölkannen %d, Roboter %d" % [GameState.total(&"gear"),
 		GameState.total(&"screw"), GameState.total(&"clock_key"), GameState.total(&"oil_can"), GameState.total(&"robot")])
 	var missing: Array[String] = []
 	var broken: Array[String] = []

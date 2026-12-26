@@ -157,6 +157,54 @@ und dieser kräftig mit den Flügeln schlägt, sodass man jede Höhe erreicht, d
   3,4 s gestiegen, gelenkt (Pendel 12° nach vorn, 14° Schräglage in der Kurve), 106 m über dem Start nach 16 s, gesunken im
   Gleitflug, gepickt, wieder gefangen, gestampft, sanft abgesetzt (`FlyLand`), danach steht die Figur wieder gerade.
 
+## Fehlersuche, Grafik-Stufen und erste Füllung (26.12.2026)
+
+Auftrag: „Fliegen funktioniert nun wunderbar. Wir müssen nun nur noch das Level von Fehlern bereinigen, auch was das Leveldesign
+angeht, und das Level auffüllen. Wir streben PC, PS5 und Switch 2 an und nicht unbedingt Browser – der ist eingebaut, damit wir
+schnell und überall testen können. Die Grafikeinstellungen kann man ja wie in Yooka-Laylee vorab in den Einstellungen ändern.“
+
+**Wie gesucht wurde** (er hat keine einzelnen Fehler genannt):
+
+- `tools/tests/berg_fest_check` vergleicht je Meter, was man sieht, mit dem, worauf man steht (Strahlen von oben durch alle
+  sichtbaren Netze und alle Stoßflächen; braucht einen echten Renderer: `--rendering-driver opengl3` oder `vulkan`).
+- Rundflug: je Schulter acht Bilder von außen (`/tmp`-Liste, 56 Bilder), von mir einzeln angesehen.
+
+**Gefunden und behoben:**
+
+| Fehler | Ursache | Behebung |
+| --- | --- | --- |
+| Man fiel durch Dächer, Baumhäuser, Mühlen, den Leuchtturm, die Gipfeluhr (445 m² ohne Stoßfläche) | Nur einzeln markierte Bauteile waren fest – mit dem Flug kommt man überallhin | Alles Massive ist von selbst fest (`Build.auto`, `dinge.massiv`); Rest 58 m², davon drehende Teile (Mühlenflügel, Wandräder) und Palmkronen mit Absicht |
+| Grüne „Glaswände“ neben den Scharten | Die Grasdecke stand an den Stufen der Scharten senkrecht | Kein Gras, wo die Oberkante steiler als 45° ist |
+| Scharten waren Gruben (21 Stück, 5–16 m tief) | Beide Seiten Felsstufen | Jede hat auf der breiteren Seite eine Rampe mit 30° (`Stufe.rampe`); Test `berg_scharten`: aus allen 21 führt ein begehbarer Weg |
+| Rand des Meers aus der Höhe sichtbar | Meer nur 1,8 km breit, Kamera sah 600 m weit | Meer bis 6,4 km, Sichtweite 3,2 km, Himmel unter dem Horizont in der Farbe des fernen Meers |
+| In einer Wolke war das Bild eine einzige Fläche | Wolken sind feste Körper | Sie lösen sich im Punktraster auf, wenn die Kamera näher als 34 m kommt |
+| Man konnte endlos aufs Meer hinaus und nach oben fliegen | keine Grenze | Ab 270 m von der Mitte und über 460 m drückt der Wind zurück, Odette sagt Bescheid (`LevelInfo.flight_radius`, `flight_ceiling`) |
+| Aufzug war eine weiße Scheibe an Haarlinien | Platzhalter | Korb aus Holz und Messing mit Kessel, Zahnkranz und zwei Laternen (`berg_bauten.aufzug`), kräftigere Schienen |
+| Zahnrad für die Wichtel der Bucht | Ziel zählte alle Wichtel der Welt | `CollectGoal.members`: genau die fünf der Bucht |
+
+**Grafik-Stufen** (Ziel PC, PS5, Switch 2; Browser = Testfenster): Autoload `Graphics`, vier Stufen in `resources/graphics/`.
+Menü mit Esc, P oder Start (am Handy Knopf „Menü“ oben): Stufe, 3D-Auflösung, Bildrate; „Übernehmen“ lädt das Level neu.
+
+| Stufe | Modelle | Pflanzen | ausgearbeitet bis | Schatten | Dreiecke im Browser-Renderer (Beispiel) |
+| --- | --- | --- | --- | --- | --- |
+| Sparsam (Standard im Browser) | ausgedünnt | 9.200 | 60 m | einfach | 90.000–113.000 |
+| Mittel | ausgedünnt | 24.900 | 96 m | einfach, Laternenlicht | 145.000–158.000 |
+| Hoch (Standard am PC) | voll | 67.300 | 260 m | weich | 1,0–1,2 Mio. |
+| Ultra | voll | 67.300 | 416 m | weich | nicht gemessen |
+
+Das Budget (120.000 Dreiecke, 120 Zeichenaufrufe) gilt nur für Sparsam. Test: `grafik_check` (7 Prüfungen).
+**Im Browser gibt es nur Sparsam und Mittel:** Die vollen Modelle sind nicht im Web-Paket (es läge sonst über den 100 MB, die GitHub
+je Datei erlaubt). Hoch und Ultra sind im Browser-Renderer nur lokal gemessen (Tabelle), nicht auf der Testseite wählbar.
+
+**Erste Füllung der Schultern** (`tools/levelgen/berg/zone_schultern.py`, Gruppen `Schulter0`–`Schulter5`): Vorher lag über der Bucht
+nichts außer dem Hauptweg. Jetzt je Schulter Schraubenspuren rundherum (238 Schrauben), Schraubwichtel (23; alle einer Schulter =
+Zahnrad am Ankunftsplatz des Wegs, sechs Zahnräder), Rostkäfer-Nester (9, Lohn Honig), Kisten (14 Stapel), Schmetterlinge; in den
+Scharten Sprungpilze an der Felsstufe mit Schraubensäule und Honig oder Ölkanne oben auf der Kante (10). Die Welt hat jetzt 13
+Zahnräder, 28 Wichtel und 532 Schrauben. Stationen blenden sich ab 50 m aus (`FarHide`).
+`berg_fuell_check` prüft alle 339 Orte (auf dem Boden, nichts im Weg), die Wichtel-Kette und einen Sprungpilz mit der echten
+Steuerung; 35 Orte fielen dabei durch (im Fels, in der Luft über einer Kante) und stehen in `fuell_aus.json`.
+**Das ist Füllung aus dem Baukasten, keine der rund 30 eigenen Herausforderungen je Gürtel aus dem Entwurf** – die kommen mit K3–K8.
+
 ## Gemessen
 
 | Was | Wert |
@@ -164,13 +212,13 @@ und dieser kräftig mit den Flügeln schlägt, sodass man jede Höhe erreicht, d
 | Lauftest Steg → Gipfel (echte Steuerung) | 321 s, 0 Hänger, 117 von 117 Schrauben |
 | Boden unter dem Weg | 879 Punkte, 0 auffällig |
 | Aufzüge | 7 von 7: mitgefahren und oben ausgestiegen |
-| Browser/Handy, 131 Kamerastandorte (Weg, Zone 1, Grotte, Tor, Riff, Strand mit Blick nach oben) | höchstens **114.282** Dreiecke und **103** Zeichenaufrufe (Budget 120.000 / 120), im Mittel 83.700 / 60; in der Grotte höchstens 61.800 / 62 |
+| Stufe Sparsam (Browser/Handy), 211 Kamerastandorte (Weg, Zone 1, Grotte, Tor, Riff, Strand mit Blick nach oben, Rundflug um alle Schultern, Stationen der Füllung) | höchstens **119.829** Dreiecke und **113** Zeichenaufrufe (Budget 120.000 / 120), im Mittel 87.900 / 63. **Knapp:** Der engste Standort (Schulter 2 beim Aufzug) schwankt je nach Stand der Aufzüge und Käfer um einige Tausend. Nahe Sektoren dafür nur noch bis 60 m ausgearbeitet, sparsamer Aufzugkorb (250 statt 1.100 Dreiecke) |
 | PC (Forward+), sechs Ansichten | 2,1–3,3 Mio. Dreiecke, 245–333 Zeichenaufrufe – **nicht auf echter Grafikkarte gemessen** |
 | Modelle | Gelände PC 1,97 Mio. Dreiecke, sparsam 237.000, Fernform 30.200, Lauffläche 371.000 |
 | Spielfigur sparsam | 72.400 Dreiecke (vorher 68.100: Odettes Unterleib für den Flug) |
 | Web-Paket | `index.pck` 79 MB, `docs/` 179 MB |
 
-Die Messungen im Browser-Renderer zählen die Umgebung ohne Figur. Der knappste Standort liegt 5.700 Dreiecke unter dem Budget.
+Die Messungen im Browser-Renderer zählen die Umgebung ohne Figur.
 
 **Berichtigung vom 26.12.2026 (Feinschliff):** Die Zahl 117.465 / 98 aus Teil B war zu günstig gemessen. Das Messwerkzeug wartete
 nach dem Umsetzen der Kamera nur vier Bilder; die Nah/Fern-Umschalter arbeiten aber im Takt von 0,2–0,25 s und hatten oft noch
@@ -247,8 +295,13 @@ godot --headless --fixed-fps 60 --path . res://tools/tests/flug_check.tscn      
   ein – im dunklen Gang kaum zu sehen, aber nicht gemessen. Der Inhalt der Grotte erscheint erst, wenn die Kamera im Gang ist.
 - **Ego-Blick** kann am Fuß einer Wand steiler nach oben schauen als die normale Kamera – dafür ist das Budget nicht gemessen.
 
-- **Scharten sind Gruben:** Wer in einen tiefer liegenden Abschnitt einer Schulter springt (5–16 m), kommt nur über die Kante nach
-  unten wieder heraus. Hauptweg und Aufzüge führen nicht hinein. Jede bekommt beim Ausbau ihrer Zone einen Aufstieg.
+- **Fehlersuche, was bleibt:** Mühlenflügel, Wandräder und Palmkronen sind nicht fest (drehen sich oder sollen es nicht sein);
+  Laub der Riesenbäume ist nicht fest; fünf kleine Stellen an Bauten (3–8 m²) ohne Stoßfläche. Die Prüfung arbeitet von oben –
+  senkrechte Wände ohne Stoßfläche findet sie nicht. PS5 und Switch 2: Godot hat dafür keine eigenen Exportvorlagen; man braucht
+  die Freigabe der Hersteller und Vorlagen eines Portierers (Stand Dez. 2026: W4 Games hat seine an die Godot Foundation gegeben,
+  kostenlos geplant ab 2027; für Switch noch in Klärung).
+- **Füllung:** Auf den schmalen Schultern 4–6 stehen nur drei Wichtel und ein Nest. Käfer, Kisten und Pilze sind dieselben wie in
+  der Bucht – noch keine eigenen Gegner oder Bauten je Gürtel.
 - **PC-Leistung:** 2–3 Mio. Dreiecke je Ansicht sind ungemessen. Stellschraube: `distance_pc` in `ZoneLod`.
 - **Boden im Bergwerk-Gürtel** wirkt aus der Nähe verwaschen (Felstextur zu groß für Laufflächen).
 - **Stegbohlen** leuchten im Browser-Renderer orange.
@@ -263,5 +316,6 @@ godot --headless --fixed-fps 60 --path . res://tools/tests/flug_check.tscn      
 
 ## Nächster Schritt
 
-K3: Mühlenterrassen und Gezeitenhalle. Die Halle ist ein großer Innenraum: Das Verfahren der Grotte (Abstandsfeld, eigenes Netz für
-die Wände, `InteriorCull`) ist dafür da. Vorher klären: wann der Flug freigeschaltet wird.
+K3: Mühlenterrassen und Gezeitenhalle – eigene Stationen für den zweiten Gürtel (Wasser umleiten, auf Mühlenflügeln fahren; die Flügel
+drehen sich schon, sind aber nicht fest). Annahme seit 26.12.2026, von ihm nicht widersprochen: Der Flug ist die Belohnung am Gipfel,
+das Level muss ohne ihn spielbar sein.

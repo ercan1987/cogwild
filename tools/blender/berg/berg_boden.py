@@ -27,7 +27,7 @@ def strand(zelle, halb=216.0, fern=(300.0, 520.0)):
     return v, f[F.STUFEN[0].fuss(mitte[:, 0], -mitte[:, 1]) > -(zelle + 3.5)]
 
 
-def meer(zelle, halb=230.0, fern=(320.0, 520.0, 900.0)):
+def meer(zelle, halb=230.0, fern=(320.0, 520.0, 900.0), weit=6400.0):
     """Meer auf Höhe 0: (Punkte, Vierecke, Tiefe 0..1, Ufernähe 0..1). Flächen ganz über Land entfallen."""
     ax = _achse(zelle, halb, fern)
     x, y = np.meshgrid(ax, ax, indexing="ij")
@@ -35,7 +35,16 @@ def meer(zelle, halb=230.0, fern=(320.0, 520.0, 900.0)):
     tiefe = np.clip(-grund, 0, 3.0)
     v, f = _netz(ax, ax, np.zeros(x.shape))
     f = f[(grund.ravel()[f] < 0.35).any(axis=1)]
-    return v, f, (tiefe / 3.0).ravel(), (1 - np.clip(tiefe * 3.4 / 2.4, 0, 1)).ravel()
+    tief, ufer = (tiefe / 3.0).ravel(), (1 - np.clip(tiefe * 3.4 / 2.4, 0, 1)).ravel()
+    # Bis zum Horizont: vier große Flächen um das Gitter herum, knapp darunter (aus 360 m Höhe sah man sonst den Rand des Meers)
+    i, o, n = ax[-1] - 30.0, weit, len(v)
+    ring = np.array([(-i, -i), (i, -i), (i, i), (-i, i), (-o, -o), (o, -o), (o, o), (-o, o)], float)
+    v = np.vstack([v, np.column_stack([ring, np.full(8, -0.3)])])
+    aussen = np.array([(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)]) + n
+    a0, b0, c0 = v[f[0, 0]], v[f[0, 1]], v[f[0, 2]]
+    if np.cross(b0 - a0, c0 - a0)[2] * np.cross(v[aussen[0, 1]] - v[aussen[0, 0]], v[aussen[0, 2]] - v[aussen[0, 0]])[2] < 0:
+        aussen = aussen[:, ::-1]                               # gleiche Drehrichtung wie das Gitter
+    return v, np.vstack([f, aussen]), np.concatenate([tief, np.ones(8)]), np.concatenate([ufer, np.zeros(8)])
 
 
 def lauf(zelle=3.0):

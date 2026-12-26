@@ -31,6 +31,19 @@ def lean_at(lean, z):
     return np.column_stack([dx * t, dy * t, np.zeros(np.size(t))]) if np.ndim(z) else np.array([dx * float(t), dy * float(t), 0.0])
 
 
+def massiv(v, breit=0.6, dick=0.06):
+    """Ist dieses Bauteil etwas, worauf man stehen oder wogegen man laufen kann? Gemessen an seinen Hauptachsen (Lage egal):
+    Die zweitgrößte Ausdehnung muss mindestens `breit` sein (sonst ist es ein Seil, eine Stange, ein Pfosten), die kleinste
+    mindestens `dick` (sonst ist es Stoff: Fahne, Wimpel, Segel)."""
+    v = np.asarray(v, float)
+    if len(v) < 4:
+        return False
+    w = v - v.mean(axis=0)
+    _u, _s, vt = np.linalg.svd(w, full_matrices=False)
+    e = np.sort(np.ptp(w @ vt.T, axis=0))[::-1]
+    return e[1] >= breit and e[2] >= dick
+
+
 class Build(Shape):
     """Shape mit Lage: push() verschiebt und dreht alles, was danach hinzukommt, bis pop()."""
 
@@ -38,6 +51,7 @@ class Build(Shape):
         super().__init__()
         self.r, self.p, self.stack = np.eye(3), np.zeros(3), []
         self.solid, self.lean = False, None               # solid: was jetzt entsteht, ist auch Stoßfläche; lean: (Fußhöhe, Höhe, dx, dy) eines schiefen Baus
+        self.auto = False                                 # auto: Alles Massive wird von selbst fest (siehe massiv) – für Welten, in denen man überall landen kann
 
     def push(self, pos=(0, 0, 0), yaw=0.0, pitch=0.0, roll=0.0):
         self.stack.append((self.r, self.p))
@@ -51,7 +65,7 @@ class Build(Shape):
         if self.lean is not None:
             v = v + lean_at(self.lean, v[:, 2])
         Shape.add(self, v, f, c)
-        if self.solid and HARD is not None and self is not HARD:
+        if HARD is not None and self is not HARD and (self.solid or (self.auto and massiv(v))):
             Shape.add(HARD, v, f, c)
 
     def tube(self, line, radii, sides, col0, col1, wind=0.0):

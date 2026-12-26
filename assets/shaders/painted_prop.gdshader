@@ -19,6 +19,7 @@ uniform float roof_level = 0.30;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform float metal_shine : hint_range(0.0, 1.0) = 0.6;
 uniform float metal_glow : hint_range(0.0, 1.0) = 0.22;
+uniform float near_fade = 0.0;                       // > 0: löst sich auf, wenn die Kamera näher kommt als so viele Meter (Wolken)
 
 varying vec3 lpos;
 varying vec3 lnorm;
@@ -33,6 +34,12 @@ vec3 three_sides(sampler2D tex, float size, vec3 w) {
 }
 
 void fragment() {
+	if (near_fade > 0.0) {                            // Punktraster statt Durchsicht: bleibt im günstigen Durchgang
+		float keep = smoothstep(near_fade * 0.3, near_fade, length(VERTEX));
+		if (keep < fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715))))) {
+			discard;
+		}
+	}
 	vec3 w = pow(abs(lnorm), vec3(4.0));
 	w /= (w.x + w.y + w.z);
 	float kind = COLOR.a;

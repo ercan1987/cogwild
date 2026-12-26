@@ -12,9 +12,13 @@ extends Node
 @export var test_abilities: PackedStringArray = []
 ## Musik der Welt (Datei in assets/audio/music ohne Endung).
 @export var music: String = ""
+## Flug: so weit von der Mitte der Welt und so hoch trägt Odette (0 = ohne Grenze). Dahinter drückt der Wind sanft zurück.
+@export var flight_radius: float = 0.0
+@export var flight_ceiling: float = 0.0
 
 
 func _ready() -> void:
+	add_to_group(&"level_info")
 	_start.call_deferred()  # erst wenn alle ScrewPaths ihre Schrauben erzeugt haben
 
 

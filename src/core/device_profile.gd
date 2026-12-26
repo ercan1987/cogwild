@@ -3,8 +3,8 @@ extends Node
 ## Geräte-Auflösung (z. B. 2532 × 1170) – das kostet ein Vielfaches und macht jede Eingabe zäh.
 ## Auf Mobilgeräten: 3D-Auflösung passend skaliert (Oberfläche bleibt scharf), kein MSAA, 60 Bilder/s
 ## als Obergrenze und dynamische Auflösung: fällt die Bildrate, sinkt die 3D-Auflösung, sonst steigt sie.
-## PC (Forward+-Renderer): volle Qualität – weiche Schatten der Sonne, Umgebungsverdeckung (SSAO), indirektes Licht
-## (SSIL), Leuchten (Glow), MSAA 4×. Browser und Handy nutzen den Kompatibilitäts-Renderer als vereinfachte Fassung.
+## Was gezeichnet wird (Modelle, Schatten, Kantenglättung), bestimmt die Qualitätsstufe im Autoload "Graphics"; hier steht nur,
+## was am Gerät selbst hängt: die 3D-Auflösung auf Handys.
 ## URL-Zusätze im Browser: ?hd = volle Auflösung, ?fps = Bildrate anzeigen.
 
 @export var target_height: float = 720.0    ## gewünschte 3D-Pixelhöhe auf Mobilgeräten
@@ -25,42 +25,23 @@ func _ready() -> void:
 	var query: String = ""
 	if OS.has_feature("web"):
 		query = str(JavaScriptBridge.eval("location.search", true))
-	if TouchControls.is_mobile() and not query.contains("hd"):
+	if TouchControls.is_mobile() and not query.contains("hd") and Graphics.scale_3d <= 0.0:
 		apply_mobile()
-	if query.contains("fps") or OS.get_cmdline_user_args().has("--fps"):
+	elif TouchControls.is_mobile():
+		mobile = true
+		dynamic = false
+	if query.contains("fps") or OS.get_cmdline_user_args().has("--fps") or Graphics.show_fps:
 		_show_fps()
-	high = RenderingServer.get_current_rendering_method() == "forward_plus"
-	if high:
-		get_tree().root.msaa_3d = Viewport.MSAA_4X
-		get_tree().node_added.connect(_upgrade)
-
-
-## PC-Fassung: Umgebung und Sonne beim Laden einer Szene aufwerten (die Level bleiben für alle Fassungen gleich).
-func _upgrade(n: Node) -> void:
-	if n is WorldEnvironment:
-		var env: Environment = (n as WorldEnvironment).environment
-		if env and not env.has_meta(&"fertiger_look"):   # Szenen mit fertig abgestimmtem Bild (LevelLook) bleiben, wie sie sind
-			env.ssao_enabled = true
-			env.ssao_radius = 1.2
-			env.ssao_intensity = 1.6
-			env.ssil_enabled = true
-			env.glow_enabled = true
-			env.glow_intensity = 0.6
-			env.glow_bloom = 0.08
-			if not env.has_meta(&"eigener_look"):   # Szenen mit eigener Farbstimmung behalten ihr Tonemapping
-				env.tonemap_mode = Environment.TONE_MAPPER_AGX
-	elif n is DirectionalLight3D:
-		var sun: DirectionalLight3D = n as DirectionalLight3D
-		sun.shadow_enabled = true
-		sun.shadow_blur = 1.5
-		sun.directional_shadow_max_distance = 80.0
+	Graphics.changed.connect(_on_graphics)
+	high = Graphics.forward()
 
 
 func apply_mobile() -> void:
 	mobile = true
 	Engine.max_fps = 60
 	var vp: Viewport = get_tree().root
-	vp.msaa_3d = Viewport.MSAA_DISABLED
+	if Graphics.level == 0:
+		vp.msaa_3d = Viewport.MSAA_DISABLED
 	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 	var h: float = float(DisplayServer.window_get_size().y)
 	vp.scaling_3d_scale = clampf(target_height / maxf(h, 1.0), min_scale, max_scale)
@@ -81,6 +62,14 @@ func _process(delta: float) -> void:
 		vp.scaling_3d_scale = maxf(min_scale, vp.scaling_3d_scale - 0.08)
 	elif fps > high_fps:
 		vp.scaling_3d_scale = minf(max_scale, vp.scaling_3d_scale + 0.04)
+
+
+func _on_graphics() -> void:
+	dynamic = Graphics.scale_3d <= 0.0
+	if Graphics.show_fps and _fps_label == null:
+		_show_fps()
+	elif _fps_label:
+		_fps_label.visible = Graphics.show_fps
 
 
 func _show_fps() -> void:

@@ -36,8 +36,8 @@ def environment(guertel=7):
     material("b_pebble", "painted_prop", grain_tex=tex("fels_farbe"), grain_size=0.9, grain_level=0.42)
     material("b_prop", "painted_prop", grain_tex=tex("holz_farbe"), stone_tex=tex("stein_farbe"), roof_tex=tex("schindel_farbe"))
     material("b_fall", "fall_band", streak_tex=tex("schaum_muster"))
-    material("b_cloud", "painted_prop", grain_tex=tex("holz_farbe"), metal_shine=0.0)
-    sky = material("b_skymat", "painted_sky", clouds=tex("wolken_band"))
+    material("b_cloud", "painted_prop", grain_tex=tex("holz_farbe"), metal_shine=0.0, near_fade=34.0)       # near_fade: Wer hineinfliegt, sieht sonst nur eine Fläche
+    sky = material("b_skymat", "painted_sky", clouds=tex("wolken_band"), ground_color="Color(0.72, 0.87, 0.97, 1)")      # unter dem Horizont: Farbe des fernen Meers im Dunst
     subs.append(f'[sub_resource type="Sky" id="b_sky"]\nsky_material = {sky}\n')
     subs.append('''[sub_resource type="Environment" id="b_env"]
 background_mode = 2
@@ -63,7 +63,7 @@ adjustment_enabled = true
 adjustment_saturation = 1.12
 metadata/fertiger_look = true
 ''')
-    subs.append('[sub_resource type="BoxShape3D" id="b_sea"]\nsize = Vector3(1400, 14, 1400)\n')
+    subs.append('[sub_resource type="BoxShape3D" id="b_sea"]\nsize = Vector3(6400, 14, 6400)\n')
     subs.append('[sub_resource type="BoxShape3D" id="b_border"]\nsize = Vector3(86, 80, 2)\n')
     nodes.append('[node name="Stimmung" type="WorldEnvironment" parent="."]\nenvironment = SubResource("b_env")\n')
     nodes.append('[node name="Sonne" type="DirectionalLight3D" parent="."]\ntransform = Transform3D(0.766, -0.4924, 0.4132, 0, 0.6428, 0.766, -0.6428, -0.5868, 0.4924, 0, 60, 0)\n'
@@ -82,9 +82,9 @@ metadata/fertiger_look = true
     nodes.append(f'[node name="FernMaterial" type="Node" parent="."]\nscript = ExtResource("{res("res://src/visual/material_prefix.gd", "Script")}")\n'
                  f'model = NodePath("../Fernform")\nslots = Dictionary[String, Material]({{\n"Fern": {far}\n}})\n')
     nodes.append(f'[node name="Sektoren" type="Node" parent="."]\nscript = ExtResource("{res("res://src/world/zone_lod.gd", "Script")}")\n'
-                 'near = NodePath("../Gelaende")\nfar = NodePath("../Fernform")\ndistance_simple = 64.0\n')
+                 'near = NodePath("../Gelaende")\nfar = NodePath("../Fernform")\ndistance_simple = 60.0\n')
     nodes.append(f'[node name="Lauffläche" parent="." instance=ExtResource("{res(M + "kollision.glb")}")]\n')
-    nodes.append(f'[node name="Meer" type="Area3D" parent="."]\ntransform = {xf(0, 0, 0)}\nscript = ExtResource("{res("res://src/gameplay/water_volume.gd", "Script")}")\nsize = Vector3(1400, 14, 1400)\n')
+    nodes.append(f'[node name="Meer" type="Area3D" parent="."]\ntransform = {xf(0, 0, 0)}\nscript = ExtResource("{res("res://src/gameplay/water_volume.gd", "Script")}")\nsize = Vector3(6400, 14, 6400)\n')
     nodes.append('[node name="CollisionShape3D" type="CollisionShape3D" parent="Meer"]\nshape = SubResource("b_sea")\n')
     nodes.append('[node name="Grenze" type="StaticBody3D" parent="."]\n')
     for i in range(24):

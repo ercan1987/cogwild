@@ -153,7 +153,7 @@ func _control_value(which: int) -> float:
 
 
 func _simple() -> bool:
-	return not Engine.is_editor_hint() and RenderingServer.get_current_rendering_method() != "forward_plus"
+	return not Engine.is_editor_hint() and Graphics.simple()
 
 
 func _show_lids(who: int, closed: float) -> void:

@@ -14,7 +14,7 @@ spring_length = 9.0
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
 current = true
 fov = 60.0
-far = 600.0
+far = 3200.0
 
 [node name="OccluderFader" type="Node" parent="."]
 script = ExtResource("3")

@@ -26,7 +26,7 @@ func _ready() -> void:
 	var root: Node = get_node_or_null(model)
 	if root == null:
 		return
-	var simple: bool = RenderingServer.get_current_rendering_method() != "forward_plus"
+	var simple: bool = Graphics.simple()
 	for child: Node in root.get_children():
 		if child is MeshInstance3D and String(child.name).begins_with(prefix):
 			(child as MeshInstance3D).material_override = material

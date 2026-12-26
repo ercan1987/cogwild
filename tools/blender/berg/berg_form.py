@@ -38,6 +38,9 @@ def wellen(x, z):
     return 0.55 * wobble(x, z, 0.16, 5.0, 3) + 0.16 * wobble(x, z, 0.55, 9.0, 2)
 
 
+RAMPE = 0.58                                              # Steigung der Rampen aus den Scharten (30°; die Figur läuft bis 45°)
+
+
 class Stufe:
     """Eine Stufe des Bergs: Felssäule mit welligem Umriss bis zur Oberkante. fuss() = Abstand zur Wand (innen negativ). Die Wand
     ist nicht glatt: Nach unten wird sie breiter (anlauf) und springt an schräg umlaufenden Gesteinsbändern vor und zurück."""
@@ -105,8 +108,30 @@ class Stufe:
         """Höhe der Oberkante am Winkel th: die Nennhöhe, in den Scharten tiefer (so ist die Schulter kein gleichmäßiger Ring)."""
         out = self.top + 0.0 * np.asarray(th, float)
         for mitte, halb, tiefe in self.scharten:
-            out = out - tiefe * (1 - step(0.80, 1.0, np.abs(wrap(th - mitte)) / halb))
+            d, tief, lang = wrap(th - mitte) / halb * self.rampenseite(mitte, halb), *self.rampe(halb, tiefe)
+            steil = np.where(d < 0, 1 - step(0.80, 1.0, -d), 1.0)                    # Seite ohne Rampe: Stufe wie bisher
+            out = out - tief * np.minimum(steil, np.clip((1.0 - d) / lang, 0.0, 1.0))
         return out
+
+    def rampenseite(self, mitte, halb=0.0):
+        """Auf welcher Seite einer Scharte die Rampe liegt (+1: bei größerem Winkel): dort, wo die Schulter neben der Scharte breiter
+        ist – auf der schmalen Seite führte die Rampe ins Leere. Fest je Scharte."""
+        if not hasattr(self, "_seite"):
+            self._seite = {}
+        key = round(float(mitte), 3)
+        if key not in self._seite:
+            oben = STUFEN[self.i + 1] if self.i + 1 < len(STUFEN) else None
+            breit = [min(oben.schulter(mitte + s * (halb + g)) for g in (2.0, 5.0, 9.0)) if oben else 0.0 for s in (-1.0, 1.0)]
+            self._seite[key] = (1.0 if breit[1] > breit[0] else -1.0) if abs(breit[1] - breit[0]) > 1.0 else (1.0 if int(mitte) % 2 else -1.0)
+        return self._seite[key]
+
+    def rampe(self, halb, tiefe):
+        """Jede Scharte hat auf einer Seite eine Rampe hinaus (sonst ist sie eine Grube, aus der nur herauskommt, wer fliegen kann).
+        Gibt (Tiefe, Länge der Rampe in halben Schartenbreiten) zurück. Die Rampe steigt mit RAMPE (Höhe je Meter) und nimmt
+        höchstens 65 % der Breite ein; schmale Scharten sind deshalb flacher als gewünscht."""
+        breit = halb * self.radius * math.pi / 180.0                                 # halbe Breite in Metern
+        tief = min(tiefe, RAMPE * 1.3 * breit)
+        return tief, (tief / RAMPE) / breit
 
     def oben(self, x, z):
         return self.dach(self.polar(x, z)[1]) + wellen(x, z) * (1.0 if self.kind == "grass" else 0.5)

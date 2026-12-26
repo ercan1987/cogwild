@@ -11,7 +11,7 @@ extends Node3D
 func _enter_tree() -> void:
 	if has_node(^"Modell") or model_pc.is_empty():
 		return
-	var simple: bool = not Engine.is_editor_hint() and RenderingServer.get_current_rendering_method() != "forward_plus" and not model_simple.is_empty()
+	var simple: bool = not Engine.is_editor_hint() and Graphics.simple() and not model_simple.is_empty()
 	var model: Node3D = (load(model_simple if simple else model_pc) as PackedScene).instantiate() as Node3D
 	model.name = "Modell"
 	add_child(model)   # ohne Besitzer: wird nicht in die Szene gespeichert

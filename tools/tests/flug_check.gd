@@ -85,5 +85,27 @@ func _run() -> void:
 	await _wait(1.0)
 	_ok("Danach steht er wieder gerade und Odette sitzt im Rucksack", p.anim.current() == &"Idle" and p.body.basis.is_equal_approx(Basis.IDENTITY)
 		and p.body.position.is_equal_approx(Vector3(0, 0.8, 0)), "Animation %s, Körper %s" % [p.anim.current(), p.body.position])
+
+	# Weltrand: Weiter draußen als flight_radius trägt der Wind nicht.
+	var info: LevelInfo = get_tree().get_first_node_in_group(&"level_info") as LevelInfo
+	var away: Vector3 = Vector3(start.x, 0, start.z).normalized() if Vector3(start.x, 0, start.z).length() > 1.0 else Vector3.FORWARD
+	info.flight_radius = Vector3(start.x, 0, start.z).length() + 16.0
+	var said: Array[String] = []
+	var on_message: Callable = func(id: String) -> void: said.append(id)
+	EventBus.hud_message.connect(on_message)
+	await _put(start)
+	await _take_off()
+	_aim(start + away * 80.0); _stick(1.0)
+	var farthest: float = 0.0
+	for i in 70:
+		await _wait(0.1)
+		farthest = maxf(farthest, Vector3(p.global_position.x, 0, p.global_position.z).length() - info.flight_radius)
+	var end_over: float = Vector3(p.global_position.x, 0, p.global_position.z).length() - info.flight_radius
+	_ok("Am Weltrand drückt der Wind zurück und Odette sagt Bescheid", farthest > 0.0 and farthest < 9.0 and end_over < 7.0 and said.has("flight_edge"),
+		"höchstens %.1f m über den Rand, am Ende %.1f m, Meldung %s" % [farthest, end_over, said.has("flight_edge")])
+	_stick(0.0)
+	_act(&"jump", false)
+	EventBus.hud_message.disconnect(on_message)
+	info.flight_radius = 0.0
 	_report("Flug-Skill")
 	get_tree().quit(1 if fails > 0 else 0)

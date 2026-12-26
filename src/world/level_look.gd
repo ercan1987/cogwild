@@ -23,7 +23,7 @@ extends Node
 func _ready() -> void:
 	if RenderingServer.get_current_rendering_method() == "forward_plus":
 		return
-	var shadows: bool = simple_shadows and not Device.mobile
+	var shadows: bool = simple_shadows and Graphics.preset.shadows > 0 and not (Device.mobile and Graphics.level == 0)
 	if environment and environment.environment:
 		var env: Environment = environment.environment
 		env.ambient_light_energy = simple_ambient_energy if shadows else flat_ambient_energy

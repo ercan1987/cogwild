@@ -287,6 +287,10 @@ def main():
         import berg_hafen                                      # der Schraubwichtel: eigenes kleines Modell für die Sammelszene
         bpy.ops.wm.read_factory_settings(use_empty=True)
         export("wichtel", [roh("Wichtel", berg_hafen.wichtel())])
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        export("aufzug", [roh("Aufzug", berg_bauten.aufzug())])
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        export("aufzug_leicht", [roh("Aufzug", berg_bauten.aufzug(True))])
 
 
 if __name__ == "__main__":
