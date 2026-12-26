@@ -96,7 +96,8 @@ Zu Beginn eines Chats zur Level-Grafik zuerst lesen. Figuren: `docs/FIGUREN_STAN
 - 5. Danach Trainingsplatz und Moorprobe auf dieselbe Art.
 - Seine Entscheidung vorab: Darf sich die Form des Geländes ändern (rau und unregelmäßig wie die Probe, Sprünge und Wege werden neu eingepasst und neu getestet) oder bleibt die Form genau und nur Oberflächen, Bewuchs und Licht werden neu? Empfehlung: Orte, Wege und Aufgaben bleiben, die Form dazwischen wird rau wie in der Probe.
 
-**Welt 1 im neuen Look – erster Umbau (26.12.2026, spielbar unter `/welt1/`, wartet auf seine Rückmeldung)**
+**Welt 1 im neuen Look – erster Umbau (26.12.2026, spielbar unter `/welt1/`)**
+- Seine Rückmeldung dazu (26.12.2026): Bevor es mit der Grafik weitergeht, muss das Leveldesign komplett überholt werden – zu klein, zu flach, keine echten Berge, keine echten Herausforderungen. **Die Grafik-Arbeit an Welt 1 ruht deshalb.** Der Entwurf für das neue Level steht in `docs/KLAPPERKLIPPEN_3.md` (wartet auf sein Go); die Werkzeuge von hier (Skulptur-Gelände, Bewuchs, neue Szene neben der alten) werden dafür weiterverwendet.
 - Aufruf: im Browser https://ercan1987.github.io/cogwild/welt1/ , am PC mit dem Startargument `--welt1`. Die bisherige Welt 1 (Startseite, `scenes/levels/klapperklippen.tscn`) ist unverändert und bleibt, bis die neue sie ablöst.
 - Abweichung vom Vorschlag: nicht Zone für Zone, sondern zuerst das Gelände der ganzen Insel auf einmal – die Form von Klapperklippen 2.0 liegt schon als Rechenvorschrift vor (`tools/blender/island_shape.py`), deshalb ging das in einem Schritt. Zonenweise folgt jetzt das, was noch im alten Stil ist (siehe „Offen“).
 - Neue Szene `scenes/levels/klapperklippen_neu.tscn`, erzeugt von `tools/levelgen/klapperklippen/gen_w1.py` (Look aus `w1_look.py`). Aufgaben, Gegner, Sammelobjekte und Bauten kommen unverändert aus den Zonen-Modulen `kk2_*.py` – alles steht am selben Platz.
